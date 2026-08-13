@@ -236,9 +236,9 @@ function renderProjectHome() {
       <h1>Accountable AI for declassification review</h1>
       <p>declassify is a course demonstration of a human-led records-review workspace. It helps analysts examine synthetic records and prepare disposition recommendations; it does not declassify records or authorize public release.</p>
       <div class="project-actions" aria-label="Final project materials">
-        <a class="button primary" href="#/ethics-paper">Read the final ethics paper</a>
+        <a class="button primary" href="#/queue">Try the demo</a>
         <a class="button secondary" href="#/technical-presentation">View the final presentation</a>
-        <a class="button secondary" href="#/queue">Explore the demonstration</a>
+        <a class="button secondary" href="#/ethics-paper">Read the final ethics paper</a>
       </div>
     </header>
     <aside class="project-boundary" aria-label="Demonstration boundary">
