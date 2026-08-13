@@ -56,12 +56,6 @@ code { color: #41566a; font: .77rem/1.4 ui-monospace, SFMono-Regular, Menlo, Con
 .project-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
 .project-actions .button.primary { color: var(--navy); background: var(--gold); border-color: var(--gold); }
 .project-actions .button.secondary { color: white; background: transparent; border-color: #8fa8bd; }
-.section-heading { margin-bottom: 1rem; }
-.section-heading h2 { margin: 0; font-size: 1.45rem; }
-.project-material-grid { margin-bottom: 1.25rem; }
-.project-material-card { display: flex; min-height: 250px; flex-direction: column; border-top: 5px solid var(--blue); }
-.project-material-card p { flex: 1; }
-.card-link { display: inline-flex; align-self: flex-start; font-size: .86rem; font-weight: 800; }
 .project-boundary { padding: 1rem 1.15rem; color: #334d61; background: #edf4fa; border: 1px solid #b9d2e5; border-left: 5px solid var(--blue); font-size: .84rem; }
 .split-heading, .review-heading, .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .heading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }

@@ -241,29 +241,6 @@ function renderProjectHome() {
         <a class="button secondary" href="#/queue">Explore the demonstration</a>
       </div>
     </header>
-    <section aria-labelledby="materials-title">
-      <div class="section-heading"><p class="eyebrow">Submission materials</p><h2 id="materials-title">Everything needed to review the project</h2></div>
-      <div class="content-grid project-material-grid">
-        <article class="panel content-card project-material-card">
-          <span class="publication-status ready">Final · PDF</span>
-          <h2>Ethics paper</h2>
-          <p>A concise ethical argument for accountable LLM assistance, human control, documented justification, auditability, and transparency without conflating declassification with public release.</p>
-          <a class="card-link" href="#/ethics-paper">Read the 10-page paper →</a>
-        </article>
-        <article class="panel content-card project-material-card">
-          <span class="publication-status ready">Final · PDF</span>
-          <h2>Technical presentation</h2>
-          <p>A visual overview of the public-interest problem, the user workflow, the demonstration LLM, candidate production models, and ethical safeguards.</p>
-          <a class="card-link" href="#/technical-presentation">View the 15-slide presentation →</a>
-        </article>
-        <article class="panel content-card project-material-card">
-          <span class="publication-status demo">Interactive · Synthetic</span>
-          <h2>System demonstration</h2>
-          <p>Review synthetic records, make and justify a disposition recommendation, inspect advisory output on demand, add reasoned redactions, and view the audit history.</p>
-          <a class="card-link" href="#/queue">Open the review workspace →</a>
-        </article>
-      </div>
-    </section>
     <aside class="project-boundary" aria-label="Demonstration boundary">
       <strong>Course-demonstration boundary.</strong> DoD is the case study. All demonstration records and added guidance are synthetic and intended only for this course project. AI advice is not a declassification determination, and declassification is not the same as authorization for public release.
     </aside>`;
