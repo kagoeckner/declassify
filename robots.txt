@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /declassify/assets/documents/
+Disallow: /declassify/assets/guidance/
+Disallow: /declassify/data/
