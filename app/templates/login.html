@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Sign in · declassify{% endblock %}
+{% block page_class %}login-page{% endblock %}
+{% block content %}
+<section class="login-shell">
+  <div class="login-intro">
+    <div class="eyebrow">Declassification disposition support</div>
+    <h1>Evidence before disposition.<br>Human authority at every gate.</h1>
+    <p>A closed, deterministic demonstration of guidance-grounded triage, referral routing, review controls, and tamper-evident accountability.</p>
+    <ul class="trust-list">
+      <li>Every finding maps to an exact public source</li>
+      <li>Initial analyst judgment is captured and routed forward</li>
+      <li>Downstream reviewer and specialist activity is read-only here</li>
+    </ul>
+  </div>
+  <div class="login-card">
+    <div class="brand large">
+      <img class="brand-mark" src="{{ url_for('static', path='/declassify-mark.svg') }}" alt="">
+      <span><strong>declassify</strong><small>Research prototype</small></span>
+    </div>
+    <h2>Authorized demonstration access</h2>
+    <div class="warning-block"><strong>Do not enter classified information or CUI.</strong> This instance is for synthetic, public, or already-declassified records only.</div>
+    {% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" action="/login" class="stacked-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Username<input name="username" autocomplete="username" required autofocus></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="button primary full" type="submit">Sign in</button>
+    </form>
+    {% if demo_mode %}
+    <details class="demo-credentials"><summary>Demo accounts</summary>
+      <code>analyst / analyst-demo-2026</code>
+      <code>supervisor / supervisor-demo-2026</code>
+      <code>admin / admin-demo-2026</code>
+    </details>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

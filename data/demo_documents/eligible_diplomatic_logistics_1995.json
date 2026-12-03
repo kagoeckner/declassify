@@ -1,0 +1,39 @@
+{
+  "id": "SYN-1995-001",
+  "title": "Synthetic embassy logistics closeout memorandum",
+  "handling_notice": "UNCLASSIFIED // SYNTHETIC TRAINING DATA ONLY",
+  "synthetic": true,
+  "document_date": "1995-04-18",
+  "classification": "CONFIDENTIAL",
+  "original_classification": "CONFIDENTIAL",
+  "review_type": "AUTOMATIC",
+  "permanent_historical_value": true,
+  "originating_agency": "Central Intelligence Agency",
+  "reviewing_agency": "Central Intelligence Agency",
+  "state_equity": true,
+  "equity_review_complete": true,
+  "equity_agencies": [
+    {
+      "agency": "Department of State",
+      "equity_present": true
+    }
+  ],
+  "markings": [
+    "CONFIDENTIAL"
+  ],
+  "content_signals": [
+    "equity_review_complete"
+  ],
+  "prior_declassification": "NONE",
+  "release_review": {
+    "completed": true,
+    "nonclassification_withholdings": [],
+    "segregable": null
+  },
+  "text": "Training scenario: a fictional 1995 memorandum records the closeout of routine leased office space and contains no names, addresses, operational details, or real-world events.",
+  "expected_screening": {
+    "recommendation": "REVIEW_FOR_DECLASSIFICATION",
+    "candidate_disposition": "CANDIDATE_FULL_RELEASE",
+    "state_referral_status": "NOT_REQUIRED_WAIVER"
+  }
+}

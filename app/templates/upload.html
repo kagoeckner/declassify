@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Ingest record · declassify{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">Controlled ingestion</div><h1>Add a training record</h1><p>The original upload is processed in memory and discarded; only extracted text and its SHA-256 digest are retained.</p></div>
+<div class="two-column-form">
+  <section class="panel">
+    <div class="warning-block prominent"><strong>Hard boundary:</strong> Do not upload CNSI, CUI, operational records, personal data, or any information that is not approved for this unaccredited demonstration environment.</div>
+    <form method="post" action="/upload" enctype="multipart/form-data" class="stacked-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Record file <input type="file" name="file" accept=".txt,.pdf,text/plain,application/pdf" required><small>UTF-8 text or text-based PDF, up to {{ max_mb }} MB. OCR is not included.</small></label>
+      <label>Title <input name="title" minlength="3" maxlength="200" required></label>
+      <div class="form-grid">
+        <label>Record date <input type="date" name="document_date" required></label>
+        <label>Input handling status <select name="handling_status"><option selected>SANITIZED-SYNTHETIC</option><option>UNCLASSIFIED</option><option>DECLASSIFIED</option></select><small>This controls what may enter the demo.</small></label>
+        <label>Simulated current marking <select name="classification"><option>UNCLASSIFIED</option><option>SBU</option><option selected>CONFIDENTIAL</option><option>SECRET</option><option>TOP SECRET</option><option>TS/SCI</option><option>DECLASSIFIED</option></select></label>
+        <label>Original marking <select name="original_classification"><option>UNCLASSIFIED</option><option>SBU</option><option selected>CONFIDENTIAL</option><option>SECRET</option><option>TOP SECRET</option><option>TS/SCI</option><option>DECLASSIFIED</option></select></label>
+        <label>Originating agency <input name="originating_agency" value="STATE" maxlength="80"></label>
+        <label>Reviewing agency <input name="reviewing_agency" value="STATE" maxlength="80"></label>
+        <label>Known equities <input name="equity_agencies" value="STATE" maxlength="300"><small>Comma-separated abbreviations</small></label>
+        <label>Review lane <select name="review_type"><option>AUTOMATIC</option><option>SYSTEMATIC</option><option>MANDATORY_DECLASSIFICATION_REVIEW</option><option>FOIA</option></select></label>
+        <label>Permanent historical value <select name="permanent_historical_value"><option value="unknown">Unknown — require validation</option><option value="true">Yes</option><option value="false">No</option></select></label>
+        <label>Prior declassification <select name="prior_declassification_status"><option>NONE</option><option>FULL</option><option>PARTIAL</option></select></label>
+      </div>
+      <details class="advanced-ingest" open>
+        <summary>Controlled policy inputs</summary>
+        <p>These are explicit analyst-applied metadata flags. The demo never infers them from the uploaded prose.</p>
+        <div class="checkbox-grid">
+          <label><input type="checkbox" name="state_equity" value="true" checked> State equity is present</label>
+          <label><input type="checkbox" name="equity_review_complete" value="true"> Equity inventory is complete</label>
+          <label><input type="checkbox" name="other_agency_record" value="true"> Other-agency record</label>
+          <label><input type="checkbox" name="referral_required" value="true"> Listed equities require referral</label>
+          <label><input type="checkbox" name="release_review_completed" value="true"> Separate release review completed</label>
+        </div>
+        <div class="form-grid">
+          <label>Separate release withholding authorities <input name="release_withholding_authorities" maxlength="1000" placeholder="Example: 5 U.S.C. 552(b)(6) personal privacy"><small>Separate multiple authorities with semicolons. Leave blank when none are identified.</small></label>
+          <label>Protected material segregable? <select name="release_segregable"><option value="unknown" selected>Unknown / not applicable</option><option value="true">Yes — candidate redacted release</option><option value="false">No — withholding recorded</option></select></label>
+        </div>
+        <fieldset class="signal-fieldset">
+          <legend>Public-waiver / specialist signals</legend>
+          <div class="signal-grid">
+            {% for value, label in [
+              ('state_confidential_source','State confidential source / Protect marking'),
+              ('royal_family_discussion','Royal-family discussion'),
+              ('candid_foreign_official_long_term','Long-term candid foreign-official sensitivity'),
+              ('nuclear_nonproliferation_policy_negotiation','Nuclear nonproliferation policy negotiation'),
+              ('nuclear_nonproliferation_technical','Nuclear technical equity'),
+              ('treaty_or_agreement_in_force','Treaty/agreement still in force'),
+              ('nato_policy_diplomatic','Classified NATO diplomatic policy'),
+              ('nato_military_defense','NATO military/defense equity'),
+              ('nuclear_weapon_placement_policy','Nuclear weapon placement policy'),
+              ('nuclear_weapon_movement_policy','Nuclear weapon movement policy'),
+              ('restricted_data','Restricted Data (RD)'),
+              ('formerly_restricted_data','Formerly Restricted Data (FRD)'),
+              ('potential_unmarked_rd_frd','Potential unmarked RD/FRD')
+            ] %}
+            <label><input type="checkbox" name="content_signals" value="{{ value }}"> {{ label }}</label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      </details>
+      <label class="attestation"><input type="checkbox" name="attestation" value="accepted" required><span>I attest that this input is public, already declassified, or synthetic/sanitized and authorized for this demonstration. I understand the system is not accredited for CNSI or CUI.</span></label>
+      <button class="button primary" type="submit">Ingest and run cited triage</button>
+    </form>
+  </section>
+  <aside class="panel side-explainer">
+    <div class="step-label"><span>i</span> What happens next</div>
+    <ol class="numbered-steps"><li><strong>Validate</strong><span>File type, size, embedded text, and required metadata.</span></li><li><strong>Hash</strong><span>Create content provenance without retaining the original upload.</span></li><li><strong>Screen</strong><span>Apply the fixed public demo guidance profile locally.</span></li><li><strong>Review</strong><span>Encourage an independent baseline, record any early reveal, and require human assessment before disposition.</span></li></ol>
+    <p class="muted">A production system would ingest only inside the appropriate accredited boundary and use agency-controlled identity, records, guide, and monitoring services.</p>
+  </aside>
+</div>
+{% endblock %}

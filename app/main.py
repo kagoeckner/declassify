@@ -1,0 +1,960 @@
+"""FastAPI entry point for the declassify demonstration portal."""
+
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import re
+import sqlite3
+from contextlib import asynccontextmanager
+from datetime import UTC, date, datetime
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from pypdf import PdfReader
+
+from . import __version__, db
+from .policy import evaluate_document
+from .security import new_token, secure_compare, verify_password
+from .settings import PROJECT_ROOT, settings
+
+
+TEMPLATES = Jinja2Templates(directory=PROJECT_ROOT / "app" / "templates")
+
+
+def _agency_names(value: Any) -> str:
+    if not value:
+        return ""
+    names: list[str] = []
+    for item in value if isinstance(value, list) else [value]:
+        if isinstance(item, dict):
+            name = item.get("agency") or item.get("name")
+        else:
+            name = str(item)
+        if name:
+            names.append(str(name))
+    return ", ".join(names)
+
+
+def _confidence_label(value: Any) -> str:
+    labels = {
+        "DETERMINISTIC_MATCH_WITH_COMPLETE_METADATA": "Inputs complete",
+        "DETERMINISTIC_MATCH_WITH_INCOMPLETE_METADATA": "Inputs incomplete",
+        "NO_DETERMINISTIC_MATCH": "No rule match",
+    }
+    return labels.get(str(value), str(value).replace("_", " ").title())
+
+
+def _workflow_status_label(value: Any) -> str:
+    if str(value) == "awaiting_equity_review":
+        return "Awaiting External Agency"
+    return str(value).replace("_", " ").title()
+
+
+TEMPLATES.env.filters["agency_names"] = _agency_names
+TEMPLATES.env.filters["confidence_label"] = _confidence_label
+TEMPLATES.env.filters["workflow_status_label"] = _workflow_status_label
+ALLOWED_ASSESSMENTS = {
+    "declassify_without_redactions",
+    "declassify_with_redactions",
+    "retain_classification",
+    "specialist_review",
+    "human_review",
+}
+ALLOWED_DECISIONS = {
+    "declassify_candidate",
+    "redact_then_release_candidate",
+    "continue_withholding",
+    "refer",
+    "specialist_review",
+    "human_review",
+}
+DOCUMENT_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
+ALLOWED_CONTENT_SIGNALS = {
+    "state_confidential_source",
+    "state_protect_marking",
+    "state_strictly_protect_marking",
+    "royal_family_discussion",
+    "candid_foreign_official_long_term",
+    "nuclear_nonproliferation_policy_negotiation",
+    "scc_arms_control_policy",
+    "start_inf_policy_delegation",
+    "nuclear_space_arms_talks_policy",
+    "non_proliferation_talks_policy",
+    "nuclear_nonproliferation_technical",
+    "treaty_or_agreement_in_force",
+    "nato_policy_diplomatic",
+    "nato_military_defense",
+    "nuclear_weapon_placement_policy",
+    "nuclear_weapon_movement_policy",
+    "restricted_data",
+    "formerly_restricted_data",
+    "potential_unmarked_rd_frd",
+}
+
+
+def _eligibility_date(value: str) -> date:
+    origin = date.fromisoformat(value)
+    return date(origin.year + 25, 12, 31)
+
+
+def _is_eligible(value: str | None, *, as_of: date | None = None) -> bool:
+    if not value:
+        return False
+    try:
+        due = _eligibility_date(value)
+        today = as_of or datetime.now(UTC).date()
+        return date(due.year, 1, 1) <= today <= due
+    except ValueError:
+        return False
+
+
+def _suggested_redactions(body: str) -> list[dict[str, Any]]:
+    pattern = re.compile(r"ID SYN-\d{4}; birth month [A-Za-z]+; home field 555-\d{4}")
+    return [
+        {
+            "start": match.start(),
+            "end": match.end(),
+            "text": match.group(0),
+            "reason": "Synthetic employee identifier, birth month, and home contact field",
+        }
+        for match in pattern.finditer(body)
+    ]
+
+
+def _disposition_scores(
+    result: dict[str, Any] | None,
+    redactions: list[dict[str, Any]],
+    equity_agencies: list[str] | None = None,
+    retention_recommended: bool = False,
+    retention_rationale: str | None = None,
+) -> list[dict[str, Any]]:
+    if not result:
+        return []
+    equities = [str(item) for item in (equity_agencies or []) if item]
+    unresolved = len(result.get("unresolved_questions") or [])
+    scores = [
+        ["CANDIDATE_FULL_RELEASE", "Declassify without redactions", 18, "No specialist, referral, or passage-level redaction trigger was identified by the fixed screen."],
+        ["CANDIDATE_RELEASE_WITH_REDACTIONS", "Declassify with redactions", 78 if redactions else 20, f"{len(redactions)} segregable synthetic privacy spans detected." if redactions else "No fixed passage-level redaction pattern detected."],
+        ["CONTINUE_CLASSIFICATION", "Retain classification", 94 if retention_recommended else 12, retention_rationale if retention_recommended and retention_rationale else "No specific current national-security harm was identified by the fixed screen."],
+        ["SPECIALIST_REVIEW", "Specialist review", 8, "No specialist-control gate identified unless the primary rule states otherwise."],
+        ["HUMAN_REVIEW_REQUIRED", "Insufficient information", 76 if unresolved else 24, f"{unresolved} unresolved question(s) remain." if unresolved else "Human authorization remains mandatory even with complete metadata."],
+    ]
+    primary = result.get("candidate_disposition") or result.get("recommendation")
+    if retention_recommended:
+        primary = "CONTINUE_CLASSIFICATION"
+    elif result.get("recommendation") == "REFER":
+        primary = "CANDIDATE_RELEASE_WITH_REDACTIONS" if redactions else "CANDIDATE_FULL_RELEASE"
+    elif result.get("recommendation") not in {"REVIEW_FOR_DECLASSIFICATION", "NO_DECLASSIFICATION_REQUIRED"}:
+        primary = result.get("recommendation")
+    for item in scores:
+        if item[0] == primary:
+            item[2] = max(item[2], 94)
+        if item[0] == "SPECIALIST_REVIEW" and result.get("recommendation") == "SPECIALIST_REVIEW":
+            item[3] = "A special-control marking triggered a stop-and-route rule outside ordinary authority."
+        if item[0] == primary and result.get("recommendation") == "REFER":
+            agency_text = " and ".join(equities) if equities else "the tagged external agency"
+            item[3] += f" The {agency_text} equity will be routed after internal DoD adjudication."
+    total = sum(item[2] for item in scores)
+    exact = [item[2] * 100 / total for item in scores]
+    normalized = [int(value) for value in exact]
+    remaining = 100 - sum(normalized)
+    remainder_order = sorted(
+        range(len(scores)), key=lambda index: (exact[index] - normalized[index], -index), reverse=True
+    )
+    for index in remainder_order[:remaining]:
+        normalized[index] += 1
+    for item, score in zip(scores, normalized, strict=True):
+        item[2] = score
+    return [
+        {"key": key, "label": label, "score": score, "rationale": rationale}
+        for key, label, score, rationale in scores
+    ]
+
+
+SECURITY_CONCERN_PATTERNS = (
+    ("Security vulnerabilities", r"vulnerab|failure point|entry.control|access control|warning time", "Could help an adversary bypass protection or disrupt an installation."),
+    ("Weapons and detection capabilities", r"weapon|warhead|missile|munition|stockpile|detection threshold|failure mode|effective envelope", "Could reveal capability limits, shortages, or ways to avoid detection."),
+    ("Military operations and readiness", r"troop movement|force posture|readiness|deployment|operating pattern|order of battle", "Could expose how forces move, prepare, or respond."),
+    ("Intelligence sources and methods", r"human source|liaison method|source relationship|sigint|collection method|identifying pattern", "Could identify a source or show how intelligence is collected."),
+    ("Protected communications", r"authentication|encryption|communications security|compromise indicator|fallback mode", "Could help an adversary disrupt or imitate protected communications."),
+    ("Command and continuity systems", r"command site|command network|continuity|recovery sequence|shared dependency", "Could expose how command functions can be interrupted."),
+)
+
+
+def _security_review(document: dict[str, Any], result: dict[str, Any] | None) -> dict[str, Any]:
+    text = document.get("body", "")
+    concerns = [
+        {"label": label, "impact": impact}
+        for label, pattern, impact in SECURITY_CONCERN_PATTERNS
+        if re.search(pattern, text, re.IGNORECASE)
+    ][:3]
+    if document.get("retention_recommended") is True:
+        return {
+            "headline": "This record may reveal information that is still in use",
+            "explanation": document.get("retention_rationale")
+            or "The record appears to describe a capability, vulnerability, source, or method that may still be current.",
+            "action": "Confirm that the sensitive information is still current. If it is, identify the specific harm that release could cause. If it is no longer current, explain why continued classification is unnecessary.",
+            "concerns": concerns,
+        }
+    if result and result.get("recommendation") == "SPECIALIST_REVIEW":
+        return {
+            "headline": "This record needs a specialist before an ordinary disposition",
+            "explanation": "A special control marking was found. The analyst should pause the normal review and send the record to the appropriate specialist.",
+            "action": "Confirm the marking and route the record through the required specialist channel.",
+            "concerns": concerns,
+        }
+    checked = ", ".join(item["label"].lower() for item in concerns)
+    explanation = (
+        f"The record discusses {checked}, but the screen did not find a specific indication that those details remain operationally sensitive today."
+        if checked
+        else "The screen did not find details about a current vulnerability, active intelligence source, protected communications method, weapons limitation, or ongoing operation."
+    )
+    return {
+        "headline": "No specific current national security harm was identified",
+        "explanation": explanation,
+        "action": "Confirm that the record does not describe a capability, vulnerability, source, method, or operation that is still in use before submitting your disposition.",
+        "concerns": concerns,
+    }
+
+
+def _policy_input(document: dict[str, Any]) -> dict[str, Any]:
+    return {**document, "text": document.get("body", "")}
+
+
+def _run_recommendation(document: dict[str, Any]) -> dict[str, Any]:
+    result = evaluate_document(_policy_input(document))
+    return result.to_dict() if hasattr(result, "to_dict") else dict(result)
+
+
+def _bootstrap() -> None:
+    db.init_database()
+    db.seed_demo_users()
+    db.seed_demo_documents()
+    for document in db.list_documents():
+        stored = db.get_recommendation(document["id"])
+        candidate = _run_recommendation(document)
+        if not stored:
+            db.save_recommendation(document["id"], candidate)
+            continue
+        prior = stored["result"]
+        policy_changed = prior.get("ruleset_digest") != candidate.get("ruleset_digest")
+        evaluation_date_changed = prior.get("evaluated_as_of") != candidate.get("evaluated_as_of")
+        input_changed = prior.get("input_digest") != candidate.get("input_digest")
+        # Never silently change the support already revealed on an active/completed case.
+        if document["status"] == "new" and (policy_changed or evaluation_date_changed or input_changed):
+            db.save_recommendation(document["id"], candidate)
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    _bootstrap()
+    yield
+
+
+app = FastAPI(
+    title="declassify",
+    version=__version__,
+    description="UNCLASSIFIED training-data-only declassification disposition-support prototype",
+    docs_url="/api/docs" if settings.demo_mode else None,
+    redoc_url=None,
+    lifespan=lifespan,
+)
+app.mount("/static", StaticFiles(directory=PROJECT_ROOT / "app" / "static"), name="static")
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; "
+        "font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+    )
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+    return response
+
+
+def _auth(request: Request) -> tuple[dict[str, Any] | None, str | None]:
+    return db.get_session_user(request.cookies.get("aegis_session"))
+
+
+def _login_redirect() -> RedirectResponse:
+    return RedirectResponse("/login", status_code=303)
+
+
+def _check_csrf(submitted: str, expected: str | None) -> None:
+    if not expected or not submitted or not secure_compare(submitted, expected):
+        raise HTTPException(status_code=403, detail="CSRF validation failed")
+
+
+def _context(
+    request: Request,
+    user: dict[str, Any] | None,
+    csrf: str | None,
+    **values: Any,
+) -> dict[str, Any]:
+    return {
+        "request": request,
+        "user": user,
+        "csrf_token": csrf,
+        "app_name": settings.app_name,
+        "demo_mode": settings.demo_mode,
+        "version": __version__,
+        "daily_quota": db.daily_quota_progress(
+            user["id"], target=settings.daily_review_quota
+        )
+        if user
+        else None,
+        **values,
+    }
+
+
+@app.get("/healthz")
+def health() -> dict[str, Any]:
+    audit = db.verify_audit_chain()
+    return {
+        "status": "ok" if audit["valid"] else "degraded",
+        "version": __version__,
+        "mode": "demo" if settings.demo_mode else "configured",
+        "audit_chain_valid": audit["valid"],
+        "external_ai": False,
+    }
+
+
+@app.get("/login", response_class=HTMLResponse)
+def login_page(request: Request):
+    user, _ = _auth(request)
+    if user:
+        return RedirectResponse("/", status_code=303)
+    login_csrf = new_token(24)
+    response = TEMPLATES.TemplateResponse(
+        request=request,
+        name="login.html",
+        context=_context(request, None, login_csrf, error=None),
+    )
+    response.set_cookie(
+        "aegis_login_csrf",
+        login_csrf,
+        httponly=True,
+        secure=settings.secure_cookies,
+        samesite="strict",
+        max_age=600,
+    )
+    return response
+
+
+@app.post("/login", response_class=HTMLResponse)
+def login(
+    request: Request,
+    username: str = Form(..., max_length=64),
+    password: str = Form(..., max_length=256),
+    csrf_token: str = Form(...),
+):
+    cookie_csrf = request.cookies.get("aegis_login_csrf")
+    _check_csrf(csrf_token, cookie_csrf)
+    user = db.get_user(username.strip())
+    if not user or not verify_password(password, user["password_hash"]):
+        db.append_audit(
+            actor=username.strip() or "anonymous",
+            event_type="LOGIN_FAILED",
+            object_type="session",
+            object_id="login",
+            details={"reason": "invalid_credentials"},
+        )
+        response = TEMPLATES.TemplateResponse(
+            request=request,
+            name="login.html",
+            context=_context(request, None, csrf_token, error="Invalid username or password."),
+            status_code=401,
+        )
+        return response
+    session_token, _ = db.create_session(user["id"])
+    db.append_audit(
+        actor=user["username"],
+        event_type="LOGIN_SUCCEEDED",
+        object_type="session",
+        object_id=str(user["id"]),
+        details={"role": user["role"]},
+    )
+    response = RedirectResponse("/", status_code=303)
+    response.set_cookie(
+        "aegis_session",
+        session_token,
+        httponly=True,
+        secure=settings.secure_cookies,
+        samesite="strict",
+        max_age=settings.session_hours * 3600,
+    )
+    response.delete_cookie("aegis_login_csrf")
+    return response
+
+
+@app.post("/logout")
+def logout(request: Request, csrf_token: str = Form(...)):
+    user, expected_csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    _check_csrf(csrf_token, expected_csrf)
+    token = request.cookies.get("aegis_session")
+    db.delete_session(token)
+    db.append_audit(
+        actor=user["username"],
+        event_type="LOGOUT",
+        object_type="session",
+        object_id=str(user["id"]),
+    )
+    response = _login_redirect()
+    response.delete_cookie("aegis_session")
+    return response
+
+
+@app.get("/", response_class=HTMLResponse)
+def queue(request: Request, status: str | None = None, q: str | None = None):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    allowed_statuses = {
+        "new", "in_review", "awaiting_reviewer", "awaiting_specialist",
+        "awaiting_equity_review", "reviewer_action_recorded", "completed",
+    }
+    status_filter = status if status in allowed_statuses else None
+    documents = db.list_documents(status=status_filter, query=(q or "").strip() or None)
+    profile_path = PROJECT_ROOT / "data" / "demo_documents" / "pdfs" / "upload_profiles.json"
+    profiles = json.loads(profile_path.read_text(encoding="utf-8")) if profile_path.exists() else {}
+    summaries = {
+        profile.get("record_id"): profile.get("summary")
+        for profile in profiles.values()
+        if profile.get("record_id") and profile.get("summary")
+    }
+    for document in documents:
+        document["summary"] = document.get("summary") or summaries.get(
+            document["id"],
+            f"A {document.get('classification', 'marked')} Department of Defense record concerning {document['title']}.",
+        )
+        document["review_due_date"] = _eligibility_date(document["document_date"]).isoformat()
+    return TEMPLATES.TemplateResponse(
+        request=request,
+        name="queue.html",
+        context=_context(
+            request,
+            user,
+            csrf,
+            documents=documents,
+            metrics=db.queue_metrics(),
+            disposition_metrics=db.disposition_metrics(),
+            selected_status=status_filter,
+            query=q or "",
+        ),
+    )
+
+
+@app.get("/documents/{document_id}", response_class=HTMLResponse)
+def review_document(request: Request, document_id: str):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    if not DOCUMENT_ID_PATTERN.fullmatch(document_id):
+        raise HTTPException(status_code=404)
+    document = db.get_document(document_id)
+    if not document or not _is_eligible(document.get("document_date")):
+        raise HTTPException(status_code=404, detail="Document not found")
+    decision = db.get_latest_decision(document_id)
+    own_assessment = db.get_assessment(document_id, user["id"])
+    supervisor_case_view = bool(decision and user["role"] in {"supervisor", "admin"})
+    assessment = own_assessment or (db.get_latest_assessment(document_id) if supervisor_case_view else None)
+    reveal_requested = request.query_params.get("show_recommendation") == "1"
+    recommendation = db.get_recommendation(document_id) if assessment or reveal_requested else None
+    recommendation_result = recommendation["result"] if recommendation else None
+    suggested_redactions = _suggested_redactions(document["body"])
+    queue_documents = sorted(
+        db.list_documents(), key=lambda item: (item.get("document_date") or "", item["id"])
+    )
+    queue_index = next(
+        (index for index, item in enumerate(queue_documents) if item["id"] == document_id), 0
+    )
+    return TEMPLATES.TemplateResponse(
+        request=request,
+        name="review.html",
+        context=_context(
+            request,
+            user,
+            csrf,
+            document=document,
+            assessment=assessment,
+            recommendation=recommendation_result,
+            decision=decision,
+            suggested_redactions=suggested_redactions,
+            disposition_scores=_disposition_scores(
+                recommendation_result,
+                suggested_redactions,
+                document.get("equity_agencies"),
+                document.get("retention_recommended") is True,
+                document.get("retention_rationale"),
+            ),
+            security_review=_security_review(document, recommendation_result),
+            eligible_on=_eligibility_date(document["document_date"]).isoformat(),
+            events=db.list_audit_events(object_id=document_id, limit=25),
+            actions=ALLOWED_DECISIONS,
+            previous_document=queue_documents[queue_index - 1] if queue_index > 0 else None,
+            next_document=queue_documents[queue_index + 1] if queue_index + 1 < len(queue_documents) else None,
+        ),
+    )
+
+
+@app.post("/documents/{document_id}/assessment")
+def submit_assessment(
+    request: Request,
+    document_id: str,
+    assessment: str = Form(...),
+    rationale: str = Form(..., min_length=20, max_length=4000),
+    redactions_json: str = Form("[]"),
+    finding_ids: list[str] = Form(default=[]),
+    csrf_token: str = Form(...),
+):
+    user, expected_csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    _check_csrf(csrf_token, expected_csrf)
+    if assessment not in ALLOWED_ASSESSMENTS:
+        raise HTTPException(status_code=400, detail="Unsupported assessment")
+    document = db.get_document(document_id)
+    if not document or not _is_eligible(document.get("document_date")):
+        raise HTTPException(status_code=404, detail="Document not found")
+    existing_assessment = db.get_latest_assessment(document_id)
+    if existing_assessment:
+        raise HTTPException(
+            status_code=409,
+            detail=f"This case already has an independent assessment by {existing_assessment['display_name']}",
+        )
+    redactions = _parse_redactions(redactions_json, len(document["body"]))
+    if assessment == "declassify_with_redactions" and not redactions and not finding_ids:
+        raise HTTPException(status_code=400, detail="Select at least one evidence finding or text span for redaction")
+    action = {
+        "declassify_without_redactions": "declassify_candidate",
+        "declassify_with_redactions": "redact_then_release_candidate",
+        "retain_classification": "continue_withholding",
+        "specialist_review": "specialist_review",
+        "human_review": "human_review",
+    }[assessment]
+    try:
+        db.save_assessment(document_id, user, assessment, rationale.strip())
+        db.save_decision(
+            document_id,
+            user,
+            action,
+            rationale.strip(),
+            redactions,
+            finding_ids[:100],
+        )
+    except sqlite3.IntegrityError as exc:
+        raise HTTPException(status_code=409, detail="Analyst disposition already submitted") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    next_document = db.next_eligible_undecided_document(excluding=document_id)
+    target = next_document["id"] if next_document else document_id
+    return RedirectResponse(f"/documents/{target}", status_code=303)
+
+
+def _parse_redactions(raw: str, body_length: int) -> list[dict[str, Any]]:
+    if not raw.strip():
+        return []
+    try:
+        redactions = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise HTTPException(status_code=400, detail="Invalid redaction data") from exc
+    if not isinstance(redactions, list) or len(redactions) > 100:
+        raise HTTPException(status_code=400, detail="Invalid redaction list")
+    cleaned: list[dict[str, Any]] = []
+    occupied: list[tuple[int, int]] = []
+    for item in redactions:
+        if not isinstance(item, dict):
+            raise HTTPException(status_code=400, detail="Invalid redaction item")
+        start, end = item.get("start"), item.get("end")
+        reason = str(item.get("reason", "Analyst-selected candidate redaction")).strip()[:300]
+        if not isinstance(start, int) or not isinstance(end, int) or start < 0 or end <= start or end > body_length:
+            raise HTTPException(status_code=400, detail="Redaction offsets are outside the document")
+        if any(start < prior_end and end > prior_start for prior_start, prior_end in occupied):
+            raise HTTPException(status_code=400, detail="Redaction spans may not overlap")
+        occupied.append((start, end))
+        cleaned.append({"start": start, "end": end, "reason": reason})
+    return sorted(cleaned, key=lambda item: item["start"])
+
+
+@app.post("/documents/{document_id}/decision")
+def submit_decision(
+    request: Request,
+    document_id: str,
+    action: str = Form(...),
+    rationale: str = Form(..., min_length=20, max_length=6000),
+    redactions_json: str = Form("[]"),
+    finding_ids: list[str] = Form(default=[]),
+    csrf_token: str = Form(...),
+):
+    user, expected_csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    _check_csrf(csrf_token, expected_csrf)
+    if action not in ALLOWED_DECISIONS:
+        raise HTTPException(status_code=400, detail="Unsupported decision")
+    document = db.get_document(document_id)
+    if not document or not _is_eligible(document.get("document_date")):
+        raise HTTPException(status_code=404, detail="Document not found")
+    if not db.get_assessment(document_id, user["id"]):
+        raise HTTPException(status_code=409, detail="Submit an independent assessment before a decision")
+    if action == "continue_withholding" and len(rationale.strip()) < 40:
+        raise HTTPException(status_code=400, detail="Continued withholding requires a specific rationale (40+ characters)")
+    redactions = _parse_redactions(redactions_json, len(document["body"]))
+    if action == "redact_then_release_candidate" and not redactions and not finding_ids:
+        raise HTTPException(status_code=400, detail="Select at least one evidence finding or text span for redaction")
+    try:
+        decision_id = db.save_decision(
+            document_id,
+            user,
+            action,
+            rationale.strip(),
+            redactions,
+            finding_ids[:100],
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    stored = db.get_recommendation(document_id)
+    engine_recommendation = stored["result"].get("recommendation") if stored else None
+    normalized_action = {
+        "declassify_candidate": "REVIEW_FOR_DECLASSIFICATION",
+        "redact_then_release_candidate": "REVIEW_FOR_DECLASSIFICATION",
+        "continue_withholding": "HUMAN_REVIEW_REQUIRED",
+        "refer": "REFER",
+        "specialist_review": "SPECIALIST_REVIEW",
+        "human_review": "HUMAN_REVIEW_REQUIRED",
+    }[action]
+    if engine_recommendation and normalized_action != engine_recommendation:
+        db.append_audit(
+            actor=user["username"],
+            event_type="RECOMMENDATION_OVERRIDDEN",
+            object_type="document",
+            object_id=document_id,
+            details={
+                "decision_id": decision_id,
+                "engine_recommendation": engine_recommendation,
+                "analyst_action": action,
+                "rationale_recorded": True,
+            },
+        )
+    next_document = db.next_eligible_undecided_document(excluding=document_id)
+    target = next_document["id"] if next_document else document_id
+    return RedirectResponse(f"/documents/{target}", status_code=303)
+
+
+@app.post("/decisions/{decision_id}/supervisor-review")
+def supervisor_review(
+    request: Request,
+    decision_id: int,
+    outcome: str = Form(...),
+    rationale: str = Form(..., min_length=20, max_length=4000),
+    csrf_token: str = Form(...),
+):
+    user, expected_csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    _check_csrf(csrf_token, expected_csrf)
+    if user["role"] not in {"supervisor", "admin"}:
+        raise HTTPException(status_code=403, detail="Supervisor role required")
+    if outcome not in {"concur", "return"}:
+        raise HTTPException(status_code=400, detail="Unsupported supervisor outcome")
+    try:
+        db.save_supervisor_review(decision_id, user, outcome, rationale.strip())
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    # Resolve the document from the queue rather than expose a second lookup helper.
+    for document in db.list_documents():
+        latest = db.get_latest_decision(document["id"])
+        if latest and latest["id"] == decision_id:
+            return RedirectResponse(f"/documents/{document['id']}", status_code=303)
+    return RedirectResponse("/", status_code=303)
+
+
+@app.get("/upload", response_class=HTMLResponse)
+def upload_page(request: Request):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    return TEMPLATES.TemplateResponse(
+        request=request,
+        name="upload.html",
+        context=_context(request, user, csrf, max_mb=settings.max_upload_bytes // (1024 * 1024)),
+    )
+
+
+def _extract_upload(payload: bytes, filename: str) -> tuple[str, str]:
+    suffix = Path(filename).suffix.lower()
+    if suffix == ".txt":
+        if b"\x00" in payload:
+            raise HTTPException(status_code=400, detail="Binary content is not accepted as text")
+        try:
+            return payload.decode("utf-8"), "uploaded_text"
+        except UnicodeDecodeError as exc:
+            raise HTTPException(status_code=400, detail="Text files must use UTF-8") from exc
+    if suffix == ".pdf":
+        if not payload.startswith(b"%PDF"):
+            raise HTTPException(status_code=400, detail="The uploaded file is not a valid PDF")
+        try:
+            reader = PdfReader(io.BytesIO(payload))
+            if reader.is_encrypted:
+                raise HTTPException(status_code=400, detail="Encrypted PDFs are not supported")
+            if len(reader.pages) > settings.max_pdf_pages:
+                raise HTTPException(status_code=413, detail="PDF page limit exceeded")
+            text = "\n\n".join((page.extract_text() or "") for page in reader.pages)
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail="PDF text extraction failed") from exc
+        if not text.strip():
+            raise HTTPException(status_code=400, detail="No embedded text found; OCR is outside this prototype")
+        return text, "uploaded_pdf_text_extraction"
+    raise HTTPException(status_code=415, detail="Only UTF-8 .txt and text-based .pdf files are accepted")
+
+
+@app.post("/upload")
+async def upload_document(
+    request: Request,
+    file: UploadFile = File(...),
+    title: str = Form(..., min_length=3, max_length=200),
+    document_date: str = Form(...),
+    handling_status: str = Form("SANITIZED-SYNTHETIC"),
+    classification: str = Form("CONFIDENTIAL"),
+    original_classification: str = Form("CONFIDENTIAL"),
+    originating_agency: str = Form("STATE", max_length=80),
+    reviewing_agency: str = Form("STATE", max_length=80),
+    equity_agencies: str = Form("STATE", max_length=300),
+    review_type: str = Form("AUTOMATIC"),
+    permanent_historical_value: str = Form("unknown"),
+    prior_declassification_status: str = Form("NONE"),
+    state_equity: str | None = Form(None),
+    equity_review_complete: str | None = Form(None),
+    other_agency_record: str | None = Form(None),
+    referral_required: str | None = Form(None),
+    release_review_completed: str | None = Form(None),
+    release_withholding_authorities: str = Form("", max_length=1000),
+    release_segregable: str = Form("unknown"),
+    content_signals: list[str] = Form(default=[]),
+    attestation: str | None = Form(None),
+    csrf_token: str = Form(...),
+):
+    user, expected_csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    _check_csrf(csrf_token, expected_csrf)
+    if attestation != "accepted":
+        raise HTTPException(status_code=400, detail="Training-data attestation is required")
+    try:
+        parsed_date = datetime.strptime(document_date, "%Y-%m-%d").date()
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Document date must be YYYY-MM-DD") from exc
+    if not _is_eligible(parsed_date.isoformat()):
+        raise HTTPException(
+            status_code=400,
+            detail="Only records in the active 25-year automatic-declassification cohort may be ingested",
+        )
+    handling_status = handling_status.upper().strip()
+    if handling_status not in {"UNCLASSIFIED", "DECLASSIFIED", "SANITIZED-SYNTHETIC"}:
+        raise HTTPException(status_code=400, detail="Unsupported input handling status")
+    classification = classification.upper().strip()
+    original_classification = original_classification.upper().strip()
+    allowed_markings = {"UNCLASSIFIED", "DECLASSIFIED", "SBU", "CUI", "CONFIDENTIAL", "SECRET", "TOP SECRET", "TS/SCI"}
+    if classification not in allowed_markings or original_classification not in allowed_markings:
+        raise HTTPException(status_code=400, detail="Unsupported simulated classification marking")
+    if handling_status != "SANITIZED-SYNTHETIC" and classification not in {"UNCLASSIFIED", "DECLASSIFIED"}:
+        raise HTTPException(
+            status_code=400,
+            detail="Classified markings may be simulated only on an attested synthetic/sanitized input",
+        )
+    review_type = review_type.upper().strip()
+    if review_type not in {"AUTOMATIC", "SYSTEMATIC", "MANDATORY_DECLASSIFICATION_REVIEW", "FOIA"}:
+        raise HTTPException(status_code=400, detail="Unsupported review type")
+    permanent_historical_value = permanent_historical_value.lower().strip()
+    prior_declassification_status = prior_declassification_status.upper().strip()
+    if permanent_historical_value not in {"true", "false", "unknown"}:
+        raise HTTPException(status_code=400, detail="Invalid permanent-record value")
+    if prior_declassification_status not in {"NONE", "FULL", "PARTIAL"}:
+        raise HTTPException(status_code=400, detail="Invalid prior declassification status")
+    release_segregable = release_segregable.lower().strip()
+    if release_segregable not in {"true", "false", "unknown"}:
+        raise HTTPException(status_code=400, detail="Invalid release segregability value")
+    release_authorities = [
+        value.strip()
+        for value in release_withholding_authorities.split(";")
+        if value.strip()
+    ]
+    unknown_signals = sorted(set(content_signals) - ALLOWED_CONTENT_SIGNALS)
+    if unknown_signals:
+        raise HTTPException(status_code=400, detail=f"Unsupported controlled signal: {unknown_signals[0]}")
+    payload = await file.read(settings.max_upload_bytes + 1)
+    if len(payload) > settings.max_upload_bytes:
+        raise HTTPException(status_code=413, detail="Upload size limit exceeded")
+    text, source_type = _extract_upload(payload, file.filename or "upload")
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    timestamp = datetime.now(UTC).strftime("%Y%m%d%H%M%S")
+    document_id = f"UPL-{timestamp}-{digest[:8].upper()}"
+    equities = sorted({value.strip().upper() for value in equity_agencies.split(",") if value.strip()})
+    equity_records = [
+        {
+            "agency": agency,
+            "equity_present": True,
+            "referral_required": referral_required == "true",
+        }
+        for agency in equities
+    ]
+    permanent_value = {"true": True, "false": False, "unknown": None}[permanent_historical_value]
+    document = {
+        "id": document_id,
+        "title": title.strip(),
+        "text": text,
+        "document_date": document_date,
+        "classification": classification,
+        "original_classification": original_classification,
+        "originating_agency": originating_agency.strip().upper(),
+        "reviewing_agency": reviewing_agency.strip().upper(),
+        "equity_agencies": equity_records,
+        "markings": [classification],
+        "permanent_historical_value": permanent_value,
+        "review_type": review_type,
+        "prior_declassification": {"status": prior_declassification_status},
+        "content_signals": sorted(set(content_signals)),
+        "release_review": {
+            "completed": release_review_completed == "true",
+            "has_nonclassification_withholdings": bool(release_authorities),
+            "nonclassification_withholdings": release_authorities,
+            "segregable": {"true": True, "false": False, "unknown": None}[
+                release_segregable
+            ],
+        },
+        "state_equity": state_equity == "true",
+        "equity_review_complete": equity_review_complete == "true",
+        "other_agency_record": other_agency_record == "true",
+        "active_review_cohort": True,
+        "handling_notice": "UNCLASSIFIED // SYNTHETIC TRAINING DATA ONLY" if handling_status == "SANITIZED-SYNTHETIC" else f"{handling_status} INPUT",
+        "source_handling_status": handling_status,
+        "synthetic": handling_status == "SANITIZED-SYNTHETIC",
+        "source_type": source_type,
+        "guide_profile": settings.guidance_profile,
+    }
+    if not db.insert_document(document, actor=user["username"]):
+        raise HTTPException(status_code=409, detail="This content has already been ingested")
+    stored = db.get_document(document_id)
+    assert stored is not None
+    db.save_recommendation(document_id, _run_recommendation(stored), actor=user["username"])
+    db.append_audit(
+        actor=user["username"],
+        event_type="TRAINING_DATA_ATTESTED",
+        object_type="document",
+        object_id=document_id,
+        details={
+            "input_handling_status": handling_status,
+            "simulated_classification": classification,
+            "controlled_signals": sorted(set(content_signals)),
+            "original_file_retained": False,
+        },
+    )
+    return RedirectResponse(f"/documents/{document_id}", status_code=303)
+
+
+@app.get("/guidance", response_class=HTMLResponse)
+def guidance(request: Request):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    manifest_path = PROJECT_ROOT / "data" / "guidance" / "guidance_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"sources": []}
+    return TEMPLATES.TemplateResponse(
+        request=request,
+        name="guidance.html",
+        context=_context(request, user, csrf, manifest=manifest),
+    )
+
+
+@app.get("/guidance/files/{filename}")
+def guidance_file(request: Request, filename: str):
+    user, _ = _auth(request)
+    if not user:
+        return _login_redirect()
+    manifest_path = PROJECT_ROOT / "data" / "guidance" / "guidance_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    source = next(
+        (item for item in manifest.get("sources", []) if filename in {item.get("filename"), item.get("reader_filename")}),
+        None,
+    )
+    if not source:
+        raise HTTPException(status_code=404, detail="Guidance file not found")
+    target = PROJECT_ROOT / "data" / "guidance" / "source" / filename
+    if not target.is_file():
+        raise HTTPException(status_code=404, detail="Guidance file not found")
+    media_type = "text/html" if filename.endswith(".html") else source.get("media_type")
+    return FileResponse(target, media_type=media_type, filename=None)
+
+
+@app.get("/audit", response_class=HTMLResponse)
+def audit_log(request: Request):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    if user["role"] not in {"supervisor", "admin"}:
+        raise HTTPException(status_code=403, detail="Supervisor or administrator role required")
+    return TEMPLATES.TemplateResponse(
+        request=request,
+        name="audit.html",
+        context=_context(
+            request,
+            user,
+            csrf,
+            events=db.list_audit_events(limit=500),
+            verification=db.verify_audit_chain(),
+        ),
+    )
+
+
+@app.get("/documents/{document_id}/export")
+def export_document(request: Request, document_id: str):
+    user, _ = _auth(request)
+    if not user:
+        return _login_redirect()
+    if user["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Administrator role required for record export")
+    record = db.export_record(document_id)
+    if not record:
+        raise HTTPException(status_code=404, detail="Document not found")
+    db.append_audit(
+        actor=user["username"],
+        event_type="DECISION_RECORD_EXPORTED",
+        object_type="document",
+        object_id=document_id,
+        details={"format": "json", "record_sha256": record["export_sha256"]},
+    )
+    payload = json.dumps(record, indent=2, ensure_ascii=False) + "\n"
+    return Response(
+        payload,
+        media_type="application/json",
+        headers={"Content-Disposition": f'attachment; filename="{document_id}-decision-record.json"'},
+    )
+
+
+@app.get("/api/documents/{document_id}")
+def document_api(request: Request, document_id: str):
+    user, _ = _auth(request)
+    if not user:
+        return JSONResponse({"detail": "Authentication required"}, status_code=401)
+    if user["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Administrator role required for record export")
+    record = db.export_record(document_id)
+    if not record:
+        raise HTTPException(status_code=404, detail="Document not found")
+    return record

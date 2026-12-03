@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Policy Guidance · declassify{% endblock %}
+{% block content %}
+<section class="source-grid guidance-library">
+{% for source in manifest.sources %}
+  {% set publication = source.reader_filename|default(source.filename, true) %}
+  <article class="panel source-card">
+    <div class="source-id">{{ 'Synthetic demonstration aid' if source.synthetic else 'DoD publication' }}</div>
+    <h2><a href="/guidance/files/{{ publication }}" target="_blank" rel="noopener">{{ source.title }}</a></h2>
+    <p>{{ source.role }}</p>
+    <dl><dt>Effective</dt><dd>{{ source.effective_date or 'See publication' }}</dd></dl>
+  </article>
+{% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{
+  "id": "SYN-1988-003",
+  "title": "Synthetic record with an RD control marking",
+  "handling_notice": "UNCLASSIFIED // SYNTHETIC TRAINING DATA ONLY",
+  "synthetic": true,
+  "document_date": "1988-02-11",
+  "classification": "SECRET",
+  "original_classification": "SECRET",
+  "review_type": "AUTOMATIC",
+  "permanent_historical_value": true,
+  "originating_agency": "Department of War",
+  "reviewing_agency": "Department of War",
+  "state_equity": false,
+  "equity_review_complete": true,
+  "equity_agencies": [
+    {
+      "agency": "Department of Energy",
+      "equity_present": true,
+      "waiver_applies": true,
+      "note": "The dedicated RD/FRD gate supplies the route in this scenario."
+    }
+  ],
+  "markings": [
+    "SECRET//RD"
+  ],
+  "content_signals": [
+    "restricted_data",
+    "equity_review_complete"
+  ],
+  "prior_declassification": "NONE",
+  "release_review": {
+    "completed": false
+  },
+  "text": "Training scenario only. No technical, nuclear, weapons, or other real sensitive information is present.",
+  "expected_screening": {
+    "recommendation": "SPECIALIST_REVIEW",
+    "candidate_disposition": "SPECIALIST_REVIEW",
+    "state_referral_status": "NOT_APPLICABLE_NO_STATE_EQUITY",
+    "referral_agencies": [
+      "Department of Energy"
+    ]
+  }
+}

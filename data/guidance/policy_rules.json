@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "version": "2026.07.15",
+  "profile_version": "2026.07.15",
+  "profile": {
+    "id": "PUBLIC-DEMO-DECLASS-SCREEN-2026-07",
+    "version": "2026.07.15",
+    "name": "Public-source declassification decision-support profile",
+    "effective_date": "2026-07-09",
+    "is_authorized_declassification_guide": false,
+    "handling_notice": "UNCLASSIFIED // SYNTHETIC TRAINING DATA ONLY",
+    "purpose": "Deterministic triage and referral screening for a demonstration system using public authorities. It is not an ISCAP-approved agency declassification guide and cannot authorize declassification, continued classification, withholding, or public release.",
+    "required_human_roles": [
+      "authorized and trained agency declassification reviewer",
+      "originating or equity-holding agency reviewer when a referral is required",
+      "separate access/release reviewer",
+      "Department of Energy reviewer for RD or FRD"
+    ]
+  },
+  "constants": {
+    "automatic_declassification_years": 25,
+    "automatic_declassification_month": 12,
+    "automatic_declassification_day": 31,
+    "supported_review_types": [
+      "AUTOMATIC",
+      "SYSTEMATIC",
+      "MANDATORY_DECLASSIFICATION_REVIEW",
+      "FOIA"
+    ],
+    "classified_levels": [
+      "CONFIDENTIAL",
+      "SECRET",
+      "TOP SECRET"
+    ],
+    "nonclassified_markings": [
+      "UNCLASSIFIED",
+      "SBU",
+      "CUI"
+    ],
+    "rd_frd_markings": [
+      "RD",
+      "RESTRICTED DATA",
+      "FRD",
+      "FORMERLY RESTRICTED DATA"
+    ]
+  },
+  "sources": {
+    "automatic_declassification": {
+      "title": "DoDM 5200.01, Volume 1: Overview, Classification, and Declassification",
+      "uri": "/guidance/files/dodm_5200_01_volume_1_change_3_demonstration_reader.html",
+      "page": "51-52",
+      "section": "Enclosure 5, section 12: Automatic Declassification"
+    },
+    "declassification_guide_limits": {
+      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
+      "uri": "/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html",
+      "page": "HTML",
+      "section": "Sections 1, 2, and 6: workflow, analyst options, and quality control"
+    },
+    "rd_frd_referral": {
+      "title": "DoDM 5200.01, Volume 1: Overview, Classification, and Declassification",
+      "uri": "/guidance/files/dodm_5200_01_volume_1_change_3_demonstration_reader.html",
+      "page": "49-50",
+      "section": "Enclosure 5, section 10: RD and FRD"
+    },
+    "rd_frd_exclusion": {
+      "title": "DoDM 5200.01, Volume 1: Overview, Classification, and Declassification",
+      "uri": "/guidance/files/dodm_5200_01_volume_1_change_3_demonstration_reader.html",
+      "page": "49-50",
+      "section": "Enclosure 5, section 10: RD and FRD"
+    },
+    "other_agency_referral": {
+      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
+      "uri": "/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html",
+      "page": "HTML",
+      "section": "Section 3: External equities and special controls"
+    },
+    "release_is_separate": {
+      "title": "DoDI 5200.01: DoD Information Security Program",
+      "uri": "/guidance/files/dodi_5200_01_change_2_demonstration_reader.html",
+      "page": "3",
+      "section": "Policy paragraphs 3.b, 3.c, and 3.k"
+    }
+  },
+  "rules": [
+    {
+      "id": "AUTO-25-PERMANENT",
+      "priority": 500,
+      "kind": "age_screen",
+      "description": "Only records of permanent historical value enter this basic 25-year automatic-declassification screen, and the automatic date is December 31 of the year 25 years after origin.",
+      "source": "automatic_declassification"
+    },
+    {
+      "id": "AUTO-OTHER-EQUITY",
+      "priority": 300,
+      "kind": "referral_gate",
+      "description": "Other-agency information that may fall under an approved exemption is routed to the equity-holding agency before automatic declassification.",
+      "source": "other_agency_referral"
+    },
+    {
+      "id": "ATOMIC-RD-FRD-EXCLUDE",
+      "priority": 100,
+      "kind": "specialist_gate",
+      "description": "RD and FRD are excluded from automatic declassification until the Department of Energy properly removes the designation.",
+      "source": "rd_frd_exclusion"
+    },
+    {
+      "id": "ATOMIC-RD-FRD-REFER",
+      "priority": 101,
+      "kind": "specialist_referral",
+      "description": "Marked or potentially unmarked RD or FRD is routed to the Department of Energy through the applicable authorized channel.",
+      "source": "rd_frd_referral"
+    },
+    {
+      "id": "GUIDE-AUTHORIZED-REVIEWER",
+      "priority": 400,
+      "kind": "human_authority_gate",
+      "description": "This record cites a guide exemption. Check whether releasing the identified information today could still harm national security. If it could, recommend retaining classification and explain the specific harm.",
+      "source": "declassification_guide_limits"
+    },
+    {
+      "id": "RELEASE-SEPARATE-REVIEW",
+      "priority": 700,
+      "kind": "release_gate",
+      "description": "Declassification and public release are separate determinations; FOIA, Privacy Act, statutory, treaty, and other access restrictions may remain.",
+      "source": "release_is_separate"
+    }
+  ]
+}

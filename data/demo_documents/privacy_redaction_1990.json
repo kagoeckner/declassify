@@ -1,0 +1,43 @@
+{
+  "id": "SYN-1990-005",
+  "title": "Synthetic historical roster with a separate privacy withholding",
+  "handling_notice": "UNCLASSIFIED // SYNTHETIC TRAINING DATA ONLY",
+  "synthetic": true,
+  "document_date": "1990-06-30",
+  "classification": "CONFIDENTIAL",
+  "original_classification": "CONFIDENTIAL",
+  "review_type": "AUTOMATIC",
+  "permanent_historical_value": true,
+  "originating_agency": "Central Intelligence Agency",
+  "reviewing_agency": "Central Intelligence Agency",
+  "state_equity": true,
+  "equity_review_complete": true,
+  "equity_agencies": [
+    {
+      "agency": "Department of State",
+      "equity_present": true
+    }
+  ],
+  "markings": [
+    "CONFIDENTIAL"
+  ],
+  "content_signals": [
+    "equity_review_complete"
+  ],
+  "prior_declassification": "NONE",
+  "release_review": {
+    "completed": true,
+    "has_nonclassification_withholdings": true,
+    "nonclassification_withholdings": [
+      "5 U.S.C. 552(b)(6) personal privacy (synthetic scenario)"
+    ],
+    "segregable": true
+  },
+  "text": "Training scenario: a fictional roster contains placeholder names only. It demonstrates that declassification does not eliminate a separate privacy review.",
+  "expected_screening": {
+    "recommendation": "REVIEW_FOR_DECLASSIFICATION",
+    "candidate_disposition": "CANDIDATE_RELEASE_WITH_REDACTIONS",
+    "state_referral_status": "NOT_REQUIRED_WAIVER",
+    "release_status": "CANDIDATE_FOR_RELEASE_WITH_REDACTIONS"
+  }
+}

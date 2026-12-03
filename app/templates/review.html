@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}{{ document.id }} · declassify{% endblock %}
+{% block content %}
+<div class="page-heading review-heading" data-document-id="{{ document.id }}" data-previous-url="{{ '/documents/' ~ previous_document.id if previous_document else '' }}" data-next-url="{{ '/documents/' ~ next_document.id if next_document else '' }}">
+  <div>
+    <a class="back-link" href="/">← Review queue</a>
+    <div class="eyebrow">Case {{ document.id }}</div>
+    <h1>{{ document.title }}</h1>
+    <small class="keyboard-hint">Use ← and → to move through the queue when you are not typing.</small>
+  </div>
+  <div class="heading-actions">
+    <a class="button secondary {{ 'disabled' if not previous_document }}" {% if previous_document %}href="/documents/{{ previous_document.id }}"{% else %}aria-disabled="true"{% endif %}>← Previous</a>
+    <a class="button secondary {{ 'disabled' if not next_document }}" {% if next_document %}href="/documents/{{ next_document.id }}"{% else %}aria-disabled="true"{% endif %}>Next →</a>
+    <span class="status {{ document.status }}">{{ document.status|workflow_status_label }}</span>
+  </div>
+</div>
+
+<div class="metadata-strip">
+  <div><span>Record date</span><strong>{{ document.document_date or 'Missing' }}</strong></div>
+  <div><span>Originator</span><strong>{{ document.originating_agency or 'Unknown' }}</strong></div>
+  <div><span>Equities</span><strong>{{ document.equity_agencies|agency_names or 'Not supplied' }}</strong></div>
+  <div><span>Marking</span><strong>{{ document.classification }}</strong></div>
+  <div><span>Content hash</span><code>{{ document.content_sha256[:12] }}…</code></div>
+</div>
+
+<div class="review-layout">
+  <section class="document-panel panel">
+    <div class="panel-header">
+      <div><span class="eyebrow">Record text</span><h2>Extracted content</h2></div>
+      {% if not assessment %}<button class="button ghost small" id="add-redaction" type="button" hidden>Black out selected text</button>{% endif %}
+    </div>
+    <div class="document-notice">Candidate blackouts are reversible annotations passed forward with the analyst disposition. They do not alter or sanitize the source record.</div>
+    <pre class="document-text" id="document-text">{{ document.body }}</pre>
+  </section>
+
+  <aside class="decision-panel">
+  {% if recommendation %}
+    {% set suggested_disposition = disposition_scores|max(attribute='score') %}
+    <section class="panel decision-summary">
+      <div class="eyebrow">Suggested disposition</div>
+      <div class="recommendation-title"><h2>{{ suggested_disposition.label }}</h2><span class="score">{{ suggested_disposition.score }}% confidence</span></div>
+      <p>{{ suggested_disposition.rationale }}</p>
+      <div class="logic-path detailed-reasoning"><strong>Why the system suggests this</strong>
+        <article class="reasoning-step"><span>1</span><div><h3>{{ security_review.headline }}</h3><p>{{ security_review.explanation }}</p></div></article>
+        {% if security_review.concerns %}<article class="reasoning-step"><span>2</span><div><h3>Potentially sensitive subjects found</h3><ul>{% for concern in security_review.concerns %}<li><strong>{{ concern.label }}:</strong> {{ concern.impact }}</li>{% endfor %}</ul></div></article>{% endif %}
+        <article class="reasoning-step"><span>{{ 3 if security_review.concerns else 2 }}</span><div><h3>What the analyst should verify</h3><p>{{ security_review.action }}</p><small>Use the cited guidance when recording the final rationale.</small></div></article>
+      </div>
+      <details class="score-matrix" open><summary>Confidence by available disposition</summary>
+        {% for item in disposition_scores %}<div class="score-row"><div><strong>{{ item.label }}</strong><small>{{ item.rationale }}</small></div><div class="score-value"><span>{{ item.score }}%</span><i style="--score:{{ item.score }}%"></i></div></div>{% endfor %}
+        <p class="score-disclaimer">These normalized heuristic confidence scores total 100%. They are not calibrated probabilities, and the prototype uses deterministic rules rather than a generative AI model.</p>
+      </details>
+      <script id="suggested-redactions-data" type="application/json">{{ suggested_redactions|tojson }}</script>
+    </section>
+  {% else %}
+    <section class="panel decision-summary locked"><div class="eyebrow">Disposition support available</div><h2>Suggested disposition and confidence are hidden</h2><p>Record your own disposition first, or reveal the advisory result now.</p><a class="button primary" href="/documents/{{ document.id }}?show_recommendation=1">Show suggested disposition and confidence</a></section>
+  {% endif %}
+
+  {% if not assessment %}
+    <section class="panel gate-card">
+      <div class="step-label"><span>1</span> Analyst disposition</div>
+      <h2>Recommend a disposition</h2>
+      <p>After submission, the disposition moves automatically to the appropriate downstream reviewer. The next queued document then loads automatically.</p>
+      {% if document.equity_agencies %}<div class="warning-block compact"><strong>External equities tagged for later routing.</strong> The initial disposition goes to an internal DoD reviewer first. After internal DoD adjudication, the record can be routed to {{ document.equity_agencies|agency_names }}.</div>{% endif %}
+      <form method="post" action="/documents/{{ document.id }}/assessment" class="stacked-form" id="assessment-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="redactions_json" id="redactions-json" value="[]">
+        <fieldset class="choice-list">
+          <legend>Recommended disposition</legend>
+          {% for value, label, hint in [
+            ('declassify_without_redactions','Declassify without redactions','Pass to a reviewer with no candidate blackouts'),
+            ('declassify_with_redactions','Declassify with redactions','Pass to a reviewer with minimum-necessary candidate blackouts'),
+            ('retain_classification','Retain classification','Continue protection because specific current national-security harm remains'),
+            ('specialist_review','Specialist review','Pass to the appropriate special-control or subject-matter specialist'),
+            ('human_review','Insufficient information','Pass to a reviewer for additional authority or context')
+          ] %}
+          <label class="radio-card"><input type="radio" name="assessment" value="{{ value }}" required><span><strong>{{ label }}</strong><small>{{ hint }}</small></span></label>
+          {% endfor %}
+        </fieldset>
+        {% if recommendation and recommendation.findings %}
+        <fieldset class="evidence-checks"><legend>Guidance findings passed forward</legend>
+          {% for finding in recommendation.findings %}<label><input type="checkbox" name="finding_ids" value="{{ finding.finding_id|default(finding.rule_id|default(finding.id|default(loop.index))) }}"> {{ finding.title|default(finding.label|default('Finding')) }}</label>{% endfor %}
+        </fieldset>
+        {% endif %}
+        <div class="blackout-workbench" id="analyst-redaction-tools" hidden>
+          <strong>Analyst blackout tool</strong>
+          <small>Select text in the record, then add it as a candidate blackout. Black bars are a visual proposal only—not a sanitized PDF.</small>
+          <div id="redaction-list" class="redaction-list"><small>No candidate blackouts captured. Select text in the record and choose “Black out selected text.”</small></div>
+          {% if recommendation %}<div class="suggested-redactions"><strong>System-suggested blackouts</strong>
+            {% for item in suggested_redactions %}<div class="suggested-span"><span>“{{ item.text }}”</span><small>{{ item.reason }} · offsets {{ item.start }}–{{ item.end }}</small></div>{% else %}<small>No passage-level redactions suggested by this fixed screen.</small>{% endfor %}
+          </div>{% endif %}
+          {% if suggested_redactions %}<button class="button secondary small" id="use-suggested-redactions" type="button">Add all suggested blackouts</button>{% endif %}
+        </div>
+        <label>Analyst rationale<textarea name="rationale" rows="6" minlength="20" maxlength="6000" required placeholder="Explain the controlling facts and reason for this disposition…"></textarea></label>
+        <button class="button primary full" type="submit">Submit disposition and load next record</button>
+      </form>
+    </section>
+  {% else %}
+    <section class="panel assessment-card">
+      <div class="step-label complete"><span>✓</span> Analyst disposition submitted</div>
+      <h2>{{ assessment.assessment|replace('_',' ')|title }}</h2>
+      <p>{{ assessment.rationale }}</p>
+      <small>Submitted by {{ assessment.display_name|default(assessment.username|default('analyst')) }} · {{ assessment.created_at }}</small>
+    </section>
+    <section class="panel routing-tracker">
+      <div class="panel-header"><div><span class="eyebrow">Read-only case tracking</span><h2>Review chain</h2></div><span class="status {{ document.status }}">{{ document.status|workflow_status_label }}</span></div>
+      <ol class="timeline">
+        <li><span class="timeline-dot complete"></span><div><strong>Analyst disposition submitted</strong><p>{{ assessment.assessment|replace('_',' ')|title }} · {{ assessment.created_at }}</p></div></li>
+        <li><span class="timeline-dot"></span><div><strong>{% if decision.action == 'specialist_review' %}Sent to specialist{% else %}Sent to internal DoD reviewer{% endif %}</strong><p>{% if document.status.startswith('awaiting_') %}Awaiting action from the receiving authority.{% else %}A downstream action has been recorded in the case history.{% endif %}</p></div></li>
+        {% if document.equity_agencies %}<li><span class="timeline-dot"></span><div><strong>External-equity review after DoD adjudication</strong><p>Pending internal DoD adjudication before routing to {{ document.equity_agencies|agency_names }}.</p></div></li>{% endif %}
+        {% for event in events if event.event_type in ['SUPERVISOR_REVIEW_RECORDED','REVIEWER_ACTION_RECORDED','SPECIALIST_ACTION_RECORDED','EQUITY_HOLDER_ACTION_RECORDED'] %}
+        <li><span class="timeline-dot complete"></span><div><strong>{{ event.event_type|replace('_',' ')|title }}</strong><p>{{ event.actor }} · {{ event.timestamp }}</p></div></li>
+        {% endfor %}
+      </ol>
+      <div class="warning-block compact"><strong>Tracking only.</strong> This initial-analyst view cannot record, edit, or simulate downstream actions.</div>
+    </section>
+  {% endif %}
+  </aside>
+</div>
+
+{% if not assessment %}
+<dialog class="redaction-dialog" id="redaction-dialog" aria-labelledby="redaction-dialog-title">
+  <div class="dialog-header"><p class="eyebrow">Redaction workbench</p><h2 id="redaction-dialog-title">Declassify with redactions</h2></div>
+  <p>Select the smallest passage that still requires protection, then choose <strong>Black out selected text</strong>. Each candidate remains reversible and must include a reason.</p>
+  <ol><li>Select text in the document pane.</li><li>Choose “Black out selected text.”</li><li>Enter the authority or reason.</li><li>Review the candidate before submitting.</li></ol>
+  <div class="warning-block"><strong>Candidate annotation only.</strong> This does not sanitize the source PDF or authorize release.</div>
+  <div class="dialog-actions"><button class="button secondary" id="close-redaction-dialog" type="button">Close</button><button class="button primary" id="start-redacting" type="button">Start selecting text</button></div>
+</dialog>
+{% endif %}
+
+<section class="panel audit-preview">
+  <div class="panel-header"><div><span class="eyebrow">Case provenance</span><h2>Recent audit events</h2></div><span class="tag">SHA-256 chained</span></div>
+  <ol class="timeline">
+  {% for event in events %}<li><span class="timeline-dot"></span><div><strong>{{ event.event_type|replace('_',' ')|title }}</strong><p>{{ event.actor }} · {{ event.timestamp }}</p><code>{{ event.event_hash[:16] }}…</code></div></li>{% endfor %}
+  </ol>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', path='/review.js') }}" defer></script>{% endblock %}
