@@ -2,6 +2,10 @@ DECLASSIFY -- FRIDAY CLASS ALIGNMENT REVIEW
 Reviewed December 6, 2026, before deployment preparation continued.
 Class: Cloud Computing 510, Friday December 4, 2026.
 
+Historical checkpoint: later implementation and deployment preparation supersede
+the statuses below. For the current whole-course/rubric assessment, see
+course_alignment_2026-12-06.txt and its source inventory JSON.
+
 RESULT
 The proposed Declassify extension was explicitly accepted in class. The small
 architecture and focused-question task fit the posted final. Two implementation

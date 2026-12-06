@@ -9,6 +9,14 @@ signing in again. An admin
 creates and deletes regular accounts. A model note remains separate from the
 existing deterministic policy findings and the analyst's decision.
 
+For a concrete application walkthrough, claim training record `DOD-SYN-2001-014`
+(Amber Register clothing resupply), copy the exact sentence “remaining quantities
+are recorded as back orders pending depot release.”, and ask “How are remaining
+quantities recorded?” The analyst checks the answer against that sentence and
+saves the verified fact as a note for the later human review. This walkthrough
+still needs an observed answer through the deployed app; it is not a claimed live
+result or an automated declassification decision.
+
 In the December 2 private inference trial, the question “What was Jordan Lee
 assigned to prepare?” produced the answer “Jordan Lee was assigned to prepare a
 one-page agenda for the open meeting.” The nonstreaming HTTP request completed in
@@ -318,6 +326,12 @@ sessions/accounts. The single host remains an availability boundary. Horizontal
 scaling would require shared durable state, coordinated generation capacity and
 traffic routing; ASGs, an ALB and managed databases are not required by the final.
 
+The prepared Compose health checks and startup dependencies do not provide host
+failover or automatic recovery; no restart policy is configured. Model request
+IDs, stored interactions and full-response timing provide basic observability,
+without a deployed metrics dashboard or distributed tracing service. These are
+prototype boundaries to explain, rather than claims of high availability.
+
 ## Local configuration and checks
 
 For the deployed HTTPS service use `AEGIS_ENV=production` and
@@ -360,10 +374,25 @@ evidence is recorded separately in `docs/account_checks.json`.
 | Admin creates/deletes regular users | `/admin/users`, server-enforced role, tombstones and session revocation | Verify deployed accounts workflow |
 | Private vLLM produces a task result | Real private adapter evaluation: six factual outputs, four passing checks; four guidance requests rejected | Connect the web application and demonstrate an authenticated request; guidance quality is not accepted |
 | Save/retrieve owned model results after restart | Explicit Save, server ownership, SQLite persistence and cold-process lookup tested | Verify real generated result through deployed process restart |
-| Private database/model and web frontend | Planned architecture; HTTPS optional for the class prototype | Deploy, inspect public reachability and verify restart persistence |
+| Private database/model and web frontend | Pinned Compose/NGINX configuration and local HTTPS checks; SQLite private bind mount | Deploy, inspect actual public reachability and verify restart persistence |
 | Deployed negative checks and one timed request | Local access/negative tests and real private-adapter latency evidence | Execute the complete deployed account, ownership and restart checks |
-| Git development history and accessible repository | Incremental local commits; historical model proof and helpers bundled here | Add full deployment configuration, publish history and verify instructor access |
+| Git development history and accessible repository | Incremental local commits; model proof, full deployment configuration and runbook bundled here | Publish preserved history and verify instructor access |
 | Five-minute video | Not recorded | Prepare, rehearse, record and verify instructor access |
+
+The [whole-course alignment review](docs/course_alignment_2026-12-06.txt) maps the
+available weekly notes and the final's exact checks to this implementation. It
+distinguishes required AWS evidence from optional lecture examples. The final is
+due **December 15, 2026, 11:59 p.m. Eastern**; earlier preview dates and video-length
+suggestions do not override the posted assignment.
+
+The project applies Linux identities/permissions and EC2 virtualization; FastAPI
+HTTP handlers and a reverse proxy; Docker images, private service-name networks
+and persistent storage; transactional concurrency tests; reproducible dependency/
+artifact inputs; sessions/ownership; and bounded vLLM inference. The lecture
+preferred `uv`; this implementation uses a virtual environment and
+hash-locked pip wheels for reproducibility. It does not claim a `uv.lock`, hosted
+CI/CD, Kubernetes, an autoscaled pool or a managed database. Actual deployment and
+the successful authenticated app-to-vLLM measurement remain acceptance gates.
 
 ## Reuse, AI assistance and attribution
 

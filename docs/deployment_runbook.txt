@@ -60,6 +60,64 @@ PREREQUISITES -- DO NOT EXECUTE UNTIL DEPLOYMENT APPROVAL
   HTTPS is configured here even though the classroom allowed an HTTP prototype.
   No agency approval, FIPS validation or classified authorization is claimed.
 
+FRESH HOST ONLY -- SAME SELECTED MODEL, DOCUMENTED BUT NOT EXECUTED HERE
+  The normal project path reuses the original cache. A new reader without that
+  cache needs an explicit model preparation step. Only after scoped deployment
+  approval, on a host already equipped with reviewed Docker, this optional recipe
+  downloads the exact same model revision/image. It neither launches EC2 nor
+  starts inference, and it must never be run over the existing model directory.
+
+  Use the following root shell as one block. It refuses an existing preparation
+  directory. Public-model preparation has outbound access; the serving container
+  subsequently uses the internal/offline configuration. No API key or user data
+  is passed to this preparation container.
+
+sudo bash -eu <<'SH'
+task_model_state=/srv/declassify-model-preparation
+if [ -e "$task_model_state" ]; then
+  printf '%s\n' 'Preparation directory exists; inspect and reuse it instead.' >&2
+  exit 1
+fi
+docker pull vllm/vllm-openai-cpu@sha256:b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4
+install -d -o 10002 -g 10002 -m 0700 "$task_model_state"
+docker run --rm -i --user 10002:10002 --cap-drop ALL --security-opt no-new-privileges:true \
+  --mount "type=bind,src=$task_model_state,dst=/artifacts" \
+  --env HF_HOME=/artifacts/.hf-cache --entrypoint python3 \
+  vllm/vllm-openai-cpu@sha256:b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4 - <<'PY'
+import importlib.metadata, json, os
+from pathlib import Path
+from huggingface_hub import snapshot_download
+os.umask(0o077)
+model = 'Qwen/Qwen2.5-0.5B-Instruct'
+revision = '7ae557604adf67be50417f59c2c2f167def9a775'
+snapshot_download(repo_id=model, revision=revision, local_dir='/artifacts/model',
+  allow_patterns=['config.json', 'generation_config.json', 'model.safetensors',
+    'tokenizer.json', 'tokenizer_config.json', 'special_tokens_map.json',
+    'merges.txt', 'vocab.json'], max_workers=2, etag_timeout=30)
+for name in ('config.json', 'model.safetensors', 'tokenizer.json', 'tokenizer_config.json'):
+  if not Path('/artifacts/model', name).is_file():
+    raise SystemExit('The pinned public-model preparation is incomplete')
+manifest = {'schema_version': 1, 'model': model, 'model_revision': revision,
+  'image_digest': 'vllm/vllm-openai-cpu@sha256:b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4',
+  'vllm_version': importlib.metadata.version('vllm'), 'dtype': 'float32',
+  'max_model_len': 1024, 'max_num_seqs': 1, 'kv_cache_gib': 0.25,
+  'bootstrap_only_downloads': True}
+target = Path('/artifacts/manifest.json')
+with target.open('x') as handle:
+  json.dump(manifest, handle, indent=2)
+  handle.write('\n')
+target.chmod(0o400)
+PY
+SH
+
+  On success, set DECLASSIFY_MODEL_STATE_DIR=/srv/declassify-model-preparation.
+  For the later baseline/read-permission commands, substitute that directory for
+  /var/lib/cloud-final-model-proof. Keep cache reuse for the existing project host.
+  Complete the remaining model-file/helper verification and offline serving steps
+  below. A failed download remains an incomplete directory requiring inspection;
+  this recipe does not silently retry into or replace an existing state directory.
+  These commands were syntax-reviewed only, not downloaded/run in this review.
+
 ROOT-OWNED PREPARATION ON THE AUTHORIZED HOST
   Run from the reviewed release checkout, with no .env/runtime/credential files
   in its Docker build context. .dockerignore also excludes those local paths.
