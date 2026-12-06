@@ -190,6 +190,7 @@
         "HF_HOME": "/tmp/hf-home",
         "TORCHINDUCTOR_CACHE_DIR": "/tmp/torch-inductor",
         "TRITON_CACHE_DIR": "/run/vllm-triton",
+        "TMPDIR": "/run/vllm-triton",
         "PYTHONDONTWRITEBYTECODE": "1"
       },
       "volumes": [

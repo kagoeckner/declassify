@@ -124,6 +124,7 @@ def test_triton_native_launcher_uses_only_a_private_executable_cache_mount():
     services = json.loads((ROOT / "deploy/compose.yaml").read_text())["services"]
     model = services["vllm"]
     cache = model["environment"]["TRITON_CACHE_DIR"]
+    assert model["environment"]["TMPDIR"] == cache
     mounts = {
         target: set(options.split(","))
         for target, options in (entry.split(":", 1) for entry in model["tmpfs"])
