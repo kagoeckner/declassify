@@ -1,0 +1,224 @@
+DECLASSIFY -- PREPARED ONE-HOST HTTPS DEPLOYMENT
+Prepared December 6, 2026. No Docker service or AWS resource was started by this
+work. Deployment requires the later explicit AWS approval and a reviewed cost
+window. The archived deploy/model_proof helpers remain unchanged.
+
+WHAT IS AND IS NOT VERIFIED
+  The official checksum-verified Compose CLI accepted deploy/compose.yaml with
+  config --quiet without a daemon. Its version/checksum are recorded in
+  deploy/configuration-checks.json. Offline deployment tests check artifact
+  tampering, source scope, private network boundaries, secrets and proxy origins.
+  The separate local HTTPS proxy test exercises a temporary certificate and
+  synthetic app database with an extracted Ubuntu NGINX binary. It does not test
+  the selected container images, cached model under its new UID, Docker mounts,
+  AWS ports, certificate renewal, restart persistence or resource headroom.
+  Those full deployment checks remain unexecuted.
+
+FILES AND IDENTITIES
+  deploy/compose.yaml                 JSON syntax accepted as Compose YAML
+  deploy/Dockerfile.app               pinned Python base, hash-locked wheels
+  deploy/nginx.conf.template          HTTPS and fixed-origin HTTP redirect
+  deploy/render_proxy_config.py       offline origin-safe configuration renderer
+  deploy/app_entrypoint.py            verifies source before app/operator CLI
+  deploy/model_entrypoint.py          verifies helpers, weights and cached pins
+  scripts/verify_artifacts.py         offline source/model/helper/image checks
+  deploy/image-pins.json              reviewed immutable image references
+  deploy/dependency-provenance.json   official PyPI release/artifact provenance
+  deploy/dependency-audit-2026-12-06.json  dated OSV findings and patch outcome
+
+  App UID/GID 10001:10001; model UID/GID 10002:10002; proxy 10003:10003.
+  Only proxy publishes ports. App/model ports have no host publication. The app
+  and model each use an internal network; proxy joins the front network plus an
+  edge bridge. The model has no external network. Host egress enforcement and
+  container reachability to IMDS still require operator verification; an internal
+  bridge alone is not a complete host firewall policy.
+  The front subnet 172.30.70.0/24 must not conflict with the host/VPC/Docker routes.
+  Uvicorn trusts forwarded headers only from proxy address 172.30.70.3. NGINX
+  overwrites forwarded IP/scheme and preserves the incoming Host authority,
+  including a nondefault port/IPv6 brackets; production app middleware validates
+  that authority against AEGIS_PUBLIC_ORIGIN.
+
+PREREQUISITES -- DO NOT EXECUTE UNTIL DEPLOYMENT APPROVAL
+  Use only the approved existing CPU host and encrypted 60 GiB disk. Refresh the
+  scoped identity/state/cost checks; refuse unrelated or already-running work.
+  Stop the old standalone proof container before starting the Compose model;
+  never run two model containers on the host together. Keep the selected Qwen
+  revision/image and existing 6 GiB/2-CPU/2-GiB-shm allocation unchanged. No new
+  quotas, throttling, request/body bounds or resource-abuse controls are added.
+
+  Verify Docker and Compose availability. If Compose is absent, separately stage
+  the official checksum-verified CLI described in configuration-checks.json; do
+  not execute an unreviewed installer. No global installation was done locally.
+  Pull/build only the reviewed immutable app-base/proxy references after that
+  deployment approval; pull_policy:never prevents runtime downloads. Reuse the
+  already cached vLLM image and Qwen weights; never run historical bootstrap.
+  The current task retrieved image MANIFEST METADATA only, not image layers.
+
+  Bring a valid certificate/key whose SAN matches the browser-visible origin.
+  A private/test CA is usable only when the intended browser explicitly trusts
+  that CA; a self-signed file does not by itself provide verified identity.
+  HTTPS is configured here even though the classroom allowed an HTTP prototype.
+  No agency approval, FIPS validation or classified authorization is claimed.
+
+ROOT-OWNED PREPARATION ON THE AUTHORIZED HOST
+  Run from the reviewed release checkout, with no .env/runtime/credential files
+  in its Docker build context. .dockerignore also excludes those local paths.
+  Example paths below are fixed deliberately; inspect before adapting them.
+
+    sudo install -d -o root -g root -m 0755 /srv/declassify
+    sudo install -d -o 10001 -g 10001 -m 0700 /srv/declassify/database
+    sudo install -d -o 10001 -g 10001 -m 0700 /srv/declassify/database/staging
+    sudo install -d -o root -g root -m 0700 /srv/declassify/secrets /srv/declassify/tls
+    sudo install -d -o root -g root -m 0700 /srv/declassify/backups /srv/declassify/checkpoints
+    sudo install -d -o root -g root -m 0755 /srv/declassify/model-helpers
+    sudo install -o root -g root -m 0444 deploy/model_entrypoint.py deploy/model_health.py scripts/verify_artifacts.py /srv/declassify/model-helpers/
+
+  Record a helper baseline from those three reviewed root-owned files:
+    sudo python3 scripts/verify_artifacts.py record --root /srv/declassify/model-helpers --kind helpers --label 'Reviewed deployment helper release' --output /srv/declassify/model-helpers.json
+    sudo python3 scripts/verify_artifacts.py verify --root /srv/declassify/model-helpers --kind helpers --manifest /srv/declassify/model-helpers.json
+
+  Before changing permissions, verify the cached runtime manifest matches the
+  model/revision/image in deploy/image-pins.json. Record weight hashes locally:
+    sudo python3 scripts/verify_artifacts.py record --root /var/lib/cloud-final-model-proof/model --kind model --label 'Operator baseline of existing cached Qwen; publisher authentication not established' --output /srv/declassify/model-files.json
+
+  A recorded baseline detects later changes relative to that record. It does not
+  establish that the original downloaded bytes came from a trusted publisher.
+  Review and retain manifest SHA-256 values outside app-writable storage. They
+  are trusted release inputs, not signed attestations. Only root may update them.
+
+  Read-enable only the selected model directory/files and public manifest for
+  UID 10002. Keep the original parent state directory 0700 and API key 0600.
+  File bind mounts do not require making that host parent directory public.
+  After verifying the fresh model-files.json, this exact nonrecursive operation
+  changes permissions/ownership only, not model bytes (paths are a flat allowlist):
+
+    sudo python3 - <<'PY'
+    import json, os
+    from pathlib import Path
+    state = Path('/var/lib/cloud-final-model-proof')
+    model = state / 'model'
+    names = [item['path'] for item in json.loads(Path('/srv/declassify/model-files.json').read_text())['files']]
+    assert all('/' not in name and name not in {'.', '..'} for name in names)
+    assert not model.is_symlink()
+    os.chown(model, 0, 10002); model.chmod(0o750)
+    for name in names:
+        path = model / name
+        assert path.is_file() and not path.is_symlink()
+        os.chown(path, 0, 10002); path.chmod(0o440)
+    manifest = state / 'manifest.json'
+    assert manifest.is_file() and not manifest.is_symlink()
+    os.chown(manifest, 0, 10002); manifest.chmod(0o440)
+    PY
+
+  Create a NEW full-app service credential directly into its final file without
+  printing it. Preserve the old standalone proof key; never copy either into Git.
+
+    sudo python3 - <<'PY'
+    import os, secrets
+    path = '/srv/declassify/secrets/vllm-api-key'
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o440)
+    os.fchown(fd, 10002, 10001); os.fchmod(fd, 0o440)
+    with os.fdopen(fd, 'w') as handle:
+        handle.write(secrets.token_urlsafe(32) + '\n')
+    PY
+
+  Owner UID10002 and group10001 with mode0440 let only the model owner and app
+  group read the mounted key. Neither process can write it. Compose mounts it
+  read-only. The proxy does not receive this key. Host root/Docker administrators
+  can still read process/file secrets; this is not a hardware-backed secret vault.
+  Settings AEGIS_VLLM_API_KEY_FILE and AEGIS_VLLM_API_KEY are mutually exclusive.
+  The file must be absolute, regular, nonsymlink, mode0400/0440 and one nonempty
+  ASCII key; only a single trailing LF is permitted. Both fields are hidden in
+  Settings repr. Rotation requires a separately reviewed file replacement and
+  coordinated app/model restart; there is no automatic rotation service.
+
+  Install the separately supplied trusted certificate and key without printing:
+    sudo install -o 10003 -g 10003 -m 0444 /trusted/server.crt /srv/declassify/tls/server.crt
+    sudo install -o 10003 -g 10003 -m 0400 /trusted/server.key /srv/declassify/tls/server.key
+  Certificate renewal replaces those files through root-controlled paths. After
+  verifying SAN/expiry/chain, nginx -t and nginx -s reload run as proxy UID10003;
+  no administrator privilege inside the proxy container is needed for reload.
+
+APP BUILD, CONFIGURATION AND INITIAL ADMIN
+  After the reviewed pinned base image is present locally:
+    sudo docker build --pull=false -f deploy/Dockerfile.app -t declassify-app:reviewed .
+    sudo docker image inspect --format '{{.Id}}' declassify-app:reviewed
+  Record that exact sha256 image ID independently, then verify it with:
+    sudo python3 scripts/verify_artifacts.py verify-image --image sha256:RECORDED_IMAGE_ID
+  Do the same verify-image check for the two immutable proxy/model references
+  in image-pins.json. These checks never pull an absent image.
+
+  Copy deploy/environment.example to /srv/declassify/deployment.env (root0600).
+  Set APP_IMAGE to the exact local image ID, never the convenient build tag.
+  Set AEGIS_PUBLIC_ORIGIN to the browser-visible HTTPS origin matching the cert.
+  Default published HTTP/HTTPS ports are80/443. Set DECLASSIFY_HTTPS_PORT and the
+  origin's port together for a nondefault direct endpoint. With an SSH tunnel,
+  the browser-visible origin/Host may instead contain the tunnel's local port;
+  retain that authority and a matching SAN, and document the tunnel explicitly.
+  Production rejects HTTP, userinfo, query, fragment or path-prefix origins.
+
+    sudo python3 deploy/render_proxy_config.py --origin https://YOUR_CERT_HOST --output /srv/declassify/nginx.conf
+    sudo docker compose --env-file /srv/declassify/deployment.env -f deploy/compose.yaml config --quiet
+    sudo docker compose --env-file /srv/declassify/deployment.env -f deploy/compose.yaml run --rm --no-deps app -m app.cli create-admin
+  Enter admin credentials through the hidden terminal prompt. Do not pass a
+  password on the command line. The configured app uses UID10001 and its private
+  persistent DB mount; old demo databases remain refused.
+
+  After scoped ingress/private-port review and stopping the old proof container:
+    sudo docker compose --env-file /srv/declassify/deployment.env -f deploy/compose.yaml up -d
+  No app or model port should be published. Expose only the selected web ports;
+  keep administrative SSH limited to the operator /32. This document/script does
+  not alter a security group, host firewall, IAM policy, IMDS or cloud resource.
+  If the instance has no role, disable unused IMDS through a separately approved
+  host/account change; local AWS_EC2_METADATA_DISABLED is not that control.
+
+ROOT-PROTECTED BACKUPS AND AUDIT CHECKPOINTS -- MANUAL, NO NEW SERVICE
+  Use the same OS UID as the live database for SQLite operations. Running a
+  root SQLite reader against an app-owned live WAL database can create root-owned
+  sidecars. The backup CLI rejects that cross-UID path. First run as app UID:
+
+    sudo docker compose --env-file /srv/declassify/deployment.env -f deploy/compose.yaml run --rm --no-deps app scripts/backup_database.py backup --database /var/lib/declassify/cloud.db --output /var/lib/declassify/staging/backup-RUN.sqlite3
+    sudo docker compose --env-file /srv/declassify/deployment.env -f deploy/compose.yaml run --rm --no-deps app scripts/backup_database.py checkpoint-export --database /var/lib/declassify/cloud.db --output /var/lib/declassify/staging/head-RUN.json
+
+  Promote the completed backup, its .manifest.json companion and checkpoint
+  into the separate root-only directories using exclusive new destinations.
+  Open staged files O_RDONLY|O_NOFOLLOW, verify regular file/UID10001/mode0600,
+  then create destination O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW mode0400 under a
+  root-owned0700 parent; copy bytes and fsync. Never overwrite a prior anchor,
+  follow a staging symlink, mount this protected directory into the app, or
+  promote the live cloud.db as a byte copy. The helper backup emits a consistent
+  standalone DELETE-journal snapshot; its manifest is required for restore.
+
+  Verify only the ROOT-OWNED CONSISTENT COPY, in a separate no-network container:
+    sudo docker run --rm --network none --read-only --user 0:0 --cap-drop ALL --security-opt no-new-privileges:true --tmpfs /tmp --mount type=bind,src=/srv/declassify/backups,dst=/protected-backups,readonly --mount type=bind,src=/srv/declassify/checkpoints,dst=/protected-checkpoints,readonly sha256:RECORDED_IMAGE_ID scripts/backup_database.py checkpoint-verify --database /protected-backups/backup-RUN.sqlite3 --checkpoint /protected-checkpoints/head-RUN.json
+  A head exported after later writes may not equal an earlier backup head. Keep
+  the paired backup/head from a quiet maintenance window or use an anchor known
+  to be present in that snapshot. Retaining an external prefix anchor detects
+  rewriting before that anchor; it does not prove future app-written events.
+  No signing, immutable storage or agency-grade audit custody is implied.
+
+  Restore into a NEW private DB through scripts/backup_database.py restore with
+  the current authority DB and trusted checkpoint. It preserves revocations and
+  invalidates sessions; never replace the live DB or restore an old account state
+  blindly. Review/verify the new file and explicitly switch it during maintenance.
+  No automated backup, checkpoint, restore or retention job was installed.
+
+LIVE ACCEPTANCE AND SHUTDOWN STILL REQUIRED
+  Verify certificate hostname/chain/expiry with a trusting browser and openssl
+  s_client -verify_return_error; do not use insecure TLS flags as acceptance.
+  Inspect effective image IDs, UIDs, read-only mounts and private networks. Test
+  model/app public-port denial, model external-egress/IMDS denial, certificate
+  reload, account creation, real generation, Save/logout/restart/Retrieve,
+  cross-user denial, deletion/session revocation and consistent backup recovery.
+  Model-quality limitations remain: the last real evaluation had four passing
+  factual outputs, two failed absent-information checks and four invalid guidance
+  responses. Stronger packaging does not make model reasoning accepted.
+  Verify OS/image advisories separately: the OSV check covers Python packages,
+  not the Python/NGINX/vLLM images or host OS. No publisher signatures were checked.
+
+  Stop only this stack with compose down (no volume deletion), then use the
+  approved host stop command and verify stopped state. Retained disk bills
+  continue. The existing root EBS DeleteOnTermination setting was true; choose
+  and verify retention/backup/teardown policy before any termination. Do not
+  silently change that setting or delete resources. Keep the existing two-hour
+  host stop guard until a different availability/budget window is approved.

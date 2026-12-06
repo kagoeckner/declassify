@@ -1,0 +1,251 @@
+{
+  "checked_at_utc": "2026-12-06T22:01:29+00:00",
+  "source": "Official PyPI JSON release endpoints",
+  "versions_changed": [
+    {
+      "package": "pypdf",
+      "from": "6.14.2",
+      "to": "6.21.4",
+      "reason": "Minimal same-major version covering reported OSV advisories; maintainer advisories identify >=6.21.4 as fixed.",
+      "primary_references": [
+        "https://github.com/py-pdf/pypdf/security/advisories/GHSA-cggf-277g-3q54",
+        "https://github.com/py-pdf/pypdf/security/advisories/GHSA-mfr5-77xh-9j7h"
+      ]
+    }
+  ],
+  "wheel_only": true,
+  "scope": "SHA-256 hashes identify released wheel bytes; they do not attest publisher trust, absence of vulnerabilities or already-installed package integrity.",
+  "releases": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "metadata_url": "https://pypi.org/pypi/annotated-doc/0.0.7/json",
+      "metadata_sha256": "83c62bd9ff835016dbf7371460c32caa100353f709bda6b7e7cecb2aa7af83e6",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "metadata_url": "https://pypi.org/pypi/annotated-types/0.8.0/json",
+      "metadata_sha256": "a6e8e5b10c8fd2f596bba53e015cd37f6279fb5cec26ce0c5e9968625be4fefa",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "metadata_url": "https://pypi.org/pypi/anyio/4.16.0/json",
+      "metadata_sha256": "0ea1314e4706d64fe828b76006f7c790b193979f9fb18c6ce416939a89fca1ff",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "argon2-cffi",
+      "version": "25.1.0",
+      "metadata_url": "https://pypi.org/pypi/argon2-cffi/25.1.0/json",
+      "metadata_sha256": "07da83c1ecb01e5aa0ec09c7023eb466393cea237207714278214dbdf6e868bb",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "argon2-cffi-bindings",
+      "version": "26.2.0",
+      "metadata_url": "https://pypi.org/pypi/argon2-cffi-bindings/26.2.0/json",
+      "metadata_sha256": "9a64226fc05ceb0f752567f3e74580fb595d7f21ef6af5cbbcdcf9df029bcb69",
+      "permitted_wheel_artifacts": 40
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "metadata_url": "https://pypi.org/pypi/certifi/2026.11.20/json",
+      "metadata_sha256": "6959a4fa5a31855d093cdd90f5724ea5403dbdcec1402b4b4f00a6825dfdd5f7",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "metadata_url": "https://pypi.org/pypi/cffi/2.1.1/json",
+      "metadata_sha256": "2255e530e3f80593a354e3d84a29966924d0e10309d1e3a6d50f845ab7d8df66",
+      "permitted_wheel_artifacts": 99
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "metadata_url": "https://pypi.org/pypi/charset-normalizer/3.5.3/json",
+      "metadata_sha256": "d21167f429cd9fe4d65ee4cec6da2c12c46d827d6856d57e55957be0ee1a9fa8",
+      "permitted_wheel_artifacts": 171
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "metadata_url": "https://pypi.org/pypi/click/8.5.1/json",
+      "metadata_sha256": "d6ec5ff9b41fc09d046eb431973dae2eec594dba3a853d03f369c4e3b2fde9b6",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "fastapi",
+      "version": "0.139.0",
+      "metadata_url": "https://pypi.org/pypi/fastapi/0.139.0/json",
+      "metadata_sha256": "d02296b1fd8f72973e4bb5942e2c272762274b8a8e6cbdff8cd5cfa509346338",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "metadata_url": "https://pypi.org/pypi/h11/0.16.0/json",
+      "metadata_sha256": "97f4efb9cc00826f0408076983adc1a1e48e8f2cabf403aaf250f724e081440d",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "metadata_url": "https://pypi.org/pypi/httpcore/1.0.9/json",
+      "metadata_sha256": "e26eca5c3d288fe9e6446af9bcbca1038ba688629d5c8a2886c47d74718d87a2",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "metadata_url": "https://pypi.org/pypi/httpx/0.28.1/json",
+      "metadata_sha256": "d0094038aa98955687867227cf32fc640f2ea0644a505d7741a1e1b77b751038",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "idna",
+      "version": "3.21",
+      "metadata_url": "https://pypi.org/pypi/idna/3.21/json",
+      "metadata_sha256": "99ac4bd84e6ed71f1f0e44c4155843432c1b4ecc85027afa3c49884363f712cd",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "metadata_url": "https://pypi.org/pypi/iniconfig/2.3.1/json",
+      "metadata_sha256": "ab4d5df71d2a4f01a0eb418d7809bb22dca3293991a369309f068c07c1471557",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "metadata_url": "https://pypi.org/pypi/Jinja2/3.1.6/json",
+      "metadata_sha256": "1bc757d7065f3e67d3a49e72ebc731d0774055575732592eede9820c136329cc",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "metadata_url": "https://pypi.org/pypi/MarkupSafe/3.0.4/json",
+      "metadata_sha256": "85cd5bce3f85e67ab0b921be9c9ba144a7cc01a2d02b85ad65b1f8dabeac4c57",
+      "permitted_wheel_artifacts": 150
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "metadata_url": "https://pypi.org/pypi/packaging/26.4/json",
+      "metadata_sha256": "43555127cd40135ada16366b068cce77e01f3837e4c26113ca553b3847fad4a1",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "metadata_url": "https://pypi.org/pypi/pluggy/1.7.0/json",
+      "metadata_sha256": "9e8f441bba8382eabf6febf386a5b9610cfe0c16b60b96e7b4b1831bd6d96361",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "pwdlib",
+      "version": "0.4.2",
+      "metadata_url": "https://pypi.org/pypi/pwdlib/0.4.2/json",
+      "metadata_sha256": "bed0779c38ff55f286bf852157f184a6af5b7b96eea33e85cc7a4f18062dd039",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "metadata_url": "https://pypi.org/pypi/pycparser/3.12/json",
+      "metadata_sha256": "e919b291615d54a2328a0da6128cd9d95601ad04d27cec48eeb75e0d57c3b6ad",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "metadata_url": "https://pypi.org/pypi/pydantic/2.14.4/json",
+      "metadata_sha256": "5d722dd4d4d25910be858c847dc61d0ca53d641ed016db61da937c8af49e35a9",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "metadata_url": "https://pypi.org/pypi/pydantic_core/2.50.5/json",
+      "metadata_sha256": "680b0b965140b7d57c09767852ad8cb1687367b17c0c2c9ca96a02a393174d87",
+      "permitted_wheel_artifacts": 139
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0",
+      "metadata_url": "https://pypi.org/pypi/Pygments/2.21.0/json",
+      "metadata_sha256": "330104a10adc8a587e3f98f4e207557125ca0c1d489e129334da5acb2b813a03",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "pypdf",
+      "version": "6.21.4",
+      "metadata_url": "https://pypi.org/pypi/pypdf/6.21.4/json",
+      "metadata_sha256": "17365018b538ed156fef3b14934b0e929ca1665c6f12f4592402d42612689f3d",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "pytest",
+      "version": "9.1.1",
+      "metadata_url": "https://pypi.org/pypi/pytest/9.1.1/json",
+      "metadata_sha256": "707efea7c8046e3aaaaac619aac85bc1e73c310a9fbff8028c53ac229ca02f2c",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.32",
+      "metadata_url": "https://pypi.org/pypi/python-multipart/0.0.32/json",
+      "metadata_sha256": "0e39107098c0a6bbbd47b9ba29b252a4b061f80f50693da06ce421358a203913",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "metadata_url": "https://pypi.org/pypi/requests/2.34.2/json",
+      "metadata_sha256": "8622e50ffd295ed759ec793f2a009172a4ed0204bbc5e948de23111bc3d2aeae",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "metadata_url": "https://pypi.org/pypi/starlette/1.10.0/json",
+      "metadata_sha256": "97b97206e2e6e29b5283cd401a9c8d0a75738705f3fbc7f5db1fc487dfafdc9a",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "metadata_url": "https://pypi.org/pypi/typing-inspection/0.4.5/json",
+      "metadata_sha256": "5143a2b62f3dcf4202e44c2b48d661a1251059f65fc4a996040278adc4a8c5eb",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "metadata_url": "https://pypi.org/pypi/typing_extensions/4.16.0/json",
+      "metadata_sha256": "2140da00d62dde967f52d0be0ae28444f1d6a3fe603f52c83c23988c32122d5a",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "metadata_url": "https://pypi.org/pypi/urllib3/2.8.0/json",
+      "metadata_sha256": "5315e7401db3cacccd0c2ce5daf81f752a9cc3614b18c37f2b79930b7159ce2f",
+      "permitted_wheel_artifacts": 1
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.51.0",
+      "metadata_url": "https://pypi.org/pypi/uvicorn/0.51.0/json",
+      "metadata_sha256": "dd909aba7e94a0cf4783a43a37d6dbd0ee960f81eb110f42704cd55ea3a2ee4a",
+      "permitted_wheel_artifacts": 1
+    }
+  ]
+}

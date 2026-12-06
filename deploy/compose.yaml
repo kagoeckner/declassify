@@ -1,0 +1,297 @@
+{
+  "name": "declassify",
+  "services": {
+    "proxy": {
+      "image": "nginx/nginx-unprivileged@sha256:f6f29b441b4413a6e053eb91757f5ed58667c082771b5064d30b9d2c35fd7b35",
+      "platform": "linux/amd64",
+      "pull_policy": "never",
+      "user": "10003:10003",
+      "entrypoint": [
+        "nginx",
+        "-c",
+        "/etc/nginx/nginx.conf",
+        "-g",
+        "daemon off;"
+      ],
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "ports": [
+        "${DECLASSIFY_HTTP_PORT:-80}:8080",
+        "${DECLASSIFY_HTTPS_PORT:-443}:8443"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "${DECLASSIFY_STATE_DIR:?Set existing encrypted state directory}/nginx.conf",
+          "target": "/etc/nginx/nginx.conf",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${DECLASSIFY_STATE_DIR}/tls/server.crt",
+          "target": "/run/tls/server.crt",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${DECLASSIFY_STATE_DIR}/tls/server.key",
+          "target": "/run/tls/server.key",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "tmpfs": [
+        "/tmp:uid=10003,gid=10003,mode=0700"
+      ],
+      "networks": {
+        "edge": {},
+        "front": {
+          "ipv4_address": "172.30.70.3"
+        }
+      },
+      "depends_on": {
+        "app": {
+          "condition": "service_healthy"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "nginx",
+          "-t",
+          "-c",
+          "/etc/nginx/nginx.conf"
+        ],
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3
+      },
+      "logging": {
+        "driver": "local"
+      }
+    },
+    "app": {
+      "image": "${DECLASSIFY_APP_IMAGE:?Set verified immutable local app image ID}",
+      "platform": "linux/amd64",
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "environment": {
+        "AEGIS_ENV": "production",
+        "AEGIS_DEMO_MODE": "false",
+        "AEGIS_DATABASE_PATH": "/var/lib/declassify/cloud.db",
+        "AEGIS_PUBLIC_ORIGIN": "${AEGIS_PUBLIC_ORIGIN:?Set the certificate-matching HTTPS origin}",
+        "AEGIS_SECURE_COOKIES": "true",
+        "AEGIS_VLLM_BASE_URL": "http://vllm:8000/v1",
+        "AEGIS_VLLM_API_KEY_FILE": "/run/secrets/vllm-api-key",
+        "AEGIS_VLLM_MODEL": "Qwen/Qwen2.5-0.5B-Instruct",
+        "AEGIS_VLLM_MODEL_REVISION": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "AEGIS_VLLM_TIMEOUT_SECONDS": "120",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "${DECLASSIFY_STATE_DIR}/database",
+          "target": "/var/lib/declassify",
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${DECLASSIFY_STATE_DIR}/secrets/vllm-api-key",
+          "target": "/run/secrets/vllm-api-key",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "tmpfs": [
+        "/tmp:uid=10001,gid=10001,mode=0700"
+      ],
+      "networks": {
+        "front": {
+          "ipv4_address": "172.30.70.2"
+        },
+        "inference": {}
+      },
+      "depends_on": {
+        "vllm": {
+          "condition": "service_healthy"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=5).close()"
+        ],
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 3
+      },
+      "logging": {
+        "driver": "local"
+      }
+    },
+    "vllm": {
+      "image": "vllm/vllm-openai-cpu@sha256:b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4",
+      "platform": "linux/amd64",
+      "pull_policy": "never",
+      "user": "10002:10002",
+      "entrypoint": [
+        "python3",
+        "/opt/declassify/helpers/model_entrypoint.py"
+      ],
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "mem_limit": "6g",
+      "memswap_limit": "6g",
+      "cpus": 2,
+      "shm_size": "2g",
+      "environment": {
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "HF_HUB_DISABLE_TELEMETRY": "1",
+        "VLLM_NO_USAGE_STATS": "1",
+        "DO_NOT_TRACK": "1",
+        "OMP_NUM_THREADS": "1",
+        "VLLM_CPU_OMP_THREADS_BIND": "nobind",
+        "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
+        "VLLM_CACHE_ROOT": "/tmp/vllm-cache",
+        "XDG_CACHE_HOME": "/tmp/cache",
+        "HF_HOME": "/tmp/hf-home",
+        "TORCHINDUCTOR_CACHE_DIR": "/tmp/torch-inductor",
+        "TRITON_CACHE_DIR": "/tmp/triton",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "${DECLASSIFY_MODEL_STATE_DIR:?Set original cached model state directory}/model",
+          "target": "/model",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${DECLASSIFY_MODEL_STATE_DIR}/manifest.json",
+          "target": "/artifacts/manifest.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${DECLASSIFY_STATE_DIR}/model-files.json",
+          "target": "/artifacts/model-files.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${DECLASSIFY_STATE_DIR}/secrets/vllm-api-key",
+          "target": "/run/secrets/vllm-api-key",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${DECLASSIFY_STATE_DIR}/model-helpers",
+          "target": "/opt/declassify/helpers",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${DECLASSIFY_STATE_DIR}/model-helpers.json",
+          "target": "/artifacts/helper-files.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "tmpfs": [
+        "/tmp:uid=10002,gid=10002,mode=0700"
+      ],
+      "networks": [
+        "inference"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python3",
+          "/opt/declassify/helpers/model_health.py"
+        ],
+        "interval": "15s",
+        "timeout": "10s",
+        "retries": 40,
+        "start_period": "180s"
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "2"
+        }
+      }
+    }
+  },
+  "networks": {
+    "edge": {
+      "driver": "bridge"
+    },
+    "front": {
+      "driver": "bridge",
+      "internal": true,
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.30.70.0/24"
+          }
+        ]
+      }
+    },
+    "inference": {
+      "driver": "bridge",
+      "internal": true
+    }
+  }
+}

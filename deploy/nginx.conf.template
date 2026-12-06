@@ -1,0 +1,37 @@
+pid /tmp/nginx.pid;
+error_log /dev/stderr warn;
+events {}
+http {
+    access_log off;
+    server_tokens off;
+    client_max_body_size 0;
+    client_body_temp_path /tmp/client_temp;
+    proxy_temp_path /tmp/proxy_temp;
+    fastcgi_temp_path /tmp/fastcgi_temp;
+    uwsgi_temp_path /tmp/uwsgi_temp;
+    scgi_temp_path /tmp/scgi_temp;
+    server {
+        listen 8080;
+        server_name @@SERVER_NAME@@;
+        return 308 @@PUBLIC_ORIGIN@@$request_uri;
+    }
+    server {
+        listen 8443 ssl;
+        server_name @@SERVER_NAME@@;
+        ssl_certificate /run/tls/server.crt;
+        ssl_certificate_key /run/tls/server.key;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_session_tickets off;
+        ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        location / {
+            proxy_pass http://app:8000;
+            proxy_set_header Host $http_host;
+            proxy_set_header X-Forwarded-Proto https;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_read_timeout 150s;
+            proxy_redirect off;
+        }
+    }
+}

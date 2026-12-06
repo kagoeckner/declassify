@@ -1,0 +1,39 @@
+{
+  "checked_at_utc": "2026-12-06T22:16:54+00:00",
+  "platform": "linux/amd64",
+  "python_base": {
+    "repository": "library/python",
+    "resolved_tag": "3.12-slim-bookworm",
+    "index_digest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "linux_amd64_digest": "sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d",
+    "manifest_metadata_only": true,
+    "image_layers_downloaded": false
+  },
+  "proxy": {
+    "repository": "nginx/nginx-unprivileged",
+    "resolved_tag": "stable-alpine",
+    "index_digest": "sha256:00dd7b9d89a7683b2681184cbaa9535aa98d93d3a138ddd9ad323a16f000e35c",
+    "linux_amd64_digest": "sha256:f6f29b441b4413a6e053eb91757f5ed58667c082771b5064d30b9d2c35fd7b35",
+    "manifest_metadata_only": true,
+    "image_layers_downloaded": false
+  },
+  "model": {
+    "repository": "vllm/vllm-openai-cpu",
+    "image_digest": "sha256:b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4",
+    "source": "Existing December2/December6 verified private-model evidence; no new image resolution or layers downloaded",
+    "vllm_version": "0.34.0+cpu",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  "app_image": "Build from Dockerfile.app, record and verify the resulting local sha256 image ID independently, and supply that immutable ID to Compose.",
+  "limitations": [
+    "Manifest metadata was retrieved over TLS and content-digest checked; no container layers were downloaded or run.",
+    "No publisher signature/attestation verification or OS/image vulnerability scan was performed.",
+    "App/model source manifests are operator-recorded baselines, not authentication of upstream publishers."
+  ],
+  "references": [
+    "https://github.com/nginx/docker-nginx-unprivileged",
+    "https://hub.docker.com/_/python",
+    "https://docs.docker.com/reference/compose-file/services/"
+  ]
+}
