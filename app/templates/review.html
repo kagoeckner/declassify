@@ -38,22 +38,56 @@
   {% if recommendation %}
     {% set suggested_disposition = disposition_scores|max(attribute='score') %}
     <section class="panel decision-summary">
-      <div class="eyebrow">Suggested disposition</div>
-      <div class="recommendation-title"><h2>{{ suggested_disposition.label }}</h2><span class="score">{{ suggested_disposition.score }}% confidence</span></div>
+      <div class="eyebrow">Rule-based suggested disposition</div>
+      <div class="recommendation-title"><h2>{{ suggested_disposition.label }}</h2><span class="tag">Advisory</span></div>
       <p>{{ suggested_disposition.rationale }}</p>
       <div class="logic-path detailed-reasoning"><strong>Why the system suggests this</strong>
         <article class="reasoning-step"><span>1</span><div><h3>{{ security_review.headline }}</h3><p>{{ security_review.explanation }}</p></div></article>
         {% if security_review.concerns %}<article class="reasoning-step"><span>2</span><div><h3>Potentially sensitive subjects found</h3><ul>{% for concern in security_review.concerns %}<li><strong>{{ concern.label }}:</strong> {{ concern.impact }}</li>{% endfor %}</ul></div></article>{% endif %}
         <article class="reasoning-step"><span>{{ 3 if security_review.concerns else 2 }}</span><div><h3>What the analyst should verify</h3><p>{{ security_review.action }}</p><small>Use the cited guidance when recording the final rationale.</small></div></article>
       </div>
-      <details class="score-matrix" open><summary>Confidence by available disposition</summary>
-        {% for item in disposition_scores %}<div class="score-row"><div><strong>{{ item.label }}</strong><small>{{ item.rationale }}</small></div><div class="score-value"><span>{{ item.score }}%</span><i style="--score:{{ item.score }}%"></i></div></div>{% endfor %}
-        <p class="score-disclaimer">These normalized heuristic confidence scores total 100%. They are not calibrated probabilities. The disposition screen uses deterministic rules independently of the question-answering model.</p>
-      </details>
+      <section class="review-checks" aria-labelledby="review-checks-title">
+        <h3 id="review-checks-title">What still needs checking</h3>
+        <ul>
+          {% for check in review_checks|default([]) %}<li>{{ check.text }}</li>
+          {% else %}<li>Confirm that the record metadata and applicable guidance support your rationale before submitting.</li>{% endfor %}
+        </ul>
+        <p class="muted">Rule matches identify points to review. They do not measure certainty or authorize release.</p>
+      </section>
+      <section class="finding-list" aria-labelledby="finding-evidence-title">
+        <h3 id="finding-evidence-title">Guidance and recorded evidence</h3>
+        {% for finding in finding_evidence|default([]) %}
+        <article class="finding">
+          <div class="eyebrow">{{ finding.id }}</div>
+          <h3>{{ finding.title }}</h3>
+          <p>{{ finding.explanation }}</p>
+          {% if finding.evidence %}
+          <strong class="evidence-label">Recorded inputs</strong>
+          <ul class="record-evidence">{% for evidence in finding.evidence %}<li>{{ evidence }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% for citation in finding.citations %}
+          <div class="source-citation">
+            <strong>{{ citation.title }}</strong>
+            <span>{{ citation.section }}</span>
+            {% if citation.document_page %}<span>Printed page {{ citation.document_page }}</span>{% elif citation.page %}<span>Location {{ citation.page }}</span>{% endif %}
+            {% if citation.version_label %}<small>{{ citation.version_label }}</small>{% endif %}
+            {% if citation.quote %}<blockquote class="supporting-quote">{{ citation.quote }}</blockquote>{% endif %}
+            {% if citation.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] %}<small>Synthetic training aid</small>{% endif %}
+            <div class="source-actions">
+              {% if citation.pdf_url %}<a href="{{ citation.pdf_url }}" target="_blank" rel="noopener">Original reference PDF{% if citation.pdf_page %} · PDF page {{ citation.pdf_page }}{% endif %}</a>{% endif %}
+              {% if citation.reader_url %}<a href="{{ citation.reader_url }}" target="_blank" rel="noopener">{{ 'Training aid' if citation.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Reader view' }}</a>{% endif %}
+            </div>
+            {% for warning in citation.warnings|default([]) %}<small>{{ warning }}</small>{% endfor %}
+          </div>
+          {% else %}<p class="muted">A source link is unavailable for this finding. Check the policy guidance before relying on it.</p>{% endfor %}
+          {% for warning in finding.warnings %}<small>{{ warning }}</small>{% endfor %}
+        </article>
+        {% else %}<p class="muted">No linked findings are available for this record. Consult the guidance library and record any unresolved questions.</p>{% endfor %}
+      </section>
       <script id="suggested-redactions-data" type="application/json">{{ suggested_redactions|tojson }}</script>
     </section>
   {% else %}
-    <section class="panel decision-summary locked"><div class="eyebrow">Disposition support available</div><h2>Suggested disposition and confidence are hidden</h2><p>Record your own disposition first, or reveal the advisory result now.</p><a class="button primary" href="/documents/{{ document.id }}?show_recommendation=1">Show suggested disposition and confidence</a></section>
+    <section class="panel decision-summary locked"><div class="eyebrow">Disposition support available</div><h2>Rule-based disposition support is hidden</h2><p>Record your own disposition first, or reveal the suggestion, evidence and review checks now.</p><a class="button primary" href="/documents/{{ document.id }}?show_recommendation=1">Show suggestion and supporting guidance</a></section>
   {% endif %}
 
   {% if not assessment %}

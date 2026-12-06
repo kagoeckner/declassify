@@ -18,7 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pypdf import PdfReader
 
-from . import __version__, db
+from . import __version__, db, guidance as guidance_data
 from .answers import make_answers_router
 from .policy import evaluate_document
 from .security import new_token, secure_compare, verify_password_and_update
@@ -231,6 +231,32 @@ def _policy_input(document: dict[str, Any]) -> dict[str, Any]:
 def _run_recommendation(document: dict[str, Any]) -> dict[str, Any]:
     result = evaluate_document(_policy_input(document))
     return result.to_dict() if hasattr(result, "to_dict") else dict(result)
+
+
+def _review_checks(result: dict[str, Any] | None) -> list[dict[str, str]]:
+    """Turn recorded gaps and review gates into specific human actions."""
+    if not result:
+        return []
+    checks: list[dict[str, str]] = []
+    seen: set[str] = set()
+
+    def add(text: Any, kind: str) -> None:
+        if isinstance(text, str) and text.strip() and text.strip() not in seen:
+            seen.add(text.strip())
+            checks.append({"text": text.strip(), "kind": kind})
+
+    for question in result.get("unresolved_questions") or []:
+        add(question, "missing_information")
+    for warning in result.get("warnings") or []:
+        add(warning, "warning")
+    for gate in result.get("gates") or []:
+        if isinstance(gate, dict):
+            add(gate.get("description"), str(gate.get("action", "review")).lower())
+    for finding in result.get("findings") or []:
+        if isinstance(finding, dict) and "SPECIALIST" in str(finding.get("outcome", "")):
+            add(finding.get("explanation") or finding.get("title"), "specialist")
+    add("Confirm that the cited guidance version applies to this record and that the reviewer has the required authority.", "authority")
+    return checks
 
 
 def _bootstrap() -> None:
@@ -568,6 +594,15 @@ def review_document(request: Request, document_id: str):
     queue_index = next(
         (index for index, item in enumerate(queue_documents) if item["id"] == document_id), 0
     )
+    finding_evidence = guidance_data.get_finding_evidence(recommendation_result, document) if recommendation_result else []
+    review_checks = _review_checks(recommendation_result)
+    known_checks = {check["text"] for check in review_checks}
+    for finding in finding_evidence:
+        for warning in finding.get("warnings", []):
+            text = f"Check the supporting source for {finding['id']}: {warning}"
+            if text not in known_checks:
+                review_checks.append({"text": text, "kind": "source_warning"})
+                known_checks.add(text)
     return TEMPLATES.TemplateResponse(
         request=request,
         name="review.html",
@@ -578,6 +613,8 @@ def review_document(request: Request, document_id: str):
             document=document,
             assessment=assessment,
             recommendation=recommendation_result,
+            finding_evidence=finding_evidence,
+            review_checks=review_checks,
             decision=decision,
             suggested_redactions=suggested_redactions,
             disposition_scores=_disposition_scores(
@@ -960,16 +997,24 @@ async def upload_document(
 
 
 @app.get("/guidance", response_class=HTMLResponse)
-def guidance(request: Request):
+def guidance(request: Request, q: str = ""):
     user, csrf = _auth(request)
     if not user:
         return _login_redirect()
     manifest_path = PROJECT_ROOT / "data" / "guidance" / "guidance_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"sources": []}
+    query = q.strip()[:200]
+    catalog = guidance_data.get_guidance_catalog()
+    if query:
+        terms = query.casefold().split()
+        catalog = [source for source in catalog if all(
+            term in " ".join(str(source.get(key, "")) for key in ("title", "role", "id", "version_label", "kind")).casefold()
+            for term in terms
+        )]
     return TEMPLATES.TemplateResponse(
         request=request,
         name="guidance.html",
-        context=_context(request, user, csrf, manifest=manifest),
+        context=_context(request, user, csrf, manifest=manifest, guidance_catalog=catalog, guidance_query=query),
     )
 
 

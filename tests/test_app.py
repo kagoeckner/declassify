@@ -93,7 +93,7 @@ def test_external_equity_waits_for_internal_dod_adjudication():
         assert "Refer to external agency" not in ordinary_page.text
         assert 'id="add-redaction" type="button" hidden' in ordinary_page.text
         assert 'id="analyst-redaction-tools" hidden' in ordinary_page.text
-        score_matrix = ordinary_page.text.split('<details class="score-matrix"', 1)[1].split("</details>", 1)[0]
+        analyst_form = ordinary_page.text.split('id="assessment-form"', 1)[1].split("</form>", 1)[0]
         expected_order = [
             "Declassify without redactions",
             "Declassify with redactions",
@@ -101,9 +101,11 @@ def test_external_equity_waits_for_internal_dod_adjudication():
             "Specialist review",
             "Insufficient information",
         ]
-        assert [score_matrix.index(label) for label in expected_order] == sorted(
-            score_matrix.index(label) for label in expected_order
+        assert [analyst_form.index(label) for label in expected_order] == sorted(
+            analyst_form.index(label) for label in expected_order
         )
+        assert "% confidence" not in ordinary_page.text
+        assert "What still needs checking" in ordinary_page.text
 
         equity_page = client.get(f"/documents/{with_equity['id']}?show_recommendation=1")
         assert "Refer to external agency" not in equity_page.text
@@ -197,7 +199,7 @@ def test_guidance_page_renders_only_locally_hosted_dod_sources():
         response = client.get("/guidance")
         assert response.status_code == 200
         assert "DoD Information Security Program: Overview, Classification, and Declassification" in response.text
-        assert "Synthetic demonstration aid" in response.text
+        assert "Synthetic training aid" in response.text
         assert "DoD declassification guidance library" not in response.text
         assert "Authority limitation" not in response.text
         assert "Open local copy" not in response.text

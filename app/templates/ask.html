@@ -5,7 +5,7 @@
   <a class="back-link" href="/documents/{{ document.id }}">← Back to record</a>
   <div class="eyebrow">Record {{ document.id }}</div>
   <h1>Ask a question about this record</h1>
-  <p>Choose a short excerpt and ask one factual question. Check the answer against the source before saving it.</p>
+  <p>Ask about a fact in a short excerpt, or compare that excerpt with one selected guidance passage. Review the answer against its sources before saving it.</p>
 </div>
 {% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
 {% if not model_available %}<div class="alert" role="status">Question answering is currently unavailable. You can review the record and return later.</div>{% endif %}
@@ -17,15 +17,46 @@
     <pre class="document-text">{{ document.body }}</pre>
   </section>
   <section class="panel">
-    <h2>Choose an excerpt</h2>
+    <h2>Choose your question</h2>
     <form method="post" action="/documents/{{ document.id }}/ask" class="stacked-form">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Question type
+        <select name="mode">
+          <option value="factual" {% if mode|default('factual') == 'factual' %}selected{% endif %}>Find a fact in the record</option>
+          <option value="guidance" {% if mode|default('factual') == 'guidance' %}selected{% endif %}>Compare the record with guidance</option>
+        </select>
+        <small>A guidance comparison can suggest a possible rule match. You decide whether that rule applies.</small>
+      </label>
       <label>Exact excerpt<textarea name="excerpt" rows="10" maxlength="{{ max_excerpt_chars }}" required>{{ excerpt }}</textarea><small>Copy up to {{ max_excerpt_chars }} characters exactly as they appear in the record.</small></label>
-      <label>Your question<input name="question" value="{{ question }}" maxlength="{{ max_question_chars }}" required placeholder="What was the office asked to prepare?"><small>Ask about a named person, action, date or other fact in this passage.</small></label>
-      <p class="muted">Keep the passage brief. If the combined excerpt and question are too long, shorten them and try again.</p>
+      <label>Guidance passage
+        <select name="guidance_id">
+          <option value="">No guidance passage selected</option>
+          {% for passage in guidance_passages|default([]) %}<option value="{{ passage.id }}" {% if guidance_id|default('') == passage.id %}selected{% endif %}>{{ passage.title }} · {{ passage.section }}</option>{% endfor %}
+        </select>
+        <small>Required for a guidance comparison; ignored for a factual question. Read the available passages below.</small>
+      </label>
+      <label>Your question<input name="question" value="{{ question }}" maxlength="{{ max_question_chars }}" required placeholder="What was the office asked to prepare?"><small>Ask for one fact, or ask which part of the selected guidance may apply.</small></label>
+      <p class="muted">Keep the record excerpt brief. If the combined sources and question exceed the model's input limit, shorten the excerpt or question.</p>
       <button class="button primary full" type="submit" {% if not model_available %}disabled{% endif %}>Generate answer</button>
     </form>
     <p class="muted">The answer is an advisory draft. It does not change the record's disposition or authorize release.</p>
+    <details class="guidance-passages" {% if mode|default('factual') == 'guidance' %}open{% endif %}>
+      <summary>Read available guidance passages</summary>
+      {% for passage in guidance_passages|default([]) %}
+      <article class="guidance-passage" id="guidance-{{ passage.id }}">
+        <div class="eyebrow">{{ 'Synthetic training aid' if passage.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Reference publication' }}</div>
+        <h3>{{ passage.title }}</h3>
+        <p>{{ passage.section }}{% if passage.document_page %} · Printed page {{ passage.document_page }}{% elif passage.page %} · {{ passage.page }}{% endif %}</p>
+        <blockquote class="supporting-quote">{{ passage.text }}</blockquote>
+        <small>{{ passage.version_label }}</small>
+        {% if passage.source_sha256 %}<small>Source hash <code title="{{ passage.source_sha256 }}">{{ passage.source_sha256[:16] }}…</code></small>{% endif %}
+        <div class="source-actions">
+          {% if passage.pdf_url %}<a href="{{ passage.pdf_url }}" target="_blank" rel="noopener">Original reference PDF{% if passage.pdf_page %} · PDF page {{ passage.pdf_page }}{% endif %}</a>{% endif %}
+          {% if passage.reader_url %}<a href="{{ passage.reader_url }}" target="_blank" rel="noopener">{{ 'Training aid' if passage.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Reader view' }}</a>{% endif %}
+        </div>
+      </article>
+      {% else %}<p>No curated passage is available for this record. You can still ask a factual question about the record excerpt.</p>{% endfor %}
+    </details>
   </section>
 </div>
 {% endblock %}

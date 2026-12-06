@@ -47,6 +47,12 @@ optional TLS clarification, and the remaining live/repository/video gates.
 After those corrections, 258 tests and 12 subtests passed locally. The class
 discussion explicitly accepted extending this earlier Declassify project.
 
+The December 6 enhancements add source-linked findings, actionable review checks,
+a searchable guidance catalogue with integrity/provenance metadata, and guidance
+comparisons with checked quotations. A fixed ten-case synthetic evaluation harness
+measures the actual configured private model without launching it. See
+`docs/guidance_evaluation_plan.txt` for the bounded live-run plan.
+
 ## Planned cloud resources and request path
 
 One AWS EC2 CPU host will run the web proxy, application and private vLLM
@@ -129,6 +135,28 @@ backup was made before this change in the Git-excluded `.local/backups` director
 4. Choose **Save answer**. The draft then appears in your **Saved answers** list.
 5. Sign out, restart the app with the same database, sign in again and retrieve it.
 
+For a guidance comparison, choose **Compare the record with guidance**, select a
+verified passage and ask how it might apply to the record excerpt. The app sends
+only those short sources and the question. It accepts a supported explanation
+only when both quoted passages occur exactly in their respective source texts.
+An insufficient-evidence answer carries no fabricated supporting quotations.
+Matching quotations do not verify reasoning; the analyst decides applicability.
+Answers and request history retain the selected guide's text, ID, version and hash
+so an older review does not silently acquire a different guide later.
+
+The record screen shows findings, recorded inputs, exact source passages and PDF
+page links. **What still needs checking** surfaces missing facts, specialist gates
+and source warnings. Heuristic percentages are no longer displayed as confidence.
+Legacy date-waiver assumptions unsupported by the bundled guide are flagged rather
+than receiving an unrelated passage as proof. Corrected references are identified
+when older stored findings cite the previous location.
+
+The guidance library separates original PDFs, reader wrappers and synthetic aids.
+A local integrity check establishes a hash match, not current agency approval.
+Original publication/reader bytes and the frozen manifest remain unchanged. Policy
+citation version 2026.12.06 corrects RD/FRD to Volume 1, Enclosure 5, section 12.e,
+page 52, and the separate-release DoDI reference to pages 2–3.
+
 The model must be configured and available to generate an answer. On the local
 setup, a clear unavailable message and disabled Generate button are expected until
 the private model is connected. Saved work remains readable during a model outage.
@@ -170,15 +198,17 @@ The application reads these server environment settings; `.env` is not autoloade
 
 Use one Uvicorn worker. The adapter admits one generation per process and returns
 429 for a concurrent request. It calls `/v1/chat/completions` with temperature 0,
-64 output tokens and `stream=false`. Public addresses, arbitrary hostnames,
+64 output tokens for factual answers or 128 for structured guidance comparisons,
+and `stream=false`. Public addresses, arbitrary hostnames,
 redirects, environment proxies and browser-selected endpoints are rejected. Allowed
 hosts are `localhost`, loopback/private address literals and Compose names `vllm`
 or `model`; deployment must provide their private network. Do not publish vLLM.
 
 An excerpt has a 1,200-character ceiling and a question a 200-character ceiling.
 A stricter combined limit counts the larger raw/NFC-normalized UTF-8 size of each
-prompt message, including instructions: 860 bytes. This conservatively reserves
-64 output tokens and 100 template tokens within the tested 1,024-token context.
+prompt message, including instructions: 860 bytes for factual questions or 796
+for guidance comparisons. This reserves the respective output ceiling and 100
+template tokens within the tested 1,024-token context.
 The pinned model's [tokenizer](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer.json)
 and [chat template](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer_config.json)
 support this byte-based bound. Long or multibyte passages may need shortening.
@@ -196,6 +226,27 @@ with its model files; the chat response does not independently prove a revision.
 Timing runs from HTTP submission through full response, excluding model startup
 and prompt preparation. Audit events contain IDs, model and timing, excluding
 source text, output, passwords and model credentials.
+
+## Fixed real-model evaluation
+
+Run against an already available private model with the same server settings:
+
+```bash
+.venv/bin/python scripts/evaluate_ai.py --output .local/evaluation/new-report.json
+```
+
+Six factual and four guidance cases in `data/evaluation_cases.json` cover answerable
+questions, absent information and source instructions. The report retains actual
+validated outputs, safe errors, model/pin, latency, phrase/abstention checks and
+quote membership. Existing files are never overwritten; reports are mode 0600.
+An unavailable service produces a blocked report with zero scored cases. There
+is no fake CLI mode or fallback answer; unit-test doubles are explicitly labeled.
+
+Small-set phrase scores are not general accuracy estimates: they can miss
+paraphrases, negation or incorrect relationships. Human review remains required.
+Malformed/truncated model responses are request failures, separate from scored
+answers. Evaluation does not access the app DB or start AWS. The guarded live-run
+plan reuses only the existing cached model after new compute authorization.
 
 ## Scaling and persistence boundaries
 
@@ -233,6 +284,7 @@ Focused checks, after installing development dependencies:
 .venv/bin/python -m pytest -q tests/test_policy.py tests/test_security.py tests/test_db.py
 .venv/bin/python -m pytest -q tests/test_accounts_db.py tests/test_admin_cli.py tests/test_accounts_http.py
 .venv/bin/python -m pytest -q tests/test_answers_db.py tests/test_inference.py tests/test_answers_http.py
+.venv/bin/python -m pytest -q tests/test_guidance.py tests/test_guidance_http.py tests/test_guidance_db.py tests/test_evaluation.py
 ```
 
 The copied web integration suite is retained in `tests/test_app.py`. A sandbox

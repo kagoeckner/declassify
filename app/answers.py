@@ -8,7 +8,7 @@ from typing import Any
 from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from . import db, inference
+from . import db, guidance as guidance_data, inference
 
 
 def _journal_model_setting(value: Any) -> str:
@@ -53,6 +53,8 @@ def make_answers_router(
         *,
         excerpt: str = "",
         question: str = "",
+        mode: str = "factual",
+        guidance_id: str = "",
         error: str | None = None,
         status_code: int = 200,
     ):
@@ -67,6 +69,9 @@ def make_answers_router(
                 document=document,
                 excerpt=excerpt[: inference.MAX_EXCERPT_CHARS],
                 question=question[: inference.MAX_QUESTION_CHARS],
+                mode=mode,
+                guidance_id=guidance_id,
+                guidance_passages=guidance_data.available_guidance_passages(document),
                 error=error,
                 model_available=configured,
                 max_excerpt_chars=inference.MAX_EXCERPT_CHARS,
@@ -88,6 +93,8 @@ def make_answers_router(
         document_id: str,
         excerpt: str = Form(""),
         question: str = Form(""),
+        mode: str = Form("factual"),
+        guidance_id: str = Form(""),
         csrf_token: str = Form(""),
     ):
         user, csrf = auth(request)
@@ -95,6 +102,17 @@ def make_answers_router(
             return login_redirect()
         check_csrf(csrf_token, csrf)
         document = source_document(document_id)
+        if mode not in {"factual", "guidance"}:
+            raise HTTPException(status_code=400, detail="Unknown question type")
+        passage = None
+        if mode == "guidance":
+            passage = guidance_data.get_guidance_passage(guidance_id)
+            if passage is None:
+                return ask_form(
+                    request, user, csrf, document, excerpt=excerpt, question=question,
+                    mode=mode, guidance_id=guidance_id,
+                    error="Choose a verified guidance passage from the available list.", status_code=400,
+                )
         # Browsers submit textarea line endings as CRLF; keep the stored excerpt
         # identical to the source even when its line endings are LF.
         if excerpt not in document["body"]:
@@ -116,12 +134,17 @@ def make_answers_router(
                 document,
                 excerpt=excerpt,
                 question=question,
+                mode=mode,
+                guidance_id=guidance_id,
                 error="Copy an exact excerpt of 1–1,200 characters from this record and ask a question of 1–200 characters.",
                 status_code=400,
             )
 
         try:
-            messages = inference.validate_model_input(excerpt, question)
+            messages = (
+                inference.validate_guidance_input(excerpt, question, passage)
+                if mode == "guidance" else inference.validate_model_input(excerpt, question)
+            )
         except inference.InvalidModelInput:
             return ask_form(
                 request,
@@ -130,6 +153,8 @@ def make_answers_router(
                 document,
                 excerpt=excerpt,
                 question=question,
+                mode=mode,
+                guidance_id=guidance_id,
                 error="The excerpt and question exceed the model's input limit. Select a shorter excerpt and try again.",
                 status_code=400,
             )
@@ -145,6 +170,7 @@ def make_answers_router(
                 prompt=db.canonical_json(messages),
                 model=_journal_model_setting(config.vllm_model),
                 model_revision=_journal_model_setting(config.vllm_model_revision),
+                context={"mode": mode, **({"guidance": passage} if passage else {})},
             )
         except PermissionError:
             return login_redirect()
@@ -153,7 +179,10 @@ def make_answers_router(
 
         # No SQLite transaction remains open while the private model is working.
         try:
-            generated = inference.generate_answer(excerpt, question, config=config)
+            generated = (
+                inference.generate_guidance_answer(excerpt, question, passage, config=config)
+                if mode == "guidance" else inference.generate_answer(excerpt, question, config=config)
+            )
         except inference.InvalidModelInput:
             error = "The excerpt and question exceed the model's input limit. Select a shorter excerpt and try again."
             status_code = 400
@@ -181,7 +210,7 @@ def make_answers_router(
                     model=generated.model,
                     model_revision=generated.model_revision,
                     output=generated.output,
-                    generation_settings=generated.generation_settings,
+                    generation_settings={**generated.generation_settings, "mode": mode, **({"guidance": passage} if passage else {})},
                     elapsed_seconds=generated.elapsed_seconds,
                     request_id=generated.request_id,
                 )
@@ -216,6 +245,8 @@ def make_answers_router(
             document,
             excerpt=excerpt,
             question=question,
+            mode=mode,
+            guidance_id=guidance_id,
             error=error,
             status_code=status_code,
         )

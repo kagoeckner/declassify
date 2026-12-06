@@ -1,0 +1,69 @@
+GUIDANCE FEATURE EVALUATION -- CONCRETE LIVE-RUN PLAN
+Prepared December 6, 2026. This document is not execution approval.
+
+WHAT IS READY
+All five requested additions are implemented locally: source-linked findings,
+actionable review checks, guidance provenance, a fixed evaluation harness, and
+guidance-aware answers with exact supporting quotes. The full local regression
+suite passed 332 tests and 12 subtests in 99.67 seconds. Those workflow tests use
+explicit model doubles. Real Qwen evaluation remains the last verification step.
+
+PRECISE LIVE ACTION
+Reuse only the existing stopped m7i-flex.large host in us-east-1 and its one
+encrypted 60 GiB gp3 disk. The read-only preparation checks passed on December 6.
+No new EC2 instance, disk, GPU, load balancer, model, dependency download or public
+model port is part of this run. The existing scoped login has been refreshed.
+
+The execution helper is ../session_1/run_guidance_evaluation.py in the education
+workspace, relative to the cloud_app folder. It defaults to an offline plan.
+Explicit execution command, after authorization, from final_project:
+
+  python3 session_1/run_guidance_evaluation.py --run-approved
+
+The helper verifies the exact host/disk/SSH-only access and pinned host key;
+starts the host; verifies cached model/image/helper hashes and stop timer; starts
+the existing private model without bootstrapping; and copies only these files
+inside the existing model container:
+  app/__init__.py, app/settings.py, app/inference.py, app/evaluation.py,
+  data/evaluation_cases.json, scripts/evaluate_ai.py.
+
+It reads the model API credential from the host's existing secret mount, never
+from chat, argv or a copied runtime directory. It runs 10 fixed synthetic cases:
+six factual questions and four guidance comparisons, including absent evidence
+and instructions embedded in source text. The actual model answers, safe error
+categories, timing, model/revision and inspectable scoring are retained in JSON.
+The dataset uses synthetic text only; no user accounts or application DB travel.
+
+The helper requests stop in a finally block even on failure/interruption, then
+verifies stopped state. Its work window is 27 minutes with up to three minutes
+for shutdown verification. An existing two-hour host stop timer is a fallback.
+An external AWS/SSH failure can prevent timely verification; this is not a hard
+spending cap. Already-running hosts and changed resource/network scope are refused.
+The helper does not change security-group rules; blocked SSH fails closed.
+
+COST CHECK
+Current compute rate was retrieved through AWS Pricing GetProducts on December 6:
+  m7i-flex.large, Linux/shared, us-east-1: USD 0.09576 per running hour.
+AWS's public VPC pricing lists one public IPv4 at USD 0.005 per hour:
+  https://aws.amazon.com/vpc/pricing/
+Thirty minutes compute + IPv4: USD 0.05038, rounded to approximately USD 0.06.
+Two hours at those rates: USD 0.20152, before retained storage, transfer and tax.
+Credits are not assumed. Existing retained-storage costs continue independently.
+The underlying dated price response is retained in Git-excluded local evidence.
+
+INTERPRETING THE RESULTS
+Passing tests on this fixed set is not a general accuracy guarantee. Phrase-based
+scoring can miss paraphrases/negation; exact quote membership cannot verify the
+model's reasoning. A human still reviews the output. Rejected malformed/truncated
+responses count as request failures, not invented successful answers. An unavailable
+service is blocked/not-run, never a zero-quality score or a fake pass.
+
+This is a model-adapter evaluation, not the full authenticated AWS application
+deployment. The later full-app login/generate/Save/restart/Retrieve/ownership and
+video/publication acceptance gates remain separate.
+
+AUTHORIZATION BOUNDARY
+session_1/NEXT_SESSION.txt records that the December 2 trial approval was fulfilled
+and is not blanket authorization for ongoing compute. A new bounded run therefore
+requires explicit permission. Printing this plan, refreshing login and performing
+read-only preparation checks do not start the instance or grant that permission.

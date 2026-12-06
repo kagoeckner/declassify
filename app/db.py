@@ -173,6 +173,7 @@ CREATE TABLE IF NOT EXISTS generation_attempts (
     model TEXT NOT NULL,
     model_revision TEXT NOT NULL,
     request_session_digest TEXT NOT NULL,
+    context_json TEXT NOT NULL DEFAULT '{}',
     created_at TEXT NOT NULL,
     finished_at TEXT,
     status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'completed', 'failed', 'cancelled')),
@@ -206,6 +207,9 @@ def init_database(path: Path | str | None = None) -> None:
         columns = {row["name"] for row in conn.execute("PRAGMA table_info(documents)").fetchall()}
         if "metadata_json" not in columns:
             conn.execute("ALTER TABLE documents ADD COLUMN metadata_json TEXT NOT NULL DEFAULT '{}'")
+        attempt_columns = {row["name"] for row in conn.execute("PRAGMA table_info(generation_attempts)").fetchall()}
+        if "context_json" not in attempt_columns:
+            conn.execute("ALTER TABLE generation_attempts ADD COLUMN context_json TEXT NOT NULL DEFAULT '{}'")
 
 
 def _append_audit(
@@ -840,6 +844,7 @@ def _validate_generation_text(fields: dict[str, str]) -> None:
 def _attempt_dict(row: sqlite3.Row) -> dict[str, Any]:
     attempt = dict(row)
     attempt.pop("request_session_digest", None)
+    attempt["context"] = json.loads(attempt.pop("context_json", "{}"))
     return attempt
 
 
@@ -852,6 +857,7 @@ def begin_generation_attempt(
     prompt: str,
     model: str,
     model_revision: str,
+    context: dict[str, Any] | None = None,
     path: Path | str | None = None,
 ) -> dict[str, Any]:
     """Journal an accepted question before network I/O; keep the cookie only as a digest."""
@@ -859,6 +865,14 @@ def begin_generation_attempt(
         "document_id": document_id, "excerpt": excerpt, "question": question,
         "prompt": prompt, "model": model, "model_revision": model_revision,
     })
+    if context is not None and not isinstance(context, dict):
+        raise ValueError("Generation context must be a JSON object")
+    try:
+        context_json = json.dumps(context or {}, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    except (TypeError, ValueError) as error:
+        raise ValueError("Generation context must contain finite JSON values") from error
+    if len(context_json) > 8192:
+        raise ValueError("Generation context is too large")
     with connection(path) as conn:
         conn.execute("BEGIN IMMEDIATE")
         user = _require_answer_session(conn, session_token)
@@ -867,10 +881,10 @@ def begin_generation_attempt(
         cursor = conn.execute(
             """INSERT INTO generation_attempts
             (owner_id, document_id, excerpt, question, prompt, model, model_revision,
-             request_session_digest, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+             request_session_digest, context_json, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (user["id"], document_id, excerpt, question, prompt, model, model_revision,
-             token_digest(session_token), utc_now()),
+             token_digest(session_token), context_json, utc_now()),
         )
         attempt = _attempt_dict(conn.execute(
             "SELECT * FROM generation_attempts WHERE id = ?", (cursor.lastrowid,)
