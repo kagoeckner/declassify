@@ -7,7 +7,7 @@
     <h1>Declassification review queue</h1>
     <p>Prioritize cases, preserve independent judgment, and route exceptions to the right authority.</p>
   </div>
-  <a class="button primary" href="/upload">Ingest training record</a>
+  {% if upload_enabled %}<a class="button primary" href="/upload">Ingest training record</a>{% endif %}
 </div>
 
 {% set reviews_started = (metrics.total or 0) - (metrics.new or 0) %}

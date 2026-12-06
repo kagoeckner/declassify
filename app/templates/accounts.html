@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Accounts · declassify{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div class="eyebrow">Administrator</div>
+  <h1>Manage accounts</h1>
+  <p>Create regular accounts and remove their access when needed. Deleted accounts cannot sign in or use an existing session.</p>
+</div>
+{% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
+{% if message %}<div class="alert" role="status">{{ message }}</div>{% endif %}
+<div class="two-column-form">
+  <section class="panel">
+    <h2>Accounts</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Username / name</th><th>Role</th><th>Status</th><th>Access</th></tr></thead>
+        <tbody>
+        {% for account in accounts %}
+          <tr>
+            <td><strong>{{ account.username }}</strong><small>{{ account.display_name }}</small></td>
+            <td>{{ 'Regular user' if account.role == 'analyst' else account.role|title }}</td>
+            <td>{{ 'Active' if account.active else 'Deleted' }}</td>
+            <td>
+              {% if account.active and account.role == 'analyst' %}
+              <form method="post" action="/admin/users/{{ account.id }}/delete">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button class="button secondary small" type="submit" aria-label="Delete account {{ account.username }}">Delete account</button>
+              </form>
+              {% elif account.role == 'admin' %}<span class="muted">Administrator</span>
+              {% elif not account.active %}<span class="muted">Access revoked</span>
+              {% else %}<span class="muted">Protected role</span>{% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Create a regular account</h2>
+    <form method="post" action="/admin/users" class="stacked-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Username<input name="username" autocomplete="off" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_.-]{0,63}" required><small>Letters, numbers, underscores, periods and hyphens; start with a letter or number.</small></label>
+      <label>Display name<input name="display_name" autocomplete="off" maxlength="120"><small>Optional. Defaults to the username.</small></label>
+      <label>Password<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="256" required><small>Use 12–256 characters. Share it directly with the account holder.</small></label>
+      <button class="button primary" type="submit">Create account</button>
+    </form>
+    <p class="muted">Regular users can review the bundled records. They cannot create or delete accounts. Deleted usernames remain reserved to preserve the review history.</p>
+  </section>
+</div>
+{% endblock %}

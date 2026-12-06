@@ -11,4 +11,5 @@ fi
 
 export AEGIS_ENV="${AEGIS_ENV:-demo}"
 export AEGIS_DEMO_MODE="${AEGIS_DEMO_MODE:-true}"
+export AEGIS_DATABASE_PATH="${AEGIS_DATABASE_PATH:-$ROOT/data/runtime/demo.db}"
 exec .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port "${AEGIS_PORT:-8000}"

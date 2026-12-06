@@ -12,7 +12,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -233,7 +233,10 @@ def _run_recommendation(document: dict[str, Any]) -> dict[str, Any]:
 
 
 def _bootstrap() -> None:
+    settings.validate()
     db.init_database()
+    if not settings.local_demo:
+        db.require_cloud_database()
     db.seed_demo_users()
     db.seed_demo_documents()
     for document in db.list_documents():
@@ -261,7 +264,7 @@ app = FastAPI(
     title="declassify",
     version=__version__,
     description="UNCLASSIFIED training-data-only declassification disposition-support prototype",
-    docs_url="/api/docs" if settings.demo_mode else None,
+    docs_url="/api/docs" if settings.local_demo else None,
     redoc_url=None,
     lifespan=lifespan,
 )
@@ -308,7 +311,8 @@ def _context(
         "user": user,
         "csrf_token": csrf,
         "app_name": settings.app_name,
-        "demo_mode": settings.demo_mode,
+        "demo_mode": settings.local_demo,
+        "upload_enabled": settings.local_demo,
         "version": __version__,
         "daily_quota": db.daily_quota_progress(
             user["id"], target=settings.daily_review_quota
@@ -325,7 +329,7 @@ def health() -> dict[str, Any]:
     return {
         "status": "ok" if audit["valid"] else "degraded",
         "version": __version__,
-        "mode": "demo" if settings.demo_mode else "configured",
+        "mode": "demo" if settings.local_demo else "configured",
         "audit_chain_valid": audit["valid"],
         "external_ai": False,
     }
@@ -363,7 +367,14 @@ def login(
     cookie_csrf = request.cookies.get("aegis_login_csrf")
     _check_csrf(csrf_token, cookie_csrf)
     user = db.get_user(username.strip())
-    if not user or not verify_password(password, user["password_hash"]):
+    session_token = None
+    if user and verify_password(password, user["password_hash"]):
+        try:
+            session_token, _ = db.create_session(user["id"])
+        except PermissionError:
+            # Account deletion can race the password check; never restore access.
+            pass
+    if session_token is None:
         db.append_audit(
             actor=username.strip() or "anonymous",
             event_type="LOGIN_FAILED",
@@ -378,7 +389,6 @@ def login(
             status_code=401,
         )
         return response
-    session_token, _ = db.create_session(user["id"])
     db.append_audit(
         actor=user["username"],
         event_type="LOGIN_SUCCEEDED",
@@ -416,6 +426,76 @@ def logout(request: Request, csrf_token: str = Form(...)):
     response = _login_redirect()
     response.delete_cookie("aegis_session")
     return response
+
+
+def _accounts_page(
+    request: Request,
+    user: dict[str, Any],
+    csrf: str | None,
+    *,
+    error: str | None = None,
+    message: str | None = None,
+    status_code: int = 200,
+):
+    return TEMPLATES.TemplateResponse(
+        request=request,
+        name="accounts.html",
+        context=_context(request, user, csrf, accounts=db.list_users(), error=error, message=message),
+        status_code=status_code,
+    )
+
+
+@app.get("/admin/users", response_class=HTMLResponse)
+def accounts_page(request: Request, completed: str | None = None):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    if user["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Administrator role required")
+    messages = {"created": "Regular account created.", "deleted": "Account deleted and its sessions revoked."}
+    return _accounts_page(request, user, csrf, message=messages.get(completed))
+
+
+@app.post("/admin/users", response_class=HTMLResponse)
+def create_regular_account(
+    request: Request,
+    username: str = Form(""),
+    password: str = Form(""),
+    display_name: str = Form(""),
+    csrf_token: str = Form(""),
+):
+    user, expected_csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    if user["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Administrator role required")
+    _check_csrf(csrf_token, expected_csrf)
+    try:
+        db.create_regular_user(user["id"], username, password, display_name or None)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail="Administrator role required") from exc
+    except ValueError as exc:
+        return _accounts_page(request, user, expected_csrf, error=str(exc), status_code=400)
+    return RedirectResponse("/admin/users?completed=created", status_code=303)
+
+
+@app.post("/admin/users/{user_id}/delete", response_class=HTMLResponse)
+def delete_regular_account(request: Request, user_id: int, csrf_token: str = Form("")):
+    user, expected_csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    if user["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Administrator role required")
+    _check_csrf(csrf_token, expected_csrf)
+    try:
+        db.deactivate_regular_user(user["id"], user_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail="Only regular accounts can be deleted by an active administrator") from exc
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="Account not found") from exc
+    except ValueError as exc:
+        return _accounts_page(request, user, expected_csrf, error=str(exc), status_code=400)
+    return RedirectResponse("/admin/users?completed=deleted", status_code=303)
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -683,7 +763,12 @@ def supervisor_review(
     return RedirectResponse("/", status_code=303)
 
 
-@app.get("/upload", response_class=HTMLResponse)
+def _require_upload_enabled() -> None:
+    if not settings.local_demo:
+        raise HTTPException(status_code=403, detail="Uploads are disabled; use the bundled synthetic records")
+
+
+@app.get("/upload", response_class=HTMLResponse, dependencies=[Depends(_require_upload_enabled)])
 def upload_page(request: Request):
     user, csrf = _auth(request)
     if not user:
@@ -724,7 +809,7 @@ def _extract_upload(payload: bytes, filename: str) -> tuple[str, str]:
     raise HTTPException(status_code=415, detail="Only UTF-8 .txt and text-based .pdf files are accepted")
 
 
-@app.post("/upload")
+@app.post("/upload", dependencies=[Depends(_require_upload_enabled)])
 async def upload_document(
     request: Request,
     file: UploadFile = File(...),

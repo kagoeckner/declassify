@@ -16,9 +16,10 @@
     </a>
     <nav aria-label="Primary navigation">
       <a href="/">Review queue</a>
-      <a href="/upload">Ingest</a>
+      {% if upload_enabled %}<a href="/upload">Ingest</a>{% endif %}
       <a href="/guidance">Policy Guidance</a>
       {% if user.role in ['supervisor', 'admin'] %}<a href="/audit">Audit</a>{% endif %}
+      {% if user.role == 'admin' %}<a href="/admin/users">Accounts</a>{% endif %}
     </nav>
     <div class="header-tools">
       <div class="user-menu">

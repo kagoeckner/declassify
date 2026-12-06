@@ -1,7 +1,7 @@
 [project]
 name = "declassify-cloud-final"
 version = "0.1.0"
-description = "Cloud computing final baseline of a synthetic records review portal"
+description = "Cloud computing final prototype for synthetic records review"
 requires-python = ">=3.12"
 
 [tool.pytest.ini_options]

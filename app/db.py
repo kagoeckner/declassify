@@ -9,7 +9,9 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sqlite3
+import unicodedata
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -20,6 +22,7 @@ from .settings import PROJECT_ROOT, settings
 
 
 GENESIS_HASH = "0" * 64
+USER_PUBLIC_COLUMNS = "id, username, display_name, role, active, created_at"
 JSON_FIELDS = {
     "equity_agencies",
     "markings",
@@ -276,7 +279,7 @@ def _row_dict(row: sqlite3.Row | None) -> dict[str, Any] | None:
 
 
 def seed_demo_users(path: Path | str | None = None) -> None:
-    if not settings.demo_mode:
+    if not settings.local_demo:
         return
     demo_users = [
         ("analyst", "Avery Analyst", "analyst", os.getenv("AEGIS_ANALYST_PASSWORD", "analyst-demo-2026")),
@@ -303,6 +306,156 @@ def seed_demo_users(path: Path | str | None = None) -> None:
                 object_id="bootstrap",
                 details={"usernames": created, "demo_only": True},
             )
+
+
+def require_cloud_database(path: Path | str | None = None) -> None:
+    """Refuse legacy demo credentials rather than silently reuse or erase them."""
+    with connection(path) as conn:
+        if conn.execute(
+            "SELECT 1 FROM audit_events WHERE event_type = 'DEMO_USERS_SEEDED' LIMIT 1"
+        ).fetchone():
+            raise ValueError("Cloud mode requires a fresh database; this database contains local demo accounts.")
+
+
+def _validate_account(
+    username: str, password: str, display_name: str | None
+) -> tuple[str, str]:
+    if not isinstance(username, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", username):
+        raise ValueError("Username must contain 1–64 ASCII letters, numbers, underscores, dots or hyphens and start with a letter or number")
+    if not isinstance(password, str) or not 12 <= len(password) <= 256 or password.isspace():
+        raise ValueError("Password must contain 12–256 characters and cannot be only whitespace")
+    if display_name is None:
+        display_name = username
+    if not isinstance(display_name, str):
+        raise ValueError("Display name must be text")
+    display_name = display_name.strip()
+    if not 1 <= len(display_name) <= 120 or any(
+        unicodedata.category(character).startswith("C") for character in display_name
+    ):
+        raise ValueError("Display name must contain 1–120 characters without control characters")
+    return username, display_name
+
+
+def _require_account_admin(conn: sqlite3.Connection, actor_id: int) -> sqlite3.Row:
+    actor = conn.execute(
+        "SELECT id, username FROM users WHERE id = ? AND active = 1 AND role = 'admin'",
+        (actor_id,),
+    ).fetchone()
+    if actor is None:
+        raise PermissionError("An active administrator account is required")
+    return actor
+
+
+def _insert_account(
+    conn: sqlite3.Connection,
+    username: str,
+    display_name: str,
+    role: str,
+    password_hash: str,
+) -> dict[str, Any]:
+    # Keep deleted names reserved so retained workflow/audit identities remain unambiguous.
+    if conn.execute(
+        "SELECT 1 FROM users WHERE username = ? COLLATE NOCASE", (username,)
+    ).fetchone():
+        raise ValueError("Username already exists, including deleted accounts")
+    cursor = conn.execute(
+        "INSERT INTO users (username, display_name, role, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
+        (username, display_name, role, password_hash, utc_now()),
+    )
+    return dict(conn.execute(
+        f"SELECT {USER_PUBLIC_COLUMNS} FROM users WHERE id = ?", (cursor.lastrowid,)
+    ).fetchone())
+
+
+def admin_exists(path: Path | str | None = None) -> bool:
+    """An existing administrator, including an inactive one, closes bootstrap."""
+    with connection(path) as conn:
+        return conn.execute("SELECT 1 FROM users WHERE role = 'admin' LIMIT 1").fetchone() is not None
+
+
+def create_admin(
+    username: str,
+    password: str,
+    display_name: str | None = None,
+    *,
+    path: Path | str | None = None,
+) -> dict[str, Any]:
+    """Bootstrap exactly one administrator, serialized with all account writes."""
+    username, display_name = _validate_account(username, password, display_name)
+    password_hash = hash_password(password)
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        if conn.execute("SELECT 1 FROM users WHERE role = 'admin' LIMIT 1").fetchone():
+            raise ValueError("An administrator already exists; bootstrap is closed")
+        user = _insert_account(conn, username, display_name, "admin", password_hash)
+        _append_audit(
+            conn,
+            actor="system",
+            event_type="ADMIN_BOOTSTRAPPED",
+            object_type="user",
+            object_id=str(user["id"]),
+            details={"username": username, "role": "admin"},
+        )
+        return user
+
+
+def list_users(path: Path | str | None = None) -> list[dict[str, Any]]:
+    """List active accounts and retained inactive identities without password hashes."""
+    with connection(path) as conn:
+        return [dict(row) for row in conn.execute(
+            f"SELECT {USER_PUBLIC_COLUMNS} FROM users ORDER BY username COLLATE NOCASE, id"
+        ).fetchall()]
+
+
+def create_regular_user(
+    actor_id: int,
+    username: str,
+    password: str,
+    display_name: str | None = None,
+    *,
+    path: Path | str | None = None,
+) -> dict[str, Any]:
+    username, display_name = _validate_account(username, password, display_name)
+    password_hash = hash_password(password)
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        actor = _require_account_admin(conn, actor_id)
+        user = _insert_account(conn, username, display_name, "analyst", password_hash)
+        _append_audit(
+            conn,
+            actor=actor["username"],
+            event_type="USER_CREATED",
+            object_type="user",
+            object_id=str(user["id"]),
+            details={"username": username, "role": "analyst"},
+        )
+        return user
+
+
+def deactivate_regular_user(
+    actor_id: int, user_id: int, *, path: Path | str | None = None
+) -> None:
+    """Revoke credentials/sessions while retaining workflow and audit attribution."""
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        actor = _require_account_admin(conn, actor_id)
+        user = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+        if user is None:
+            raise LookupError("Account does not exist")
+        if user["role"] != "analyst":
+            raise PermissionError("Only regular accounts can be deleted")
+        if not user["active"]:
+            return
+        revoked = conn.execute("DELETE FROM sessions WHERE user_id = ?", (user_id,)).rowcount
+        conn.execute("UPDATE users SET active = 0, password_hash = '' WHERE id = ?", (user_id,))
+        _append_audit(
+            conn,
+            actor=actor["username"],
+            event_type="USER_DEACTIVATED",
+            object_type="user",
+            object_id=str(user_id),
+            details={"username": user["username"], "sessions_revoked": revoked, "history_retained": True},
+        )
 
 
 def insert_document(
@@ -441,8 +594,7 @@ def refresh_bundled_demo_document(
 
 
 def seed_demo_documents(path: Path | str | None = None) -> int:
-    if not settings.demo_mode:
-        return 0
+    """Load the bundled synthetic fixtures independently of demo account seeding."""
     demo_dir = PROJECT_ROOT / "data" / "demo_documents"
     if not demo_dir.exists():
         return 0
@@ -552,6 +704,9 @@ def create_session(user_id: int, path: Path | str | None = None) -> tuple[str, s
     now = datetime.now(UTC)
     expires = now + timedelta(hours=settings.session_hours)
     with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        if not conn.execute("SELECT 1 FROM users WHERE id = ? AND active = 1", (user_id,)).fetchone():
+            raise PermissionError("Account is inactive or unavailable")
         conn.execute("DELETE FROM sessions WHERE expires_at < ?", (now.isoformat(timespec="seconds"),))
         conn.execute(
             "INSERT INTO sessions (token_hash, user_id, csrf_token, created_at, expires_at) VALUES (?, ?, ?, ?, ?)",

@@ -34,7 +34,11 @@ repository. It excluded:
 - previous dependency audit/SBOM artifacts and the old full-environment lock;
 - unrelated course files, prior build/evaluation journals and education history.
 
-The original source's local-demo password literals remain in its unchanged code
-and login template. They are labeled demonstration credentials, not real account
-secrets. Cloud account management must replace this demo-seeding behavior before
-deployment. Scan findings never include secret values in the provenance report.
+The original source's local-demo password literals remain available only in
+explicit loopback demo mode. On December 6, cloud mode was made the default and
+known demo account seeding, credential display and uploads were disabled in that
+mode. A database seeded with demo users is rejected for cloud use. Real admin
+credentials are entered through the hidden setup prompt. These changes, account
+management and their tests/documentation were implemented with OpenAI Codex.
+The baseline manifest continues to describe the original copy, not the modified
+cloud implementation. Scan findings never include secret values in provenance.
