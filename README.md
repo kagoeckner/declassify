@@ -396,6 +396,11 @@ environment, account/session state or credentials were copied.
 
 ## Training-data boundary
 
+The [December 6 security review](docs/security_review_2026-12-06.txt) records
+tested controls, concrete open weaknesses, intelligence-community concerns and the
+recommendation to treat Alibaba Cloud's Qwen model as a temporary synthetic-data
+dependency pending a separately approved operational model and supply-chain review.
+
 Only bundled synthetic/public training material belongs in this student cloud
 deployment. It is not an approved environment for classified information, CUI,
 or operational government records; a real system would require a separately
