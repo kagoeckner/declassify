@@ -91,7 +91,7 @@ class PolicyEngineTests(unittest.TestCase):
         self.assertEqual(result.recommendation, "REVIEW_FOR_DECLASSIFICATION")
         self.assertIsInstance(result.to_dict(), dict)
         value = result.to_dict()
-        self.assertEqual(value["engine_version"], "public-demo-policy/2026.07.15")
+        self.assertEqual(value["engine_version"], "public-demo-policy/2026.12.06")
         self.assertTrue(value["rationale"])
         self.assertIn("citation", value["findings"][0])
         json.dumps(value)

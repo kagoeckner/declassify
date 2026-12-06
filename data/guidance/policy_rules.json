@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "version": "2026.07.15",
-  "profile_version": "2026.07.15",
+  "version": "2026.12.06",
+  "profile_version": "2026.12.06",
   "profile": {
     "id": "PUBLIC-DEMO-DECLASS-SCREEN-2026-07",
-    "version": "2026.07.15",
+    "version": "2026.12.06",
     "name": "Public-source declassification decision-support profile",
     "effective_date": "2026-07-09",
     "is_authorized_declassification_guide": false,
@@ -60,14 +60,14 @@
     "rd_frd_referral": {
       "title": "DoDM 5200.01, Volume 1: Overview, Classification, and Declassification",
       "uri": "/guidance/files/dodm_5200_01_volume_1_change_3_demonstration_reader.html",
-      "page": "49-50",
-      "section": "Enclosure 5, section 10: RD and FRD"
+      "page": "52",
+      "section": "Enclosure 5, paragraph 12.e: Exclusion of RD and FRD"
     },
     "rd_frd_exclusion": {
       "title": "DoDM 5200.01, Volume 1: Overview, Classification, and Declassification",
       "uri": "/guidance/files/dodm_5200_01_volume_1_change_3_demonstration_reader.html",
-      "page": "49-50",
-      "section": "Enclosure 5, section 10: RD and FRD"
+      "page": "52",
+      "section": "Enclosure 5, paragraph 12.e: Exclusion of RD and FRD"
     },
     "other_agency_referral": {
       "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
@@ -78,7 +78,7 @@
     "release_is_separate": {
       "title": "DoDI 5200.01: DoD Information Security Program",
       "uri": "/guidance/files/dodi_5200_01_change_2_demonstration_reader.html",
-      "page": "3",
+      "page": "2-3",
       "section": "Policy paragraphs 3.b, 3.c, and 3.k"
     }
   },
