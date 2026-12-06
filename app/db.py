@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import re
 import sqlite3
@@ -140,6 +141,23 @@ CREATE TABLE IF NOT EXISTS supervisor_reviews (
     created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS generated_answers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    owner_id INTEGER NOT NULL REFERENCES users(id),
+    document_id TEXT NOT NULL REFERENCES documents(id),
+    excerpt TEXT NOT NULL,
+    question TEXT NOT NULL,
+    prompt TEXT NOT NULL,
+    model TEXT NOT NULL,
+    model_revision TEXT NOT NULL,
+    output TEXT NOT NULL,
+    generation_settings_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    elapsed_seconds REAL NOT NULL CHECK (elapsed_seconds >= 0),
+    request_id TEXT NOT NULL,
+    saved_at TEXT
+);
+
 CREATE TABLE IF NOT EXISTS audit_events (
     sequence INTEGER PRIMARY KEY,
     timestamp TEXT NOT NULL,
@@ -155,6 +173,7 @@ CREATE TABLE IF NOT EXISTS audit_events (
 CREATE INDEX IF NOT EXISTS idx_documents_status ON documents(status);
 CREATE INDEX IF NOT EXISTS idx_decisions_document ON decisions(document_id);
 CREATE INDEX IF NOT EXISTS idx_audit_object ON audit_events(object_type, object_id);
+CREATE INDEX IF NOT EXISTS idx_generated_answers_owner_saved ON generated_answers(owner_id, saved_at, id);
 """
 
 
@@ -668,7 +687,9 @@ def seed_demo_documents(path: Path | str | None = None) -> int:
             stale_ids = [
                 row["id"]
                 for row in conn.execute(
-                    "SELECT id FROM documents WHERE source_type = 'bundled_text_pdf' AND status = 'new'"
+                    """SELECT d.id FROM documents d
+                    WHERE d.source_type = 'bundled_text_pdf' AND d.status = 'new'
+                      AND NOT EXISTS (SELECT 1 FROM generated_answers a WHERE a.document_id = d.id)"""
                 ).fetchall()
                 if row["id"] not in bundled_ids
             ]
@@ -715,22 +736,172 @@ def create_session(user_id: int, path: Path | str | None = None) -> tuple[str, s
     return token, csrf
 
 
-def get_session_user(token: str | None, path: Path | str | None = None) -> tuple[dict[str, Any] | None, str | None]:
+def _session_user(
+    conn: sqlite3.Connection, token: str | None
+) -> tuple[dict[str, Any] | None, str | None]:
     if not token:
         return None, None
-    with connection(path) as conn:
-        row = conn.execute(
-            """SELECT u.*, s.csrf_token, s.expires_at
-            FROM sessions s JOIN users u ON u.id = s.user_id
-            WHERE s.token_hash = ? AND s.expires_at >= ? AND u.active = 1""",
-            (token_digest(token), utc_now()),
-        ).fetchone()
+    row = conn.execute(
+        """SELECT u.*, s.csrf_token, s.expires_at
+        FROM sessions s JOIN users u ON u.id = s.user_id
+        WHERE s.token_hash = ? AND s.expires_at > ? AND u.active = 1""",
+        (token_digest(token), utc_now()),
+    ).fetchone()
     if not row:
         return None, None
     value = dict(row)
     csrf = value.pop("csrf_token")
     value.pop("password_hash", None)
     return value, csrf
+
+
+def get_session_user(token: str | None, path: Path | str | None = None) -> tuple[dict[str, Any] | None, str | None]:
+    with connection(path) as conn:
+        return _session_user(conn, token)
+
+
+def _require_answer_session(conn: sqlite3.Connection, token: str) -> dict[str, Any]:
+    user, _ = _session_user(conn, token)
+    if user is None:
+        raise PermissionError("An active signed-in session is required")
+    return user
+
+
+def _answer_dict(row: sqlite3.Row) -> dict[str, Any]:
+    answer = dict(row)
+    answer["generation_settings"] = json.loads(answer.pop("generation_settings_json"))
+    return answer
+
+
+def record_generated_answer(
+    session_token: str,
+    *,
+    document_id: str,
+    excerpt: str,
+    question: str,
+    prompt: str,
+    model: str,
+    model_revision: str,
+    output: str,
+    generation_settings: dict[str, Any],
+    elapsed_seconds: float,
+    request_id: str,
+    path: Path | str | None = None,
+) -> dict[str, Any]:
+    """Persist an unsaved generation only if the original session is still active."""
+    fields = {
+        "document_id": (document_id, 256),
+        "excerpt": (excerpt, 1200),
+        "question": (question, 200),
+        "prompt": (prompt, 6000),
+        "model": (model, 256),
+        "model_revision": (model_revision, 256),
+        "output": (output, 6000),
+        "request_id": (request_id, 128),
+    }
+    for name, (value, maximum) in fields.items():
+        if not isinstance(value, str) or not value.strip() or len(value) > maximum or "\x00" in value:
+            raise ValueError(f"{name} must contain 1–{maximum} characters without null characters")
+    if isinstance(elapsed_seconds, bool) or not isinstance(elapsed_seconds, (int, float)):
+        raise ValueError("Elapsed seconds must be a finite nonnegative number")
+    try:
+        elapsed_seconds = float(elapsed_seconds)
+    except OverflowError as error:
+        raise ValueError("Elapsed seconds must be a finite nonnegative number") from error
+    if not math.isfinite(elapsed_seconds) or elapsed_seconds < 0:
+        raise ValueError("Elapsed seconds must be a finite nonnegative number")
+    if not isinstance(generation_settings, dict):
+        raise ValueError("Generation settings must be a JSON object")
+    try:
+        encoded_settings = json.dumps(
+            generation_settings, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+        )
+    except (TypeError, ValueError) as error:
+        raise ValueError("Generation settings must contain finite JSON values") from error
+    if len(encoded_settings) > 8192:
+        raise ValueError("Generation settings are too large")
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        user = _require_answer_session(conn, session_token)
+        if not conn.execute("SELECT 1 FROM documents WHERE id = ?", (document_id,)).fetchone():
+            raise LookupError("Document not found")
+        cursor = conn.execute(
+            """INSERT INTO generated_answers
+            (owner_id, document_id, excerpt, question, prompt, model, model_revision,
+             output, generation_settings_json, created_at, elapsed_seconds, request_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (user["id"], document_id, excerpt, question, prompt, model, model_revision,
+             output, encoded_settings, utc_now(), elapsed_seconds, request_id),
+        )
+        answer = _answer_dict(conn.execute(
+            "SELECT * FROM generated_answers WHERE id = ?", (cursor.lastrowid,)
+        ).fetchone())
+        _append_audit(
+            conn,
+            actor=user["username"],
+            event_type="ANSWER_GENERATED",
+            object_type="generated_answer",
+            object_id=str(answer["id"]),
+            details={"document_id": document_id, "model": model, "model_revision": model_revision,
+                     "elapsed_seconds": elapsed_seconds, "request_id": request_id},
+        )
+        return answer
+
+
+def save_answer(
+    session_token: str, answer_id: int, *, path: Path | str | None = None
+) -> dict[str, Any]:
+    """Mark an owned draft saved; repeated Save keeps the original timestamp/audit."""
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        user = _require_answer_session(conn, session_token)
+        if type(answer_id) is not int or not 1 <= answer_id <= 2**63 - 1:
+            raise LookupError("Answer not found")
+        row = conn.execute(
+            "SELECT * FROM generated_answers WHERE id = ? AND owner_id = ?", (answer_id, user["id"])
+        ).fetchone()
+        if row is None:
+            raise LookupError("Answer not found")
+        if row["saved_at"] is None:
+            conn.execute("UPDATE generated_answers SET saved_at = ? WHERE id = ?", (utc_now(), answer_id))
+            _append_audit(
+                conn,
+                actor=user["username"],
+                event_type="ANSWER_SAVED",
+                object_type="generated_answer",
+                object_id=str(answer_id),
+                details={"document_id": row["document_id"], "model": row["model"],
+                         "model_revision": row["model_revision"], "request_id": row["request_id"]},
+            )
+            row = conn.execute("SELECT * FROM generated_answers WHERE id = ?", (answer_id,)).fetchone()
+        return _answer_dict(row)
+
+
+def get_owned_answer(
+    session_token: str, answer_id: int, *, path: Path | str | None = None
+) -> dict[str, Any] | None:
+    with connection(path) as conn:
+        conn.execute("BEGIN")
+        user = _require_answer_session(conn, session_token)
+        if type(answer_id) is not int or not 1 <= answer_id <= 2**63 - 1:
+            return None
+        row = conn.execute(
+            "SELECT * FROM generated_answers WHERE id = ? AND owner_id = ?", (answer_id, user["id"])
+        ).fetchone()
+        return _answer_dict(row) if row else None
+
+
+def list_saved_answers(
+    session_token: str, *, path: Path | str | None = None
+) -> list[dict[str, Any]]:
+    with connection(path) as conn:
+        conn.execute("BEGIN")
+        user = _require_answer_session(conn, session_token)
+        rows = conn.execute(
+            """SELECT * FROM generated_answers WHERE owner_id = ? AND saved_at IS NOT NULL
+            ORDER BY saved_at DESC, id DESC""", (user["id"],)
+        ).fetchall()
+        return [_answer_dict(row) for row in rows]
 
 
 def delete_session(token: str | None, path: Path | str | None = None) -> None:
