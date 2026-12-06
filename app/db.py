@@ -18,6 +18,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, Iterator
 
+from . import storage
 from .security import hash_password, new_token, secure_compare, token_digest
 from .settings import PROJECT_ROOT, settings
 
@@ -48,14 +49,15 @@ def canonical_json(value: Any) -> str:
 
 @contextmanager
 def connection(path: Path | str | None = None) -> Iterator[sqlite3.Connection]:
-    db_path = Path(path or settings.database_path)
-    db_path.parent.mkdir(parents=True, exist_ok=True)
+    db_path = storage.prepare_database_path(Path(path or settings.database_path))
     conn = sqlite3.connect(db_path, timeout=10)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA journal_mode = WAL")
     try:
+        storage.prepare_database_path(db_path)
         yield conn
+        storage.prepare_database_path(db_path)
         conn.commit()
     except Exception:
         conn.rollback()
@@ -113,6 +115,17 @@ CREATE TABLE IF NOT EXISTS recommendations (
     engine_version TEXT NOT NULL,
     result_json TEXT NOT NULL,
     created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS recommendation_views (
+    document_id TEXT NOT NULL REFERENCES documents(id),
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    viewed_at TEXT NOT NULL,
+    PRIMARY KEY (document_id, user_id)
+);
+
+CREATE TABLE IF NOT EXISTS recommendation_tracking_baseline (
+    document_id TEXT PRIMARY KEY REFERENCES documents(id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS assessments (
@@ -194,6 +207,7 @@ CREATE TABLE IF NOT EXISTS audit_events (
 );
 
 CREATE INDEX IF NOT EXISTS idx_documents_status ON documents(status);
+CREATE INDEX IF NOT EXISTS idx_documents_assigned_status ON documents(assigned_to, status);
 CREATE INDEX IF NOT EXISTS idx_decisions_document ON decisions(document_id);
 CREATE INDEX IF NOT EXISTS idx_audit_object ON audit_events(object_type, object_id);
 CREATE INDEX IF NOT EXISTS idx_generated_answers_owner_saved ON generated_answers(owner_id, saved_at, id);
@@ -203,7 +217,13 @@ CREATE INDEX IF NOT EXISTS idx_generation_attempts_owner_created ON generation_a
 
 def init_database(path: Path | str | None = None) -> None:
     with connection(path) as conn:
+        had_tracking_baseline = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'recommendation_tracking_baseline'"
+        ).fetchone() is not None
         conn.executescript(SCHEMA)
+        if not had_tracking_baseline:
+            # Existing records may have been revealed before tracking existed.
+            conn.execute("INSERT OR IGNORE INTO recommendation_tracking_baseline (document_id) SELECT id FROM documents")
         columns = {row["name"] for row in conn.execute("PRAGMA table_info(documents)").fetchall()}
         if "metadata_json" not in columns:
             conn.execute("ALTER TABLE documents ADD COLUMN metadata_json TEXT NOT NULL DEFAULT '{}'")
@@ -750,7 +770,8 @@ def seed_demo_documents(path: Path | str | None = None) -> int:
                     """SELECT d.id FROM documents d
                     WHERE d.source_type = 'bundled_text_pdf' AND d.status = 'new'
                       AND NOT EXISTS (SELECT 1 FROM generated_answers a WHERE a.document_id = d.id)
-                      AND NOT EXISTS (SELECT 1 FROM generation_attempts g WHERE g.document_id = d.id)"""
+                      AND NOT EXISTS (SELECT 1 FROM generation_attempts g WHERE g.document_id = d.id)
+                      AND NOT EXISTS (SELECT 1 FROM recommendation_views v WHERE v.document_id = d.id)"""
                 ).fetchall()
                 if row["id"] not in bundled_ids
             ]
@@ -828,6 +849,127 @@ def _require_answer_session(conn: sqlite3.Connection, token: str) -> dict[str, A
     return user
 
 
+def _require_session_actor(conn: sqlite3.Connection, user_id: int, token: str) -> dict[str, Any]:
+    user = _require_answer_session(conn, token)
+    if user["id"] != user_id:
+        raise PermissionError("The signed-in account does not match the requested actor")
+    return user
+
+
+def _document_accessible(conn: sqlite3.Connection, document_id: str, user: dict[str, Any]) -> bool:
+    return conn.execute(
+        """SELECT 1 FROM documents WHERE id = ?
+        AND (? IN ('admin', 'supervisor') OR assigned_to = ?)""",
+        (document_id, user["role"], user["id"]),
+    ).fetchone() is not None
+
+
+def _current_review_cohort(document: sqlite3.Row) -> bool:
+    try:
+        return datetime.fromisoformat(document["document_date"]).year + 25 == datetime.now(UTC).year
+    except (TypeError, ValueError):
+        return False
+
+
+def _require_document_access(
+    conn: sqlite3.Connection, document_id: str, user: dict[str, Any]
+) -> sqlite3.Row:
+    row = conn.execute("SELECT * FROM documents WHERE id = ?", (document_id,)).fetchone()
+    if row is None or (user["role"] not in {"admin", "supervisor"} and row["assigned_to"] != user["id"]):
+        raise LookupError("Case not available")
+    return row
+
+
+def can_access_document(
+    document: dict[str, Any], user: dict[str, Any], *, path: Path | str | None = None
+) -> bool:
+    """Resolve current server-side role/assignment; supplied role fields are not trusted."""
+    if not isinstance(document, dict) or not isinstance(user, dict):
+        return False
+    with connection(path) as conn:
+        current = conn.execute(
+            f"SELECT {USER_PUBLIC_COLUMNS} FROM users WHERE id = ? AND active = 1", (user.get("id"),)
+        ).fetchone()
+        return bool(current and _document_accessible(conn, document.get("id"), dict(current)))
+
+
+def claim_document(
+    document_id: str, user_id: int, session_token: str, *, path: Path | str | None = None
+) -> dict[str, Any]:
+    """Atomically claim a new, unassigned case without disclosing other assignments."""
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        user = _require_session_actor(conn, user_id, session_token)
+        if user["role"] != "analyst":
+            raise PermissionError("Only an analyst can claim a case")
+        document = conn.execute("SELECT * FROM documents WHERE id = ?", (document_id,)).fetchone()
+        if document is None or not _current_review_cohort(document) or document["assigned_to"] not in (None, user_id):
+            raise LookupError("Case not available")
+        if document["assigned_to"] == user_id:
+            return _row_dict(document)  # type: ignore[return-value]
+        if document["status"] != "new" or conn.execute(
+            "SELECT 1 FROM assessments WHERE document_id = ? UNION ALL SELECT 1 FROM decisions WHERE document_id = ? LIMIT 1",
+            (document_id, document_id),
+        ).fetchone():
+            raise ValueError("Only a new case without review history can be claimed")
+        conn.execute("UPDATE documents SET assigned_to = ?, updated_at = ? WHERE id = ?", (user_id, utc_now(), document_id))
+        _append_audit(
+            conn, actor=user["username"], event_type="CASE_CLAIMED", object_type="document", object_id=document_id,
+            details={"assigned_to": user_id},
+        )
+        return _row_dict(conn.execute("SELECT * FROM documents WHERE id = ?", (document_id,)).fetchone())  # type: ignore[return-value]
+
+
+def assign_document(
+    document_id: str,
+    analyst_id: int,
+    actor_user_id: int,
+    session_token: str,
+    *,
+    path: Path | str | None = None,
+) -> dict[str, Any]:
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        actor = _require_session_actor(conn, actor_user_id, session_token)
+        if actor["role"] != "admin":
+            raise PermissionError("An active administrator is required to assign a case")
+        if type(analyst_id) is not int or not 1 <= analyst_id <= 2**63 - 1:
+            raise ValueError("Assign the case to an active regular analyst")
+        document = conn.execute("SELECT * FROM documents WHERE id = ?", (document_id,)).fetchone()
+        if document is None:
+            raise LookupError("Case not available")
+        if not conn.execute("SELECT 1 FROM users WHERE id = ? AND role = 'analyst' AND active = 1", (analyst_id,)).fetchone():
+            raise ValueError("Assign the case to an active regular analyst")
+        if document["assigned_to"] != analyst_id:
+            conn.execute("UPDATE documents SET assigned_to = ?, updated_at = ? WHERE id = ?", (analyst_id, utc_now(), document_id))
+            _append_audit(
+                conn, actor=actor["username"], event_type="CASE_ASSIGNED", object_type="document", object_id=document_id,
+                details={"previous_assignee": document["assigned_to"], "assigned_to": analyst_id},
+            )
+        return _row_dict(conn.execute("SELECT * FROM documents WHERE id = ?", (document_id,)).fetchone())  # type: ignore[return-value]
+
+
+def record_recommendation_view(
+    document_id: str, user_id: int, session_token: str, *, path: Path | str | None = None
+) -> None:
+    """Record server presentation, not a claim that the human actually read it."""
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        user = _require_session_actor(conn, user_id, session_token)
+        _require_document_access(conn, document_id, user)
+        if not conn.execute("SELECT 1 FROM recommendations WHERE document_id = ?", (document_id,)).fetchone():
+            raise LookupError("Recommendation not available")
+        inserted = conn.execute(
+            "INSERT OR IGNORE INTO recommendation_views (document_id, user_id, viewed_at) VALUES (?, ?, ?)",
+            (document_id, user_id, utc_now()),
+        ).rowcount
+        if inserted:
+            _append_audit(
+                conn, actor=user["username"], event_type="RECOMMENDATION_PRESENTED", object_type="document", object_id=document_id,
+                details={"user_id": user_id, "basis": "server_response_prepared"},
+            )
+
+
 def _answer_dict(row: sqlite3.Row) -> dict[str, Any]:
     answer = dict(row)
     answer["generation_settings"] = json.loads(answer.pop("generation_settings_json"))
@@ -876,8 +1018,7 @@ def begin_generation_attempt(
     with connection(path) as conn:
         conn.execute("BEGIN IMMEDIATE")
         user = _require_answer_session(conn, session_token)
-        if not conn.execute("SELECT 1 FROM documents WHERE id = ?", (document_id,)).fetchone():
-            raise LookupError("Document not found")
+        _require_document_access(conn, document_id, user)
         cursor = conn.execute(
             """INSERT INTO generation_attempts
             (owner_id, document_id, excerpt, question, prompt, model, model_revision,
@@ -931,7 +1072,7 @@ def finish_generation_attempt(
         if attempt["status"] != "pending":
             return
         user, _ = _session_user(conn, session_token)
-        if user is None or user["id"] != attempt["owner_id"]:
+        if user is None or user["id"] != attempt["owner_id"] or not _document_accessible(conn, attempt["document_id"], user):
             status, answer_id, error_code = "cancelled", None, None
         elif answer_id is not None:
             if type(answer_id) is not int or not 1 <= answer_id <= 2**63 - 1:
@@ -972,8 +1113,9 @@ def list_generation_attempts(
         conn.execute("BEGIN")
         user = _require_answer_session(conn, session_token)
         rows = conn.execute(
-            """SELECT * FROM generation_attempts WHERE owner_id = ?
-            ORDER BY created_at DESC, id DESC LIMIT 100""", (user["id"],)
+            """SELECT g.* FROM generation_attempts g JOIN documents d ON d.id = g.document_id
+            WHERE g.owner_id = ? AND (? IN ('admin', 'supervisor') OR d.assigned_to = ?)
+            ORDER BY g.created_at DESC, g.id DESC LIMIT 100""", (user["id"], user["role"], user["id"])
         ).fetchall()
         return [_attempt_dict(row) for row in rows]
 
@@ -1020,8 +1162,7 @@ def record_generated_answer(
     with connection(path) as conn:
         conn.execute("BEGIN IMMEDIATE")
         user = _require_answer_session(conn, session_token)
-        if not conn.execute("SELECT 1 FROM documents WHERE id = ?", (document_id,)).fetchone():
-            raise LookupError("Document not found")
+        _require_document_access(conn, document_id, user)
         cursor = conn.execute(
             """INSERT INTO generated_answers
             (owner_id, document_id, excerpt, question, prompt, model, model_revision,
@@ -1059,6 +1200,7 @@ def save_answer(
         ).fetchone()
         if row is None:
             raise LookupError("Answer not found")
+        _require_document_access(conn, row["document_id"], user)
         if row["saved_at"] is None:
             conn.execute("UPDATE generated_answers SET saved_at = ? WHERE id = ?", (utc_now(), answer_id))
             _append_audit(
@@ -1085,7 +1227,7 @@ def get_owned_answer(
         row = conn.execute(
             "SELECT * FROM generated_answers WHERE id = ? AND owner_id = ?", (answer_id, user["id"])
         ).fetchone()
-        return _answer_dict(row) if row else None
+        return _answer_dict(row) if row and _document_accessible(conn, row["document_id"], user) else None
 
 
 def list_saved_answers(
@@ -1095,8 +1237,10 @@ def list_saved_answers(
         conn.execute("BEGIN")
         user = _require_answer_session(conn, session_token)
         rows = conn.execute(
-            """SELECT * FROM generated_answers WHERE owner_id = ? AND saved_at IS NOT NULL
-            ORDER BY saved_at DESC, id DESC""", (user["id"],)
+            """SELECT a.* FROM generated_answers a JOIN documents d ON d.id = a.document_id
+            WHERE a.owner_id = ? AND a.saved_at IS NOT NULL
+              AND (? IN ('admin', 'supervisor') OR d.assigned_to = ?)
+            ORDER BY a.saved_at DESC, a.id DESC""", (user["id"], user["role"], user["id"])
         ).fetchall()
         return [_answer_dict(row) for row in rows]
 
@@ -1134,6 +1278,67 @@ def list_documents(
             parameters,
         ).fetchall()
     return [_row_dict(row) for row in rows]  # type: ignore[list-item]
+
+
+def list_accessible_documents(
+    user: dict[str, Any],
+    *,
+    status: str | None = None,
+    query: str | None = None,
+    path: Path | str | None = None,
+) -> list[dict[str, Any]]:
+    clauses = [
+        "d.document_date IS NOT NULL",
+        "CAST(strftime('%Y', d.document_date) AS INTEGER) + 25 = CAST(strftime('%Y', 'now') AS INTEGER)",
+    ]
+    with connection(path) as conn:
+        current = conn.execute(
+            f"SELECT {USER_PUBLIC_COLUMNS} FROM users WHERE id = ? AND active = 1", (user.get("id"),)
+        ).fetchone()
+        if current is None:
+            raise PermissionError("An active account is required")
+        values: list[Any] = []
+        if current["role"] not in {"admin", "supervisor"}:
+            clauses.append("d.assigned_to = ?")
+            values.append(current["id"])
+        if status:
+            clauses.append("d.status = ?")
+            values.append(status)
+        if query:
+            clauses.append("(d.title LIKE ? OR d.id LIKE ? OR d.originating_agency LIKE ?)")
+            values.extend([f"%{query}%"] * 3)
+        rows = conn.execute(
+            f"""SELECT d.*, u.display_name AS assigned_name,
+            (SELECT COUNT(*) FROM assessments a WHERE a.document_id = d.id) AS assessment_count,
+            (SELECT action FROM decisions x WHERE x.document_id = d.id ORDER BY x.id DESC LIMIT 1) AS latest_action
+            FROM documents d LEFT JOIN users u ON u.id = d.assigned_to
+            WHERE {' AND '.join(clauses)} ORDER BY d.updated_at DESC, d.id""", values,
+        ).fetchall()
+    return [_row_dict(row) for row in rows]  # type: ignore[list-item]
+
+
+def list_claimable_documents(
+    user: dict[str, Any], *, query: str | None = None, path: Path | str | None = None
+) -> list[dict[str, Any]]:
+    with connection(path) as conn:
+        current = conn.execute("SELECT role FROM users WHERE id = ? AND active = 1", (user.get("id"),)).fetchone()
+        if current is None:
+            raise PermissionError("An active account is required")
+        if current["role"] != "analyst":
+            return []
+        clauses = [
+            "d.assigned_to IS NULL", "d.status = 'new'", "d.document_date IS NOT NULL",
+            "CAST(strftime('%Y', d.document_date) AS INTEGER) + 25 = CAST(strftime('%Y', 'now') AS INTEGER)",
+            "NOT EXISTS (SELECT 1 FROM assessments a WHERE a.document_id = d.id)",
+            "NOT EXISTS (SELECT 1 FROM decisions x WHERE x.document_id = d.id)",
+        ]
+        values = []
+        if query:
+            clauses.append("(d.title LIKE ? OR d.id LIKE ?)")
+            values.extend([f"%{query}%"] * 2)
+        return [dict(row) for row in conn.execute(
+            f"SELECT d.id, d.title, d.document_date FROM documents d WHERE {' AND '.join(clauses)} ORDER BY d.document_date, d.id", values
+        ).fetchall()]
 
 
 def next_eligible_undecided_document(
@@ -1226,6 +1431,166 @@ def get_latest_assessment(document_id: str, path: Path | str | None = None) -> d
     return _row_dict(row)
 
 
+@contextmanager
+def _policy_transaction(
+    path: Path | str | None, existing: sqlite3.Connection | None = None
+) -> Iterator[sqlite3.Connection]:
+    if existing is not None:
+        yield existing
+        return
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        yield conn
+
+
+def _validate_policy_payload(
+    conn: sqlite3.Connection,
+    document: sqlite3.Row,
+    action: str,
+    rationale: str,
+    redactions: list[dict[str, Any]],
+    finding_ids: list[str],
+) -> list[dict[str, Any]]:
+    if action not in {
+        "declassify_candidate", "redact_then_release_candidate", "continue_withholding",
+        "specialist_review", "human_review", "refer",
+    }:
+        raise ValueError("Unsupported policy action")
+    minimum = 40 if action == "continue_withholding" else 20
+    if not isinstance(rationale, str) or not minimum <= len(rationale.strip()) <= 6000 or "\x00" in rationale:
+        raise ValueError(f"This action requires a rationale of {minimum}–6000 characters")
+    if not isinstance(finding_ids, list) or len(finding_ids) > 100 or any(not isinstance(value, str) for value in finding_ids):
+        raise ValueError("Select evidence findings available for this record")
+    stored = conn.execute("SELECT result_json FROM recommendations WHERE document_id = ?", (document["id"],)).fetchone()
+    allowed = set()
+    if stored:
+        try:
+            findings = json.loads(stored["result_json"]).get("findings", [])
+            allowed = {str(item.get("finding_id", item.get("rule_id", item.get("id", index))))
+                       for index, item in enumerate(findings, start=1) if isinstance(item, dict)}
+        except (ValueError, AttributeError, TypeError):
+            raise ValueError("Stored evidence findings are unavailable") from None
+    if len(set(finding_ids)) != len(finding_ids) or any(value not in allowed for value in finding_ids):
+        raise ValueError("Select evidence findings available for this record")
+    if not isinstance(redactions, list) or len(redactions) > 100:
+        raise ValueError("Invalid redaction list")
+    cleaned = []
+    intervals: list[tuple[int, int]] = []
+    for item in redactions:
+        if not isinstance(item, dict):
+            raise ValueError("Invalid redaction item")
+        start, end = item.get("start"), item.get("end")
+        reason = item.get("reason", "Analyst-selected candidate redaction")
+        if type(start) is not int or type(end) is not int or not 0 <= start < end <= len(document["body"]):
+            raise ValueError("Redaction offsets are outside the document")
+        if not isinstance(reason, str) or not 1 <= len(reason.strip()) <= 300 or "\x00" in reason:
+            raise ValueError("Redaction reasons must contain 1–300 characters")
+        if any(start < old_end and end > old_start for old_start, old_end in intervals):
+            raise ValueError("Redaction spans may not overlap")
+        intervals.append((start, end))
+        cleaned.append({"start": start, "end": end, "reason": reason.strip()})
+    if action == "redact_then_release_candidate" and not cleaned and not finding_ids:
+        raise ValueError("Select at least one available evidence finding or valid text span for redaction")
+    return sorted(cleaned, key=lambda item: item["start"])
+
+
+def submit_policy_assessment(
+    document_id: str,
+    user_id: int,
+    session_token: str,
+    assessment: str,
+    rationale: str,
+    action: str,
+    redactions: list[dict[str, Any]],
+    finding_ids: list[str],
+    recommendation_was_hidden: bool | None = None,
+    *,
+    path: Path | str | None = None,
+) -> int:
+    """Authorize and record the complete initial transition in one transaction."""
+    expected_actions = {
+        "declassify_without_redactions": "declassify_candidate",
+        "declassify_with_redactions": "redact_then_release_candidate",
+        "retain_classification": "continue_withholding",
+        "specialist_review": "specialist_review", "human_review": "human_review",
+    }
+    with _policy_transaction(path) as conn:
+        user = _require_session_actor(conn, user_id, session_token)
+        document = _require_document_access(conn, document_id, user)
+        if not _current_review_cohort(document):
+            raise LookupError("Case not available")
+        if expected_actions.get(assessment) != action:
+            raise ValueError("Assessment and policy action do not match")
+        if document["status"] != "new" or conn.execute(
+            "SELECT 1 FROM assessments WHERE document_id = ? UNION ALL SELECT 1 FROM decisions WHERE document_id = ? LIMIT 1",
+            (document_id, document_id),
+        ).fetchone():
+            raise ValueError("This case already has an independent assessment or disposition")
+        cleaned = _validate_policy_payload(conn, document, action, rationale, redactions, finding_ids)
+        presented = conn.execute(
+            "SELECT 1 FROM recommendation_views WHERE document_id = ? AND user_id = ?", (document_id, user_id)
+        ).fetchone() is not None
+        predates_tracking = conn.execute(
+            "SELECT 1 FROM recommendation_tracking_baseline WHERE document_id = ?", (document_id,)
+        ).fetchone() is not None
+        hidden = False if presented else None if predates_tracking else True
+        # The caller's historical flag is deliberately ignored; only server presentation records count.
+        save_assessment(
+            document_id, user, assessment, rationale.strip(), path=path,
+            recommendation_was_hidden=hidden, _conn=conn,
+        )
+        return save_decision(document_id, user, action, rationale.strip(), cleaned, finding_ids, path=path, _conn=conn)
+
+
+def save_policy_decision(
+    document_id: str,
+    user_id: int,
+    session_token: str,
+    action: str,
+    rationale: str,
+    redactions: list[dict[str, Any]],
+    finding_ids: list[str],
+    *,
+    path: Path | str | None = None,
+) -> int:
+    with _policy_transaction(path) as conn:
+        user = _require_session_actor(conn, user_id, session_token)
+        document = _require_document_access(conn, document_id, user)
+        if not _current_review_cohort(document):
+            raise LookupError("Case not available")
+        if not conn.execute("SELECT 1 FROM assessments WHERE document_id = ? AND user_id = ?", (document_id, user_id)).fetchone():
+            raise ValueError("Submit an independent assessment before a decision")
+        cleaned = _validate_policy_payload(conn, document, action, rationale, redactions, finding_ids)
+        return save_decision(document_id, user, action, rationale.strip(), cleaned, finding_ids, path=path, _conn=conn)
+
+
+def review_policy_decision(
+    decision_id: int,
+    user_id: int,
+    session_token: str,
+    outcome: str,
+    rationale: str,
+    *,
+    path: Path | str | None = None,
+) -> str:
+    with _policy_transaction(path) as conn:
+        user = _require_session_actor(conn, user_id, session_token)
+        if user["role"] not in {"supervisor", "admin"}:
+            raise PermissionError("An active supervisor or administrator is required")
+        if outcome not in {"concur", "return"} or not isinstance(rationale, str) or not 20 <= len(rationale.strip()) <= 4000 or "\x00" in rationale:
+            raise ValueError("A valid outcome and 20–4000 character rationale are required")
+        if type(decision_id) is not int or not 1 <= decision_id <= 2**63 - 1:
+            raise LookupError("Decision not available")
+        decision = conn.execute("SELECT * FROM decisions WHERE id = ?", (decision_id,)).fetchone()
+        if decision is None:
+            raise LookupError("Decision not available")
+        document = _require_document_access(conn, decision["document_id"], user)
+        latest = conn.execute("SELECT id FROM decisions WHERE document_id = ? ORDER BY id DESC LIMIT 1", (document["id"],)).fetchone()
+        if document["status"] != "awaiting_supervisor" or decision["disposition"] != "pending_supervisor" or latest["id"] != decision_id:
+            raise ValueError("This decision is not awaiting supervisor review")
+        return save_supervisor_review(decision_id, user, outcome, rationale.strip(), path=path, _conn=conn)
+
+
 def save_assessment(
     document_id: str,
     user: dict[str, Any],
@@ -1233,15 +1598,17 @@ def save_assessment(
     rationale: str,
     *,
     path: Path | str | None = None,
+    recommendation_was_hidden: bool | None = None,
+    _conn: sqlite3.Connection | None = None,
 ) -> None:
-    with connection(path) as conn:
-        conn.execute("BEGIN IMMEDIATE")
+    """Trusted compatibility helper; HTTP callers use submit_policy_assessment."""
+    with _policy_transaction(path, _conn) as conn:
         conn.execute(
             "INSERT INTO assessments (document_id, user_id, assessment, rationale, created_at) VALUES (?, ?, ?, ?, ?)",
             (document_id, user["id"], assessment, rationale, utc_now()),
         )
         conn.execute(
-            "UPDATE documents SET status = 'in_review', assigned_to = ?, updated_at = ? WHERE id = ?",
+            "UPDATE documents SET status = 'in_review', assigned_to = COALESCE(assigned_to, ?), updated_at = ? WHERE id = ?",
             (user["id"], utc_now(), document_id),
         )
         _append_audit(
@@ -1250,7 +1617,9 @@ def save_assessment(
             event_type="ANALYST_INITIAL_RECOMMENDATION_SUBMITTED",
             object_type="document",
             object_id=document_id,
-            details={"assessment": assessment, "recommendation_was_hidden": True},
+            details={"assessment": assessment, "recommendation_was_hidden": recommendation_was_hidden,
+                     "hidden_status_basis": "server_recorded_presentation" if recommendation_was_hidden is not None else "unknown",
+                     "hidden_status_scope": "since_tracking_started" if recommendation_was_hidden is not None else "historical_exposure_unknown"},
         )
 
 
@@ -1263,6 +1632,7 @@ def save_decision(
     finding_ids: list[str],
     *,
     path: Path | str | None = None,
+    _conn: sqlite3.Connection | None = None,
 ) -> int:
     disposition = "pending_supervisor" if action == "continue_withholding" else "final_candidate"
     status = {
@@ -1270,8 +1640,7 @@ def save_decision(
         "specialist_review": "awaiting_specialist",
         "refer": "awaiting_equity_review",
     }.get(action, "awaiting_reviewer")
-    with connection(path) as conn:
-        conn.execute("BEGIN IMMEDIATE")
+    with _policy_transaction(path, _conn) as conn:
         document = conn.execute("SELECT status, equity_agencies FROM documents WHERE id = ?", (document_id,)).fetchone()
         latest = conn.execute(
             "SELECT disposition FROM decisions WHERE document_id = ? ORDER BY id DESC LIMIT 1",
@@ -1340,9 +1709,9 @@ def save_supervisor_review(
     rationale: str,
     *,
     path: Path | str | None = None,
+    _conn: sqlite3.Connection | None = None,
 ) -> str:
-    with connection(path) as conn:
-        conn.execute("BEGIN IMMEDIATE")
+    with _policy_transaction(path, _conn) as conn:
         decision = conn.execute("SELECT * FROM decisions WHERE id = ?", (decision_id,)).fetchone()
         if not decision or decision["action"] != "continue_withholding":
             raise ValueError("Supervisor review is only available for a continued-withholding decision")
@@ -1488,6 +1857,10 @@ def export_record(document_id: str, path: Path | str | None = None) -> dict[str,
         "schema": "DeclassifyDecisionRecord/1.0",
         "exported_at": utc_now(),
         "prototype_warning": "UNCLASSIFIED // TRAINING DATA ONLY — NOT FINAL DECLASSIFICATION OR RELEASE AUTHORITY",
+        "export_purpose": "unsanitized_decision_record",
+        "contains_original_unredacted_text": True,
+        "warning": "Includes original unredacted source text; not a sanitized release copy.",
+        "export_warning": "Includes original unredacted source text; not a sanitized release copy.",
         "document": document,
         "recommendation": recommendation,
         "decision": decision,
