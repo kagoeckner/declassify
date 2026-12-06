@@ -189,7 +189,7 @@
         "XDG_CACHE_HOME": "/tmp/cache",
         "HF_HOME": "/tmp/hf-home",
         "TORCHINDUCTOR_CACHE_DIR": "/tmp/torch-inductor",
-        "TRITON_CACHE_DIR": "/tmp/triton",
+        "TRITON_CACHE_DIR": "/run/vllm-triton",
         "PYTHONDONTWRITEBYTECODE": "1"
       },
       "volumes": [
@@ -249,7 +249,8 @@
         }
       ],
       "tmpfs": [
-        "/tmp:uid=10002,gid=10002,mode=0700"
+        "/tmp:uid=10002,gid=10002,mode=0700",
+        "/run/vllm-triton:uid=10002,gid=10002,mode=0700,exec"
       ],
       "networks": [
         "inference"

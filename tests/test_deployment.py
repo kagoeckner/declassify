@@ -119,6 +119,23 @@ def test_compose_publishes_only_proxy_and_separates_inference_network():
     assert all(volume.get("read_only") for volume in services["vllm"]["volumes"])
 
 
+def test_triton_native_launcher_uses_only_a_private_executable_cache_mount():
+    """The CPU launcher cannot dlopen its .so from Docker's noexec /tmp."""
+    services = json.loads((ROOT / "deploy/compose.yaml").read_text())["services"]
+    model = services["vllm"]
+    cache = model["environment"]["TRITON_CACHE_DIR"]
+    mounts = {
+        target: set(options.split(","))
+        for target, options in (entry.split(":", 1) for entry in model["tmpfs"])
+    }
+    assert cache != "/tmp" and not cache.startswith("/tmp/")
+    assert mounts[cache] == {"uid=10002", "gid=10002", "mode=0700", "exec"}
+    assert mounts["/tmp"] == {"uid=10002", "gid=10002", "mode=0700"}
+    assert {target for target, options in mounts.items() if "exec" in options} == {cache}
+    for name in ("app", "proxy"):
+        assert all("exec" not in entry.split(":", 1)[1].split(",") for entry in services[name]["tmpfs"])
+
+
 @pytest.mark.parametrize("origin", ["https://example.test", "https://localhost:8443", "https://[::1]:8443"])
 def test_proxy_preserves_host_authority_and_fixed_https_redirect(origin):
     rendered = proxy.render(origin)
