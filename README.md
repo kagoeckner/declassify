@@ -15,8 +15,9 @@ one-page agenda for the open meeting.” The nonstreaming HTTP request completed
 4.223918 seconds, excluding model startup. This is one successful factual answer,
 not a general accuracy result. Kyle selected focused factual questions on December
 6 after the trial's general summaries largely echoed the input. The application
-adapter and owned Save/Retrieve workflow are now implemented and tested locally;
-an actual application-to-model request on AWS remains to be verified.
+adapter and owned Save/Retrieve workflow are now implemented and tested locally.
+The December 6 evaluation below exercised the real private model through that
+adapter; the full authenticated application workflow on AWS remains to be verified.
 
 ## Current checkpoint
 
@@ -35,8 +36,8 @@ Cloud mode is the default: no demo accounts are seeded, no demo credentials are
 shown, and arbitrary uploads are disabled on the server. Startup and admin setup
 refuse databases that were seeded with demo accounts; use a separate fresh cloud
 database. The bundled synthetic documents remain available. Production mode
-requires secure cookies and HTTPS. Full-app AWS deployment and real application
-inference remain pending. Model outputs in automated workflow tests are explicit
+requires secure cookies and HTTPS. Full-app AWS deployment and the authenticated
+browser-to-model workflow remain pending. Model outputs in automated workflow tests are explicit
 test doubles; the running app never substitutes those answers for an unavailable
 model. See `docs/inference_checks.json` for verification scope.
 
@@ -50,8 +51,15 @@ discussion explicitly accepted extending this earlier Declassify project.
 The December 6 enhancements add source-linked findings, actionable review checks,
 a searchable guidance catalogue with integrity/provenance metadata, and guidance
 comparisons with checked quotations. A fixed ten-case synthetic evaluation harness
-measures the actual configured private model without launching it. See
-`docs/guidance_evaluation_plan.txt` for the bounded live-run plan.
+measures the actual configured private model without itself launching it. The
+separately approved December 6 run attempted all ten cases: six factual outputs
+were scored, four passed and two absent-information checks failed; all four
+guidance requests were rejected as `invalid_response`. Guidance model quality is
+**not accepted**. The local implementation suite passed 332 tests and 12 subtests;
+those code checks are separate from these real-model outcomes. See the unchanged
+[actual report](docs/model_evaluation_2026-12-06.json),
+[feature checks](docs/guidance_features_checks.json), and the dated outcome appended
+to the [live-run plan](docs/guidance_evaluation_plan.txt).
 
 ## Planned cloud resources and request path
 
@@ -137,7 +145,8 @@ backup was made before this change in the Git-excluded `.local/backups` director
 
 For a guidance comparison, choose **Compare the record with guidance**, select a
 verified passage and ask how it might apply to the record excerpt. The app sends
-only those short sources and the question. It accepts a supported explanation
+only those short sources and the question. This mode is experimental: the current
+live evaluation produced no accepted guidance outputs. It accepts a supported explanation
 only when both quoted passages occur exactly in their respective source texts.
 An insufficient-evidence answer carries no fabricated supporting quotations.
 Matching quotations do not verify reasoning; the analyst decides applicability.
@@ -248,6 +257,50 @@ Malformed/truncated model responses are request failures, separate from scored
 answers. Evaluation does not access the app DB or start AWS. The guarded live-run
 plan reuses only the existing cached model after new compute authorization.
 
+The approved **December 6 run is complete**. Its actual report is retained
+byte-for-byte in [`docs/model_evaluation_2026-12-06.json`](docs/model_evaluation_2026-12-06.json).
+The evaluation used the selected Qwen revision and pinned CPU vLLM image on the
+existing `m7i-flex.large`, through the real adapter inside the model container.
+No application database or user accounts were packaged.
+
+| Recorded outcome | Count |
+|---|---:|
+| Requests attempted | 10 |
+| Factual outputs available for scoring | 6 |
+| Factual outputs passing the fixed checks | 4 |
+| Factual absent-information checks failed | 2 |
+| Guidance requests rejected as `invalid_response` | 4 |
+
+The missing-room question invented a conference room absent from the excerpt.
+The missing-author question repeated the drafting date instead of naming an
+author or abstaining. All four guidance requests ended with the adapter's
+`invalid_response` category; rejected raw responses were not retained, so the precise failure cause is
+not established. They receive no quality score. The report's `pass_rate` refers
+only to the six scored factual outputs, not to all ten attempts. Guidance quality
+remains unaccepted, and factual answers still require source review.
+
+The six validated factual responses took 1.577–4.963 seconds, median 2.048 seconds,
+from HTTP submission to full response, excluding startup. The complete runner
+journal spans 191.694 seconds. Stopped state was verified at
+**2026-12-06 20:06:54 UTC (3:06:54 p.m. Eastern)**. Prorating that whole journal
+window at the dated compute and IPv4 rates gives approximately USD 0.00537 before
+retained storage, transfer, tax or credits. This is an estimate, not an AWS bill.
+
+Reproducible inputs and expected checks are in the unchanged
+[`data/evaluation_cases.json`](data/evaluation_cases.json). Its file SHA-256 is
+`cfe5ef6befaca413ca5ccb7ca93ffbf708253cfdb529d0254bf3600b0e55e154`.
+The report's separately calculated normalized case-list SHA-256 is
+`20b708d0a7ba94f78bbc605c67085303de4ad1005960115b887315996d803cab`.
+Artifact pins, source/package hashes, private-journal provenance and the shutdown
+checkpoint are recorded in [`docs/guidance_features_checks.json`](docs/guidance_features_checks.json).
+The published report SHA-256 is
+`a6acd8a5f51852815abfeac8b2cbd7dc202835f3ada5017c021eda748ab62b40`.
+
+This isolated model-adapter evaluation does not establish full authenticated AWS
+application acceptance. The deployed login/generate/Save/logout/restart/Retrieve,
+ownership and account-deletion checks remain to be executed. Another compute run
+requires separate authorization; this completed approval does not schedule one.
+
 ## Scaling and persistence boundaries
 
 The first expected bottleneck for generation is the CPU model. This design admits
@@ -300,15 +353,15 @@ evidence is recorded separately in `docs/account_checks.json`.
 
 | Requirement | Current evidence | Remaining cloud work |
 |---|---|---|
-| User, problem and concrete AI-assisted task | Focused factual task selected by Kyle; one real trial answer above | Verify representative answers through the app |
+| User, problem and concrete AI-assisted task | Focused factual task selected by Kyle; fixed real-model outputs and limitations recorded | Review representative answers through the app |
 | Web frontend and database | `app/main.py`, templates/static assets, `app/db.py` | Deploy and verify on AWS |
 | Password authentication and logout | Library-managed Argon2id with legacy upgrade; CSRF and revoked sessions checked server-side | Verify on AWS |
 | One-time prompted admin setup | `python -m app.cli create-admin`; duplicate and concurrent setup refusal | Run on app host with real credentials |
 | Admin creates/deletes regular users | `/admin/users`, server-enforced role, tombstones and session revocation | Verify deployed accounts workflow |
-| Private vLLM produces a task result | Bounded private adapter and generation UI; protocol/failure tests | Connect private service and record a real application request |
+| Private vLLM produces a task result | Real private adapter evaluation: six factual outputs, four passing checks; four guidance requests rejected | Connect the web application and demonstrate an authenticated request; guidance quality is not accepted |
 | Save/retrieve owned model results after restart | Explicit Save, server ownership, SQLite persistence and cold-process lookup tested | Verify real generated result through deployed process restart |
 | Private database/model and web frontend | Planned architecture; HTTPS optional for the class prototype | Deploy, inspect public reachability and verify restart persistence |
-| Deployed negative checks and one timed request | Not run in this baseline | Record actual account, ownership, outage and latency evidence |
+| Deployed negative checks and one timed request | Local access/negative tests and real private-adapter latency evidence | Execute the complete deployed account, ownership and restart checks |
 | Git development history and accessible repository | Incremental local commits; historical model proof and helpers bundled here | Add full deployment configuration, publish history and verify instructor access |
 | Five-minute video | Not recorded | Prepare, rehearse, record and verify instructor access |
 
@@ -329,7 +382,10 @@ question/review/save/retrieve views, result ownership and their tests. See
 `docs/account_checks.json` and `docs/inference_checks.json` for checks actually
 run; the Friday alignment report records the later 258-test review checkpoint
 and its remaining acceptance gates. Codex also implemented those corrections
-and packaged sanitized historical evidence/model helpers. Kyle owns account/MFA/payment actions,
+and packaged sanitized historical evidence/model helpers. Codex also prepared the
+guidance enhancements and fixed evaluation harness, executed Kyle's separately
+approved bounded private-model evaluation, preserved its actual failures and
+verified shutdown. Kyle owns account/MFA/payment actions,
 budget decisions, output acceptance, independent walkthrough, understanding the
 design, and the final explanation/video/submission.
 

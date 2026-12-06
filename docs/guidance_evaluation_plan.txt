@@ -1,6 +1,9 @@
 GUIDANCE FEATURE EVALUATION -- CONCRETE LIVE-RUN PLAN
 Prepared December 6, 2026. This document is not execution approval.
 
+STATUS: The pre-run text below is retained for review. The completed December 6
+results and verified shutdown are appended under DATED OUTCOME at the end.
+
 WHAT IS READY
 All five requested additions are implemented locally: source-linked findings,
 actionable review checks, guidance provenance, a fixed evaluation harness, and
@@ -67,3 +70,70 @@ session_1/NEXT_SESSION.txt records that the December 2 trial approval was fulfil
 and is not blanket authorization for ongoing compute. A new bounded run therefore
 requires explicit permission. Printing this plan, refreshing login and performing
 read-only preparation checks do not start the instance or grant that permission.
+
+
+DATED OUTCOME -- DECEMBER 6, 2026
+The planning text above is retained as written. Separate explicit authorization
+was received, the bounded evaluation was executed, and stopped state was verified.
+This completed run does not authorize another compute run.
+
+Actual execution
+  Backend: real private Qwen/Qwen2.5-0.5B-Instruct, pinned revision
+    7ae557604adf67be50417f59c2c2f167def9a775
+  Image: vllm/vllm-openai-cpu@sha256:
+    b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4
+  Scope: adapter evaluation inside the existing private model container, using
+    only the six planned code/synthetic-case files. No app database or accounts.
+  Runner started: 2026-12-06T20:03:42+00:00
+  Model evaluation started: 2026-12-06T20:05:13+00:00
+  Stopped state verified: 2026-12-06T20:06:54+00:00
+    (December 6, 3:06:54 p.m. Eastern)
+  Journal elapsed: 191.694 seconds
+  Evaluation CLI exit: 1 (failed checks); report status: partial
+
+Observed results
+  10 requests attempted: 6 factual outputs were available for scoring.
+  4 factual outputs passed the fixed checks.
+  2 factual absent-information checks failed: an unsupported conference room
+    was invented; the author question repeated a date rather than abstaining.
+  All 4 guidance requests were rejected as invalid_response and are unscored.
+  Rejected raw responses were not retained. Their precise failure cause is not
+    established by that safe error category; no malformed-response cause is guessed.
+  The report's pass_rate is 4/6 scored factual outputs only, not overall ten-case
+    accuracy. Guidance model quality is not accepted.
+  Six validated factual response times: 1.577-4.963 seconds, median 2.048 seconds;
+    HTTP send-to-full-response, excluding startup. This is not a load benchmark.
+
+Evidence and reproducibility
+  Unchanged actual report (relative to cloud_app):
+    docs/model_evaluation_2026-12-06.json
+  Actual report SHA-256:
+    a6acd8a5f51852815abfeac8b2cbd7dc202835f3ada5017c021eda748ab62b40
+  Private local journal: run.json in the retained Git-excluded evaluation run.
+  Private journal SHA-256:
+    336340c9f605981b3e96b8c8007326d030a4cf783636eb31dbceb3028c64aea7
+  Input dataset: data/evaluation_cases.json
+  Dataset file SHA-256:
+    cfe5ef6befaca413ca5ccb7ca93ffbf708253cfdb529d0254bf3600b0e55e154
+  Normalized case-list SHA-256 retained in the report:
+    20b708d0a7ba94f78bbc605c67085303de4ad1005960115b887315996d803cab
+  The latter hashes json.dumps(cases, sort_keys=True, ensure_ascii=False), UTF-8;
+    it differs from the original dataset file's byte hash by design.
+  Package hashes, artifact pins and the selected private-journal checkpoint are
+    recorded in docs/guidance_features_checks.json. No resource identifiers,
+    private IPs, credentials or runtime state were copied from the private journal.
+
+Cost observation
+  Whole 191.694-second journal window x (USD 0.09576/hour compute + USD 0.005/hour
+  IPv4), prorated: approximately USD 0.00537. This is a rate-based estimate, not an
+  AWS bill or a measured billed compute duration. Retained storage, transfer, tax
+  and credit effects are excluded; retained storage continues independently.
+
+Acceptance boundary
+  Local implementation checks passed 332 tests and 12 subtests; runner safety
+  checks passed 9 offline tests. After adding the experimental guidance notice,
+  8 existing guidance HTTP checks passed in 2.45 seconds using test doubles.
+  These checks do not change the actual model results. The full authenticated AWS
+  web application and its Save/restart/Retrieve/ownership/deletion checks remain
+  unverified. Factual answers require human source review; guidance quality is
+  unaccepted. There was no new model selection or additional compute run.

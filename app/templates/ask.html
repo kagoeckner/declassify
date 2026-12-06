@@ -23,9 +23,10 @@
       <label>Question type
         <select name="mode">
           <option value="factual" {% if mode|default('factual') == 'factual' %}selected{% endif %}>Find a fact in the record</option>
-          <option value="guidance" {% if mode|default('factual') == 'guidance' %}selected{% endif %}>Compare the record with guidance</option>
+          <option value="guidance" {% if mode|default('factual') == 'guidance' %}selected{% endif %}>Compare the record with guidance (experimental)</option>
         </select>
         <small>A guidance comparison can suggest a possible rule match. You decide whether that rule applies.</small>
+        <small>Guidance comparisons are experimental: the latest trial returned no usable guidance answers. Check factual answers against the excerpt, especially when a detail is missing.</small>
       </label>
       <label>Exact excerpt<textarea name="excerpt" rows="10" maxlength="{{ max_excerpt_chars }}" required>{{ excerpt }}</textarea><small>Copy up to {{ max_excerpt_chars }} characters exactly as they appear in the record.</small></label>
       <label>Guidance passage
