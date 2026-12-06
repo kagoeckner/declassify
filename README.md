@@ -40,20 +40,28 @@ inference remain pending. Model outputs in automated workflow tests are explicit
 test doubles; the running app never substitutes those answers for an unavailable
 model. See `docs/inference_checks.json` for verification scope.
 
+The December 4 class review is mapped in
+[`docs/friday_class_alignment_2026-12-04.txt`](docs/friday_class_alignment_2026-12-04.txt).
+It records the password-library and complete-request-history corrections, the
+optional TLS clarification, and the remaining live/repository/video gates.
+After those corrections, 258 tests and 12 subtests passed locally. The class
+discussion explicitly accepted extending this earlier Declassify project.
+
 ## Planned cloud resources and request path
 
-One AWS EC2 CPU host will run the HTTPS proxy, application and private vLLM
+One AWS EC2 CPU host will run the web proxy, application and private vLLM
 service. SQLite will reside on encrypted persistent EBS storage. The selected
 model is `Qwen/Qwen2.5-0.5B-Instruct`, served with private CPU vLLM on the tested
 `m7i-flex.large` instance. The lecture's SmolLM2-135M model was tried first and
 produced copied or invented details. The Qwen trial used float32, context 1024,
 one concurrent sequence and a 256 MiB cache. Startup reached the 6 GiB container
-memory cap, so capacity remains tight. See the trial evidence in
-`../session_1/evidence/model_trial_2026-12-02/REPORT.txt`.
+memory cap, so capacity remains tight. See the bundled historical trial evidence in
+`docs/model_trial_2026-12-02.json`. It records a standalone model proof, not an
+authenticated application request or current AWS state.
 
 ```mermaid
 flowchart LR
-  U[Browser] -->|Public HTTPS| N[NGINX on EC2]
+  U[Browser] -->|Public HTTP or HTTPS| N[NGINX on EC2]
   subgraph EC2[One AWS EC2 host]
     N --> A[Private FastAPI application]
     A --> M[Private CPU vLLM]
@@ -67,6 +75,13 @@ A local laptop demonstration depends on that laptop remaining available and
 requires additional hosting/network setup for remote users. The database and
 model will be accessed through the application rather than public endpoints.
 This diagram describes the **planned deployment**, not a deployed system.
+
+Friday's class explicitly allows the synthetic-data prototype without TLS or a
+purchased domain. HTTPS is a security enhancement in this plan, rather than a
+grading requirement. Production mode still requires HTTPS and secure cookies.
+The class HTTP option uses synthetic data and dedicated demonstration credentials;
+its traffic has no transport confidentiality. Actual deployment evidence will
+identify the chosen protocol. Database and model privacy remain required.
 
 ## Local account-management review
 
@@ -122,6 +137,25 @@ Save is selected. Saving accepts an owned draft ID, not browser-supplied output.
 Other users, including admins, cannot read or save another user's answer by its ID.
 Logout and deletion revoke access, including when they occur during generation.
 
+Every accepted, validated question is journaled before inference with its owner,
+exact messages/source and timestamp. Completed, failed and cancelled attempts are
+retained, including requests that never become saved answers. A process interrupted
+before completion leaves a pending record. Safe failure categories are stored;
+raw model errors and credentials are not. Outputs arriving after session revocation
+are discarded. The owned journal API is server-side; Saved answers continues to
+show only explicitly saved results. Invalid forms rejected before a model attempt
+are not model interactions and do not enter this journal.
+
+## Password library and existing accounts
+
+New passwords use `pwdlib[argon2]` through its high-level hash/verify API. The
+library manages Argon2id parameters, salt and encoding. Existing locally created
+scrypt hashes have a bounded read-only compatibility verifier: a successful login
+upgrades them to the library format through an atomic active-account check. No
+password reset, plaintext recovery or second admin setup is needed. Incorrect
+passwords and deleted accounts cannot trigger an upgrade or recreate access.
+SHA-256 is used only to digest unpredictable session tokens, not human passwords.
+
 ## Private model settings
 
 The application reads these server environment settings; `.env` is not autoloaded:
@@ -163,6 +197,23 @@ Timing runs from HTTP submission through full response, excluding model startup
 and prompt preparation. Audit events contain IDs, model and timing, excluding
 source text, output, passwords and model credentials.
 
+## Scaling and persistence boundaries
+
+The first expected bottleneck for generation is the CPU model. This design admits
+one generation at a time; a burst of 20 simultaneous generation attempts can admit
+one and reject the excess with 429 instead of queueing 20 memory-heavy requests.
+The historical 4.22-second model-only answer is not a load benchmark for this app.
+Its 6 GiB model-memory peak also limits resource headroom on an 8 GiB host.
+
+SQLite on an explicit persistent host mount can survive container/app restart and
+instance stop/start. It does not provide shared state for an autoscaled pool. The
+historical trial's root EBS disk had DeleteOnTermination enabled, so instance
+termination would remove that disk. Full deployment must record the actual mount,
+backup and deletion policy, and verify recovery without resurrecting revoked
+sessions/accounts. The single host remains an availability boundary. Horizontal
+scaling would require shared durable state, coordinated generation capacity and
+traffic routing; ASGs, an ALB and managed databases are not required by the final.
+
 ## Local configuration and checks
 
 For the deployed HTTPS service use `AEGIS_ENV=production` and
@@ -199,14 +250,14 @@ evidence is recorded separately in `docs/account_checks.json`.
 |---|---|---|
 | User, problem and concrete AI-assisted task | Focused factual task selected by Kyle; one real trial answer above | Verify representative answers through the app |
 | Web frontend and database | `app/main.py`, templates/static assets, `app/db.py` | Deploy and verify on AWS |
-| Password authentication and logout | Existing hashing/CSRF; revoked sessions checked server-side | Verify on AWS |
+| Password authentication and logout | Library-managed Argon2id with legacy upgrade; CSRF and revoked sessions checked server-side | Verify on AWS |
 | One-time prompted admin setup | `python -m app.cli create-admin`; duplicate and concurrent setup refusal | Run on app host with real credentials |
 | Admin creates/deletes regular users | `/admin/users`, server-enforced role, tombstones and session revocation | Verify deployed accounts workflow |
 | Private vLLM produces a task result | Bounded private adapter and generation UI; protocol/failure tests | Connect private service and record a real application request |
 | Save/retrieve owned model results after restart | Explicit Save, server ownership, SQLite persistence and cold-process lookup tested | Verify real generated result through deployed process restart |
-| Private database/model and HTTPS frontend | Planned architecture above | Deploy, inspect public reachability and verify restart persistence |
+| Private database/model and web frontend | Planned architecture; HTTPS optional for the class prototype | Deploy, inspect public reachability and verify restart persistence |
 | Deployed negative checks and one timed request | Not run in this baseline | Record actual account, ownership, outage and latency evidence |
-| Git development history and accessible repository | Source baseline prepared | Commit coherent changes and publish the reviewed repository |
+| Git development history and accessible repository | Incremental local commits; historical model proof and helpers bundled here | Add full deployment configuration, publish history and verify instructor access |
 | Five-minute video | Not recorded | Prepare, rehearse, record and verify instructor access |
 
 ## Reuse, AI assistance and attribution
@@ -224,7 +275,9 @@ cloud account database APIs, admin CLI, account routes/templates, safe defaults,
 focused verification tests and documentation, followed by private inference,
 question/review/save/retrieve views, result ownership and their tests. See
 `docs/account_checks.json` and `docs/inference_checks.json` for checks actually
-run. Kyle owns account/MFA/payment actions,
+run; the Friday alignment report records the later 258-test review checkpoint
+and its remaining acceptance gates. Codex also implemented those corrections
+and packaged sanitized historical evidence/model helpers. Kyle owns account/MFA/payment actions,
 budget decisions, output acceptance, independent walkthrough, understanding the
 design, and the final explanation/video/submission.
 

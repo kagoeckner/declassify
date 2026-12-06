@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "historical_standalone_private_cpu_model_trial",
+  "trial_date_eastern": "2026-12-02",
+  "scope": {
+    "actual_model_inference": true,
+    "application_to_model_workflow": false,
+    "application_accounts_or_saved_results_verified": false,
+    "current_aws_state_check": false,
+    "general_model_accuracy_or_concurrent_capacity_proven": false,
+    "description": "One historical, host-side probe of private CPU vLLM; this is not evidence of the later application integration or current resource state."
+  },
+  "provenance": {
+    "selection_method": "Explicit field allowlists from the two named JSON files; manually selected hardware/storage/shutdown facts from the named historical report. Originals are unchanged.",
+    "original_evidence_directory": "session_1/evidence/model_trial_2026-12-02",
+    "sources": [
+      {
+        "filename": "20261203T020301-473995c3.json",
+        "sha256": "05a3772ebbc07ee78901e0f4730f79ff02c887ba691c295654452506c714abcc",
+        "use": "Actual request, selected response fields, timing, hardware and memory observations."
+      },
+      {
+        "filename": "selected_model_manifest.json",
+        "sha256": "05102c7df5666d77cde13072ff6cfbffb3a27a0efeae80dd59211a8fdfbf9c1f",
+        "use": "Selected model and image pins plus serving configuration."
+      },
+      {
+        "filename": "REPORT.txt",
+        "sha256": "55bd803f462d2ba0c31b7ac2ae76092819a5cce8fc14189d5caae7d02bab92e6",
+        "use": "Historical instance class, encrypted disk, verified stopped timestamp and qualitative trial limitations."
+      }
+    ],
+    "omitted_fields": [
+      "AWS account and resource identifiers",
+      "Docker container and network identifiers",
+      "private endpoint and all IP addresses",
+      "process identifiers",
+      "credentials and runtime files",
+      "unrelated trial files"
+    ],
+    "bundled_helpers": [
+      {
+        "source": "session_1/model_proof/bootstrap.py",
+        "bundled_path": "deploy/model_proof/bootstrap.py",
+        "sha256": "105c6332a66342127453df34100ae9f70c512955d1239c82ccb941c1ea7ec26d",
+        "byte_identical": true
+      },
+      {
+        "source": "session_1/model_proof/server.py",
+        "bundled_path": "deploy/model_proof/server.py",
+        "sha256": "51411250e4d8a5f5eeb0d211694e8e664cd3723f274c071248e5771ce23d9903",
+        "byte_identical": true
+      },
+      {
+        "source": "session_1/model_proof/probe.py",
+        "bundled_path": "deploy/model_proof/probe.py",
+        "sha256": "4a316a84b9126d8bac3fcd7513f26d16ed22ce74270c6faf7363d41c93dc87d3",
+        "byte_identical": true
+      },
+      {
+        "source": "session_1/model_proof/start.sh",
+        "bundled_path": "deploy/model_proof/start.sh",
+        "sha256": "6cde59b019b3207a2d9dc1c7016af5ab75732f93dfe90e8cc74d60406883c6e1",
+        "byte_identical": true
+      }
+    ],
+    "helper_credential_scan": {
+      "files_scanned": 4,
+      "scope": "Only the four explicitly named static helper source files.",
+      "patterns": [
+        "aws_access_key",
+        "private_key",
+        "provider_key",
+        "credential_literal_assignment"
+      ],
+      "findings": 0,
+      "limitation": "Pattern scan plus source review; not a guarantee against every possible credential representation."
+    }
+  },
+  "selected_model_manifest": {
+    "schema_version": 1,
+    "bootstrapped_at_utc": "2026-12-03T01:51:02.084553+00:00",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "image_digest": "vllm/vllm-openai-cpu@sha256:b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4",
+    "vllm_version": "0.34.0+cpu",
+    "dtype": "float32",
+    "max_model_len": 1024,
+    "max_num_seqs": 1,
+    "kv_cache_gib": 0.25,
+    "bootstrap_only_downloads": true,
+    "cache_adjustment": {
+      "recorded_at_utc": "2026-12-03T01:55:24.013074+00:00",
+      "previous_gib": 1,
+      "reason": "vLLM reported only0.82GiB available within the6GiB container at cache admission; use explicit268435456-byte cache for1024-token context without increasing hardware."
+    }
+  },
+  "request_observation": {
+    "status": "success",
+    "started_at_utc": "2026-12-03T02:03:01.145620+00:00",
+    "finished_at_utc": "2026-12-03T02:03:05.452452+00:00",
+    "synthetic_excerpt": "SYNTHETIC TRAINING RECORD. On October 2, the fictional Records Office reviewed a public outreach plan. The team scheduled an open meeting for October 16 and assigned Jordan Lee to prepare a one-page agenda. The office will review the agenda on October 9. No actual person or agency is described in this training example.",
+    "timeout_seconds": 120,
+    "elapsed_to_full_response_seconds": 4.223918,
+    "http_status": 200,
+    "unauthenticated_model_discovery_denied": true,
+    "request": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Read this synthetic record:\nSYNTHETIC TRAINING RECORD. On October 2, the fictional Records Office reviewed a public outreach plan. The team scheduled an open meeting for October 16 and assigned Jordan Lee to prepare a one-page agenda. The office will review the agenda on October 9. No actual person or agency is described in this training example.\n\nQuestion: What was Jordan Lee assigned to prepare?\nAnswer briefly:"
+        }
+      ],
+      "max_tokens": 40,
+      "temperature": 0.0,
+      "stream": false
+    },
+    "response": {
+      "object": "chat.completion",
+      "created": 1796263381,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "system_fingerprint": "vllm-0.34.0-1ac8dfd0",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Jordan Lee was assigned to prepare a one-page agenda for the open meeting."
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 116,
+        "total_tokens": 132,
+        "completion_tokens": 16
+      }
+    },
+    "hardware": {
+      "architecture": "x86_64",
+      "logical_cpu_count": 2,
+      "cpu_model_name": "Intel(R) Xeon(R) Platinum 8488C",
+      "relevant_cpu_flags": [
+        "avx",
+        "avx2",
+        "avx512f",
+        "avx512dq",
+        "avx512ifma",
+        "avx512cd",
+        "avx512bw",
+        "avx512vl",
+        "avx_vnni",
+        "avx512_bf16",
+        "avx512vbmi",
+        "avx512_vbmi2",
+        "avx512_vnni",
+        "avx512_bitalg",
+        "avx512_vpopcntdq",
+        "amx_bf16",
+        "avx512_fp16",
+        "amx_tile",
+        "amx_int8"
+      ]
+    },
+    "container": {
+      "running": true,
+      "exit_code": 0,
+      "oom_killed": false,
+      "image_digest": "vllm/vllm-openai-cpu@sha256:b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4",
+      "memory_limit_bytes": 6442450944
+    },
+    "network": {
+      "driver": "bridge",
+      "internal": true
+    },
+    "memory_before_request": {
+      "container_memory_current_bytes": 6318497792,
+      "container_lifetime_peak_memory_bytes": 6442450944,
+      "host_MemTotal_bytes": 8153927680,
+      "host_MemAvailable_bytes": 1771319296,
+      "measurement_source": "Linux cgroup v2; peak covers container lifetime, including startup"
+    },
+    "memory_after_request": {
+      "container_memory_current_bytes": 6318649344,
+      "container_lifetime_peak_memory_bytes": 6442450944,
+      "host_MemTotal_bytes": 8153927680,
+      "host_MemAvailable_bytes": 1761914880,
+      "measurement_source": "Linux cgroup v2; peak covers container lifetime, including startup"
+    },
+    "measurement_definition": "Nonstreaming HTTP send-to-full-response elapsed time; excludes model startup. Memory peak covers the container lifetime, including startup, and is not request-only memory."
+  },
+  "historical_infrastructure_and_shutdown": {
+    "source_filename": "REPORT.txt",
+    "instance_type": "m7i-flex.large",
+    "logical_cpus": 2,
+    "nominal_instance_memory_gib": 8,
+    "disk": {
+      "type": "gp3",
+      "size_gib": 60,
+      "encrypted": true
+    },
+    "last_verified_instance_state": "stopped",
+    "last_verified_stopped_at_eastern": "2026-12-02T21:05:43-05:00",
+    "last_verified_stopped_at_utc": "2026-12-03T02:05:43Z",
+    "public_ipv4_released_at_that_checkpoint": true,
+    "encrypted_disk_retained_at_that_checkpoint": true,
+    "current_state_not_checked_by_this_packaging": true
+  },
+  "limitations": [
+    "One focused factual answer was correct; this does not establish general factual accuracy.",
+    "The lecture model copied text or invented details; Qwen summary attempts largely echoed the excerpt.",
+    "The container lifetime memory peak reached the 6 GiB cap, including startup, without a reported OOM; memory margin is tight.",
+    "The trial used sequential requests and does not measure concurrency or throughput.",
+    "This record does not verify the complete application, TLS, account management, owned Save/Retrieve, or a deployed application restart.",
+    "The later application prompt and 64-token output ceiling differ from this historical 40-token probe."
+  ]
+}
