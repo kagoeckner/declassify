@@ -2,6 +2,10 @@ DECLASSIFY -- WHOLE-COURSE AND FINAL-PROJECT ALIGNMENT
 Reviewed December 6, 2026, against application checkpoint 847ec23.
 Deadline: December 15, 2026, 11:59 p.m. Eastern.
 
+Later same-day update: AWS deployment and actual acceptance/recovery checks were
+completed after this review. See aws_deployment_2026-12-06.txt and its checks JSON.
+This report preserves the pre-deployment review and source coverage below.
+
 ASSESSMENT
 
 The implementation substantially follows the final's technical directions and

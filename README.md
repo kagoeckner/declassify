@@ -9,13 +9,17 @@ signing in again. An admin
 creates and deletes regular accounts. A model note remains separate from the
 existing deterministic policy findings and the analyst's decision.
 
-For a concrete application walkthrough, claim training record `DOD-SYN-2001-014`
+For a concrete application walkthrough, have an admin assign training record `DOD-SYN-2001-014`
 (Amber Register clothing resupply), copy the exact sentence “remaining quantities
 are recorded as back orders pending depot release.”, and ask “How are remaining
 quantities recorded?” The analyst checks the answer against that sentence and
-saves the verified fact as a note for the later human review. This walkthrough
-still needs an observed answer through the deployed app; it is not a claimed live
-result or an automated declassification decision.
+saves the verified fact as a note for the later human review. The December 6 AWS
+acceptance run returned “Remaining quantities are recorded as back orders pending
+depot release.” in **21.650180 seconds** of app-to-model full-response time. It was
+saved and retrieved after an actual app restart. This is one source-supported
+answer, separate from any human declassification decision. The
+[deployment record](docs/aws_deployment_2026-12-06.txt) retains the two earlier
+native-cache failures and the successful request trace.
 
 In the December 2 private inference trial, the question “What was Jordan Lee
 assigned to prepare?” produced the answer “Jordan Lee was assigned to prepare a
@@ -25,11 +29,11 @@ not a general accuracy result. Kyle selected focused factual questions on Decemb
 6 after the trial's general summaries largely echoed the input. The application
 adapter and owned Save/Retrieve workflow are now implemented and tested locally.
 The December 6 evaluation below exercised the real private model through that
-adapter; the full authenticated application workflow on AWS remains to be verified.
+adapter; the subsequent full AWS application checks are recorded separately below.
 
 ## Current checkpoint
 
-**Local question-answering workflow, December 6, 2026.** This folder reuses the existing
+**AWS deployment and acceptance verified, December 6, 2026.** This folder reuses the existing
 FastAPI/Jinja portal, SQLite storage, password hashing, sessions, CSRF controls,
 policy engine, synthetic records and human-review workflow. Application source
 was copied without behavior changes at the November 27 baseline. The cloud
@@ -44,15 +48,22 @@ Cloud mode is the default: no demo accounts are seeded, no demo credentials are
 shown, and arbitrary uploads are disabled on the server. Startup and admin setup
 refuse databases that were seeded with demo accounts; use a separate fresh cloud
 database. The bundled synthetic documents remain available. Production mode
-requires secure cookies and HTTPS. Full-app AWS deployment and the authenticated
-browser-to-model workflow remain pending. Model outputs in automated workflow tests are explicit
+requires secure cookies and HTTPS. The full app, private model and database now
+run on the existing AWS host. Actual HTTPS generation, Save/logout/restart/Retrieve,
+ownership, account denial/deletion and new-copy recovery checks passed. The
+deployment retains its two-hour host shutdown guard; this is not continuous
+availability through grading. See [actual checks](docs/aws_deployment_checks_2026-12-06.json).
+Model outputs in local automated workflow tests are explicit
 test doubles; the running app never substitutes those answers for an unavailable
 model. See `docs/inference_checks.json` for verification scope.
 
 The December 4 class review is mapped in
 [`docs/friday_class_alignment_2026-12-04.txt`](docs/friday_class_alignment_2026-12-04.txt).
 It records the password-library and complete-request-history corrections, the
-optional TLS clarification, and the remaining live/repository/video gates.
+optional TLS clarification, and the delivery gates at that historical checkpoint.
+The later [AWS deployment record](docs/aws_deployment_2026-12-06.txt) updates those
+statuses. Repository publication, instructor access, Kyle's independent walkthrough
+and the five-minute video remain open.
 After those corrections, 258 tests and 12 subtests passed locally. The class
 discussion explicitly accepted extending this earlier Declassify project.
 
@@ -83,7 +94,7 @@ authenticated application request or current AWS state.
 
 ```mermaid
 flowchart LR
-  U[Browser] -->|Public HTTP or HTTPS| N[NGINX on EC2]
+  U[Browser] -->|Public HTTPS 443| N[NGINX on EC2]
   subgraph EC2[One AWS EC2 host]
     N --> A[Private FastAPI application]
     A --> M[Private CPU vLLM]
@@ -95,15 +106,19 @@ The cloud provides a shared, remotely reachable application and one controlled
 inference service, with persistent work independent of a user's browser session.
 A local laptop demonstration depends on that laptop remaining available and
 requires additional hosting/network setup for remote users. The database and
-model will be accessed through the application rather than public endpoints.
-This diagram describes the **planned deployment**, not a deployed system.
+model are accessed through the application rather than public endpoints.
+This diagram describes the observed one-host deployment. Only HTTPS 443 is
+publicly admitted; SSH is limited to the operator's /32. The app and model have
+no host port publication, and SQLite is a private file mount.
 
 Friday's class explicitly allows the synthetic-data prototype without TLS or a
-purchased domain. HTTPS is a security enhancement in this plan, rather than a
+purchased domain. HTTPS is a security enhancement in this deployment, rather than a
 grading requirement. Production mode still requires HTTPS and secure cookies.
 The class HTTP option uses synthetic data and dedicated demonstration credentials;
-its traffic has no transport confidentiality. Actual deployment evidence will
-identify the chosen protocol. Database and model privacy remain required.
+its traffic has no transport confidentiality. This deployment uses a publicly
+trusted Let's Encrypt IP certificate. Its expiry, ephemeral-IP implications and
+shutdown window are documented in the deployment record; no renewal daemon is
+installed. Database and model privacy remain required.
 
 ## Local account-management review
 
@@ -305,9 +320,10 @@ The published report SHA-256 is
 `a6acd8a5f51852815abfeac8b2cbd7dc202835f3ada5017c021eda748ab62b40`.
 
 This isolated model-adapter evaluation does not establish full authenticated AWS
-application acceptance. The deployed login/generate/Save/logout/restart/Retrieve,
-ownership and account-deletion checks remain to be executed. Another compute run
-requires separate authorization; this completed approval does not schedule one.
+application acceptance. The later deployed login/generate/Save/logout/restart/Retrieve,
+ownership and account-deletion checks passed and have separate evidence in
+`docs/aws_deployment_checks_2026-12-06.json`. This earlier completed evaluation
+did not schedule future compute.
 
 ## Scaling and persistence boundaries
 
@@ -320,13 +336,15 @@ Its 6 GiB model-memory peak also limits resource headroom on an 8 GiB host.
 SQLite on an explicit persistent host mount can survive container/app restart and
 instance stop/start. It does not provide shared state for an autoscaled pool. The
 historical trial's root EBS disk had DeleteOnTermination enabled, so instance
-termination would remove that disk. Full deployment must record the actual mount,
-backup and deletion policy, and verify recovery without resurrecting revoked
-sessions/accounts. The single host remains an availability boundary. Horizontal
+termination would remove that disk. The actual deployment verified its DB mount,
+consistent private backup and restore into a new test file with current identities
+and no sessions; the live DB was not replaced. New-cloud-DB survival across a VM
+stop/start was not separately exercised in this running window. The single host
+remains an availability boundary. Horizontal
 scaling would require shared durable state, coordinated generation capacity and
 traffic routing; ASGs, an ALB and managed databases are not required by the final.
 
-The prepared Compose health checks and startup dependencies do not provide host
+The Compose health checks and startup dependencies do not provide host
 failover or automatic recovery; no restart policy is configured. Model request
 IDs, stored interactions and full-response timing provide basic observability,
 without a deployed metrics dashboard or distributed tracing service. These are
@@ -365,17 +383,17 @@ evidence is recorded separately in `docs/account_checks.json`.
 
 ## Assignment requirement map
 
-| Requirement | Current evidence | Remaining cloud work |
+| Requirement | Current evidence | Remaining delivery work |
 |---|---|---|
-| User, problem and concrete AI-assisted task | Focused factual task selected by Kyle; fixed real-model outputs and limitations recorded | Review representative answers through the app |
-| Web frontend and database | `app/main.py`, templates/static assets, `app/db.py` | Deploy and verify on AWS |
-| Password authentication and logout | Library-managed Argon2id with legacy upgrade; CSRF and revoked sessions checked server-side | Verify on AWS |
-| One-time prompted admin setup | `python -m app.cli create-admin`; duplicate and concurrent setup refusal | Run on app host with real credentials |
-| Admin creates/deletes regular users | `/admin/users`, server-enforced role, tombstones and session revocation | Verify deployed accounts workflow |
-| Private vLLM produces a task result | Real private adapter evaluation: six factual outputs, four passing checks; four guidance requests rejected | Connect the web application and demonstrate an authenticated request; guidance quality is not accepted |
-| Save/retrieve owned model results after restart | Explicit Save, server ownership, SQLite persistence and cold-process lookup tested | Verify real generated result through deployed process restart |
-| Private database/model and web frontend | Pinned Compose/NGINX configuration and local HTTPS checks; SQLite private bind mount | Deploy, inspect actual public reachability and verify restart persistence |
-| Deployed negative checks and one timed request | Local access/negative tests and real private-adapter latency evidence | Execute the complete deployed account, ownership and restart checks |
+| User, problem and concrete AI-assisted task | Actual bundled-record factual answer matched its source through the deployed app | Kyle's independent walkthrough and output review |
+| Web frontend and database | Actual AWS NGINX/FastAPI/SQLite stack, healthy after checks | Explain architecture in video |
+| Password authentication and logout | Actual separate HTTPS sessions and logout denial passed | Show in video |
+| One-time prompted admin setup | Hidden-terminal `python -m app.cli create-admin` and repeated-setup refusal observed | Document/demo the command |
+| Admin creates/deletes regular users | Actual creation, regular-role denial/no new account, deletion/open-session/fresh-login denial passed | Show in video |
+| Private vLLM produces a task result | Genuine authenticated Qwen factual answer; prior guidance failures retained | Guidance remains experimental; no broad accuracy claim |
+| Save/retrieve owned model results after restart | Real saved answer retrieved unchanged after proven app process restart | Show in video |
+| Private database/model and web frontend | Effective UIDs/mounts/networks inspected; external app/model port attempts denied; verified HTTPS | Recheck on later host start/IP change |
+| Deployed negative checks and one timed request | Ownership/admin denial and exact 21.650180-second request trace recorded | Explain timing and native-cache correction |
 | Git development history and accessible repository | Incremental local commits; model proof, full deployment configuration and runbook bundled here | Publish preserved history and verify instructor access |
 | Five-minute video | Not recorded | Prepare, rehearse, record and verify instructor access |
 
@@ -392,7 +410,8 @@ artifact inputs; sessions/ownership; and bounded vLLM inference. The lecture
 preferred `uv`; this implementation uses a virtual environment and
 hash-locked pip wheels for reproducibility. It does not claim a `uv.lock`, hosted
 CI/CD, Kubernetes, an autoscaled pool or a managed database. Actual deployment and
-the successful authenticated app-to-vLLM measurement remain acceptance gates.
+the successful authenticated app-to-vLLM measurement now have separate retained
+evidence; the earlier course review describes its own pre-deployment checkpoint.
 
 ## Reuse, AI assistance and attribution
 
@@ -414,7 +433,9 @@ and its remaining acceptance gates. Codex also implemented those corrections
 and packaged sanitized historical evidence/model helpers. Codex also prepared the
 guidance enhancements and fixed evaluation harness, executed Kyle's separately
 approved bounded private-model evaluation, preserved its actual failures and
-verified shutdown. Kyle owns account/MFA/payment actions,
+verified shutdown. After Kyle requested AWS deployment, Codex deployed the full
+stack, corrected native-library cache execution, ran actual HTTPS/restart/access/
+recovery checks and retained the failures and measurements. Kyle owns account/MFA/payment actions,
 budget decisions, output acceptance, independent walkthrough, understanding the
 design, and the final explanation/video/submission.
 
@@ -453,9 +474,11 @@ include original unredacted source text and must not serve as release copies.
 
 The [deployment runbook](docs/deployment_runbook.txt) prepares HTTPS, private app/
 model networking, unprivileged service identities, secret-file delivery and reviewed
-artifact checks on the existing host. A real local NGINX/Uvicorn TLS test exercises
-the proxy contract; the pinned Docker stack and AWS network still require actual
-deployment validation. Dependency locks include SHA-256 wheel hashes. The dated
+artifact checks on the existing host. The subsequent AWS deployment verified the
+pinned stack, normal TLS trust, private-service boundaries and new-copy recovery;
+see the [observed deployment record](docs/aws_deployment_2026-12-06.txt). Dedicated
+private executable temporary storage is required for native model kernels;
+ordinary temporary mounts stay nonexecuting. Dependency locks include SHA-256 wheel hashes. The dated
 [advisory check](deploy/dependency-audit-2026-12-06.json) prompted the pypdf 6.21.4
 patch; its scope excludes container OS and private-model-image dependencies.
 

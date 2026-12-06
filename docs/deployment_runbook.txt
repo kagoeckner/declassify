@@ -1,4 +1,8 @@
 DECLASSIFY -- PREPARED ONE-HOST HTTPS DEPLOYMENT
+Later same-day execution: aws_deployment_2026-12-06.txt and
+aws_deployment_checks_2026-12-06.json record the actual AWS deployment, corrections,
+acceptance and recovery checks. The preparation-stage limitations below describe
+their original checkpoint; current Compose includes the verified native-cache fix.
 Prepared December 6, 2026. No Docker service or AWS resource was started by this
 work. Deployment requires the later explicit AWS approval and a reviewed cost
 window. The archived deploy/model_proof helpers remain unchanged.
@@ -59,6 +63,38 @@ PREREQUISITES -- DO NOT EXECUTE UNTIL DEPLOYMENT APPROVAL
   that CA; a self-signed file does not by itself provide verified identity.
   HTTPS is configured here even though the classroom allowed an HTTP prototype.
   No agency approval, FIPS validation or classified authorization is claimed.
+
+OBSERVED RUNTIME CORRECTIONS AND CURRENT-HOST OPERATION
+  The private model requires native libraries from both its Triton cache and
+  Python temporary files. Compose now points TRITON_CACHE_DIR and TMPDIR to the
+  dedicated UID10002 mode0700 executable /run/vllm-triton tmpfs. General /tmp stays
+  nonexecuting. A normal health response was insufficient: actual generation
+  exposed both paths, and real generation passed after this correction.
+
+  On the deployed host, use /srv/declassify/releases/bb412ed and
+  /srv/declassify/deployment.env. Verify the current instance/IP before connecting.
+  Only HTTPS443 is allowed publicly; SSH22 remains operator/32. Model/app have no
+  published ports. Before starting the stack after a host or Docker restart,
+  reapply/check the current-boot metadata rule; no persistence service was added:
+    sudo iptables -C DOCKER-USER -d 169.254.169.254/32 -j REJECT || sudo iptables -I DOCKER-USER 1 -d 169.254.169.254/32 -j REJECT
+
+  The actual Let's Encrypt IP certificate is browser trusted, with SAN matching
+  the public IP; it expires December13 at14:10:36UTC. No automatic renewal was
+  installed. A new public IP requires matching certificate and public-origin
+  regeneration before exposure. See the execution record for the pinned one-shot
+  Certbot image and temporary HTTP validation rule. Close that temporary ingress
+  after each issuance, including failures. Keep ACME account state root0700.
+  Standalone Certbot needs host port80: stop the proxy before another issuance
+  to release its existing host binding, then recreate it after installing the
+  verified matching certificate/key. Keep the app/model private during that work.
+  Cert/key mounts bind individual files: after installing replacements, recreate
+  the proxy to remount their inodes; a reload alone can retain the old mounted file:
+    sudo docker compose --env-file /srv/declassify/deployment.env -f deploy/compose.yaml up -d --force-recreate --no-deps proxy
+
+  Current boot retains its automatic two-hour host stop, approximately December6
+  8:03p.m.Eastern. The deployment was deliberately left running for Kyle's use;
+  end-of-window shutdown has not yet been observed. Later availability needs a
+  fresh state/certificate/budget check; do not promise an unchanged URL indefinitely.
 
 FRESH HOST ONLY -- SAME SELECTED MODEL, DOCUMENTED BUT NOT EXECUTED HERE
   The normal project path reuses the original cache. A new reader without that
@@ -193,9 +229,10 @@ ROOT-OWNED PREPARATION ON THE AUTHORIZED HOST
   Install the separately supplied trusted certificate and key without printing:
     sudo install -o 10003 -g 10003 -m 0444 /trusted/server.crt /srv/declassify/tls/server.crt
     sudo install -o 10003 -g 10003 -m 0400 /trusted/server.key /srv/declassify/tls/server.key
-  Certificate renewal replaces those files through root-controlled paths. After
-  verifying SAN/expiry/chain, nginx -t and nginx -s reload run as proxy UID10003;
-  no administrator privilege inside the proxy container is needed for reload.
+  Certificate renewal replaces those files through root-controlled paths. Verify
+  SAN/expiry/chain, then recreate the proxy from the host to remount the replaced
+  files. Its nginx -t health check runs as UID10003. A reload alone can retain the
+  old bind-mounted inodes; no administrator privilege inside the proxy is needed.
 
 APP BUILD, CONFIGURATION AND INITIAL ADMIN
   After the reviewed pinned base image is present locally:
@@ -207,7 +244,7 @@ APP BUILD, CONFIGURATION AND INITIAL ADMIN
   in image-pins.json. These checks never pull an absent image.
 
   Copy deploy/environment.example to /srv/declassify/deployment.env (root0600).
-  Set APP_IMAGE to the exact local image ID, never the convenient build tag.
+  Set DECLASSIFY_APP_IMAGE to the exact local image ID, never the convenient build tag.
   Set AEGIS_PUBLIC_ORIGIN to the browser-visible HTTPS origin matching the cert.
   Default published HTTP/HTTPS ports are80/443. Set DECLASSIFY_HTTPS_PORT and the
   origin's port together for a nondefault direct endpoint. With an SSH tunnel,
