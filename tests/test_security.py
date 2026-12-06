@@ -4,6 +4,7 @@ from app.security import hash_password, secure_compare, token_digest, verify_pas
 def test_password_hash_is_salted_and_verifiable():
     first = hash_password("correct-horse-battery")
     second = hash_password("correct-horse-battery")
+    assert first.startswith("$argon2id$")
     assert first != second
     assert verify_password("correct-horse-battery", first)
     assert not verify_password("wrong-password-value", first)

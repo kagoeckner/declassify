@@ -1,4 +1,4 @@
-"""Password, session-token, and CSRF primitives built from the Python standard library."""
+"""Library-managed passwords, bounded legacy verification, session tokens and CSRF."""
 
 from __future__ import annotations
 
@@ -7,46 +7,77 @@ import hashlib
 import hmac
 import secrets
 
+from pwdlib import PasswordHash
+from pwdlib.exceptions import HashVerificationError, UnknownHashError
 
-SCRYPT_N = 2**14
-SCRYPT_R = 8
-SCRYPT_P = 1
+
+PASSWORD_HASH = PasswordHash.recommended()
 
 
 def hash_password(password: str, *, salt: bytes | None = None) -> str:
-    if len(password) < 12:
-        raise ValueError("Passwords must contain at least 12 characters")
-    salt = salt or secrets.token_bytes(16)
-    digest = hashlib.scrypt(
-        password.encode("utf-8"), salt=salt, n=SCRYPT_N, r=SCRYPT_R, p=SCRYPT_P, dklen=32
-    )
-    return "scrypt${}${}${}${}${}".format(
-        SCRYPT_N,
-        SCRYPT_R,
-        SCRYPT_P,
-        base64.urlsafe_b64encode(salt).decode("ascii"),
-        base64.urlsafe_b64encode(digest).decode("ascii"),
+    if not isinstance(password, str) or not 12 <= len(password) <= 256:
+        raise ValueError("Passwords must contain 12–256 characters")
+    return PASSWORD_HASH.hash(password, salt=salt)
+
+
+def _verify_legacy_scrypt(password: str, encoded: str) -> bool:
+    """Read the original format only; parameters cannot be supplied by the hash."""
+    try:
+        algorithm, n, r, p, salt_text, digest_text = encoded.split("$")
+        if (algorithm, n, r, p) != ("scrypt", "16384", "8", "1"):
+            return False
+        if len(salt_text) != 24 or len(digest_text) != 44:
+            return False
+        salt = base64.b64decode(salt_text, altchars=b"-_", validate=True)
+        expected = base64.b64decode(digest_text, altchars=b"-_", validate=True)
+        if (
+            len(salt) != 16
+            or len(expected) != 32
+            or base64.urlsafe_b64encode(salt).decode("ascii") != salt_text
+            or base64.urlsafe_b64encode(expected).decode("ascii") != digest_text
+        ):
+            return False
+        actual = hashlib.scrypt(
+            password.encode("utf-8"), salt=salt, n=2**14, r=8, p=1, dklen=32
+        )
+        return hmac.compare_digest(actual, expected)
+    except (ValueError, TypeError, UnicodeEncodeError):
+        return False
+
+
+def _verification_input_valid(password: str, encoded: str) -> bool:
+    return (
+        isinstance(password, str)
+        and len(password) <= 256
+        and isinstance(encoded, str)
+        and 0 < len(encoded) <= 1024
     )
 
 
 def verify_password(password: str, encoded: str) -> bool:
-    try:
-        algorithm, n, r, p, salt_text, digest_text = encoded.split("$", 5)
-        if algorithm != "scrypt":
-            return False
-        salt = base64.urlsafe_b64decode(salt_text.encode("ascii"))
-        expected = base64.urlsafe_b64decode(digest_text.encode("ascii"))
-        actual = hashlib.scrypt(
-            password.encode("utf-8"),
-            salt=salt,
-            n=int(n),
-            r=int(r),
-            p=int(p),
-            dklen=len(expected),
-        )
-        return hmac.compare_digest(actual, expected)
-    except (ValueError, TypeError):
+    """Check credentials without generating a replacement hash."""
+    if not _verification_input_valid(password, encoded):
         return False
+    if encoded.startswith("scrypt$"):
+        return _verify_legacy_scrypt(password, encoded)
+    try:
+        return PASSWORD_HASH.verify(password, encoded)
+    except (UnknownHashError, HashVerificationError):
+        return False
+
+
+def verify_password_and_update(password: str, encoded: str) -> tuple[bool, str | None]:
+    """Verify and offer a library-managed replacement after successful login."""
+    if not _verification_input_valid(password, encoded):
+        return False, None
+    if encoded.startswith("scrypt$"):
+        if not _verify_legacy_scrypt(password, encoded):
+            return False, None
+        return True, hash_password(password)
+    try:
+        return PASSWORD_HASH.verify_and_update(password, encoded)
+    except (UnknownHashError, HashVerificationError):
+        return False, None
 
 
 def new_token(size: int = 32) -> str:

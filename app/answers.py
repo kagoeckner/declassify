@@ -11,6 +11,17 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from . import db, inference
 
 
+def _journal_model_setting(value: Any) -> str:
+    """Keep declared metadata bounded even when operator configuration is invalid."""
+    if not isinstance(value, str) or not value.strip() or len(value) > 256 or "\x00" in value:
+        return "[invalid configuration]"
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError:
+        return "[invalid configuration]"
+    return value
+
+
 def make_answers_router(
     *,
     auth: Callable,
@@ -109,25 +120,60 @@ def make_answers_router(
                 status_code=400,
             )
 
+        try:
+            messages = inference.validate_model_input(excerpt, question)
+        except inference.InvalidModelInput:
+            return ask_form(
+                request,
+                user,
+                csrf,
+                document,
+                excerpt=excerpt,
+                question=question,
+                error="The excerpt and question exceed the model's input limit. Select a shorter excerpt and try again.",
+                status_code=400,
+            )
+
+        config = get_settings()
+        session_token = request.cookies.get("aegis_session")
+        try:
+            attempt = db.begin_generation_attempt(
+                session_token,
+                document_id=document_id,
+                excerpt=excerpt,
+                question=question,
+                prompt=db.canonical_json(messages),
+                model=_journal_model_setting(config.vllm_model),
+                model_revision=_journal_model_setting(config.vllm_model_revision),
+            )
+        except PermissionError:
+            return login_redirect()
+        except LookupError as exc:
+            raise HTTPException(status_code=404, detail="Training document not found") from exc
+
         # No SQLite transaction remains open while the private model is working.
         try:
-            generated = inference.generate_answer(excerpt, question, config=get_settings())
-        except (inference.InvalidModelInput, inference.InputTooLong):
+            generated = inference.generate_answer(excerpt, question, config=config)
+        except inference.InvalidModelInput:
             error = "The excerpt and question exceed the model's input limit. Select a shorter excerpt and try again."
             status_code = 400
+            failure_code = "invalid_response"
         except inference.InferenceError as exc:
             status_code = getattr(exc, "status_code", 502)
             if isinstance(exc, inference.InferenceBusy):
                 error = "Question answering is busy. Wait for the current answer to finish and try again."
                 status_code = 429
+                failure_code = "busy"
             elif status_code == 504:
                 error = "The answer took too long. Try a shorter excerpt or try again later."
+                failure_code = "timeout"
             else:
                 error = "Question answering is currently unavailable. Please try again later."
+                failure_code = "unavailable" if isinstance(exc, inference.InferenceUnavailable) else "invalid_response"
         else:
             try:
                 answer = db.record_generated_answer(
-                    request.cookies.get("aegis_session"),
+                    session_token,
                     document_id=document_id,
                     excerpt=excerpt,
                     question=question,
@@ -141,17 +187,24 @@ def make_answers_router(
                 )
             except PermissionError:
                 # Logout/deletion while inference runs must prevent any output disclosure.
+                db.finish_generation_attempt(session_token, attempt["id"], error_code="unavailable")
                 return login_redirect()
             except LookupError as exc:
+                db.finish_generation_attempt(session_token, attempt["id"], error_code="invalid_response")
                 if not auth(request)[0]:
                     return login_redirect()
                 raise HTTPException(status_code=404, detail="Training document not found") from exc
             except ValueError:
                 error = "The answer could not be completed. Please try again later."
                 status_code = 502
+                failure_code = "invalid_response"
             else:
+                db.finish_generation_attempt(session_token, attempt["id"], answer_id=answer["id"])
+                if not auth(request)[0]:
+                    return login_redirect()
                 return RedirectResponse(f"/answers/{answer['id']}", status_code=303)
 
+        db.finish_generation_attempt(session_token, attempt["id"], error_code=failure_code)
         # Failure pages must also respect revocation during the model call.
         user, csrf = auth(request)
         if not user:

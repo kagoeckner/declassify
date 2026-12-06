@@ -21,7 +21,7 @@ from pypdf import PdfReader
 from . import __version__, db
 from .answers import make_answers_router
 from .policy import evaluate_document
-from .security import new_token, secure_compare, verify_password
+from .security import new_token, secure_compare, verify_password_and_update
 from .settings import PROJECT_ROOT, settings
 
 
@@ -369,7 +369,12 @@ def login(
     _check_csrf(csrf_token, cookie_csrf)
     user = db.get_user(username.strip())
     session_token = None
-    if user and verify_password(password, user["password_hash"]):
+    valid, replacement_hash = (
+        verify_password_and_update(password, user["password_hash"]) if user else (False, None)
+    )
+    if valid and replacement_hash is not None:
+        valid = db.upgrade_password_hash(user["id"], user["password_hash"], replacement_hash)
+    if valid:
         try:
             session_token, _ = db.create_session(user["id"])
         except PermissionError:

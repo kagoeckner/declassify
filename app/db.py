@@ -18,12 +18,17 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, Iterator
 
-from .security import hash_password, new_token, token_digest
+from .security import hash_password, new_token, secure_compare, token_digest
 from .settings import PROJECT_ROOT, settings
 
 
 GENESIS_HASH = "0" * 64
 USER_PUBLIC_COLUMNS = "id, username, display_name, role, active, created_at"
+GENERATION_TEXT_LIMITS = {
+    "document_id": 256, "excerpt": 1200, "question": 200, "prompt": 6000,
+    "model": 256, "model_revision": 256, "output": 6000, "request_id": 128,
+}
+GENERATION_ERROR_CODES = frozenset({"busy", "unavailable", "timeout", "invalid_response"})
 JSON_FIELDS = {
     "equity_agencies",
     "markings",
@@ -158,6 +163,23 @@ CREATE TABLE IF NOT EXISTS generated_answers (
     saved_at TEXT
 );
 
+CREATE TABLE IF NOT EXISTS generation_attempts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    owner_id INTEGER NOT NULL REFERENCES users(id),
+    document_id TEXT NOT NULL REFERENCES documents(id),
+    excerpt TEXT NOT NULL,
+    question TEXT NOT NULL,
+    prompt TEXT NOT NULL,
+    model TEXT NOT NULL,
+    model_revision TEXT NOT NULL,
+    request_session_digest TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    finished_at TEXT,
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'completed', 'failed', 'cancelled')),
+    answer_id INTEGER REFERENCES generated_answers(id),
+    error_code TEXT CHECK (error_code IN ('busy', 'unavailable', 'timeout', 'invalid_response'))
+);
+
 CREATE TABLE IF NOT EXISTS audit_events (
     sequence INTEGER PRIMARY KEY,
     timestamp TEXT NOT NULL,
@@ -174,6 +196,7 @@ CREATE INDEX IF NOT EXISTS idx_documents_status ON documents(status);
 CREATE INDEX IF NOT EXISTS idx_decisions_document ON decisions(document_id);
 CREATE INDEX IF NOT EXISTS idx_audit_object ON audit_events(object_type, object_id);
 CREATE INDEX IF NOT EXISTS idx_generated_answers_owner_saved ON generated_answers(owner_id, saved_at, id);
+CREATE INDEX IF NOT EXISTS idx_generation_attempts_owner_created ON generation_attempts(owner_id, created_at, id);
 """
 
 
@@ -477,6 +500,39 @@ def deactivate_regular_user(
         )
 
 
+def upgrade_password_hash(
+    user_id: int,
+    expected_hash: str,
+    replacement_hash: str,
+    *,
+    path: Path | str | None = None,
+) -> bool:
+    """Upgrade a verified hash only while the exact original account is active."""
+    if not all(isinstance(value, str) and 1 <= len(value) <= 4096 and "\x00" not in value
+               for value in (expected_hash, replacement_hash)):
+        raise ValueError("Password hashes must be nonempty encoded strings")
+    if expected_hash == replacement_hash:
+        return False
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        changed = conn.execute(
+            """UPDATE users SET password_hash = ?
+            WHERE id = ? AND active = 1 AND password_hash = ?""",
+            (replacement_hash, user_id, expected_hash),
+        ).rowcount
+        if not changed:
+            return False
+        _append_audit(
+            conn,
+            actor="system",
+            event_type="PASSWORD_HASH_UPGRADED",
+            object_type="user",
+            object_id=str(user_id),
+            details={"user_id": user_id},
+        )
+        return True
+
+
 def insert_document(
     document: dict[str, Any], *, actor: str = "system", path: Path | str | None = None
 ) -> bool:
@@ -689,7 +745,8 @@ def seed_demo_documents(path: Path | str | None = None) -> int:
                 for row in conn.execute(
                     """SELECT d.id FROM documents d
                     WHERE d.source_type = 'bundled_text_pdf' AND d.status = 'new'
-                      AND NOT EXISTS (SELECT 1 FROM generated_answers a WHERE a.document_id = d.id)"""
+                      AND NOT EXISTS (SELECT 1 FROM generated_answers a WHERE a.document_id = d.id)
+                      AND NOT EXISTS (SELECT 1 FROM generation_attempts g WHERE g.document_id = d.id)"""
                 ).fetchall()
                 if row["id"] not in bundled_ids
             ]
@@ -773,6 +830,140 @@ def _answer_dict(row: sqlite3.Row) -> dict[str, Any]:
     return answer
 
 
+def _validate_generation_text(fields: dict[str, str]) -> None:
+    for name, value in fields.items():
+        maximum = GENERATION_TEXT_LIMITS[name]
+        if not isinstance(value, str) or not value.strip() or len(value) > maximum or "\x00" in value:
+            raise ValueError(f"{name} must contain 1–{maximum} characters without null characters")
+
+
+def _attempt_dict(row: sqlite3.Row) -> dict[str, Any]:
+    attempt = dict(row)
+    attempt.pop("request_session_digest", None)
+    return attempt
+
+
+def begin_generation_attempt(
+    session_token: str,
+    *,
+    document_id: str,
+    excerpt: str,
+    question: str,
+    prompt: str,
+    model: str,
+    model_revision: str,
+    path: Path | str | None = None,
+) -> dict[str, Any]:
+    """Journal an accepted question before network I/O; keep the cookie only as a digest."""
+    _validate_generation_text({
+        "document_id": document_id, "excerpt": excerpt, "question": question,
+        "prompt": prompt, "model": model, "model_revision": model_revision,
+    })
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        user = _require_answer_session(conn, session_token)
+        if not conn.execute("SELECT 1 FROM documents WHERE id = ?", (document_id,)).fetchone():
+            raise LookupError("Document not found")
+        cursor = conn.execute(
+            """INSERT INTO generation_attempts
+            (owner_id, document_id, excerpt, question, prompt, model, model_revision,
+             request_session_digest, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (user["id"], document_id, excerpt, question, prompt, model, model_revision,
+             token_digest(session_token), utc_now()),
+        )
+        attempt = _attempt_dict(conn.execute(
+            "SELECT * FROM generation_attempts WHERE id = ?", (cursor.lastrowid,)
+        ).fetchone())
+        _append_audit(
+            conn,
+            actor=user["username"],
+            event_type="GENERATION_ATTEMPT_STARTED",
+            object_type="generation_attempt",
+            object_id=str(attempt["id"]),
+            details={"document_id": document_id, "status": "pending"},
+        )
+        return attempt
+
+
+def finish_generation_attempt(
+    session_token: str,
+    attempt_id: int,
+    *,
+    answer_id: int | None = None,
+    error_code: str | None = None,
+    path: Path | str | None = None,
+) -> None:
+    """Finalize only the original server request, cancelling if its session was revoked.
+
+    This server-only operation retains no output. The original cookie's digest
+    authorizes cancellation even after logout deleted the corresponding session.
+    A different browser session, including another session of the same owner,
+    cannot finalize the pending request.
+    """
+    if error_code is not None and (not isinstance(error_code, str) or error_code not in GENERATION_ERROR_CODES):
+        raise ValueError("Invalid generation error code")
+    if answer_id is not None and error_code is not None:
+        raise ValueError("A generation attempt cannot have both an answer and an error")
+    if not isinstance(session_token, str) or not session_token:
+        raise PermissionError("Original generation session is required")
+    if type(attempt_id) is not int or not 1 <= attempt_id <= 2**63 - 1:
+        raise LookupError("Generation attempt not found")
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        attempt = conn.execute("SELECT * FROM generation_attempts WHERE id = ?", (attempt_id,)).fetchone()
+        if attempt is None or not secure_compare(token_digest(session_token), attempt["request_session_digest"]):
+            raise LookupError("Generation attempt not found")
+        if attempt["status"] != "pending":
+            return
+        user, _ = _session_user(conn, session_token)
+        if user is None or user["id"] != attempt["owner_id"]:
+            status, answer_id, error_code = "cancelled", None, None
+        elif answer_id is not None:
+            if type(answer_id) is not int or not 1 <= answer_id <= 2**63 - 1:
+                raise LookupError("Answer not found")
+            answer = conn.execute(
+                "SELECT * FROM generated_answers WHERE id = ? AND owner_id = ?", (answer_id, user["id"])
+            ).fetchone()
+            if answer is None or any(answer[field] != attempt[field] for field in (
+                "document_id", "excerpt", "question", "prompt", "model", "model_revision"
+            )):
+                raise LookupError("Answer not found")
+            status = "completed"
+        elif error_code is not None:
+            status = "failed"
+        else:
+            raise ValueError("A completed request requires an answer or a safe error code")
+        conn.execute(
+            """UPDATE generation_attempts
+            SET finished_at = ?, status = ?, answer_id = ?, error_code = ? WHERE id = ?""",
+            (utc_now(), status, answer_id, error_code, attempt_id),
+        )
+        actor = conn.execute("SELECT username FROM users WHERE id = ?", (attempt["owner_id"],)).fetchone()
+        _append_audit(
+            conn,
+            actor=actor["username"],
+            event_type="GENERATION_ATTEMPT_FINISHED",
+            object_type="generation_attempt",
+            object_id=str(attempt_id),
+            details={"status": status, "answer_id": answer_id, "error_code": error_code},
+        )
+
+
+def list_generation_attempts(
+    session_token: str, path: Path | str | None = None
+) -> list[dict[str, Any]]:
+    """Return up to 100 owned requests, including unsuccessful and unsaved ones."""
+    with connection(path) as conn:
+        conn.execute("BEGIN")
+        user = _require_answer_session(conn, session_token)
+        rows = conn.execute(
+            """SELECT * FROM generation_attempts WHERE owner_id = ?
+            ORDER BY created_at DESC, id DESC LIMIT 100""", (user["id"],)
+        ).fetchall()
+        return [_attempt_dict(row) for row in rows]
+
+
 def record_generated_answer(
     session_token: str,
     *,
@@ -789,19 +980,11 @@ def record_generated_answer(
     path: Path | str | None = None,
 ) -> dict[str, Any]:
     """Persist an unsaved generation only if the original session is still active."""
-    fields = {
-        "document_id": (document_id, 256),
-        "excerpt": (excerpt, 1200),
-        "question": (question, 200),
-        "prompt": (prompt, 6000),
-        "model": (model, 256),
-        "model_revision": (model_revision, 256),
-        "output": (output, 6000),
-        "request_id": (request_id, 128),
-    }
-    for name, (value, maximum) in fields.items():
-        if not isinstance(value, str) or not value.strip() or len(value) > maximum or "\x00" in value:
-            raise ValueError(f"{name} must contain 1–{maximum} characters without null characters")
+    _validate_generation_text({
+        "document_id": document_id, "excerpt": excerpt, "question": question,
+        "prompt": prompt, "model": model, "model_revision": model_revision,
+        "output": output, "request_id": request_id,
+    })
     if isinstance(elapsed_seconds, bool) or not isinstance(elapsed_seconds, (int, float)):
         raise ValueError("Elapsed seconds must be a finite nonnegative number")
     try:

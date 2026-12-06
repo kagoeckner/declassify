@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import re
 import subprocess
 import sys
 from contextlib import asynccontextmanager
+from dataclasses import replace
 from datetime import UTC, datetime
 from types import SimpleNamespace
 
@@ -59,9 +61,9 @@ def answer_workspace(tmp_path, monkeypatch):
     return SimpleNamespace(config=configured, admin=admin, first=first, second=second)
 
 
-def _generated(output=ANSWER):
+def _generated(output=ANSWER, *, excerpt=EXCERPT, question=QUESTION):
     return SimpleNamespace(
-        prompt='[{"role":"user","content":"Explicit test double; no real inference."}]',
+        prompt=db.canonical_json(inference.validate_model_input(excerpt, question)),
         model="Qwen/Qwen2.5-0.5B-Instruct",
         model_revision="7ae557604adf67be50417f59c2c2f167def9a775",
         output=output,
@@ -104,7 +106,13 @@ def test_generate_review_save_logout_and_owned_retrieval(answer_workspace, monke
         calls.append((excerpt, question))
         assert config.vllm_base_url == answer_workspace.config.vllm_base_url
         assert config.vllm_model == answer_workspace.config.vllm_model
-        return _generated()
+        with db.connection() as conn:
+            pending = conn.execute("SELECT * FROM generation_attempts").fetchall()
+        assert len(pending) == 1
+        assert pending[0]["status"] == "pending"
+        assert pending[0]["answer_id"] is None
+        assert pending[0]["prompt"] == db.canonical_json(inference.validate_model_input(excerpt, question))
+        return _generated(excerpt=excerpt, question=question)
 
     monkeypatch.setattr(inference, "generate_answer", test_model)
 
@@ -116,6 +124,16 @@ def test_generate_review_save_logout_and_owned_retrieval(answer_workspace, monke
             answer_url = generated.headers["location"]
             assert answer_url.startswith("/answers/")
             answer_id = int(answer_url.rsplit("/", 1)[1])
+            attempts = db.list_generation_attempts(owner.cookies.get("aegis_session"))
+            assert len(attempts) == 1
+            assert attempts[0]["status"] == "completed"
+            assert attempts[0]["answer_id"] == answer_id
+            assert attempts[0]["finished_at"]
+            assert attempts[0]["error_code"] is None
+            assert attempts[0]["excerpt"] == EXCERPT and attempts[0]["question"] == QUESTION
+            assert attempts[0]["model_revision"] == answer_workspace.config.vllm_model_revision
+            assert json.loads(attempts[0]["prompt"]) == inference.validate_model_input(EXCERPT, QUESTION)
+            assert "request_session_digest" not in attempts[0]
             preview = await owner.get(answer_url)
             assert preview.status_code == 200
             assert ANSWER in preview.text and QUESTION in preview.text
@@ -131,6 +149,7 @@ def test_generate_review_save_logout_and_owned_retrieval(answer_workspace, monke
             assert QUESTION in (await owner.get("/answers")).text
 
             await _login(other, "second-user")
+            assert db.list_generation_attempts(other.cookies.get("aegis_session")) == []
             assert (await other.get(answer_url)).status_code == 404
             other_page = await other.get("/")
             denied = await other.post(answer_url + "/save", data={"csrf_token": _csrf(other_page)})
@@ -189,6 +208,12 @@ def test_revocation_during_generation_never_returns_or_stores_output(answer_work
             assert "MUST NOT BE RETURNED" not in response.text
             with db.connection() as conn:
                 assert conn.execute("SELECT COUNT(*) FROM generated_answers").fetchone()[0] == 0
+                attempt = dict(conn.execute("SELECT * FROM generation_attempts").fetchone())
+            assert attempt["status"] == "cancelled"
+            assert attempt["answer_id"] is None and attempt["error_code"] is None
+            assert "MUST NOT BE RETURNED OR STORED" not in json.dumps(attempt)
+            with pytest.raises(PermissionError):
+                db.list_generation_attempts(token)
 
     asyncio.run(scenario())
 
@@ -214,6 +239,7 @@ def test_question_validation_authentication_and_csrf_precede_inference(answer_wo
                 })
                 assert invalid.status_code in {400, 422}
             assert (await owner.get("/documents/missing/ask")).status_code == 404
+            assert db.list_generation_attempts(owner.cookies.get("aegis_session")) == []
 
     asyncio.run(scenario())
 
@@ -234,12 +260,15 @@ def test_output_is_escaped_and_save_requires_csrf(answer_workspace, monkeypatch)
     asyncio.run(scenario())
 
 
-@pytest.mark.parametrize("exception_name,status", [
-    ("InferenceUnavailable", 503), ("InferenceBusy", 429), ("InferenceTimeout", 504),
+@pytest.mark.parametrize("exception_name,status,error_code", [
+    ("InferenceUnavailable", 503, "unavailable"),
+    ("InferenceBusy", 429, "busy"),
+    ("InferenceTimeout", 504, "timeout"),
+    ("InferenceError", 502, "invalid_response"),
 ])
-def test_model_failures_are_honest_and_do_not_create_answers(answer_workspace, monkeypatch, exception_name, status):
+def test_model_failures_are_honest_and_do_not_create_answers(answer_workspace, monkeypatch, exception_name, status, error_code):
     def failing_model(*args, **kwargs):
-        raise getattr(inference, exception_name)("Model request could not complete.")
+        raise getattr(inference, exception_name)("Private upstream diagnostic " + answer_workspace.config.vllm_api_key)
 
     monkeypatch.setattr(inference, "generate_answer", failing_model)
 
@@ -249,8 +278,19 @@ def test_model_failures_are_honest_and_do_not_create_answers(answer_workspace, m
             response = await _ask(owner)
             assert response.status_code == status
             assert ANSWER not in response.text
+            assert "Private upstream diagnostic" not in response.text
+            assert answer_workspace.config.vllm_api_key not in response.text
             with db.connection() as conn:
                 assert conn.execute("SELECT COUNT(*) FROM generated_answers").fetchone()[0] == 0
+            attempts = db.list_generation_attempts(owner.cookies.get("aegis_session"))
+            assert len(attempts) == 1
+            assert attempts[0]["status"] == "failed"
+            assert attempts[0]["error_code"] == error_code
+            assert attempts[0]["answer_id"] is None
+            assert attempts[0]["finished_at"]
+            assert attempts[0]["prompt"] == db.canonical_json(inference.validate_model_input(EXCERPT, QUESTION))
+            assert "Private upstream diagnostic" not in json.dumps(attempts)
+            assert answer_workspace.config.vllm_api_key not in json.dumps(attempts)
 
     asyncio.run(scenario())
 
@@ -263,7 +303,7 @@ def test_multiline_browser_excerpt_is_stored_as_exact_source(answer_workspace, m
 
     def test_model(excerpt, question, *, config):
         received.append(excerpt)
-        return _generated()
+        return _generated(excerpt=excerpt, question=question)
 
     monkeypatch.setattr(inference, "generate_answer", test_model)
 
@@ -295,6 +335,10 @@ def test_invalid_upstream_result_is_safe_and_not_stored(answer_workspace, monkey
             assert "bad\x00output" not in response.text
             with db.connection() as conn:
                 assert conn.execute("SELECT COUNT(*) FROM generated_answers").fetchone()[0] == 0
+            attempts = db.list_generation_attempts(owner.cookies.get("aegis_session"))
+            assert attempts[0]["status"] == "failed"
+            assert attempts[0]["error_code"] == "invalid_response"
+            assert attempts[0]["answer_id"] is None
 
     asyncio.run(scenario())
 
@@ -344,5 +388,84 @@ def test_revoked_session_is_not_shown_model_failure_page(answer_workspace, monke
             assert response.status_code == 303
             assert response.headers["location"] == "/login"
             assert "Private diagnostic" not in response.text
+            with db.connection() as conn:
+                attempt = dict(conn.execute("SELECT * FROM generation_attempts").fetchone())
+            assert attempt["status"] == "cancelled"
+            assert attempt["answer_id"] is None and attempt["error_code"] is None
+            assert "Private diagnostic" not in json.dumps(attempt)
+
+    asyncio.run(scenario())
+
+
+def test_context_limit_validation_creates_no_generation_attempt(answer_workspace, monkeypatch):
+    excerpt = "x" * 900
+    with db.connection() as conn:
+        conn.execute("UPDATE documents SET body = ? WHERE id = ?", (excerpt, DOCUMENT_ID))
+
+    def unexpected_model(*args, **kwargs):
+        pytest.fail("An over-budget prompt reached inference")
+
+    monkeypatch.setattr(inference, "generate_answer", unexpected_model)
+
+    async def scenario():
+        async with _client() as owner:
+            await _login(owner)
+            page = await owner.get(f"/documents/{DOCUMENT_ID}/ask")
+            response = await owner.post(f"/documents/{DOCUMENT_ID}/ask", data={
+                "excerpt": excerpt, "question": QUESTION, "csrf_token": _csrf(page),
+            })
+            assert response.status_code == 400
+            assert db.list_generation_attempts(owner.cookies.get("aegis_session")) == []
+
+    asyncio.run(scenario())
+
+
+def test_unconfigured_service_failure_is_journaled_without_network(answer_workspace, monkeypatch):
+    configured = replace(answer_workspace.config, vllm_api_key="")
+    monkeypatch.setattr(main, "settings", configured)
+
+    def unexpected_session():
+        pytest.fail("An unconfigured service must not make a network request")
+
+    monkeypatch.setattr(inference.requests, "Session", unexpected_session)
+
+    async def scenario():
+        async with _client() as owner:
+            await _login(owner)
+            response = await _ask(owner)
+            assert response.status_code == 503
+            attempts = db.list_generation_attempts(owner.cookies.get("aegis_session"))
+            assert len(attempts) == 1
+            assert attempts[0]["status"] == "failed" and attempts[0]["error_code"] == "unavailable"
+            assert attempts[0]["answer_id"] is None
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("field,value", [
+    ("vllm_model", ""), ("vllm_model_revision", ""),
+    ("vllm_model", "x" * 257), ("vllm_model_revision", "x" * 257),
+    ("vllm_model", "invalid\x00model"), ("vllm_model_revision", "invalid\x00revision"),
+])
+def test_invalid_model_configuration_is_journaled_as_unavailable(answer_workspace, monkeypatch, field, value):
+    configured = replace(answer_workspace.config, **{field: value})
+    monkeypatch.setattr(main, "settings", configured)
+
+    def unexpected_session():
+        pytest.fail("Invalid operator model settings must not make a network request")
+
+    monkeypatch.setattr(inference.requests, "Session", unexpected_session)
+
+    async def scenario():
+        async with _client() as owner:
+            await _login(owner)
+            response = await _ask(owner)
+            assert response.status_code == 503
+            attempts = db.list_generation_attempts(owner.cookies.get("aegis_session"))
+            assert len(attempts) == 1
+            assert attempts[0]["status"] == "failed" and attempts[0]["error_code"] == "unavailable"
+            metadata_field = "model" if field == "vllm_model" else "model_revision"
+            assert attempts[0][metadata_field] == "[invalid configuration]"
+            assert attempts[0]["answer_id"] is None
 
     asyncio.run(scenario())
