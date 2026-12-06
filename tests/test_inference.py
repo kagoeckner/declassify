@@ -370,3 +370,142 @@ def test_body_read_timeout_closes_response_and_releases_gate(config, transport):
     assert transport.response.closed
     transport.response = FakeResponse()
     assert inference.generate_answer(EXCERPT, QUESTION, config=config).output == OUTPUT
+
+
+@pytest.fixture
+def guidance_passage():
+    return {
+        "id": "test-draft", "source_id": "SYNTHETIC-TEST-GUIDE", "kind": "synthetic_aid",
+        "text": "Any memo marked DRAFT needs reviewer sign-off.", "title": "Synthetic test guide",
+        "section": "Draft check", "page": None, "version_label": "Test fixture v1",
+        "source_sha256": "a" * 64, "local_verified": True,
+    }
+
+
+def _guidance_model_result(**changes):
+    content = {
+        "status": "supported", "explanation": "The DRAFT marking suggests reviewer sign-off.",
+        "record_quote": "marked DRAFT", "guidance_quote": "needs reviewer sign-off",
+        **changes,
+    }
+    result = _result()
+    result["choices"][0]["message"]["content"] = json.dumps(content)
+    return result
+
+
+def test_guidance_request_preserves_sources_and_validates_exact_quotes(config, transport, guidance_passage):
+    excerpt = "The memo is marked DRAFT."
+    question = "Which check may apply?"
+    transport.response = FakeResponse(_guidance_model_result())
+    answer = inference.generate_guidance_answer(excerpt, question, guidance_passage, config=config)
+    assert answer.output == "The DRAFT marking suggests reviewer sign-off."
+    assert answer.generation_settings["mode"] == "guidance"
+    assert answer.generation_settings["guidance"] == guidance_passage
+    assert answer.generation_settings["support"]["record_quote"] in excerpt
+    assert answer.generation_settings["support"]["guidance_quote"] in guidance_passage["text"]
+    assert answer.generation_settings["support"]["quotes_validated"] is True
+    assert answer.generation_settings["human_review_required"] is True
+    assert answer.generation_settings["prompt_byte_limit"] == 796
+    assert answer.generation_settings["prompt_budget_bytes"] <= 796
+    assert answer.generation_settings["max_tokens"] == 128
+    endpoint, request = transport.calls[0]
+    assert endpoint == "http://vllm:8000/v1/chat/completions"
+    assert request["json"]["max_tokens"] == 128
+    assert request["json"]["messages"] == inference.validate_guidance_input(excerpt, question, guidance_passage)
+    assert json.loads(answer.prompt) == request["json"]["messages"]
+    assert API_KEY not in repr(answer)
+
+
+def test_guidance_insufficient_evidence_has_no_claimed_quotes(config, transport, guidance_passage):
+    transport.response = FakeResponse(_guidance_model_result(
+        status="insufficient_evidence", explanation="Cannot determine from these sources.",
+        record_quote="", guidance_quote="",
+    ))
+    answer = inference.generate_guidance_answer("The memo marking is missing.", "Does this rule apply?", guidance_passage, config=config)
+    assert answer.generation_settings["support"]["status"] == "insufficient_evidence"
+    assert answer.generation_settings["support"]["quotes_validated"] is False
+
+
+@pytest.mark.parametrize("changes", [
+    {"record_quote": "invented record quote"}, {"guidance_quote": "invented guidance quote"},
+    {"record_quote": ""}, {"guidance_quote": " "}, {"status": "approve_release"}, {"status": []},
+    {"status": "insufficient_evidence"}, {"explanation": ""}, {"explanation": None},
+    {"explanation": "x" * 1201}, {"explanation": "invalid\x00text"}, {"explanation": "\ud800"},
+])
+def test_guidance_rejects_fabricated_or_invalid_structured_support(changes, config, transport, guidance_passage):
+    transport.response = FakeResponse(_guidance_model_result(**changes))
+    with pytest.raises(inference.InferenceError):
+        inference.generate_guidance_answer("The memo is marked DRAFT.", "Which check?", guidance_passage, config=config)
+    assert transport.response.closed
+    transport.response = FakeResponse()
+    assert inference.generate_answer(EXCERPT, QUESTION, config=config).output == OUTPUT
+
+
+@pytest.mark.parametrize("raw", [
+    "not JSON", "```json\n{}\n```", "[]", "{}", '{"status":"supported","status":"supported"}',
+    '{"status":"insufficient_evidence","explanation":"Unknown","record_quote":"","guidance_quote":"","action":"release"}',
+])
+def test_guidance_requires_one_complete_json_object(raw, config, transport, guidance_passage):
+    result = _result()
+    result["choices"][0]["message"]["content"] = raw
+    transport.response = FakeResponse(result)
+    with pytest.raises(inference.InferenceError):
+        inference.generate_guidance_answer("The memo is marked DRAFT.", "Which check?", guidance_passage, config=config)
+
+
+def test_guidance_quote_membership_does_not_validate_reasoning(config, transport, guidance_passage):
+    transport.response = FakeResponse(_guidance_model_result(explanation="This unrelated conclusion is not logically justified."))
+    answer = inference.generate_guidance_answer("The memo is marked DRAFT.", "Which check?", guidance_passage, config=config)
+    assert "unrelated conclusion" in answer.output
+    assert answer.generation_settings["support"]["quotes_validated"] is True
+    assert "reasoning still requires human review" in answer.generation_settings["support"]["validation_scope"]
+    assert answer.generation_settings["human_review_required"] is True
+
+
+def test_guidance_budget_counts_nfc_expansion_without_changing_source(guidance_passage):
+    baseline = inference.validate_guidance_input("x", "q", guidance_passage)
+    overhead = sum(len(message["content"].encode()) for message in baseline) - 2
+    available = inference.MAX_GUIDANCE_PROMPT_BYTES - overhead - 1
+    count, remainder = divmod(available, 4)
+    excerpt = "\u0344" * count + "x" * remainder
+    messages = inference.validate_guidance_input(excerpt, "q", guidance_passage)
+    assert excerpt in messages[1]["content"]
+    with pytest.raises(inference.InputTooLong):
+        inference.validate_guidance_input(excerpt + "x", "q", guidance_passage)
+
+
+def test_guidance_and_factual_requests_share_the_same_gate(config, transport, guidance_passage):
+    entered, release = threading.Event(), threading.Event()
+    def blocking_post():
+        entered.set()
+        assert release.wait(timeout=5)
+    transport.post_hook = blocking_post
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        pending = executor.submit(inference.generate_answer, EXCERPT, QUESTION, config=config)
+        assert entered.wait(timeout=5)
+        try:
+            with pytest.raises(inference.InferenceBusy):
+                inference.generate_guidance_answer("The memo is marked DRAFT.", "Which check?", guidance_passage, config=config)
+            assert len(transport.calls) == 1
+        finally:
+            release.set()
+        assert pending.result(timeout=5).output == OUTPUT
+
+
+@pytest.mark.parametrize("change", [
+    {"text": ""}, {"text": "x" * 1201}, {"text": "invalid\x00text"},
+    {"local_verified": False}, {"id": ""}, {"page": object()},
+])
+def test_invalid_guidance_never_reaches_private_service(change, config, transport, guidance_passage):
+    with pytest.raises(inference.InvalidModelInput):
+        inference.generate_guidance_answer("The memo is marked DRAFT.", "Which check?", {**guidance_passage, **change}, config=config)
+    assert transport.calls == []
+
+
+def test_guidance_truncated_json_is_rejected_even_if_its_text_parses(config, transport, guidance_passage):
+    result = _guidance_model_result()
+    result["choices"][0]["finish_reason"] = "length"
+    transport.response = FakeResponse(result)
+    with pytest.raises(inference.InferenceError, match="cut off"):
+        inference.generate_guidance_answer("The memo is marked DRAFT.", "Which check?", guidance_passage, config=config)
+    assert transport.response.closed
