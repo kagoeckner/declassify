@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Saved answers · declassify{% endblock %}
+{% block content %}
+<div class="page-heading split-heading">
+  <div>
+    <div class="eyebrow">Your work</div>
+    <h1>Saved answers</h1>
+    <p>Return to the answers you checked and saved from the training records.</p>
+  </div>
+  <a class="button primary" href="/">Choose a record</a>
+</div>
+<section class="panel">
+  {% if answers %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Question</th><th>Record</th><th>Saved</th></tr></thead>
+      <tbody>
+      {% for answer in answers %}
+        <tr>
+          <td><a href="/answers/{{ answer.id }}">{{ answer.question }}</a></td>
+          <td>{{ answer.document_id }}</td>
+          <td>{{ answer.saved_at }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state"><p>No saved answers yet.</p><p>Open a record, choose <strong>Ask a question</strong>, then review and save the answer.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -15,24 +15,30 @@ one-page agenda for the open meeting.” The nonstreaming HTTP request completed
 4.223918 seconds, excluding model startup. This is one successful factual answer,
 not a general accuracy result. Kyle selected focused factual questions on December
 6 after the trial's general summaries largely echoed the input. The application
-adapter and owned Save/Retrieve workflow are the next implementation milestone.
+adapter and owned Save/Retrieve workflow are now implemented and tested locally;
+an actual application-to-model request on AWS remains to be verified.
 
 ## Current checkpoint
 
-**Local account-management milestone, December 6, 2026.** This folder reuses the existing
+**Local question-answering workflow, December 6, 2026.** This folder reuses the existing
 FastAPI/Jinja portal, SQLite storage, password hashing, sessions, CSRF controls,
 policy engine, synthetic records and human-review workflow. Application source
 was copied without behavior changes at the November 27 baseline. The cloud
 derivative now adds prompted one-time admin setup and admin-only regular-account
 creation/deletion. Deletion disables credentials, revokes every session and keeps
-the user's history. Deleted usernames remain reserved.
+the user's history. Deleted usernames remain reserved. Kyle completed local setup
+and reported that the manual account checks worked. A separate local implementation
+now adds focused factual questions and private model calls, reviewable drafts,
+explicit Save, and owned retrieval after signing in again.
 
 Cloud mode is the default: no demo accounts are seeded, no demo credentials are
 shown, and arbitrary uploads are disabled on the server. Startup and admin setup
 refuse databases that were seeded with demo accounts; use a separate fresh cloud
 database. The bundled synthetic documents remain available. Production mode
-requires secure cookies and HTTPS. Full-app AWS deployment and model integration
-remain pending; the local workflow below is an account-management review.
+requires secure cookies and HTTPS. Full-app AWS deployment and real application
+inference remain pending. Model outputs in automated workflow tests are explicit
+test doubles; the running app never substitutes those answers for an unavailable
+model. See `docs/inference_checks.json` for verification scope.
 
 ## Planned cloud resources and request path
 
@@ -76,6 +82,10 @@ export AEGIS_SECURE_COOKIES=false
 .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
+`scripts/bootstrap.sh` installs the complete `requirements-lock.txt` snapshot
+verified in the local Python 3.12.7 environment. `requirements.txt` and
+`requirements-dev.txt` retain the smaller direct dependency lists.
+
 The exact one-time setup command is **`python -m app.cli create-admin`**, using
 the same environment and database as the application. It initializes the schema,
 prompts for an admin username and a hidden password plus confirmation, and stores
@@ -90,7 +100,70 @@ or private window, and check that Accounts is absent. A direct request to
 confirm the previous session no longer works. Delete the regular user as admin;
 the open user session and a fresh login with the old credentials both fail.
 Restart the app with the same database and confirm the user stays deleted.
-Generated-result verification will be added with the model integration.
+Kyle reported the account checks worked during the December 6 walkthrough.
+
+## Ask, review, save and retrieve
+
+Restart the app after updating the code; startup adds the generated-answer table
+without replacing existing accounts or review history. A consistent local SQLite
+backup was made before this change in the Git-excluded `.local/backups` directory.
+
+1. As a regular user, open a bundled synthetic record and choose **Ask a question**.
+2. Copy a short passage exactly into **Exact excerpt** and ask one factual question.
+3. Choose **Generate answer**. Review the returned draft against its source excerpt.
+4. Choose **Save answer**. The draft then appears in your **Saved answers** list.
+5. Sign out, restart the app with the same database, sign in again and retrieve it.
+
+The model must be configured and available to generate an answer. On the local
+setup, a clear unavailable message and disabled Generate button are expected until
+the private model is connected. Saved work remains readable during a model outage.
+Drafts are stored server-side for review but do not appear in the saved list until
+Save is selected. Saving accepts an owned draft ID, not browser-supplied output.
+Other users, including admins, cannot read or save another user's answer by its ID.
+Logout and deletion revoke access, including when they occur during generation.
+
+## Private model settings
+
+The application reads these server environment settings; `.env` is not autoloaded:
+
+| Setting | Value / purpose |
+|---|---|
+| `AEGIS_VLLM_BASE_URL` | Private service base, for example `http://vllm:8000/v1` within Compose; blank disables generation |
+| `AEGIS_VLLM_API_KEY` | Server-only API credential matching the private service; blank disables generation |
+| `AEGIS_VLLM_MODEL` | `Qwen/Qwen2.5-0.5B-Instruct`; this adapter deliberately supports the selected model only |
+| `AEGIS_VLLM_MODEL_REVISION` | Deployed artifact pin; default `7ae557604adf67be50417f59c2c2f167def9a775` |
+| `AEGIS_VLLM_TIMEOUT_SECONDS` | 1–120 seconds; default 120 |
+
+Use one Uvicorn worker. The adapter admits one generation per process and returns
+429 for a concurrent request. It calls `/v1/chat/completions` with temperature 0,
+64 output tokens and `stream=false`. Public addresses, arbitrary hostnames,
+redirects, environment proxies and browser-selected endpoints are rejected. Allowed
+hosts are `localhost`, loopback/private address literals and Compose names `vllm`
+or `model`; deployment must provide their private network. Do not publish vLLM.
+
+An excerpt has a 1,200-character ceiling and a question a 200-character ceiling.
+A stricter combined limit counts the larger raw/NFC-normalized UTF-8 size of each
+prompt message, including instructions: 860 bytes. This conservatively reserves
+64 output tokens and 100 template tokens within the tested 1,024-token context.
+The pinned model's [tokenizer](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer.json)
+and [chat template](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer_config.json)
+support this byte-based bound. Long or multibyte passages may need shortening.
+
+HTTP responses are capped at 64 KiB; empty, malformed, truncated, unexpected-model
+or tool responses are rejected. Failures create no answer. Connect timeout is at
+most 5 seconds and socket read timeout at most 120 seconds; elapsed checks also
+reject late headers/body/results. A blocked socket can delay timeout reporting
+beyond the elapsed budget, so this is not a strict wall-clock cancellation timer.
+
+Each answer stores its owner, document ID, exact source excerpt, question, full
+messages, model and declared artifact pin, output, settings, timestamps, request
+ID and HTTP response time. The deployment must keep the declared pin consistent
+with its model files; the chat response does not independently prove a revision.
+Timing runs from HTTP submission through full response, excluding model startup
+and prompt preparation. Audit events contain IDs, model and timing, excluding
+source text, output, passwords and model credentials.
+
+## Local configuration and checks
 
 For the deployed HTTPS service use `AEGIS_ENV=production` and
 `AEGIS_SECURE_COOKIES=true`. `.env.example` documents configuration; the application
@@ -108,6 +181,7 @@ Focused checks, after installing development dependencies:
 ```bash
 .venv/bin/python -m pytest -q tests/test_policy.py tests/test_security.py tests/test_db.py
 .venv/bin/python -m pytest -q tests/test_accounts_db.py tests/test_admin_cli.py tests/test_accounts_http.py
+.venv/bin/python -m pytest -q tests/test_answers_db.py tests/test_inference.py tests/test_answers_http.py
 ```
 
 The copied web integration suite is retained in `tests/test_app.py`. A sandbox
@@ -128,8 +202,8 @@ evidence is recorded separately in `docs/account_checks.json`.
 | Password authentication and logout | Existing hashing/CSRF; revoked sessions checked server-side | Verify on AWS |
 | One-time prompted admin setup | `python -m app.cli create-admin`; duplicate and concurrent setup refusal | Run on app host with real credentials |
 | Admin creates/deletes regular users | `/admin/users`, server-enforced role, tombstones and session revocation | Verify deployed accounts workflow |
-| Private vLLM produces a task result | Not integrated | Implement bounded backend call and generation UI |
-| Save/retrieve owned model results after restart | Existing review records are not generated-note records | Add owner checks, storage and retrieval workflow |
+| Private vLLM produces a task result | Bounded private adapter and generation UI; protocol/failure tests | Connect private service and record a real application request |
+| Save/retrieve owned model results after restart | Explicit Save, server ownership, SQLite persistence and cold-process lookup tested | Verify real generated result through deployed process restart |
 | Private database/model and HTTPS frontend | Planned architecture above | Deploy, inspect public reachability and verify restart persistence |
 | Deployed negative checks and one timed request | Not run in this baseline | Record actual account, ownership, outage and latency evidence |
 | Git development history and accessible repository | Source baseline prepared | Commit coherent changes and publish the reviewed repository |
@@ -147,8 +221,10 @@ OpenAI Codex assisted with the cloud baseline by inspecting and copying the
 allowlisted source, preparing this proposal/requirement map and configuration,
 and performing the recorded baseline checks. On December 6 Codex implemented the
 cloud account database APIs, admin CLI, account routes/templates, safe defaults,
-focused verification tests and documentation. See `docs/account_checks.json`
-for checks actually run. Kyle owns account/MFA/payment actions,
+focused verification tests and documentation, followed by private inference,
+question/review/save/retrieve views, result ownership and their tests. See
+`docs/account_checks.json` and `docs/inference_checks.json` for checks actually
+run. Kyle owns account/MFA/payment actions,
 budget decisions, output acceptance, independent walkthrough, understanding the
 design, and the final explanation/video/submission.
 

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Ask a question · {{ document.id }} · declassify{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <a class="back-link" href="/documents/{{ document.id }}">← Back to record</a>
+  <div class="eyebrow">Record {{ document.id }}</div>
+  <h1>Ask a question about this record</h1>
+  <p>Choose a short excerpt and ask one factual question. Check the answer against the source before saving it.</p>
+</div>
+{% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
+{% if not model_available %}<div class="alert" role="status">Question answering is currently unavailable. You can review the record and return later.</div>{% endif %}
+<div class="two-column-form">
+  <section class="panel">
+    <div class="eyebrow">Source record</div>
+    <h2>{{ document.title }}</h2>
+    <p>Copy a passage from this record into the excerpt field.</p>
+    <pre class="document-text">{{ document.body }}</pre>
+  </section>
+  <section class="panel">
+    <h2>Choose an excerpt</h2>
+    <form method="post" action="/documents/{{ document.id }}/ask" class="stacked-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Exact excerpt<textarea name="excerpt" rows="10" maxlength="{{ max_excerpt_chars }}" required>{{ excerpt }}</textarea><small>Copy up to {{ max_excerpt_chars }} characters exactly as they appear in the record.</small></label>
+      <label>Your question<input name="question" value="{{ question }}" maxlength="{{ max_question_chars }}" required placeholder="What was the office asked to prepare?"><small>Ask about a named person, action, date or other fact in this passage.</small></label>
+      <p class="muted">Keep the passage brief. If the combined excerpt and question are too long, shorten them and try again.</p>
+      <button class="button primary full" type="submit" {% if not model_available %}disabled{% endif %}>Generate answer</button>
+    </form>
+    <p class="muted">The answer is an advisory draft. It does not change the record's disposition or authorize release.</p>
+  </section>
+</div>
+{% endblock %}

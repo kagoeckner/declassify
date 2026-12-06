@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Saved answer' if answer.saved_at else 'Review answer' }} · declassify{% endblock %}
+{% block content %}
+<div class="page-heading split-heading">
+  <div>
+    <a class="back-link" href="/answers">← Saved answers</a>
+    <div class="eyebrow">Record {{ answer.document_id }}</div>
+    <h1>{{ 'Saved answer' if answer.saved_at else 'Review your answer' }}</h1>
+    <p>Check the model's answer against the excerpt. It may miss or invent details.</p>
+  </div>
+  <a class="button secondary" href="/documents/{{ answer.document_id }}/ask">Ask another question</a>
+</div>
+<div class="two-column-form">
+  <section class="panel">
+    <h2>{{ answer.question }}</h2>
+    <div class="eyebrow">Model answer</div>
+    <pre class="rationale-text">{{ answer.output }}</pre>
+    {% if answer.saved_at %}
+      <p role="status">Saved {{ answer.saved_at }}. You can retrieve this answer after signing in again.</p>
+    {% else %}
+      <form method="post" action="/answers/{{ answer.id }}/save">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="button primary" type="submit">Save answer</button>
+      </form>
+      <p class="muted">This draft is not yet in your saved answers.</p>
+    {% endif %}
+    <p class="muted">Advisory draft only. Your policy findings and disposition remain separate.</p>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">Source excerpt</div>
+    <h2>Check the supporting passage</h2>
+    <pre class="rationale-text">{{ answer.excerpt }}</pre>
+    <a href="/documents/{{ answer.document_id }}">Open source record</a>
+    <details>
+      <summary>Answer details</summary>
+      <p>Generated {{ answer.created_at }}</p>
+      <p>Model: {{ answer.model }}</p>
+      <p>Model revision: {{ answer.model_revision }}</p>
+      <p>Response time: {{ '%.2f'|format(answer.elapsed_seconds) }} seconds, excluding model startup.</p>
+    </details>
+  </section>
+</div>
+{% endblock %}

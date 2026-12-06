@@ -9,6 +9,7 @@
     <small class="keyboard-hint">Use ← and → to move through the queue when you are not typing.</small>
   </div>
   <div class="heading-actions">
+    {% if document.source_type in ['synthetic', 'bundled_text_pdf'] %}<a class="button primary" href="/documents/{{ document.id }}/ask">Ask a question</a>{% endif %}
     <a class="button secondary {{ 'disabled' if not previous_document }}" {% if previous_document %}href="/documents/{{ previous_document.id }}"{% else %}aria-disabled="true"{% endif %}>← Previous</a>
     <a class="button secondary {{ 'disabled' if not next_document }}" {% if next_document %}href="/documents/{{ next_document.id }}"{% else %}aria-disabled="true"{% endif %}>Next →</a>
     <span class="status {{ document.status }}">{{ document.status|workflow_status_label }}</span>
@@ -47,7 +48,7 @@
       </div>
       <details class="score-matrix" open><summary>Confidence by available disposition</summary>
         {% for item in disposition_scores %}<div class="score-row"><div><strong>{{ item.label }}</strong><small>{{ item.rationale }}</small></div><div class="score-value"><span>{{ item.score }}%</span><i style="--score:{{ item.score }}%"></i></div></div>{% endfor %}
-        <p class="score-disclaimer">These normalized heuristic confidence scores total 100%. They are not calibrated probabilities, and the prototype uses deterministic rules rather than a generative AI model.</p>
+        <p class="score-disclaimer">These normalized heuristic confidence scores total 100%. They are not calibrated probabilities. The disposition screen uses deterministic rules independently of the question-answering model.</p>
       </details>
       <script id="suggested-redactions-data" type="application/json">{{ suggested_redactions|tojson }}</script>
     </section>

@@ -147,6 +147,7 @@ td strong, td small { display: block; }
 .document-panel { position: sticky; top: 88px; overflow: hidden; }
 .document-notice { padding: .6rem 1.25rem; color: #5c6772; background: #f8fafb; border-bottom: 1px solid var(--line); font-size: .72rem; }
 .document-text { min-height: 650px; max-height: 74vh; margin: 0; padding: 2rem clamp(1rem, 4vw, 3rem); overflow: auto; color: #202d39; background: #fffefa; font: .88rem/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+pre.rationale-text { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
 .document-text::selection { color: #17202a; background: #ffe2a3; }
 .decision-panel { display: grid; gap: 1rem; }
 .decision-panel .panel { padding: 1.2rem; }

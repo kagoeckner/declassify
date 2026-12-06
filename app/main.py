@@ -19,6 +19,7 @@ from fastapi.templating import Jinja2Templates
 from pypdf import PdfReader
 
 from . import __version__, db
+from .answers import make_answers_router
 from .policy import evaluate_document
 from .security import new_token, secure_compare, verify_password
 from .settings import PROJECT_ROOT, settings
@@ -1043,3 +1044,16 @@ def document_api(request: Request, document_id: str):
     if not record:
         raise HTTPException(status_code=404, detail="Document not found")
     return record
+
+
+app.include_router(
+    make_answers_router(
+        auth=_auth,
+        check_csrf=_check_csrf,
+        context=_context,
+        login_redirect=_login_redirect,
+        is_eligible=_is_eligible,
+        templates=TEMPLATES,
+        get_settings=lambda: settings,
+    )
+)
