@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 
@@ -29,7 +30,10 @@ def journal_database(tmp_path):
     alice = db.create_regular_user(admin["id"], "alice", PASSWORD, path=path)
     bob = db.create_regular_user(admin["id"], "bob", PASSWORD, path=path)
     tokens = {user["username"]: db.create_session(user["id"], path)[0] for user in (admin, alice, bob)}
-    db.insert_document({"id": SOURCE["document_id"], "body": SOURCE["excerpt"], "source_type": "bundled_text_pdf"}, path=path)
+    db.insert_document({"id": SOURCE["document_id"], "body": SOURCE["excerpt"], "source_type": "bundled_text_pdf", "document_date": f"{datetime.now(UTC).year - 25}-01-01"}, path=path)
+    db.claim_document(SOURCE["document_id"], alice["id"], tokens["alice"], path=path)
+    db.insert_document({"id": "BOB-SOURCE", "body": SOURCE["excerpt"], "source_type": "synthetic", "document_date": f"{datetime.now(UTC).year - 25}-01-01"}, path=path)
+    db.claim_document("BOB-SOURCE", bob["id"], tokens["bob"], path=path)
     return path, admin, alice, bob, tokens
 
 
@@ -115,7 +119,7 @@ def test_only_exact_original_session_can_finalize_pending_attempt(journal_databa
 def test_unowned_or_mismatched_answers_and_raw_error_details_are_rejected(journal_database):
     path, _, _, _, tokens = journal_database
     pending = begin(path, tokens["alice"])
-    other_owner = answer(path, tokens["bob"])
+    other_owner = answer(path, tokens["bob"], document_id="BOB-SOURCE")
     different_question = answer(path, tokens["alice"], question="A different question?")
     for answer_id in (other_owner["id"], different_question["id"], 99999, 2**100, "1 OR 1=1"):
         with pytest.raises(LookupError):

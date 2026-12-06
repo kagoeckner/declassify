@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
@@ -300,7 +301,21 @@ app.mount("/static", StaticFiles(directory=PROJECT_ROOT / "app" / "static"), nam
 
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
-    response = await call_next(request)
+    if settings.is_production and request.url.path != "/healthz":
+        try:
+            expected = urlsplit(settings.public_origin)
+            valid_host = (request.url.hostname or "").lower() == (expected.hostname or "").lower()
+            request_port = request.url.port if request.url.port is not None else 443
+            expected_port = expected.port if expected.port is not None else 443
+            valid_host = valid_host and request_port == expected_port
+        except ValueError:
+            valid_host = False
+        if request.url.scheme != "https" or not valid_host:
+            response = JSONResponse({"detail": "Use the configured HTTPS service address"}, status_code=400)
+        else:
+            response = await call_next(request)
+    else:
+        response = await call_next(request)
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; "
         "font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
@@ -311,11 +326,31 @@ async def security_headers(request: Request, call_next):
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     response.headers["Cache-Control"] = "no-store"
     response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+    if settings.is_production and request.url.scheme == "https":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000"
     return response
 
 
 def _auth(request: Request) -> tuple[dict[str, Any] | None, str | None]:
     return db.get_session_user(request.cookies.get("aegis_session"))
+
+
+def _accessible_document(document_id: str, user: dict[str, Any]) -> dict[str, Any]:
+    document = db.get_document(document_id)
+    if not document or not db.can_access_document(document, user):
+        if document:
+            db.append_audit(actor=user["username"], event_type="CASE_ACCESS_DENIED",
+                            object_type="document", object_id=document_id,
+                            details={"operation": "read_or_change"})
+        raise HTTPException(status_code=404, detail="Document not found")
+    return document
+
+
+def _next_accessible_case(user: dict[str, Any], excluding: str) -> str:
+    candidates = db.list_accessible_documents(user)
+    return next((item["id"] for item in candidates
+                 if item["id"] != excluding and _is_eligible(item.get("document_date"))
+                 and not item.get("latest_action")), excluding)
 
 
 def _login_redirect() -> RedirectResponse:
@@ -540,7 +575,22 @@ def queue(request: Request, status: str | None = None, q: str | None = None):
         "awaiting_equity_review", "reviewer_action_recorded", "completed",
     }
     status_filter = status if status in allowed_statuses else None
-    documents = db.list_documents(status=status_filter, query=(q or "").strip() or None)
+    documents = db.list_accessible_documents(user, status=status_filter, query=(q or "").strip() or None)
+    visible = db.list_accessible_documents(user)
+    claimable = db.list_claimable_documents(user)
+    if q:
+        claimable = [item for item in claimable if q.strip().casefold() in
+                     f"{item['id']} {item['title']}".casefold()]
+    metrics = {"total": len(visible), "new": sum(item["status"] == "new" for item in visible)}
+    disposition_metrics = {key: 0 for key in ALLOWED_ASSESSMENTS}
+    action_to_assessment = {"declassify_candidate": "declassify_without_redactions",
+                            "redact_then_release_candidate": "declassify_with_redactions",
+                            "continue_withholding": "retain_classification",
+                            "specialist_review": "specialist_review", "human_review": "human_review"}
+    for item in visible:
+        action = item.get("latest_action")
+        if action in action_to_assessment:
+            disposition_metrics[action_to_assessment[action]] += 1
     profile_path = PROJECT_ROOT / "data" / "demo_documents" / "pdfs" / "upload_profiles.json"
     profiles = json.loads(profile_path.read_text(encoding="utf-8")) if profile_path.exists() else {}
     summaries = {
@@ -562,8 +612,9 @@ def queue(request: Request, status: str | None = None, q: str | None = None):
             user,
             csrf,
             documents=documents,
-            metrics=db.queue_metrics(),
-            disposition_metrics=db.disposition_metrics(),
+            metrics=metrics,
+            disposition_metrics=disposition_metrics,
+            claimable_documents=claimable,
             selected_status=status_filter,
             query=q or "",
         ),
@@ -577,19 +628,25 @@ def review_document(request: Request, document_id: str):
         return _login_redirect()
     if not DOCUMENT_ID_PATTERN.fullmatch(document_id):
         raise HTTPException(status_code=404)
-    document = db.get_document(document_id)
-    if not document or not _is_eligible(document.get("document_date")):
+    document = _accessible_document(document_id, user)
+    if not _is_eligible(document.get("document_date")):
         raise HTTPException(status_code=404, detail="Document not found")
     decision = db.get_latest_decision(document_id)
     own_assessment = db.get_assessment(document_id, user["id"])
-    supervisor_case_view = bool(decision and user["role"] in {"supervisor", "admin"})
-    assessment = own_assessment or (db.get_latest_assessment(document_id) if supervisor_case_view else None)
+    assessment = own_assessment or (db.get_latest_assessment(document_id) if decision else None)
     reveal_requested = request.query_params.get("show_recommendation") == "1"
+    if reveal_requested and db.get_recommendation(document_id):
+        try:
+            db.record_recommendation_view(document_id, user["id"], request.cookies.get("aegis_session"))
+        except PermissionError:
+            return _login_redirect()
+        except LookupError as exc:
+            raise HTTPException(status_code=404, detail="Document not found") from exc
     recommendation = db.get_recommendation(document_id) if assessment or reveal_requested else None
     recommendation_result = recommendation["result"] if recommendation else None
     suggested_redactions = _suggested_redactions(document["body"])
     queue_documents = sorted(
-        db.list_documents(), key=lambda item: (item.get("document_date") or "", item["id"])
+        db.list_accessible_documents(user), key=lambda item: (item.get("document_date") or "", item["id"])
     )
     queue_index = next(
         (index for index, item in enumerate(queue_documents) if item["id"] == document_id), 0
@@ -630,8 +687,48 @@ def review_document(request: Request, document_id: str):
             actions=ALLOWED_DECISIONS,
             previous_document=queue_documents[queue_index - 1] if queue_index > 0 else None,
             next_document=queue_documents[queue_index + 1] if queue_index + 1 < len(queue_documents) else None,
+            assignable_users=[item for item in db.list_users() if item["active"] and item["role"] == "analyst"] if user["role"] == "admin" else [],
         ),
     )
+
+
+@app.post("/documents/{document_id}/claim")
+def claim_case(request: Request, document_id: str, csrf_token: str = Form("")):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    _check_csrf(csrf_token, csrf)
+    try:
+        document = db.get_document(document_id)
+        if not document or not _is_eligible(document.get("document_date")):
+            raise LookupError("Case not found")
+        db.claim_document(document_id, user["id"], request.cookies.get("aegis_session"))
+    except PermissionError:
+        return _login_redirect()
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="Case not available") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return RedirectResponse(f"/documents/{document_id}", status_code=303)
+
+
+@app.post("/documents/{document_id}/assign")
+def assign_case(request: Request, document_id: str, analyst_id: int = Form(...), csrf_token: str = Form("")):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    if user["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Administrator role required")
+    _check_csrf(csrf_token, csrf)
+    try:
+        db.assign_document(document_id, analyst_id, user["id"], request.cookies.get("aegis_session"))
+    except PermissionError:
+        return _login_redirect()
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="Case or active analyst not found") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return RedirectResponse(f"/documents/{document_id}", status_code=303)
 
 
 @app.post("/documents/{document_id}/assessment")
@@ -650,8 +747,8 @@ def submit_assessment(
     _check_csrf(csrf_token, expected_csrf)
     if assessment not in ALLOWED_ASSESSMENTS:
         raise HTTPException(status_code=400, detail="Unsupported assessment")
-    document = db.get_document(document_id)
-    if not document or not _is_eligible(document.get("document_date")):
+    document = _accessible_document(document_id, user)
+    if not _is_eligible(document.get("document_date")):
         raise HTTPException(status_code=404, detail="Document not found")
     existing_assessment = db.get_latest_assessment(document_id)
     if existing_assessment:
@@ -660,6 +757,7 @@ def submit_assessment(
             detail=f"This case already has an independent assessment by {existing_assessment['display_name']}",
         )
     redactions = _parse_redactions(redactions_json, len(document["body"]))
+    _validate_evidence_ids(document_id, finding_ids)
     if assessment == "declassify_with_redactions" and not redactions and not finding_ids:
         raise HTTPException(status_code=400, detail="Select at least one evidence finding or text span for redaction")
     action = {
@@ -670,21 +768,20 @@ def submit_assessment(
         "human_review": "human_review",
     }[assessment]
     try:
-        db.save_assessment(document_id, user, assessment, rationale.strip())
-        db.save_decision(
+        db.submit_policy_assessment(
             document_id,
-            user,
-            action,
-            rationale.strip(),
-            redactions,
-            finding_ids[:100],
+            user["id"], request.cookies.get("aegis_session"), assessment, rationale.strip(),
+            action, redactions, finding_ids, recommendation_was_hidden=False,
         )
+    except PermissionError:
+        return _login_redirect()
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="Document not found") from exc
     except sqlite3.IntegrityError as exc:
         raise HTTPException(status_code=409, detail="Analyst disposition already submitted") from exc
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
-    next_document = db.next_eligible_undecided_document(excluding=document_id)
-    target = next_document["id"] if next_document else document_id
+    target = _next_accessible_case(user, document_id)
     return RedirectResponse(f"/documents/{target}", status_code=303)
 
 
@@ -704,13 +801,22 @@ def _parse_redactions(raw: str, body_length: int) -> list[dict[str, Any]]:
             raise HTTPException(status_code=400, detail="Invalid redaction item")
         start, end = item.get("start"), item.get("end")
         reason = str(item.get("reason", "Analyst-selected candidate redaction")).strip()[:300]
-        if not isinstance(start, int) or not isinstance(end, int) or start < 0 or end <= start or end > body_length:
+        if isinstance(start, bool) or isinstance(end, bool) or not isinstance(start, int) or not isinstance(end, int) or start < 0 or end <= start or end > body_length:
             raise HTTPException(status_code=400, detail="Redaction offsets are outside the document")
         if any(start < prior_end and end > prior_start for prior_start, prior_end in occupied):
             raise HTTPException(status_code=400, detail="Redaction spans may not overlap")
         occupied.append((start, end))
         cleaned.append({"start": start, "end": end, "reason": reason})
     return sorted(cleaned, key=lambda item: item["start"])
+
+
+def _validate_evidence_ids(document_id: str, finding_ids: list[str]) -> None:
+    stored = db.get_recommendation(document_id)
+    findings = stored["result"].get("findings", []) if stored else []
+    allowed = {str(item.get("finding_id", item.get("rule_id", item.get("id", index))))
+               for index, item in enumerate(findings, start=1) if isinstance(item, dict)}
+    if len(finding_ids) > 100 or len(set(finding_ids)) != len(finding_ids) or any(identifier not in allowed for identifier in finding_ids):
+        raise HTTPException(status_code=400, detail="Select evidence findings available for this record")
 
 
 @app.post("/documents/{document_id}/decision")
@@ -729,25 +835,30 @@ def submit_decision(
     _check_csrf(csrf_token, expected_csrf)
     if action not in ALLOWED_DECISIONS:
         raise HTTPException(status_code=400, detail="Unsupported decision")
-    document = db.get_document(document_id)
-    if not document or not _is_eligible(document.get("document_date")):
+    document = _accessible_document(document_id, user)
+    if not _is_eligible(document.get("document_date")):
         raise HTTPException(status_code=404, detail="Document not found")
     if not db.get_assessment(document_id, user["id"]):
         raise HTTPException(status_code=409, detail="Submit an independent assessment before a decision")
     if action == "continue_withholding" and len(rationale.strip()) < 40:
         raise HTTPException(status_code=400, detail="Continued withholding requires a specific rationale (40+ characters)")
     redactions = _parse_redactions(redactions_json, len(document["body"]))
+    _validate_evidence_ids(document_id, finding_ids)
     if action == "redact_then_release_candidate" and not redactions and not finding_ids:
         raise HTTPException(status_code=400, detail="Select at least one evidence finding or text span for redaction")
     try:
-        decision_id = db.save_decision(
+        decision_id = db.save_policy_decision(
             document_id,
-            user,
+            user["id"], request.cookies.get("aegis_session"),
             action,
             rationale.strip(),
             redactions,
-            finding_ids[:100],
+            finding_ids,
         )
+    except PermissionError:
+        return _login_redirect()
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="Document not found") from exc
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     stored = db.get_recommendation(document_id)
@@ -773,8 +884,7 @@ def submit_decision(
                 "rationale_recorded": True,
             },
         )
-    next_document = db.next_eligible_undecided_document(excluding=document_id)
-    target = next_document["id"] if next_document else document_id
+    target = _next_accessible_case(user, document_id)
     return RedirectResponse(f"/documents/{target}", status_code=303)
 
 
@@ -795,11 +905,15 @@ def supervisor_review(
     if outcome not in {"concur", "return"}:
         raise HTTPException(status_code=400, detail="Unsupported supervisor outcome")
     try:
-        db.save_supervisor_review(decision_id, user, outcome, rationale.strip())
+        db.review_policy_decision(decision_id, user["id"], request.cookies.get("aegis_session"), outcome, rationale.strip())
+    except PermissionError:
+        return _login_redirect()
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="Decision not found") from exc
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     # Resolve the document from the queue rather than expose a second lookup helper.
-    for document in db.list_documents():
+    for document in db.list_accessible_documents(user):
         latest = db.get_latest_decision(document["id"])
         if latest and latest["id"] == decision_id:
             return RedirectResponse(f"/documents/{document['id']}", status_code=303)
@@ -1068,6 +1182,13 @@ def export_document(request: Request, document_id: str):
     record = db.export_record(document_id)
     if not record:
         raise HTTPException(status_code=404, detail="Document not found")
+    if record.get("recommendation"):
+        try:
+            db.record_recommendation_view(document_id, user["id"], request.cookies.get("aegis_session"))
+        except PermissionError:
+            return _login_redirect()
+        except LookupError as exc:
+            raise HTTPException(status_code=404, detail="Document not found") from exc
     db.append_audit(
         actor=user["username"],
         event_type="DECISION_RECORD_EXPORTED",
@@ -1093,6 +1214,13 @@ def document_api(request: Request, document_id: str):
     record = db.export_record(document_id)
     if not record:
         raise HTTPException(status_code=404, detail="Document not found")
+    if record.get("recommendation"):
+        try:
+            db.record_recommendation_view(document_id, user["id"], request.cookies.get("aegis_session"))
+        except PermissionError:
+            return JSONResponse({"detail": "Authentication required"}, status_code=401)
+        except LookupError as exc:
+            raise HTTPException(status_code=404, detail="Document not found") from exc
     return record
 
 

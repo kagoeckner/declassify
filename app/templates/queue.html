@@ -65,5 +65,19 @@
     </table>
   </div>
 </section>
+{% if user.role == 'analyst' %}
+<section class="panel">
+  <h2>Unassigned training cases</h2>
+  <p>Claim a case to open its contents. Other analysts cannot open a case assigned to you. Supervisors and administrators retain case access.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Record</th><th>Date</th><th>Assignment</th></tr></thead>
+    <tbody>{% for document in claimable_documents|default([]) %}
+      <tr><td><strong>{{ document.title }}</strong><small>{{ document.id }}</small></td><td>{{ document.document_date or 'Missing' }}</td><td>
+        <form method="post" action="/documents/{{ document.id }}/claim"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button secondary small" type="submit">Claim case</button></form>
+      </td></tr>
+    {% else %}<tr><td colspan="3">No unassigned cases are available.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
 {% endblock %}
 {% block scripts %}<script src="{{ url_for('static', path='/queue.js') }}" defer></script>{% endblock %}

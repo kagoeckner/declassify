@@ -48,6 +48,9 @@ def workspace(tmp_path, monkeypatch):
         "classification": "CONFIDENTIAL", "permanent_historical_value": True,
         "source_type": "synthetic", "synthetic": True,
     })
+    token, _ = db.create_session(user["id"])
+    db.claim_document(DOCUMENT_ID, user["id"], token)
+    db.delete_session(token)
     document = db.get_document(DOCUMENT_ID)
     db.save_recommendation(DOCUMENT_ID, evaluate_document(document).to_dict())
     return SimpleNamespace(config=config, admin=admin, user=user)

@@ -35,10 +35,11 @@ def make_answers_router(
     """Reuse the application's session/CSRF controls without importing its entry point."""
     router = APIRouter()
 
-    def source_document(document_id: str) -> dict[str, Any]:
+    def source_document(document_id: str, user: dict[str, Any]) -> dict[str, Any]:
         document = db.get_document(document_id)
         if (
             not document
+            or not db.can_access_document(document, user)
             or document.get("source_type") not in {"synthetic", "bundled_text_pdf"}
             or not is_eligible(document.get("document_date"))
         ):
@@ -85,7 +86,7 @@ def make_answers_router(
         user, csrf = auth(request)
         if not user:
             return login_redirect()
-        return ask_form(request, user, csrf, source_document(document_id))
+        return ask_form(request, user, csrf, source_document(document_id, user))
 
     @router.post("/documents/{document_id}/ask", response_class=HTMLResponse)
     def generate(
@@ -101,7 +102,7 @@ def make_answers_router(
         if not user:
             return login_redirect()
         check_csrf(csrf_token, csrf)
-        document = source_document(document_id)
+        document = source_document(document_id, user)
         if mode not in {"factual", "guidance"}:
             raise HTTPException(status_code=400, detail="Unknown question type")
         passage = None
@@ -238,6 +239,7 @@ def make_answers_router(
         user, csrf = auth(request)
         if not user:
             return login_redirect()
+        document = source_document(document_id, user)
         return ask_form(
             request,
             user,

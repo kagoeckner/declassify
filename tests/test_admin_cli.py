@@ -63,7 +63,7 @@ def test_admin_setup_refuses_echoed_password_fallback(cli_database, monkeypatch)
 
 
 def test_production_configuration_requires_secure_cookies_and_no_demo():
-    configured = Settings(environment="production", demo_mode=False, secure_cookies=True)
+    configured = Settings(environment="production", demo_mode=False, secure_cookies=True, public_origin="https://declassify.example")
     configured.validate()
     with pytest.raises(ValueError, match="SECURE_COOKIES"):
         replace(configured, secure_cookies=False).validate()

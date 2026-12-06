@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 
@@ -35,8 +36,10 @@ def answers_database(tmp_path):
     tokens = {user["username"]: db.create_session(user["id"], path)[0] for user in (admin, alice, bob)}
     db.insert_document({
         "id": GENERATION["document_id"], "body": GENERATION["excerpt"],
+        "document_date": f"{datetime.now(UTC).year - 25}-01-01",
         "source_type": "bundled_text_pdf",
     }, path=path)
+    db.claim_document(GENERATION["document_id"], alice["id"], tokens["alice"], path=path)
     return path, admin, alice, bob, tokens
 
 
@@ -187,7 +190,7 @@ def test_oversized_or_invalid_snapshot_rejected_without_draft(answers_database, 
 
 def test_unknown_document_is_not_persisted(answers_database):
     path, _, _, _, tokens = answers_database
-    with pytest.raises(LookupError, match="Document not found"):
+    with pytest.raises(LookupError, match="Case not available"):
         generate(path, tokens["alice"], document_id="missing")
 
 

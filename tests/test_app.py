@@ -27,7 +27,12 @@ def _login(client: TestClient, username: str = "analyst", password: str = "analy
     )
     assert response.status_code == 200
     assert "Declassification review queue" in response.text
-    return response
+    if username == "analyst":
+        user = db.get_user(username)
+        token = client.cookies.get("aegis_session")
+        for document in db.list_claimable_documents(user):
+            db.claim_document(document["id"], user["id"], token)
+    return client.get("/")
 
 
 def test_health_reports_no_external_ai_and_valid_audit():

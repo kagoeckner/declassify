@@ -16,6 +16,18 @@
   </div>
 </div>
 
+{% if user.role == 'admin' %}
+<section class="panel">
+  <h2>Case assignment</h2>
+  <p>Assign this case to one analyst. Reassignment also removes the previous analyst's access to case-linked answers and request history.</p>
+  <form method="post" action="/documents/{{ document.id }}/assign" class="filter-bar">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Analyst<select name="analyst_id" required>{% for account in assignable_users %}<option value="{{ account.id }}" {% if document.assigned_to == account.id %}selected{% endif %}>{{ account.display_name }} ({{ account.username }})</option>{% endfor %}</select></label>
+    <button class="button secondary" type="submit" {% if not assignable_users %}disabled{% endif %}>Assign case</button>
+  </form>
+</section>
+{% endif %}
+
 <div class="metadata-strip">
   <div><span>Record date</span><strong>{{ document.document_date or 'Missing' }}</strong></div>
   <div><span>Originator</span><strong>{{ document.originating_agency or 'Unknown' }}</strong></div>

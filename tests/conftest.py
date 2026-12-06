@@ -8,10 +8,8 @@ from pathlib import Path
 import pytest
 
 
-TEST_ROOT = Path(tempfile.gettempdir()) / "aegis-review-pytest"
+TEST_ROOT = Path(tempfile.mkdtemp(prefix="declassify-test-"))
 TEST_DB = TEST_ROOT / "aegis-test.db"
-shutil.rmtree(TEST_ROOT, ignore_errors=True)
-TEST_ROOT.mkdir(parents=True, exist_ok=True)
 os.environ["AEGIS_DATABASE_PATH"] = str(TEST_DB)
 os.environ["AEGIS_ENV"] = "demo"
 os.environ["AEGIS_DEMO_MODE"] = "true"

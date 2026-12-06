@@ -3,6 +3,7 @@
 {% block content %}
 <div class="page-heading split-heading"><div><div class="eyebrow">Accountability layer</div><h1>Tamper-evident audit ledger</h1><p>Each event commits to the complete prior event hash, producing a locally verifiable chain.</p></div><div class="integrity {{ 'valid' if verification.valid else 'invalid' }}"><span>{{ '✓' if verification.valid else '!' }}</span><div><strong>{{ 'Chain verified' if verification.valid else 'Integrity failure' }}</strong><small>{{ verification.events }} events · head {{ verification.head[:12] if verification.head else 'unavailable' }}…</small></div></div></div>
 <section class="panel">
+  <p>Local chain verification checks the events retained here. It does not establish completeness without a separately protected checkpoint.</p>
   <div class="table-wrap"><table class="audit-table"><thead><tr><th>Seq.</th><th>Time / actor</th><th>Event</th><th>Object</th><th>Previous → event hash</th></tr></thead><tbody>
   {% for event in events %}<tr><td>{{ event.sequence }}</td><td>{{ event.timestamp }}<small>{{ event.actor }}</small></td><td><strong>{{ event.event_type|replace('_',' ')|title }}</strong><small>{{ event.details }}</small></td><td>{{ event.object_type }}<small>{{ event.object_id }}</small></td><td><code>{{ event.previous_hash[:12] }}… → {{ event.event_hash[:12] }}…</code></td></tr>{% endfor %}
   </tbody></table></div>

@@ -58,6 +58,9 @@ def answer_workspace(tmp_path, monkeypatch):
         "source_type": "synthetic",
         "synthetic": True,
     })
+    token, _ = db.create_session(first["id"])
+    db.claim_document(DOCUMENT_ID, first["id"], token)
+    db.delete_session(token)
     return SimpleNamespace(config=configured, admin=admin, first=first, second=second)
 
 
