@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 
@@ -34,6 +34,13 @@ class Settings:
     guidance_profile: str = os.getenv(
         "AEGIS_GUIDANCE_PROFILE", "STATE-REFERRAL-WAIVER-2026-DEMO"
     )
+    vllm_base_url: str = os.getenv("AEGIS_VLLM_BASE_URL", "")
+    vllm_api_key: str = field(default_factory=lambda: os.getenv("AEGIS_VLLM_API_KEY", ""), repr=False)
+    vllm_model: str = os.getenv("AEGIS_VLLM_MODEL", "Qwen/Qwen2.5-0.5B-Instruct")
+    vllm_model_revision: str = os.getenv(
+        "AEGIS_VLLM_MODEL_REVISION", "7ae557604adf67be50417f59c2c2f167def9a775"
+    )
+    vllm_timeout_seconds: int = int(os.getenv("AEGIS_VLLM_TIMEOUT_SECONDS", "120"))
 
     @property
     def is_production(self) -> bool:
@@ -50,6 +57,8 @@ class Settings:
             raise ValueError("Production requires AEGIS_SECURE_COOKIES=true and HTTPS.")
         if self.session_hours <= 0:
             raise ValueError("AEGIS_SESSION_HOURS must be positive.")
+        if not 1 <= self.vllm_timeout_seconds <= 120:
+            raise ValueError("AEGIS_VLLM_TIMEOUT_SECONDS must be between 1 and 120.")
 
 
 settings = Settings()
