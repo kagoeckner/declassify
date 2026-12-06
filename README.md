@@ -133,11 +133,11 @@ Kyle reported the account checks worked during the December 6 walkthrough.
 
 ## Ask, review, save and retrieve
 
-Restart the app after updating the code; startup adds the generated-answer table
-without replacing existing accounts or review history. A consistent local SQLite
-backup was made before this change in the Git-excluded `.local/backups` directory.
+Restart the app after updating the code; startup adds the needed tables without
+replacing existing accounts or review history. A consistent local SQLite backup
+was made before the earlier answer-workflow change in `.local/backups`.
 
-1. As a regular user, open a bundled synthetic record and choose **Ask a question**.
+1. As a regular user, **Claim case** from the queue, or open a case assigned to you by the administrator. Choose **Ask a question**.
 2. Copy a short passage exactly into **Exact excerpt** and ask one factual question.
 3. Choose **Generate answer**. Review the returned draft against its source excerpt.
 4. Choose **Save answer**. The draft then appears in your **Saved answers** list.
@@ -394,12 +394,43 @@ No top-level software license was found in the original portal; this baseline
 does not invent a new license grant. No Git history, runtime database, virtual
 environment, account/session state or credentials were copied.
 
-## Training-data boundary
+## Security controls and deployment status
 
 The [December 6 security review](docs/security_review_2026-12-06.txt) records
-tested controls, concrete open weaknesses, intelligence-community concerns and the
-recommendation to treat Alibaba Cloud's Qwen model as a temporary synthetic-data
-dependency pending a separately approved operational model and supply-chain review.
+the original findings. The follow-up
+[security implementation record](docs/security_hardening_2026-12-06.txt) and
+[checks](docs/security_hardening_checks.json) distinguish fixes from remaining
+deployment and agency requirements. Kyle chose to retain Qwen for this project;
+model selection and agency approval remain deployment review decisions. MFA,
+external identity integration and additional resource-abuse controls are outside
+this implementation's agreed scope.
+
+The app now enforces private database files, current case assignments for regular
+analysts, atomic session-authorized policy changes, valid evidence references and
+accurate support-presentation history. Administrators assign/reassign cases from
+the record page; supervisors and administrators retain all-case access. Unassigned
+training-case titles, IDs and dates remain visible for claiming. These are simple
+assignment controls, not clearance/compartment authorization. Answer ownership
+still applies even to administrators; losing case access also hides case-linked
+answers and request history from the previous analyst.
+
+The backup/checkpoint tool, `scripts/backup_database.py`, creates consistent private
+snapshots and verifies independently retained audit checkpoints. Restore requires
+a trusted current authority, reconciles accounts and assignments, clears sessions,
+and writes a new target. It cannot prove its supplied authority is the newest copy.
+Audit checkpoints gain trust through separate custody; the local hash chain alone
+does not establish complete or immutable history. Decision-record exports explicitly
+include original unredacted source text and must not serve as release copies.
+
+The [deployment runbook](docs/deployment_runbook.txt) prepares HTTPS, private app/
+model networking, unprivileged service identities, secret-file delivery and reviewed
+artifact checks on the existing host. A real local NGINX/Uvicorn TLS test exercises
+the proxy contract; the pinned Docker stack and AWS network still require actual
+deployment validation. Dependency locks include SHA-256 wheel hashes. The dated
+[advisory check](deploy/dependency-audit-2026-12-06.json) prompted the pypdf 6.21.4
+patch; its scope excludes container OS and private-model-image dependencies.
+
+## Training-data boundary
 
 Only bundled synthetic/public training material belongs in this student cloud
 deployment. It is not an approved environment for classified information, CUI,

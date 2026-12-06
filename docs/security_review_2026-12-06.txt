@@ -1,5 +1,7 @@
 DECLASSIFY SECURITY REVIEW -- DECEMBER 6, 2026
 Reviewed application checkpoint: 830c0b4
+Later implementation: docs/security_hardening_2026-12-06.txt records fixes and
+explicitly deferred controls. Findings below retain the reviewed checkpoint's state.
 Scope: application source, tests, model/runtime helpers, retained AWS evidence,
 local file modes, isolated synthetic probes, and public primary-source guidance.
 

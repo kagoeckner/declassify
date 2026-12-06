@@ -5,7 +5,7 @@
   "checksum_url": "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64.sha256",
   "verification": "Matched official release checksum over TLS; no independent signature verification",
   "daemon_used": false,
-  "checked_at_utc": "2026-12-06T22:16:54+00:00",
+  "checked_at_utc": "2026-12-06T22:28:46+00:00",
   "command": "docker-compose --env-file deploy/environment.example -f deploy/compose.yaml config --quiet",
   "configuration_validated": true,
   "services_started": false,
@@ -29,5 +29,7 @@
     "Actual nonroot cached-model wrapper startup",
     "AWS deployment/private-port/IMDS/egress checks",
     "Live DB restart/backup/restore with Compose"
-  ]
+  ],
+  "root_final_configuration_recheck": true,
+  "configuration_parse_used_placeholder_app_image_id": true
 }

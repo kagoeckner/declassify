@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "project": "Declassify",
+  "status": "local_hardening_verified_deployment_acceptance_pending",
+  "narrative": "docs/security_hardening_2026-12-06.txt",
+  "historical_review": {
+    "path": "docs/security_review_2026-12-06.txt",
+    "reviewed_commit": "830c0b4",
+    "preserved_as_historical": true,
+    "interpretation": "Later changes partially address findings; the original review is not a description of every later checkpoint."
+  },
+  "supported_boundary": {
+    "data": "Public/synthetic unclassified classroom material only",
+    "assumptions": [
+      "Secure host",
+      "Trusted host operators"
+    ],
+    "not_established": [
+      "Agency authorization to operate",
+      "Clearance/SCI compartment enforcement",
+      "CUI/classified handling approval",
+      "Independent certification",
+      "Absence of vulnerabilities"
+    ]
+  },
+  "scope": {
+    "authorized": [
+      "Private local database and sidecar files",
+      "Atomic policy transitions with current authorization and evidence validation",
+      "Simple assigned-case access control and claims",
+      "Accurate recommendation presentation records and audit limitations",
+      "Private backup and current-authorization restore reconciliation",
+      "Independently retained audit-checkpoint export/verification capability",
+      "Known dependency remediation and hashed artifact locks",
+      "Prepared HTTPS/private-service deployment configuration and local checks"
+    ],
+    "explicitly_excluded": [
+      "New resource-abuse controls",
+      "MFA",
+      "Identity-system integration",
+      "Changing the Qwen model"
+    ],
+    "model_decision": "Qwen retained; model/supplier selection reconsidered at deployment",
+    "resource_abuse_deferred": [
+      "Login throttling/backoff",
+      "Request/generation/storage quotas",
+      "Cheap audit-independent health probe",
+      "Additional model resource controls"
+    ]
+  },
+  "code_checkpoints": {
+    "database_policy_acl": "a3fef47",
+    "storage_backup_checkpoint": "bec2047",
+    "root_route_ui_https_commit": "dc78926",
+    "deployment_commit": "2d239e8"
+  },
+  "actual_runtime_changes": {
+    "filesystem_metadata_only": true,
+    "directory_mode": "0700",
+    "database_wal_shm_mode": "0600",
+    "database_contents_read_or_changed_for_metadata_operation": false,
+    "schema_migration_run": false,
+    "application_restarted": false,
+    "real_runtime_backup_created": false,
+    "new_schema_test_scope": "Disposable synthetic test databases only"
+  },
+  "implemented_controls": [
+    {
+      "id": "private_files",
+      "result": "App-owned 0700 leaf and 0600 DB/sidecars; unsafe path/ownership/link types rejected",
+      "limit": "No at-rest application encryption or protection from trusted service identity/root"
+    },
+    {
+      "id": "case_acl",
+      "result": "Analysts require current assignment; metadata-only unassigned claims; admin reassign; trusted roles retain case access",
+      "limit": "Simple ACL, not clearance/compartment policy"
+    },
+    {
+      "id": "atomic_policy",
+      "result": "Single transaction rechecks session/account/role/case/state and writes assessment plus decision",
+      "limit": "Trusted low-level helpers retained for internal compatibility; HTTP uses authorized wrappers"
+    },
+    {
+      "id": "evidence",
+      "result": "Current stored finding IDs and span types/bounds/overlaps validated inside transaction",
+      "limit": "Does not establish policy correctness"
+    },
+    {
+      "id": "owned_answers",
+      "result": "Current case access rechecked at generation persistence and answer/history reads; ownership still enforced",
+      "limit": "Reassignment does not transfer private answers"
+    },
+    {
+      "id": "presentation_audit",
+      "result": "Server records support presentation; hidden state computed from DB; legacy absence remains unknown",
+      "limit": "Response preparation does not prove human reading; content remains in application history"
+    },
+    {
+      "id": "unsanitized_export",
+      "result": "Explicit original-unredacted-text and not-a-sanitized-release warning",
+      "limit": "No genuine sanitized release artifact"
+    },
+    {
+      "id": "recovery",
+      "result": "Consistent private snapshots; new-path restore overlays current identities/grants/tracking and clears sessions",
+      "limit": "Requires actual current quiescent authority; older source/decisions remain older"
+    },
+    {
+      "id": "audit_anchor",
+      "result": "Export/verify independent retained head; detect rollback behind supplied anchor",
+      "limit": "No signed/immutable custody service; same-directory checkpoint is not independent"
+    },
+    {
+      "id": "https_preparation",
+      "result": "Production scheme/host enforcement and local real proxy TLS proof",
+      "limit": "Pinned container/AWS certificate lifecycle/network isolation pending"
+    }
+  ],
+  "validation": {
+    "counts_overlap_do_not_sum": true,
+    "data_scope": "Disposable synthetic test databases",
+    "runs": [
+      {
+        "name": "database_policy_case_access",
+        "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q tests/test_policy_transactions.py tests/test_case_access_db.py tests/test_db.py -p no:cacheprovider",
+        "cwd": "cloud_app",
+        "passed": 39,
+        "seconds": 8.13,
+        "evidence_source": "Completed DB agent run"
+      },
+      {
+        "name": "storage",
+        "command": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/test_storage.py tests/test_backup.py",
+        "passed": 21,
+        "seconds": 1.86,
+        "evidence_source": "Completed targeted run at its source checkpoint; subsequent changes covered by full regression"
+      },
+      {
+        "name": "root_db_http",
+        "command": "timeout 45s .venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_answers_db.py tests/test_generation_attempts_db.py tests/test_guidance_db.py tests/test_security_hardening_http.py",
+        "passed": 58,
+        "seconds": 11.28,
+        "evidence_source": "Completed targeted run at its source checkpoint; subsequent changes covered by full regression"
+      },
+      {
+        "name": "combined_storage_backup_policy",
+        "command": "timeout 60s .venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_storage.py tests/test_backup.py tests/test_policy_transactions.py tests/test_case_access_db.py",
+        "passed": 55,
+        "seconds": 9.16,
+        "evidence_source": "Completed targeted run at its source checkpoint; subsequent changes covered by full regression"
+      },
+      {
+        "name": "local_real_tls_proxy",
+        "test_file": "tests/test_https_proxy.py",
+        "command": "timeout 70s env NGINX_TEST_BINARY=/tmp/declassify-nginx-tool/extracted/usr/sbin/nginx .venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_https_proxy.py",
+        "passed": 1,
+        "seconds": 7.7,
+        "evidence_source": "Completed targeted run at its source checkpoint; subsequent changes covered by full regression",
+        "server": "Official Ubuntu NGINX 1.24.0-2ubuntu7.21 extracted under temporary directory without installation",
+        "setup": "Real Uvicorn, synthetic temp DB, self-signed test CA with certificate validation enabled; optional NGINX_TEST_BINARY",
+        "covered": [
+          "Secure cookie",
+          "HSTS",
+          "Nondefault-port raw Host preservation",
+          "Unknown Host returns 400",
+          "HTTP redirects with 308",
+          "Forwarded HTTPS from 127.0.0.2 rejected when Uvicorn trusts only 127.0.0.1"
+        ],
+        "not_covered": [
+          "Pinned NGINX container",
+          "AWS network",
+          "Public CA certificate lifecycle"
+        ],
+        "tool_provenance": {
+          "ubuntu_package": "nginx=1.24.0-2ubuntu7.21",
+          "deb_sha256": "c125a2ad6bfd25b6fdf92e3534a3facbf35180e05a054dcb84f68b63fc38227e",
+          "matched_local_apt_package_index": true,
+          "system_package_installed": false
+        }
+      },
+      {
+        "name": "compose_configuration",
+        "command": "docker-compose --env-file deploy/environment.example -f deploy/compose.yaml config --quiet",
+        "result": "passed",
+        "evidence": "deploy/configuration-checks.json",
+        "docker_daemon_used": false,
+        "services_started": false,
+        "images_downloaded": false
+      }
+    ],
+    "full_integrated_regression": {
+      "status": "passed",
+      "command": "timeout 180s env NGINX_TEST_BINARY=/tmp/declassify-nginx-tool/extracted/usr/sbin/nginx .venv/bin/python -m pytest -q -p no:cacheprovider --tb=short --maxfail=3",
+      "passed": 428,
+      "subtests_passed": 12,
+      "skipped": 0,
+      "seconds": 133.92,
+      "warnings": [
+        "Existing Starlette TestClient httpx deprecation warning"
+      ],
+      "python": "3.12.7 project virtual environment",
+      "pypdf": "6.21.4",
+      "model_calls": "Explicit test doubles only; real local TLS process exercised separately from model",
+      "scope": "Full collected suite at this checkpoint; final queue/navigation query reuse covered by targeted post-check"
+    },
+    "live_model_acceptance_inferred_from_http_doubles": false,
+    "post_regression_check": {
+      "command": "timeout 65s .venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_app.py::test_initial_recommendation_routes_and_loads_next_document tests/test_app.py::test_queue_includes_plain_text_document_summaries tests/test_deployment.py",
+      "passed": 31,
+      "seconds": 14.83,
+      "reason": "Final queue/navigation code uses latest_action already selected by authorized queries instead of extra per-case reads; deployment files frozen",
+      "collected_full_suite_tests": 428
+    }
+  },
+  "dependencies": {
+    "pypdf_from": "6.14.2",
+    "pypdf_to": "6.21.4",
+    "primary_advisories": [
+      "https://github.com/py-pdf/pypdf/security/advisories/GHSA-cggf-277g-3q54",
+      "https://github.com/py-pdf/pypdf/security/advisories/GHSA-mfr5-77xh-9j7h"
+    ],
+    "runtime_hashed_wheel_versions": 26,
+    "full_hashed_wheel_versions": 33,
+    "installation_and_pip_check": "Project pypdf patch hash verified and pip check passed; separate fresh 33-package hash-required installation and pip check passed",
+    "initial_osv": {
+      "checked_at_utc": "2026-12-06T22:01:56+00:00",
+      "advisory_identifiers": 46,
+      "distinct_cve_aliases": 32,
+      "affected_package": "pypdf==6.14.2"
+    },
+    "after_patch_osv": {
+      "checked_at_utc": "2026-12-06T22:14:40+00:00",
+      "exact_python_versions": 33,
+      "known_advisory_identifier_matches": 0
+    },
+    "evidence": [
+      "deploy/dependency-provenance.json",
+      "deploy/dependency-audit-2026-12-06.json",
+      "deploy/dependency-audit-raw-after-2026-12-06.json",
+      "requirements-lock.txt",
+      "requirements-runtime-lock.txt",
+      "deploy/lock-install-checks.json"
+    ],
+    "limitations": [
+      "Dated known-advisory database match, not vulnerability absence",
+      "No container OS or vLLM-image dependency scan",
+      "No model security/quality qualification",
+      "Hashes do not authenticate publisher or prove installed integrity"
+    ],
+    "fresh_hash_locked_installation": "passed: 33 packages installed from official PyPI into an isolated temporary virtual environment",
+    "installation_evidence": "deploy/lock-install-checks.json"
+  },
+  "historical_finding_disposition": {
+    "F01": "Partial: simple case ACL added; agency/classification authorization absent",
+    "F02": "Deferred/excluded: password-only login and availability/identity enhancements unchanged",
+    "F03": "Local file modes/ownership addressed; host/keys/approved encryption remain deployment duties",
+    "F04": "Partial recovery controls; plaintext retention/intake/spillage/real-record policy remain open",
+    "F05": "Presentation accuracy addressed; checkpoint capability added; independent immutable custody not deployed",
+    "F06": "Atomic current-authorization policy HTTP writes addressed",
+    "F07": "Evidence validation/export warning addressed; sanitized release workflow absent",
+    "F08": "Unchanged experimental model and unaccepted guidance quality",
+    "F09": "Local TLS/proxy check and configuration prepared; actual container/AWS acceptance pending",
+    "F10": "Partial dependency/artifact/recovery improvements; OS/image/model/host/load/deployed recovery still pending"
+  },
+  "manual_demo": {
+    "status": "procedure_documented_not_run",
+    "procedure": "docs/security_hardening_2026-12-06.txt",
+    "accounts": "Administrator plus two distinct regular accounts; enter unique secrets through UI, no passwords in evidence",
+    "covers": [
+      "Metadata-only queue claim",
+      "Other analyst read denial",
+      "Admin reassignment",
+      "Source and owned-answer revocation",
+      "Account deletion/session revocation",
+      "Evidence rejection",
+      "Presentation audit/legacy unknown",
+      "Unsanitized export warning",
+      "Private backup/current-authority restore",
+      "Independent checkpoint comparison"
+    ],
+    "real_runtime_backup_performed": false,
+    "live_model_run_required_by_checklist": false
+  },
+  "deployment": {
+    "status": "configuration_prepared_acceptance_pending",
+    "runbook": "docs/deployment_runbook.txt",
+    "configuration_evidence": "deploy/configuration-checks.json",
+    "pins_evidence": "deploy/image-pins.json",
+    "registry_manifest_metadata_checked": true,
+    "new_image_layers_downloaded": false,
+    "new_model_weights_downloaded": false,
+    "docker_services_run": false,
+    "aws_query_start_or_change": false,
+    "deployed_tls_or_private_ports_verified": false,
+    "pending": [
+      "Actual pinned container launch",
+      "Public TLS certificate and renewal",
+      "Trusted proxy address",
+      "Private app/model/DB reachability",
+      "Persistent storage and real recovery rehearsal",
+      "Container OS/vLLM review",
+      "Artifact baseline verification",
+      "Host/egress and combined load checks"
+    ]
+  },
+  "model": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "changed_by_hardening": false,
+    "new_model_calls_by_hardening": false,
+    "existing_live_evaluation": {
+      "attempted": 10,
+      "factual_passed": 4,
+      "factual_failed": 2,
+      "guidance_rejected": 4,
+      "guidance_accepted": 0
+    },
+    "interpretation": "Existing limitations retained; no new quality acceptance claim"
+  }
+}
