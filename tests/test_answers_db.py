@@ -88,6 +88,26 @@ def test_other_users_and_admin_cannot_read_or_save_owned_drafts_or_saved_answers
             db.save_answer(tokens["alice"], crafted, path=path)
 
 
+def test_recoverable_drafts_remain_private_and_follow_current_case_access(answers_database):
+    path, admin, alice, bob, tokens = answers_database
+    first = generate(path, tokens["alice"], request_id="recover-first")
+    second = generate(path, tokens["alice"], request_id="recover-second")
+    saved = generate(path, tokens["alice"], request_id="already-saved")
+    db.save_answer(tokens["alice"], saved["id"], path=path)
+    assert [item["id"] for item in db.list_draft_answers(tokens["alice"], path=path)] == [second["id"], first["id"]]
+    assert db.list_draft_answers(tokens["bob"], path=path) == []
+    assert db.list_draft_answers(tokens["owner"], path=path) == []
+    db.assign_document(GENERATION["document_id"], bob["id"], admin["id"], tokens["owner"], path=path)
+    assert db.list_draft_answers(tokens["alice"], path=path) == []
+    assert db.list_draft_answers(tokens["bob"], path=path) == []
+    db.assign_document(GENERATION["document_id"], alice["id"], admin["id"], tokens["owner"], path=path)
+    db.delete_session(tokens["alice"], path)
+    with pytest.raises(PermissionError):
+        db.list_draft_answers(tokens["alice"], path=path)
+    replacement = db.create_session(alice["id"], path)[0]
+    assert [item["id"] for item in db.list_draft_answers(replacement, path=path)] == [second["id"], first["id"]]
+
+
 def test_concurrent_saves_are_idempotent_and_only_audit_first_save(answers_database):
     path, _, _, _, tokens = answers_database
     draft = generate(path, tokens["alice"])
@@ -128,6 +148,7 @@ def test_revoked_session_cannot_record_after_inference_or_save_read_list(answers
         lambda: db.save_answer(tokens["alice"], saved["id"], path=path),
         lambda: db.get_owned_answer(tokens["alice"], saved["id"], path=path),
         lambda: db.list_saved_answers(tokens["alice"], path=path),
+        lambda: db.list_draft_answers(tokens["alice"], path=path),
     ):
         with pytest.raises(PermissionError):
             operation()

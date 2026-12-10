@@ -6,12 +6,12 @@
 {% set saved_guidance = guidance_snapshot|default(answer.generation_settings.guidance|default({})) %}
 <div class="page-heading split-heading">
   <div>
-    <a class="back-link" href="/answers">← Saved answers</a>
+    <a class="back-link" href="{{ answer_list_url }}">← Saved answers and drafts</a>
     <div class="eyebrow">Record {{ answer.document_id }}</div>
     <h1>{{ 'Saved answer' if answer.saved_at else 'Review your answer' }}</h1>
-    <p>Check the answer against the saved sources and review any supporting quotations before relying on it.</p>
+    <p>This optional AI note is separate from your case recommendation. Check it against the source and any supporting quotations before relying on it.</p>
   </div>
-  <a class="button secondary" href="/documents/{{ answer.document_id }}/ask">Ask another question</a>
+  <div class="heading-actions"><a class="button secondary" href="{{ revise_url }}">Revise this question</a><a class="button secondary" href="{{ ask_url }}">Ask another question</a><a class="button secondary" href="{{ record_url }}">Return to record</a></div>
 </div>
 <div class="two-column-form">
   <section class="panel">
@@ -34,13 +34,14 @@
     <p class="muted">Check this factual answer directly against the saved excerpt.</p>
     {% endif %}
     {% if answer.saved_at %}
-      <p role="status">Saved {{ answer.saved_at }}. You can retrieve this answer after signing in again.</p>
+      <p role="status">Saved {{ answer.saved_at|utc_timestamp }}. You can retrieve this answer after signing in again.</p>
     {% else %}
       <form method="post" action="/answers/{{ answer.id }}/save">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {% for key, value in queue_filters.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
         <button class="button primary" type="submit">Save answer</button>
       </form>
-      <p class="muted">This draft is not yet in your saved answers.</p>
+      <p class="muted">This draft is stored under <a href="{{ answer_list_url }}#answer-drafts">Drafts awaiting review</a>. It joins your saved answers only after you choose Save answer.</p>
     {% endif %}
     <p class="muted">Advisory draft only. Your policy findings and disposition remain separate.</p>
   </section>
@@ -48,7 +49,7 @@
     <div class="eyebrow">Source excerpt</div>
     <h2>Check the supporting passage</h2>
     <pre class="rationale-text">{{ answer.excerpt }}</pre>
-    <a href="/documents/{{ answer.document_id }}">Open source record</a>
+    <a href="{{ record_url }}">Open source record</a>
     {% if saved_guidance %}
     <section class="saved-guidance">
       <div class="eyebrow">Selected guidance</div>
@@ -67,7 +68,7 @@
     {% endif %}
     <details>
       <summary>Answer details</summary>
-      <p>Generated {{ answer.created_at }}</p>
+      <p>Generated {{ answer.created_at|utc_timestamp }}</p>
       <p>Model: {{ answer.model }}</p>
       <p>Model revision: {{ answer.model_revision }}</p>
       <p>Response time: {{ '%.2f'|format(answer.elapsed_seconds) }} seconds, excluding model startup.</p>

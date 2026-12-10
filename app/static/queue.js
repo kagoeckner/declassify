@@ -1,8 +1,18 @@
 "use strict";
 
 (() => {
-  const body = document.querySelector("tbody");
-  const buttons = [...document.querySelectorAll("[data-sort]")];
+  document.querySelectorAll('.table-wrap[tabindex="0"]').forEach(region => {
+    region.addEventListener("focus", () => window.requestAnimationFrame(() => {
+      // Browsers can align an oversized focused region at the top of the
+      // viewport, behind the sticky header. Keep its column headings visible.
+      const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom || 0;
+      const top = region.getBoundingClientRect().top;
+      if (top < headerBottom + 8) window.scrollBy({ top: top - headerBottom - 16, behavior: "auto" });
+    }));
+  });
+  const table = document.querySelector("#review-queue table");
+  const body = table?.tBodies[0];
+  const buttons = [...(table?.querySelectorAll("[data-sort]") || [])];
   if (!body || !buttons.length) return;
   let activeKey = "date";
   let direction = "asc";

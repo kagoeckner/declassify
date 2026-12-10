@@ -160,10 +160,18 @@ Restart the app after updating the code; startup adds the needed tables without
 replacing existing accounts or review history. A consistent local SQLite backup
 was made before the earlier answer-workflow change in `.local/backups`.
 
-1. As a regular user, use **Preview case** to read available work without reserving it. From the preview, **Claim and add to queue** reserves it for later; **Start working now** claims and opens that specific case. The row's **Claim case** button also adds it while keeping you home. Use **Start queue** to open your oldest pending assignment, or open a specific assigned case from **Your review queue**. Choose **Ask a question** from the claimed case.
-2. Copy a short passage exactly into **Exact excerpt** and ask one factual question.
-3. Choose **Generate answer**. Review the returned draft against its source excerpt.
-4. Choose **Save answer**. The draft then appears in your **Saved answers** list.
+1. As a regular user, use **Preview case** to read available work without reserving it. From the preview, **Claim and add to queue** reserves it for later; **Start working now** claims and opens that specific case. The row's **Claim case** button also adds it while keeping you home. Use **Start queue** to open your oldest pending assignment, or open a specific assigned case from your queue. The optional **Ask about this record** aid opens in a separate tab so the case recommendation stays in place.
+2. Select a short passage in the source and choose **Use selected text**, or copy
+   it exactly into **Exact excerpt**, then ask one factual question. Preparation
+   feedback checks the actual combined source allowance before generation;
+   the character ceilings alone do not guarantee the prompt fits.
+3. Choose **Generate answer**. Fields are locked while that request runs, and
+   repeated clicks do not submit it again. Review the returned draft against
+   its source excerpt. Completed drafts are also findable in **Saved answers →
+   Drafts awaiting review** before you choose to save them.
+4. Choose **Save answer**. The note then appears in the separate **Saved answers**
+   section. **Revise this question** reopens the owned source excerpt and question
+   without placing that text in a URL.
 5. Sign out, restart the app with the same database, sign in again and retrieve it.
 
 For candidate redactions, choose **Declassify with redactions**, highlight a
@@ -179,7 +187,7 @@ on the case page. Your disposition, rationale, finding choices and candidate
 blackouts stay in place. Use **Close** or Escape to return to the form. Opening
 the suggestions is recorded in the independent-review history.
 
-For a guidance comparison, choose **Compare the record with guidance**, select a
+For a guidance comparison, choose **Compare with guidance (experimental)**, select a
 verified passage and ask how it might apply to the record excerpt. The app sends
 only those short sources and the question. This mode is experimental: the current
 live evaluation produced no accepted guidance outputs. It accepts a supported explanation
@@ -205,18 +213,28 @@ page 52, and the separate-release DoDI reference to pages 2–3.
 The model must be configured and available to generate an answer. On the local
 setup, a clear unavailable message and disabled Generate button are expected until
 the private model is connected. Saved work remains readable during a model outage.
-Drafts are stored server-side for review but do not appear in the saved list until
-Save is selected. Saving accepts an owned draft ID, not browser-supplied output.
+Drafts are stored server-side and appear in their own **Drafts awaiting review**
+section; the saved list still contains only explicitly saved notes. These AI notes
+are separate from submitted case recommendations. Saving accepts an owned draft
+ID, not browser-supplied output. Draft/list/revision access follows current case
+assignment as well as answer ownership, so reassignment revokes the prior
+analyst's access to case-linked answers.
 Other users, including admins, cannot read or save another user's answer by its ID.
 Logout and deletion revoke access, including when they occur during generation.
+Unsent question preparation remains in the current page only; no source text is
+stored in browser persistent storage. Leaving warns before discarding it. A
+session/access check precedes submission, and expired-session or service errors
+keep the entries visible. Sign back in as the same account in another tab and
+retry; another identity cannot submit the preparation left in this tab.
 
 Every accepted, validated question is journaled before inference with its owner,
 exact messages/source and timestamp. Completed, failed and cancelled attempts are
 retained, including requests that never become saved answers. A process interrupted
 before completion leaves a pending record. Safe failure categories are stored;
 raw model errors and credentials are not. Outputs arriving after session revocation
-are discarded. The owned journal API is server-side; Saved answers continues to
-show only explicitly saved results. Invalid forms rejected before a model attempt
+are discarded. The owned journal API remains server-side; the saved section shows
+only explicitly saved results, while completed unsaved answers have a separate
+draft recovery section. Invalid forms rejected before a model attempt
 are not model interactions and do not enter this journal.
 
 ## Password library and existing accounts

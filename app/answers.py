@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from typing import Any
+import unicodedata
+from urllib.parse import urlencode
 
 from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -31,9 +33,35 @@ def make_answers_router(
     is_eligible: Callable,
     templates: Any,
     get_settings: Callable,
+    review_queue_filters: Callable,
+    review_url: Callable,
+    queue_url: Callable,
 ) -> APIRouter:
     """Reuse the application's session/CSRF controls without importing its entry point."""
     router = APIRouter()
+
+    def return_filters(request, user, values=None):
+        values = request.query_params if values is None else values
+        return review_queue_filters(user, values.get("q", ""), values.get("status", ""),
+                                    values.get("assignee", ""), values.get("view", ""))
+
+    def answer_url(answer_id, filters):
+        return f"/answers/{answer_id}" + ("?" + urlencode(filters) if filters else "")
+
+    def ask_url(document_id, filters, answer_id=None):
+        parameters = {**filters, **({"from_answer": str(answer_id)} if answer_id else {})}
+        return f"/documents/{document_id}/ask" + ("?" + urlencode(parameters) if parameters else "")
+
+    def preparation_data(passages):
+        def system_size(text):
+            return max(len(text.encode("utf-8")), len(unicodedata.normalize("NFC", text).encode("utf-8")))
+        return {
+            "factual": {"limit": inference.MAX_PROMPT_BYTES,
+                        "system": system_size(inference.SYSTEM_PROMPT)},
+            "guidance": {"limit": inference.MAX_GUIDANCE_PROMPT_BYTES,
+                         "system": system_size(inference.GUIDANCE_SYSTEM_PROMPT)},
+            "passages": {passage["id"]: passage["text"] for passage in passages},
+        }
 
     def source_document(document_id: str, user: dict[str, Any]) -> dict[str, Any]:
         document = db.get_document(document_id)
@@ -58,8 +86,12 @@ def make_answers_router(
         guidance_id: str = "",
         error: str | None = None,
         status_code: int = 200,
+        filters: dict[str, str] | None = None,
+        form_errors: dict[str, str] | None = None,
     ):
         configured = inference.is_configured(get_settings())
+        filters = return_filters(request, user) if filters is None else filters
+        passages = guidance_data.available_guidance_passages(document)
         return templates.TemplateResponse(
             request=request,
             name="ask.html",
@@ -72,7 +104,12 @@ def make_answers_router(
                 question=question[: inference.MAX_QUESTION_CHARS],
                 mode=mode,
                 guidance_id=guidance_id,
-                guidance_passages=guidance_data.available_guidance_passages(document),
+                guidance_passages=passages,
+                ask_preparation=preparation_data(passages),
+                queue_filters=filters,
+                queue_url=queue_url(filters),
+                record_url=review_url(document["id"], filters),
+                form_errors=form_errors or {},
                 error=error,
                 model_available=configured,
                 max_excerpt_chars=inference.MAX_EXCERPT_CHARS,
@@ -86,7 +123,23 @@ def make_answers_router(
         user, csrf = auth(request)
         if not user:
             return login_redirect()
-        return ask_form(request, user, csrf, source_document(document_id, user))
+        document = source_document(document_id, user)
+        previous_id = request.query_params.get("from_answer", "")
+        if previous_id:
+            if not previous_id.isascii() or not previous_id.isdecimal() or len(previous_id) > 19:
+                raise HTTPException(status_code=404, detail="Answer not found")
+            try:
+                answer = db.get_owned_answer(request.cookies.get("aegis_session"), int(previous_id))
+            except PermissionError:
+                return login_redirect()
+            if answer is None or answer["document_id"] != document_id:
+                raise HTTPException(status_code=404, detail="Answer not found")
+            mode = answer["generation_settings"].get("mode", "factual")
+            snapshot = answer["generation_settings"].get("guidance", {})
+            return ask_form(request, user, csrf, document, excerpt=answer["excerpt"],
+                            question=answer["question"], mode=mode if isinstance(mode, str) and mode in {"factual", "guidance"} else "factual",
+                            guidance_id=snapshot.get("id", "") if isinstance(snapshot, dict) else "")
+        return ask_form(request, user, csrf, document)
 
     @router.post("/documents/{document_id}/ask", response_class=HTMLResponse)
     def generate(
@@ -97,14 +150,18 @@ def make_answers_router(
         mode: str = Form("factual"),
         guidance_id: str = Form(""),
         csrf_token: str = Form(""),
+        q: str = Form(""), status: str = Form(""), assignee: str = Form(""), view: str = Form(""),
     ):
         user, csrf = auth(request)
         if not user:
             return login_redirect()
         check_csrf(csrf_token, csrf)
         document = source_document(document_id, user)
+        filters = return_filters(request, user, {"q": q, "status": status, "assignee": assignee, "view": view})
         if mode not in {"factual", "guidance"}:
-            raise HTTPException(status_code=400, detail="Unknown question type")
+            return ask_form(request, user, csrf, document, excerpt=excerpt, question=question,
+                            error="Choose a question type before continuing.", status_code=400, filters=filters,
+                            form_errors={"mode": "Choose a supported question type."})
         passage = None
         if mode == "guidance":
             passage = guidance_data.get_guidance_passage(guidance_id)
@@ -113,6 +170,7 @@ def make_answers_router(
                     request, user, csrf, document, excerpt=excerpt, question=question,
                     mode=mode, guidance_id=guidance_id,
                     error="Choose a verified guidance passage from the available list.", status_code=400,
+                    filters=filters, form_errors={"guidance_id": "Choose an available verified guidance passage."},
                 )
         # Browsers submit textarea line endings as CRLF; keep the stored excerpt
         # identical to the source even when its line endings are LF.
@@ -121,6 +179,17 @@ def make_answers_router(
             if normalized_excerpt in document["body"]:
                 excerpt = normalized_excerpt
         question = question.strip()
+        errors = {}
+        if not excerpt.strip():
+            errors["excerpt"] = "Select or copy an exact passage from the source record."
+        elif len(excerpt) > inference.MAX_EXCERPT_CHARS:
+            errors["excerpt"] = "Choose a shorter source passage (at most 1,200 characters)."
+        elif excerpt not in document["body"]:
+            errors["excerpt"] = "The excerpt does not match the record. Select the passage in the source and choose Use selected text."
+        if not question:
+            errors["question"] = "Enter one focused question about this excerpt."
+        elif len(question) > inference.MAX_QUESTION_CHARS:
+            errors["question"] = "Shorten the question to at most 200 characters."
         if (
             not excerpt.strip()
             or len(excerpt) > inference.MAX_EXCERPT_CHARS
@@ -139,6 +208,7 @@ def make_answers_router(
                 guidance_id=guidance_id,
                 error="Copy an exact excerpt of 1–1,200 characters from this record and ask a question of 1–200 characters.",
                 status_code=400,
+                filters=filters, form_errors=errors,
             )
 
         try:
@@ -158,6 +228,7 @@ def make_answers_router(
                 guidance_id=guidance_id,
                 error="The excerpt and question exceed the model's input limit. Select a shorter excerpt and try again.",
                 status_code=400,
+                filters=filters, form_errors={"budget": "The sources and question are too long together. Shorten the excerpt or question."},
             )
 
         config = get_settings()
@@ -232,7 +303,7 @@ def make_answers_router(
                 db.finish_generation_attempt(session_token, attempt["id"], answer_id=answer["id"])
                 if not auth(request)[0]:
                     return login_redirect()
-                return RedirectResponse(f"/answers/{answer['id']}", status_code=303)
+                return RedirectResponse(answer_url(answer["id"], filters), status_code=303)
 
         db.finish_generation_attempt(session_token, attempt["id"], error_code=failure_code)
         # Failure pages must also respect revocation during the model call.
@@ -251,6 +322,7 @@ def make_answers_router(
             guidance_id=guidance_id,
             error=error,
             status_code=status_code,
+            filters=filters,
         )
 
     @router.get("/answers", response_class=HTMLResponse)
@@ -260,12 +332,14 @@ def make_answers_router(
             return login_redirect()
         try:
             answers = db.list_saved_answers(request.cookies.get("aegis_session"))
+            drafts = db.list_draft_answers(request.cookies.get("aegis_session"))
         except PermissionError:
             return login_redirect()
         return templates.TemplateResponse(
             request=request,
             name="answers.html",
-            context=context(request, user, csrf, answers=answers),
+            context=context(request, user, csrf, answers=answers, drafts=drafts,
+                            queue_filters=return_filters(request, user)),
         )
 
     @router.get("/answers/{answer_id}", response_class=HTMLResponse)
@@ -279,14 +353,20 @@ def make_answers_router(
             return login_redirect()
         if answer is None:
             raise HTTPException(status_code=404, detail="Answer not found")
+        filters = return_filters(request, user)
         return templates.TemplateResponse(
             request=request,
             name="answer.html",
-            context=context(request, user, csrf, answer=answer),
+            context=context(request, user, csrf, answer=answer, queue_filters=filters,
+                            record_url=review_url(answer["document_id"], filters), queue_url=queue_url(filters),
+                            ask_url=ask_url(answer["document_id"], filters),
+                            revise_url=ask_url(answer["document_id"], filters, answer["id"]),
+                            answer_list_url="/answers" + ("?" + urlencode(filters) if filters else "")),
         )
 
     @router.post("/answers/{answer_id}/save")
-    def save_answer(request: Request, answer_id: int, csrf_token: str = Form("")):
+    def save_answer(request: Request, answer_id: int, csrf_token: str = Form(""),
+                    q: str = Form(""), status: str = Form(""), assignee: str = Form(""), view: str = Form("")):
         user, csrf = auth(request)
         if not user:
             return login_redirect()
@@ -297,6 +377,7 @@ def make_answers_router(
             return login_redirect()
         except LookupError as exc:
             raise HTTPException(status_code=404, detail="Answer not found") from exc
-        return RedirectResponse(f"/answers/{answer_id}", status_code=303)
+        filters = return_filters(request, user, {"q": q, "status": status, "assignee": assignee, "view": view})
+        return RedirectResponse(answer_url(answer_id, filters), status_code=303)
 
     return router

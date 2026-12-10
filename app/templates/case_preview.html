@@ -25,6 +25,7 @@
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="q" value="{{ query }}">
       <input type="hidden" name="status" value="{{ selected_status or '' }}">
+      <input type="hidden" name="view" value="{{ active_view|default('available') }}">
       <input type="hidden" name="intent" value="queue">
       <input type="hidden" name="from_preview" value="1">
       <button class="button secondary" id="case-preview-claim" type="submit">Claim and add to queue</button>
@@ -33,6 +34,7 @@
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="q" value="{{ query }}">
       <input type="hidden" name="status" value="{{ selected_status or '' }}">
+      <input type="hidden" name="view" value="{{ active_view|default('available') }}">
       <input type="hidden" name="intent" value="start">
       <input type="hidden" name="from_preview" value="1">
       <button class="button primary" id="case-preview-start" type="submit">Start working now →</button>

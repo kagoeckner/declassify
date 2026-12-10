@@ -169,7 +169,7 @@ def test_successful_assessment_advances_to_an_unassigned_case(workspace):
             page = await client.get("/documents/NAV-A")
             response = await client.post("/documents/NAV-A/assessment", data={
                 "assessment": "human_review", "rationale": RATIONALE, "csrf_token": Page(page.text).csrf()})
-            assert response.status_code == 303 and response.headers["location"] == "/documents/NAV-B"
+            assert response.status_code == 303 and response.headers["location"] == "/documents/NAV-B?submitted=NAV-A"
             assert db.get_latest_assessment("NAV-A") and db.get_latest_decision("NAV-A")
             assert db.get_document("NAV-A")["status"] == "awaiting_reviewer"
             assert db.get_document("NAV-B")["assigned_to"] == workspace.alpha["id"]
@@ -336,8 +336,8 @@ def test_claiming_multiple_cases_builds_queue_without_opening_or_revealing(works
                 assert response.status_code == 303
                 location = urlsplit(response.headers["location"])
                 assert not location.scheme and not location.netloc and location.path == "/"
-                assert location.fragment == "review-queue"
-                assert parse_qs(location.query) == {"queue": ["added"], "case": [document_id]}
+                assert location.fragment == "unassigned-cases"
+                assert parse_qs(location.query) == {"queue": ["added"], "case": [document_id], "view": ["available"]}
                 assert db.get_document(document_id)["assigned_to"] == workspace.alpha["id"]
                 after_claim = db.verify_audit_chain()
                 queue = await client.get(response.headers["location"])
@@ -361,7 +361,7 @@ def test_claim_preserves_encoded_filters_without_a_redirect_target(workspace, st
     async def scenario():
         async with browser() as client:
             await login(client)
-            queue = await client.get("/", params={"q": "NAV-B", "status": "new"})
+            queue = await client.get("/", params={"q": "NAV-B", "status": "new", "view": "available"})
             form = next(form for form in Page(queue.text).forms if form["attrs"].get("action") == "/documents/NAV-B/claim")
             fields = {item.get("name"): item.get("value") for item in form["inputs"]}
             assert fields["q"] == "NAV-B" and fields["status"] == "new"
@@ -371,8 +371,8 @@ def test_claim_preserves_encoded_filters_without_a_redirect_target(workspace, st
             assert response.status_code == 303
             target = urlsplit(response.headers["location"])
             assert target.path == "/" and not target.scheme and not target.netloc
-            assert target.fragment == "review-queue"
-            expected = {"queue": ["added"], "case": ["NAV-B"], "q": [query.strip()]}
+            assert target.fragment == "unassigned-cases"
+            expected = {"queue": ["added"], "case": ["NAV-B"], "q": [query.strip()], "view": ["available"]}
             if status == "new":
                 expected["status"] = ["new"]
             assert parse_qs(target.query) == expected

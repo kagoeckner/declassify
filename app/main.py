@@ -60,6 +60,15 @@ def _workflow_status_label(value: Any) -> str:
     return str(value).replace("_", " ").title()
 
 
+def _utc_timestamp(value: Any) -> str:
+    try:
+        moment = datetime.fromisoformat(str(value))
+        moment = moment.replace(tzinfo=UTC) if moment.tzinfo is None else moment.astimezone(UTC)
+        return moment.strftime("%Y-%m-%d %H:%M:%S UTC")
+    except (ValueError, TypeError, OverflowError):
+        return "Time unavailable"
+
+
 def _reader_page_url(value: Any, page: Any = None) -> str:
     """Keep citation page queries inside the local guidance reader."""
     try:
@@ -83,6 +92,7 @@ TEMPLATES.env.filters["agency_names"] = _agency_names
 TEMPLATES.env.filters["confidence_label"] = _confidence_label
 TEMPLATES.env.filters["workflow_status_label"] = _workflow_status_label
 TEMPLATES.env.filters["reader_page_url"] = _reader_page_url
+TEMPLATES.env.filters["utc_timestamp"] = _utc_timestamp
 ALLOWED_ASSESSMENTS = {
     "declassify_without_redactions",
     "declassify_with_redactions",
@@ -90,6 +100,14 @@ ALLOWED_ASSESSMENTS = {
     "specialist_review",
     "human_review",
 }
+ASSESSMENT_LABELS = {
+    "declassify_without_redactions": "Declassify without redactions",
+    "declassify_with_redactions": "Declassify with redactions",
+    "retain_classification": "Retain classification",
+    "specialist_review": "Specialist review",
+    "human_review": "Insufficient information",
+}
+TEMPLATES.env.filters["assessment_label"] = lambda value: ASSESSMENT_LABELS.get(str(value), "Recorded recommendation")
 ALLOWED_DECISIONS = {
     "declassify_candidate",
     "redact_then_release_candidate",
@@ -449,7 +467,7 @@ def _accessible_document(document_id: str, user: dict[str, Any]) -> dict[str, An
 
 def _next_review_response(
     request: Request, user: dict[str, Any], current_document_id: str | None = None,
-    *, queue_filters: dict[str, str] | None = None,
+    *, queue_filters: dict[str, str] | None = None, submitted_document_id: str | None = None,
 ) -> RedirectResponse:
     """Advance only after an explicit POST, with current authorization in the DB."""
     try:
@@ -460,10 +478,13 @@ def _next_review_response(
         return _login_redirect()
     except LookupError as exc:
         raise HTTPException(status_code=404, detail="Document not found") from exc
+    parameters = dict(queue_filters or {})
+    if submitted_document_id:
+        parameters["submitted"] = submitted_document_id
     if target is not None:
-        return RedirectResponse(_review_url(target, queue_filters or {}), status_code=303)
+        return RedirectResponse(_review_url(target, parameters), status_code=303)
     fallback = f"/documents/{current_document_id}" if current_document_id else "/"
-    parameters = {**(queue_filters or {}), "navigation": "empty"}
+    parameters["navigation"] = "empty"
     return RedirectResponse(f"{fallback}?{urlencode(parameters)}", status_code=303)
 
 
@@ -475,11 +496,11 @@ def _navigation_message(request: Request) -> str:
 
 def _queue_message(request: Request, user: dict[str, Any], documents: list[dict[str, Any]]) -> str:
     if request.query_params.get("queue") == "empty":
-        return "Your queue has no unreviewed cases ready. Claim cases below to build it, then choose Start queue."
+        return "Your queue has no unreviewed cases ready. Choose Available cases to build it, then Start queue."
     if request.query_params.get("queue") == "added" and user["role"] == "analyst":
         document_id = request.query_params.get("case", "")
         if any(item["id"] == document_id and item.get("assigned_to") == user["id"] for item in documents):
-            return f"{document_id} is in your review queue. Add more cases below, then choose Start queue when ready."
+            return f"{document_id} is in your review queue. Keep choosing available cases, or select Start queue when ready."
     return ""
 
 
@@ -492,12 +513,14 @@ def _queue_filter_parameters(q: str, status: str) -> dict[str, str]:
     return parameters
 
 
-def _review_queue_filters(user: dict[str, Any], q: str = "", status: str = "", assignee: str = "") -> dict[str, str]:
+def _review_queue_filters(user: dict[str, Any], q: str = "", status: str = "", assignee: str = "", view: str = "") -> dict[str, str]:
     parameters = _queue_filter_parameters(q, status)
     if user["role"] in {"admin", "supervisor"} and (
         assignee == "unassigned" or len(assignee) <= 20 and any(str(account["id"]) == assignee for account in db.list_users())
     ):
         parameters["assignee"] = assignee
+    if user["role"] == "analyst" and view in {"pending", "available", "history"}:
+        parameters["view"] = view
     return parameters
 
 
@@ -506,15 +529,16 @@ def _review_url(document_id: str, filters: dict[str, str]) -> str:
 
 
 def _queue_url(filters: dict[str, str]) -> str:
-    return (f"/?{urlencode(filters)}" if filters else "/") + "#review-queue"
+    anchor = "unassigned-cases" if filters.get("view") == "available" else "review-queue"
+    return (f"/?{urlencode(filters)}" if filters else "/") + f"#{anchor}"
 
 
 def _case_preview_response(
     request: Request, user: dict[str, Any], csrf: str | None,
     *, document: dict[str, Any] | None = None, q: str = "", status: str = "",
-    error: str = "", status_code: int = 200,
+    error: str = "", status_code: int = 200, view: str = "available",
 ):
-    filters = _queue_filter_parameters(q, status)
+    filters = _review_queue_filters(user, q, status, view=view)
     query = urlencode(filters)
     return TEMPLATES.TemplateResponse(
         request=request, name="case_preview.html", status_code=status_code,
@@ -522,6 +546,7 @@ def _case_preview_response(
             request, user, csrf, document=document,
             query=filters.get("q", ""), selected_status=filters.get("status", ""),
             back_to_queue_url=(f"/?{query}" if query else "/") + "#unassigned-cases",
+            queue_filters=filters, active_view=filters.get("view", "available"),
             preview_unavailable=document is None, claim_error=error,
         ),
     )
@@ -551,6 +576,7 @@ def _context(
         "upload_enabled": settings.local_demo,
         "version": __version__,
         "analyst_guide_url": guidance_data.DESK_GUIDE_URL,
+        "submitted_confirmation": _submission_confirmation(request, user),
         "daily_quota": db.daily_quota_progress(
             user["id"], target=settings.daily_review_quota
         )
@@ -558,6 +584,22 @@ def _context(
         else None,
         **values,
     }
+
+
+def _submission_confirmation(request: Request, user: dict[str, Any] | None) -> dict[str, str] | None:
+    document_id = request.query_params.get("submitted", "")
+    if not user or not DOCUMENT_ID_PATTERN.fullmatch(document_id):
+        return None
+    document = db.get_document(document_id)
+    if not document or not db.can_access_document(document, user) or not _is_eligible(document.get("document_date")):
+        return None
+    assessment = db.get_assessment(document_id, user["id"])
+    if not assessment:
+        return None
+    return {"id": document_id, "title": document["title"],
+            "label": ASSESSMENT_LABELS.get(assessment["assessment"], "Recorded recommendation"),
+            "url": _review_url(document_id, {"view": "history"} if user["role"] == "analyst" else {}),
+            "routing": _workflow_status_label(document["status"])}
 
 
 @app.get("/healthz")
@@ -767,11 +809,15 @@ def delete_regular_account(request: Request, user_id: int, csrf_token: str = For
 
 
 @app.get("/", response_class=HTMLResponse)
-def queue(request: Request, status: str | None = None, q: str | None = None, assignee: str = ""):
+def queue(request: Request, status: str | None = None, q: str | None = None, assignee: str = "", view: str = ""):
     user, csrf = _auth(request)
     if not user:
         return _login_redirect()
-    filters = _review_queue_filters(user, q or "", status or "", assignee)
+    filters = _review_queue_filters(user, q or "", status or "", assignee, view)
+    active_view = ""
+    if user["role"] == "analyst":
+        active_view = filters.get("view", "history" if status in QUEUE_STATUSES - {"new"} else "pending")
+        filters["view"] = active_view
     status_filter = filters.get("status")
     q = filters.get("q", "")
     documents = [item for item in db.list_accessible_documents(
@@ -798,10 +844,15 @@ def queue(request: Request, status: str | None = None, q: str | None = None, ass
         and not item.get("latest_action") and not item.get("assessment_count")
         for item in visible
     )
+    history_case_count = len(visible) - pending_case_count
+    if user["role"] == "analyst":
+        documents = [item for item in documents if
+                     ((item["status"] == "new" and not item.get("latest_action") and not item.get("assessment_count"))
+                      == (active_view == "pending"))] if active_view != "available" else []
     if q:
         claimable = [item for item in db.list_claimable_documents(user, query=q.strip())
                      if _is_eligible(item.get("document_date"))]
-    preview_filters = urlencode(_queue_filter_parameters(q or "", status_filter or ""))
+    preview_filters = urlencode(_review_queue_filters(user, q or "", status_filter or "", view="available"))
     for item in claimable:
         item["preview_url"] = f"/documents/{item['id']}/preview" + (f"?{preview_filters}" if preview_filters else "")
     metrics = {"total": len(visible), "new": sum(item["status"] == "new" for item in visible)}
@@ -841,6 +892,15 @@ def queue(request: Request, status: str | None = None, q: str | None = None, ass
             claimable_documents=claimable,
             claimable_count=claimable_count,
             pending_case_count=pending_case_count,
+            history_case_count=history_case_count,
+            active_view=active_view,
+            analyst_view_links=[
+                {"value": tab, "label": label, "count": count,
+                 "url": _queue_url({**({"q": q} if q else {}), "view": tab})}
+                for tab, label, count in (("pending", "To review", pending_case_count),
+                                          ("available", "Available cases", claimable_count),
+                                          ("history", "Case history", history_case_count))
+            ] if user["role"] == "analyst" else [],
             queue_message=_queue_message(request, user, visible),
             navigation_message=_navigation_message(request),
             selected_status=status_filter,
@@ -848,7 +908,7 @@ def queue(request: Request, status: str | None = None, q: str | None = None, ass
             assignment_options=assignment_options,
             selected_assignee_label=next((option["label"] for option in assignment_options
                                           if option["value"] == selected_assignee), "All assignments"),
-            filtered_result_count=len(documents),
+            filtered_result_count=len(claimable) if active_view == "available" else len(documents),
             admin_counts={
                 "unassigned": sum(item.get("assigned_to") is None for item in visible),
                 "assigned_pending": sum(item.get("assigned_to") is not None and item["status"] == "new"
@@ -863,13 +923,14 @@ def queue(request: Request, status: str | None = None, q: str | None = None, ass
 
 
 @app.post("/queue/start")
-def start_queue(request: Request, csrf_token: str = Form("")):
+def start_queue(request: Request, csrf_token: str = Form(""), q: str = Form(""), status: str = Form(""), view: str = Form("")):
     user, csrf = _auth(request)
     if not user:
         return _login_redirect()
     if user["role"] != "analyst":
         raise HTTPException(status_code=403, detail="Analyst role required")
     _check_csrf(csrf_token, csrf)
+    filters = _review_queue_filters(user, q, status, view=view)
     try:
         target = db.next_review_document(
             user["id"], request.cookies.get("aegis_session"), claim_unassigned=False,
@@ -877,8 +938,8 @@ def start_queue(request: Request, csrf_token: str = Form("")):
     except PermissionError:
         return _login_redirect()
     if target is None:
-        return RedirectResponse("/?queue=empty#review-queue", status_code=303)
-    return RedirectResponse(f"/documents/{target}", status_code=303)
+        return RedirectResponse(_queue_url({**filters, "queue": "empty"}), status_code=303)
+    return RedirectResponse(_review_url(target, filters), status_code=303)
 
 
 @app.post("/queue/next")
@@ -886,7 +947,7 @@ def open_next_case(
     request: Request,
     current_document_id: str = Form(""),
     csrf_token: str = Form(""),
-    q: str = Form(""), status: str = Form(""), assignee: str = Form(""),
+    q: str = Form(""), status: str = Form(""), assignee: str = Form(""), view: str = Form(""),
 ):
     user, csrf = _auth(request)
     if not user:
@@ -895,11 +956,11 @@ def open_next_case(
     if current_document_id and not DOCUMENT_ID_PATTERN.fullmatch(current_document_id):
         raise HTTPException(status_code=404, detail="Document not found")
     return _next_review_response(request, user, current_document_id or None,
-                                 queue_filters=_review_queue_filters(user, q, status, assignee))
+                                 queue_filters=_review_queue_filters(user, q, status, assignee, view))
 
 
 @app.get("/documents/{document_id}/preview", response_class=HTMLResponse)
-def preview_case(request: Request, document_id: str, q: str = "", status: str = ""):
+def preview_case(request: Request, document_id: str, q: str = "", status: str = "", view: str = "available"):
     user, csrf = _auth(request)
     if not user:
         return _login_redirect()
@@ -914,8 +975,8 @@ def preview_case(request: Request, document_id: str, q: str = "", status: str = 
     except LookupError as exc:
         raise HTTPException(status_code=404, detail="Case not available") from exc
     if preview["already_claimed"]:
-        return RedirectResponse(f"/documents/{document_id}", status_code=303)
-    return _case_preview_response(request, user, csrf, document=preview["document"], q=q, status=status)
+        return RedirectResponse(_review_url(document_id, _review_queue_filters(user, q, status, view=view)), status_code=303)
+    return _case_preview_response(request, user, csrf, document=preview["document"], q=q, status=status, view=view)
 
 
 @app.get("/documents/{document_id}", response_class=HTMLResponse)
@@ -962,6 +1023,21 @@ def show_suggestions(request: Request, document_id: str, csrf_token: str = Form(
     return JSONResponse({"html": content, "findings": findings, "suggested_redactions": context["suggested_redactions"]})
 
 
+@app.get("/documents/{document_id}/review-session")
+def review_session(request: Request, document_id: str):
+    """Check a live workspace before leaving an edited form; never persist a draft."""
+    user, csrf = _auth(request)
+    if not user:
+        return JSONResponse({"detail": "Sign in again to continue. Your entries are still on this page."}, status_code=401)
+    if not DOCUMENT_ID_PATTERN.fullmatch(document_id):
+        raise HTTPException(status_code=404, detail="Case not available")
+    document = _accessible_document(document_id, user)
+    if not _is_eligible(document.get("document_date")):
+        raise HTTPException(status_code=404, detail="Case not available")
+    return JSONResponse({"csrf_token": csrf, "user_id": user["id"],
+                         "can_submit": db.get_latest_assessment(document_id) is None})
+
+
 def _render_review_page(
     request: Request,
     document_id: str,
@@ -983,7 +1059,7 @@ def _render_review_page(
         raise HTTPException(status_code=404, detail="Document not found")
     filters = queue_filters if queue_filters is not None else _review_queue_filters(
         user, request.query_params.get("q", ""), request.query_params.get("status", ""),
-        request.query_params.get("assignee", ""),
+        request.query_params.get("assignee", ""), request.query_params.get("view", ""),
     )
     accounts = db.list_users() if user["role"] in {"admin", "supervisor"} else [user]
     owner = next((account for account in accounts if account["id"] == document.get("assigned_to")), None)
@@ -1102,6 +1178,7 @@ def claim_case(
     status: str = Form(""),
     intent: str = Form("queue"),
     from_preview: str = Form(""),
+    view: str = Form("available"),
 ):
     user, csrf = _auth(request)
     if not user:
@@ -1109,7 +1186,7 @@ def claim_case(
     _check_csrf(csrf_token, csrf)
     if intent not in {"queue", "start"}:
         return _case_preview_response(
-            request, user, csrf, q=q, status=status, status_code=400,
+            request, user, csrf, q=q, status=status, view=view, status_code=400,
             error="Choose whether to add this case to your queue or start working now.",
         )
     try:
@@ -1120,24 +1197,21 @@ def claim_case(
     except PermissionError:
         return _login_redirect()
     except LookupError as exc:
-        if from_preview == "1":
-            return _case_preview_response(
-                request, user, csrf, q=q, status=status, status_code=409,
-                error="This case is no longer available to claim. Return to the unassigned cases and choose another record.",
-            )
-        raise HTTPException(status_code=404, detail="Case not available") from exc
+        return _case_preview_response(
+            request, user, csrf, q=q, status=status, view=view,
+            status_code=409 if from_preview == "1" else 404,
+            error="This case is no longer available to claim. Another analyst may have claimed it. Return to available cases and choose another record.",
+        )
     except ValueError as exc:
-        if from_preview == "1":
-            return _case_preview_response(
-                request, user, csrf, q=q, status=status, status_code=409,
-                error="This case is no longer available to claim. Return to the unassigned cases and choose another record.",
-            )
-        raise HTTPException(status_code=409, detail=str(exc)) from exc
+        return _case_preview_response(
+            request, user, csrf, q=q, status=status, view=view, status_code=409,
+            error="This case is no longer available to claim. Another analyst may have claimed it. Return to available cases and choose another record.",
+        )
     if intent == "start":
-        return RedirectResponse(f"/documents/{document_id}", status_code=303)
+        return RedirectResponse(_review_url(document_id, _review_queue_filters(user, q, status, view=view)), status_code=303)
     parameters = {"queue": "added", "case": document_id}
-    parameters.update(_queue_filter_parameters(q, status))
-    return RedirectResponse(f"/?{urlencode(parameters)}#review-queue", status_code=303)
+    parameters.update(_review_queue_filters(user, q, status, view=view))
+    return RedirectResponse(_queue_url(parameters), status_code=303)
 
 
 @app.post("/documents/{document_id}/assign")
@@ -1178,14 +1252,14 @@ def submit_assessment(
     redactions_json: str = Form("[]"),
     finding_ids: list[str] = Form(default=[]),
     csrf_token: str = Form(""),
-    q: str = Form(""), status: str = Form(""), assignee: str = Form(""),
+    q: str = Form(""), status: str = Form(""), assignee: str = Form(""), view: str = Form(""),
 ):
     user, expected_csrf = _auth(request)
     if not user:
         return _login_redirect()
     _check_csrf(csrf_token, expected_csrf)
     document = _accessible_document(document_id, user)
-    filters = _review_queue_filters(user, q, status, assignee)
+    filters = _review_queue_filters(user, q, status, assignee, view)
     if not _is_eligible(document.get("document_date")):
         raise HTTPException(status_code=404, detail="Document not found")
     existing_assessment = db.get_latest_assessment(document_id)
@@ -1260,7 +1334,7 @@ def submit_assessment(
         return _assessment_error_response(
             request, document_id, form_state, {"form": str(exc)}, status_code=409, queue_filters=filters,
         )
-    return _next_review_response(request, user, document_id, queue_filters=filters)
+    return _next_review_response(request, user, document_id, queue_filters=filters, submitted_document_id=document_id)
 
 
 def _parse_redactions(raw: str, body_length: int) -> list[dict[str, Any]]:
@@ -1778,5 +1852,8 @@ app.include_router(
         is_eligible=_is_eligible,
         templates=TEMPLATES,
         get_settings=lambda: settings,
+        review_queue_filters=_review_queue_filters,
+        review_url=_review_url,
+        queue_url=_queue_url,
     )
 )

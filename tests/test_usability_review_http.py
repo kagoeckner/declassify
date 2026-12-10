@@ -268,7 +268,10 @@ def test_claimable_agency_search_matches_assigned_search_without_exposing_record
             await login(client)
             response = await client.get("/", params={"q": "AGENCY-TARGET"})
             assert response.status_code == 200
-            assert "USABILITY-VALID" in response.text and "USABILITY-FIELD" in response.text
+            assert "USABILITY-VALID" in response.text and "USABILITY-FIELD" not in response.text
+            response = await client.get("/", params={"q": "AGENCY-TARGET", "view": "available"})
+            assert response.status_code == 200
+            assert "USABILITY-FIELD" in response.text and "USABILITY-VALID" not in response.text
             assert "USABILITY-OTHER-AGENCY" not in response.text
             assert "CLAIMABLE-PRIVATE-SOURCE" not in response.text
             rows = db.list_claimable_documents(workspace.analyst, query="AGENCY-TARGET")

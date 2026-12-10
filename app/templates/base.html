@@ -8,6 +8,7 @@
   {% block head %}{% endblock %}
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   {% if user %}
   <header class="site-header">
     <a class="brand" href="/" aria-label="declassify queue">
@@ -15,13 +16,13 @@
       <span><strong>declassify</strong><small>Records review workspace</small></span>
     </a>
     <nav aria-label="Primary navigation">
-      <a href="/">{{ 'Case management' if user.role == 'admin' else 'Review queue' }}</a>
-      <a{% if user.role != 'admin' %} class="analyst-guide-nav"{% endif %} href="{{ analyst_guide_url|default('/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html', true) }}">Analyst Guide</a>
-      <a href="/answers">Saved answers</a>
+      <a href="/"{% if request.url.path == '/' %} aria-current="page"{% endif %}>{{ 'Case management' if user.role == 'admin' else 'Review queue' }}</a>
+      <a{% if user.role != 'admin' %} class="analyst-guide-nav"{% endif %} href="{{ analyst_guide_url|default('/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html', true) }}"{% if request.url.path == analyst_guide_url|default('/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html', true) %} aria-current="page"{% endif %}>Analyst Guide</a>
+      <a href="/answers"{% if request.url.path == '/answers' %} aria-current="page"{% endif %}>Saved answers</a>
       {% if upload_enabled %}<a href="/upload">Ingest</a>{% endif %}
-      <a href="/guidance">Policy Guidance</a>
-      {% if user.role in ['supervisor', 'admin'] %}<a href="/audit">Audit</a>{% endif %}
-      {% if user.role == 'admin' %}<a href="/admin/users">Accounts</a>{% endif %}
+      <a href="/guidance"{% if request.url.path == '/guidance' %} aria-current="page"{% endif %}>Policy Guidance</a>
+      {% if user.role in ['supervisor', 'admin'] %}<a href="/audit"{% if request.url.path == '/audit' %} aria-current="page"{% endif %}>Audit</a>{% endif %}
+      {% if user.role == 'admin' %}<a href="/admin/users"{% if request.url.path == '/admin/users' %} aria-current="page"{% endif %}>Accounts</a>{% endif %}
     </nav>
     <div class="header-tools">
       <div class="user-menu">
@@ -34,7 +35,7 @@
     </div>
   </header>
   {% endif %}
-  <main class="page {% block page_class %}{% endblock %}" id="main-content">
+  <main class="page {% block page_class %}{% endblock %}" id="main-content" tabindex="-1">
     {% block content %}{% endblock %}
   </main>
   <footer class="site-footer">

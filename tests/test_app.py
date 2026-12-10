@@ -66,9 +66,9 @@ def test_initial_recommendation_routes_and_loads_next_document():
         assert db.get_document(document["id"])["status"] == "awaiting_reviewer"
         assert db.get_latest_decision(document["id"])["action"] == "human_review"
         tracked = client.get(f"/documents/{document['id']}")
-        assert "Analyst disposition submitted" in tracked.text
+        assert "Analyst recommendation submitted" in tracked.text
         assert "Read-only case tracking" in tracked.text
-        assert "Awaiting action from the receiving authority" in tracked.text
+        assert "The receiving authority must review it" in tracked.text
         assert "Record candidate disposition" not in tracked.text
 
 
@@ -115,7 +115,7 @@ def test_external_equity_waits_for_internal_dod_adjudication():
         equity_page = client.get(f"/documents/{with_equity['id']}?show_recommendation=1")
         assert "Refer to external agency" not in equity_page.text
         assert "External equities tagged for later routing" in equity_page.text
-        assert "internal DoD reviewer first" in equity_page.text
+        assert "Internal DoD adjudication comes first" in equity_page.text
         assert "Why the system suggests this" in equity_page.text
         assert "Exact age eligibility" not in equity_page.text
         assert "Do not refer this other-agency" not in equity_page.text
@@ -133,8 +133,8 @@ def test_external_equity_waits_for_internal_dod_adjudication():
         assert db.get_document(with_equity["id"])["status"] == "awaiting_reviewer"
         assert db.get_latest_decision(with_equity["id"])["action"] == "declassify_candidate"
         tracked = client.get(f"/documents/{with_equity['id']}")
-        assert "Sent to internal DoD reviewer" in tracked.text
-        assert "External-equity review after DoD adjudication" in tracked.text
+        assert "Awaiting internal DoD reviewer" in tracked.text
+        assert "follows internal DoD adjudication" in tracked.text
 
         export_attempt = client.get(f"/documents/{no_equity['id']}/export")
         assert export_attempt.status_code == 403
@@ -261,7 +261,7 @@ def test_downstream_case_is_read_only_in_initial_analyst_build():
         _login(client, "supervisor", "supervisor-demo-2026")
         response = client.get(f"/documents/{document['id']}")
         assert response.status_code == 200
-        assert "Analyst disposition submitted" in response.text
+        assert "Analyst recommendation submitted" in response.text
         assert "Read-only case tracking" in response.text
         assert "Tracking only" in response.text
         assert "Record supervisor review" not in response.text

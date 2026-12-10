@@ -292,7 +292,7 @@ def test_assessment_correction_and_global_next_keep_valid_return_context(workspa
             submitted = await client.post("/documents/ADMIN-A/assessment", data={
                 "assessment": "human_review", "rationale": RATIONALE, "csrf_token": token, **filters})
             assert submitted.status_code == 303
-            assert_local_filters(submitted.headers["location"], filters, path="/documents/ADMIN-C")
+            assert_local_filters(submitted.headers["location"], {**filters, "submitted": "ADMIN-A"}, path="/documents/ADMIN-C")
     asyncio.run(scenario())
 
 

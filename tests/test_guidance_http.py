@@ -113,9 +113,9 @@ def test_review_reveal_shows_sources_record_inputs_and_actionable_checks(workspa
         async with client() as browser:
             await login(browser)
             hidden = await browser.get(f"/documents/{DOCUMENT_ID}")
-            assert "Rule-based disposition support is hidden" in hidden.text
+            assert 'id="reveal-recommendation"' in hidden.text
             assert "Guidance and recorded evidence" not in hidden.text
-            assert hidden.text.index('class="panel primary-guide-callout"') < hidden.text.index('id="reveal-recommendation"')
+            assert hidden.text.index('id="review-guide-link"') < hidden.text.index('id="reveal-recommendation"')
             shown = await browser.get(f"/documents/{DOCUMENT_ID}?show_recommendation=1")
             for label in ("Guidance and recorded evidence", "Recorded inputs", "What still needs checking", "Download original PDF"):
                 assert label in shown.text

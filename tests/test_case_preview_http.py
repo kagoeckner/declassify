@@ -117,9 +117,9 @@ def test_unassigned_preview_is_escaped_and_has_no_reservation_or_recommendation_
     async def scenario():
         async with browser() as client:
             await login(client)
-            queue = await client.get("/")
+            queue = await client.get("/?view=available")
             assert "PREVIEW-SOURCE-MARKER" not in queue.text
-            assert "/documents/PREVIEW-TARGET/preview" in Page(queue.text).links()
+            assert "/documents/PREVIEW-TARGET/preview?view=available" in Page(queue.text).links()
             for path in ("/documents/PREVIEW-TARGET", "/documents/PREVIEW-TARGET/ask"):
                 assert (await client.get(path)).status_code == 404
             original = db.get_document("PREVIEW-TARGET")
@@ -148,16 +148,16 @@ def test_preview_and_claim_forms_preserve_local_filter_navigation(workspace):
     async def scenario():
         async with browser() as client:
             await login(client)
-            queue = await client.get("/", params={"q": "Classroom", "status": "new"})
+            queue = await client.get("/", params={"q": "Classroom", "status": "new", "view": "available"})
             preview_link = next(link for link in Page(queue.text).links()
                                 if urlsplit(link).path == "/documents/PREVIEW-TARGET/preview")
-            assert parse_qs(urlsplit(preview_link).query) == {"q": ["Classroom"], "status": ["new"]}
+            assert parse_qs(urlsplit(preview_link).query) == {"q": ["Classroom"], "status": ["new"], "view": ["available"]}
             preview = await client.get("/documents/PREVIEW-TARGET/preview", params={"q": query, "status": "new"})
             page = Page(preview.text)
             back = next(attrs["href"] for tag, attrs in page.elements if tag == "a" and attrs.get("id") == "preview-back")
             parsed = urlsplit(back)
             assert parsed.path == "/" and not parsed.scheme and not parsed.netloc and parsed.fragment == "unassigned-cases"
-            assert parse_qs(parsed.query) == {"q": [query], "status": ["new"]}
+            assert parse_qs(parsed.query) == {"q": [query], "status": ["new"], "view": ["available"]}
             forms = [form for form in page.forms if form["attrs"].get("action") == "/documents/PREVIEW-TARGET/claim"]
             assert len(forms) == 2
             values = [{field.get("name"): field.get("value") for field in form["fields"]} for form in forms]
@@ -177,16 +177,16 @@ def test_start_claim_opens_this_case_before_an_older_assignment_and_is_idempoten
             token = Page(preview.text).csrf()
             response = await client.post("/documents/PREVIEW-TARGET/claim", data={
                 "csrf_token": token, "intent": "start", "from_preview": "1"})
-            assert response.status_code == 303 and response.headers["location"] == "/documents/PREVIEW-TARGET"
+            assert response.status_code == 303 and response.headers["location"] == "/documents/PREVIEW-TARGET?view=available"
             assert db.get_document("PREVIEW-TARGET")["assigned_to"] == workspace.alpha["id"]
             assert db.get_document("PREVIEW-OLDER")["assigned_to"] == workspace.alpha["id"]
             assert db.get_document("PREVIEW-SECOND")["assigned_to"] is None
             assert len(claims()) == 1
             before = db.verify_audit_chain()
             repeat = await client.post("/documents/PREVIEW-TARGET/claim", data={"csrf_token": token, "intent": "start"})
-            assert repeat.status_code == 303 and repeat.headers["location"] == "/documents/PREVIEW-TARGET"
+            assert repeat.status_code == 303 and repeat.headers["location"] == "/documents/PREVIEW-TARGET?view=available"
             already_owned = await client.get("/documents/PREVIEW-TARGET/preview")
-            assert already_owned.status_code == 303 and already_owned.headers["location"] == "/documents/PREVIEW-TARGET"
+            assert already_owned.status_code == 303 and already_owned.headers["location"] == "/documents/PREVIEW-TARGET?view=available"
             assert db.verify_audit_chain() == before and len(claims()) == 1
             assert not db.recommendation_was_presented("PREVIEW-TARGET", workspace.alpha["id"])
             opened = await client.get(response.headers["location"])
@@ -203,9 +203,9 @@ def test_omitted_claim_intent_keeps_the_queue_building_redirect(workspace):
                 "csrf_token": Page(preview.text).csrf(), "q": "Classroom & records", "status": "new", "from_preview": "1"})
             assert response.status_code == 303
             location = urlsplit(response.headers["location"])
-            assert location.path == "/" and location.fragment == "review-queue"
+            assert location.path == "/" and location.fragment == "unassigned-cases"
             assert parse_qs(location.query) == {"queue": ["added"], "case": ["PREVIEW-TARGET"],
-                                               "q": ["Classroom & records"], "status": ["new"]}
+                                               "q": ["Classroom & records"], "status": ["new"], "view": ["available"]}
             assert len(claims()) == 1
     asyncio.run(scenario())
 
@@ -231,7 +231,7 @@ def test_two_previews_do_not_reserve_and_losing_claim_never_redisplays_source(wo
             assert "PREVIEW-SOURCE-MARKER" not in lost.text and HIDDEN_RECOMMENDATION not in lost.text
             assert not page.has_id("case-preview-claim") and not page.has_id("case-preview-start")
             back = next(attrs["href"] for tag, attrs in page.elements if tag == "a" and attrs.get("id") == "preview-back")
-            assert parse_qs(urlsplit(back).query) == {"q": ["Classroom"], "status": ["new"]}
+            assert parse_qs(urlsplit(back).query) == {"q": ["Classroom"], "status": ["new"], "view": ["available"]}
             assert urlsplit(back).fragment == "unassigned-cases"
             assert (await beta.get("/documents/PREVIEW-TARGET/preview")).status_code == 404
             assert (await beta.get("/documents/PREVIEW-TARGET")).status_code == 404

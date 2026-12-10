@@ -140,7 +140,9 @@ def test_generate_review_save_logout_and_owned_retrieval(answer_workspace, monke
             preview = await owner.get(answer_url)
             assert preview.status_code == 200
             assert ANSWER in preview.text and QUESTION in preview.text
-            assert QUESTION not in (await owner.get("/answers")).text
+            assert QUESTION in (await owner.get("/answers")).text
+            assert db.list_saved_answers(owner.cookies.get("aegis_session")) == []
+            assert len(db.list_draft_answers(owner.cookies.get("aegis_session"))) == 1
 
             saved = await owner.post(answer_url + "/save", data={
                 "csrf_token": _csrf(preview), "output": "FORGED CLIENT OUTPUT",
@@ -258,7 +260,8 @@ def test_output_is_escaped_and_save_requires_csrf(answer_workspace, monkeypatch)
             assert "&lt;script&gt;" in preview.text
             assert "<script>alert('model')</script>" not in preview.text
             assert (await owner.post(generated.headers["location"] + "/save", data={"csrf_token": "bad"})).status_code == 403
-            assert QUESTION not in (await owner.get("/answers")).text
+            assert QUESTION in (await owner.get("/answers")).text
+            assert db.list_saved_answers(owner.cookies.get("aegis_session")) == []
 
     asyncio.run(scenario())
 

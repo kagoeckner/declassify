@@ -6,15 +6,17 @@
 {% set errors = form_errors|default({}) %}
 {% set previous_reason = previous_unavailable_reason|default('This is the first record in your queue. There is no previous record to open.') %}
 {% set next_reason = next_unavailable_reason|default('There are no later assigned records or unassigned cases available right now.') %}
-<div class="page-heading review-heading" data-document-id="{{ document.id }}" data-previous-url="{{ previous_review_url|default('/documents/' ~ previous_document.id if previous_document else '') }}" data-next-url="{{ next_review_url|default('/documents/' ~ next_document.id if next_document else '') }}">
+<div class="page-heading review-heading" data-document-id="{{ document.id }}" data-reviewer-id="{{ user.id }}" data-review-session-url="/documents/{{ document.id }}/review-session" data-previous-url="{{ previous_review_url|default('/documents/' ~ previous_document.id if previous_document else '') }}" data-next-url="{{ next_review_url|default('/documents/' ~ next_document.id if next_document else '') }}">
   <div>
     <a class="back-link" href="{{ queue_url|default('/#review-queue') }}">← {{ 'Back to case list' if user.role == 'admin' else 'Review queue' }}</a>
     <div class="eyebrow">Case {{ document.id }}</div>
     <h1>{{ document.title }}</h1>
-    <small class="keyboard-hint">Use ← and → to move through the queue{% if user.role == 'analyst' %} or claim the next available case{% endif %} when you are not typing.</small>
+    <small class="keyboard-hint">Use Previous and Next to move between cases. Arrow shortcuts work outside the record, selected text and form controls.</small>
   </div>
   <div class="heading-actions">
-    {% if document.source_type in ['synthetic', 'bundled_text_pdf'] %}<a class="button primary" href="/documents/{{ document.id }}/ask">Ask a question</a>{% endif %}
+    <a class="button secondary" id="review-guide-link" href="{{ analyst_guide_url }}#workflow" target="_blank" rel="noopener" aria-label="Open Analyst Guide in a new tab">Analyst Guide ↗</a>
+    <button class="button secondary" id="reveal-recommendation" type="button" aria-haspopup="dialog" aria-controls="suggestions-dialog" data-url="/documents/{{ document.id }}/suggestions">Show suggestions</button>
+    {% if document.source_type in ['synthetic', 'bundled_text_pdf'] %}<a class="button secondary" id="review-ask-link" href="/documents/{{ document.id }}/ask{% if queue_filters|default({}) %}?{{ queue_filters|urlencode }}{% endif %}" target="_blank" rel="noopener" aria-label="Ask an optional AI question about this record in a new tab">Ask about this record ↗</a>{% endif %}
     {% if previous_document %}
     <a class="button secondary" id="review-previous" data-review-navigation-link href="{{ previous_review_url|default('/documents/' ~ previous_document.id) }}" title="Open the previous accessible record">← Previous</a>
     {% else %}
@@ -35,6 +37,18 @@
     <span class="status {{ document.status }}">{{ document.status|workflow_status_label }}</span>
   </div>
 </div>
+
+{% if submitted_confirmation|default(none) %}
+<section class="navigation-notice submission-confirmation" id="submission-confirmation" role="status" tabindex="-1" aria-labelledby="submission-confirmation-title">
+  <strong id="submission-confirmation-title">Recommendation saved.</strong>
+  <p><a href="{{ submitted_confirmation.url }}">{{ submitted_confirmation.id }} · {{ submitted_confirmation.title }}</a> — {{ submitted_confirmation.label }}.</p>
+  <p>{{ submitted_confirmation.routing }} {% if submitted_confirmation.id != document.id %}You are now viewing a different case. Use the saved-case link to check your submission.{% endif %}</p>
+</section>
+{% endif %}
+
+<nav class="review-task-links" aria-label="Case tasks"><a href="#document-text">Jump to record text</a>{% if not assessment %}<a href="#assessment-choice">Jump to recommendation</a>{% else %}<a href="#submitted-assessment">Jump to submitted recommendation</a>{% endif %}<a href="#review-reference">Review checklist and guidance</a></nav>
+<p class="case-support-help">The Analyst Guide is the main training reference. Suggestions are advisory. {% if document.source_type in ['synthetic', 'bundled_text_pdf'] %}Ask about this record is optional AI excerpt Q&amp;A; it opens in a new tab so your recommendation stays here.{% endif %}</p>
+<noscript><p><a href="/documents/{{ document.id }}?show_recommendation=1{% if queue_filters|default({}) %}&amp;{{ queue_filters|urlencode }}{% endif %}">Open suggestions in the full-page view</a>. Save any notes separately before leaving this page.</p></noscript>
 
 <p class="case-navigation-help" id="case-navigation-help">
   {% if user.role == 'analyst' %}
@@ -92,16 +106,46 @@
       {% if not assessment %}<button class="button ghost small" id="add-redaction" type="button" hidden>Black out selected text</button>{% endif %}
     </div>
     <div class="document-notice">Candidate blackouts are reversible annotations passed forward with the analyst disposition. They do not alter or sanitize the source record. {% if not assessment %}For “Declassify with redactions,” select a passage and right-click to black it out, or use the button above.{% endif %}</div>
-    <pre class="document-text" id="document-text">{{ document.body }}</pre>
+    <pre class="document-text" id="document-text" tabindex="0" role="region" aria-label="Record text" aria-describedby="record-reading-help">{{ document.body }}</pre>
+    <p class="sr-only" id="record-reading-help">Use the arrow keys to scroll the record. For keyboard or touch redactions, choose Declassify with redactions and use Find a passage in the candidate workbench.</p>
     <script id="record-source-data" type="application/json">{{ document.body|tojson }}</script>
   </section>
 
   <aside class="decision-panel">
+  {% if assessment %}
+    <section class="panel assessment-card" id="submitted-assessment" tabindex="-1" aria-labelledby="submitted-assessment-title">
+      <div class="step-label complete"><span>✓</span> Analyst recommendation submitted</div>
+      <h2 id="submitted-assessment-title">{{ assessment.assessment|assessment_label }}</h2>
+      <p>{{ assessment.rationale }}</p>
+      <small>Submitted by {{ assessment.display_name|default(assessment.username|default('analyst')) }} · <time datetime="{{ assessment.created_at }}">{{ assessment.created_at|utc_timestamp }}</time></small>
+    </section>
+    <section class="panel routing-tracker">
+      <div class="panel-header"><div><span class="eyebrow">Read-only case tracking</span><h2>Review chain</h2></div><span class="status {{ document.status }}">{{ document.status|workflow_status_label }}</span></div>
+      <ol class="timeline">
+        <li><span class="timeline-dot complete"></span><div><strong>Analyst recommendation submitted</strong><p>{{ assessment.assessment|assessment_label }} · <time datetime="{{ assessment.created_at }}">{{ assessment.created_at|utc_timestamp }}</time></p></div></li>
+        <li><span class="timeline-dot"></span><div><strong>{% if document.status == 'awaiting_supervisor' %}Awaiting supervisor review{% elif document.status == 'awaiting_specialist' %}Awaiting specialist review{% elif document.status == 'awaiting_equity_review' %}Awaiting external-equity authority{% elif document.status == 'awaiting_reviewer' %}Awaiting internal DoD reviewer{% else %}Downstream action recorded{% endif %}</strong><p>{% if document.status.startswith('awaiting_') %}Your recommendation is recorded. The receiving authority must review it before any final declassification or release decision.{% else %}Check the recorded case history for actions by the next authority in the workflow.{% endif %}</p></div></li>
+        {% if document.equity_agencies %}<li><span class="timeline-dot"></span><div><strong>{% if document.status == 'awaiting_equity_review' %}External-equity review{% else %}External equities identified{% endif %}</strong><p>{% if document.status == 'awaiting_equity_review' %}The record is awaiting action from {{ document.equity_agencies|agency_names }}.{% elif document.status in ['awaiting_reviewer', 'awaiting_supervisor', 'awaiting_specialist'] %}Review by {{ document.equity_agencies|agency_names }} follows internal DoD adjudication.{% else %}Consult the recorded workflow for actions involving {{ document.equity_agencies|agency_names }}.{% endif %}</p></div></li>{% endif %}
+        {% for event in events if event.event_type in ['SUPERVISOR_REVIEW_RECORDED','REVIEWER_ACTION_RECORDED','SPECIALIST_ACTION_RECORDED','EQUITY_HOLDER_ACTION_RECORDED'] %}
+        <li><span class="timeline-dot complete"></span><div><strong>{{ event.event_type|replace('_',' ')|title }}</strong><p>{{ event.actor }} · <time datetime="{{ event.timestamp }}">{{ event.timestamp|utc_timestamp }}</time></p></div></li>
+        {% endfor %}
+      </ol>
+      <div class="warning-block compact"><strong>Tracking only.</strong> This initial-analyst view cannot record, edit, or simulate downstream actions.</div>
+    </section>
+  {% endif %}
   {% if not assessment %}
     <section class="panel blackout-workbench" id="analyst-redaction-tools"{% if draft.get('assessment') != 'declassify_with_redactions' and not errors.get('redactions') and not draft.get('redactions') %} hidden{% endif %} tabindex="-1" aria-labelledby="redaction-workbench-title" aria-describedby="redaction-help redaction-error"{% if errors.get('redactions') %} aria-invalid="true"{% endif %}>
-      <div class="blackout-workbench-heading"><div><div class="eyebrow">Your candidate annotations</div><h2 id="redaction-workbench-title">Candidate blackouts</h2></div><span class="tag"><span id="redaction-count">{{ draft.get('redactions', [])|length }}</span> total</span></div>
+      <div class="blackout-workbench-heading"><div><div class="eyebrow">Your candidate annotations</div><h2 id="redaction-workbench-title">Candidate blackouts</h2></div><span class="tag"><span id="redaction-count">{{ draft.get('redactions', [])|length }}</span> total</span><button class="button secondary small" id="open-redaction-help" type="button" aria-haspopup="dialog" aria-controls="redaction-dialog">Redaction help</button></div>
       <p id="redaction-help" class="redaction-help">Select the smallest necessary passage in the record, then right-click and choose <strong>Black out selected text</strong>. You can also use the button above the record. Add a reason for each candidate and review the running list here.</p>
       <p class="redaction-annotation-note">These blackouts are review annotations. They do not sanitize the source PDF or authorize release.</p>
+      <details class="passage-picker" id="passage-picker">
+        <summary>Find a passage using the keyboard or touch</summary>
+        <p id="passage-query-help">Type or paste an exact passage from the record, then choose the occurrence you want to black out. Matching is case-sensitive. Each candidate still needs a reason.</p>
+        <label for="passage-query">Passage to find</label>
+        <textarea id="passage-query" rows="2" maxlength="2000" aria-describedby="passage-query-help passage-search-status"></textarea>
+        <button class="button secondary small" id="find-passage" type="button">Find passage</button>
+        <p id="passage-search-status" role="status" aria-live="polite">Enter a passage to find it in this record.</p>
+        <ol id="passage-results" class="passage-results"></ol>
+      </details>
       <div id="redaction-list" class="redaction-list"><small>Candidate passages and their reasons appear here as you add them.</small></div>
       <p id="redaction-live-status" class="redaction-live-status" role="status" aria-live="polite"></p>
       <p class="form-field-error" id="redaction-error"{% if not errors.get('redactions') %} hidden{% endif %}>{{ errors.get('redactions', '') }}</p>
@@ -128,25 +172,12 @@
       </div>
     </section>
   {% endif %}
-  {{ primary_guide_card(compact=true) }}
-  <section class="panel decision-summary suggestions-launcher{% if not recommendation %} locked{% endif %}">
-    <div class="eyebrow">Advisory disposition support</div>
-    <h2>{{ 'Suggestions and supporting guidance' if recommendation else 'Rule-based disposition support is hidden' }}</h2>
-    <p>Form your own assessment, then inspect the suggestion, cited evidence and review checks in a box on this page. Your rationale and candidate blackouts stay in place.</p>
-    <button class="button primary" id="reveal-recommendation" type="button" aria-haspopup="dialog" aria-controls="suggestions-dialog" data-url="/documents/{{ document.id }}/suggestions">Show suggestions and guidance</button>
-    <noscript><p><a href="/documents/{{ document.id }}?show_recommendation=1">Open suggestions in the full-page view</a>. Save any notes separately before leaving this page.</p></noscript>
-  </section>
-  {% if recommendation %}
-    <div class="legacy-suggestions">{% include "partials/suggestion_content.html" %}</div>
-    <script id="suggested-redactions-data" type="application/json">{{ suggested_redactions|tojson }}</script>
-  {% endif %}
-
   {% if not assessment %}
     <section class="panel gate-card">
       <div class="step-label"><span>1</span> Analyst disposition</div>
       <h2>Recommend a disposition</h2>
-      <p>After submission, the disposition moves automatically to the appropriate downstream reviewer. The next queued document then loads automatically.</p>
-      {% if document.equity_agencies %}<div class="warning-block compact"><strong>External equities tagged for later routing.</strong> The initial disposition goes to an internal DoD reviewer first. After internal DoD adjudication, the record can be routed to {{ document.equity_agencies|agency_names }}.</div>{% endif %}
+      <p>Submit your supported recommendation to the next authority in the workflow. The next assigned case awaiting a recommendation opens automatically; if none remain, the system claims and opens the next available training case. A confirmation names the case just saved.</p>
+      {% if document.equity_agencies %}<div class="warning-block compact"><strong>External equities tagged for later routing.</strong> Internal DoD adjudication comes first; your recommendation determines whether the next step is reviewer, supervisor or specialist review. External-equity review can follow for {{ document.equity_agencies|agency_names }}.</div>{% endif %}
       <form method="post" action="/documents/{{ document.id }}/assessment" class="stacked-form" id="assessment-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         {% for key, value in queue_filters|default({})|items %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
@@ -184,29 +215,24 @@
           </ul>
           <p id="assessment-form-status" role="status" aria-live="polite">Complete the required items to enable submission.</p>
         </div>
+        <section class="alert error assessment-session-message" id="assessment-session-message" hidden role="alert" tabindex="-1" aria-labelledby="assessment-session-title">
+          <strong id="assessment-session-title">Your recommendation has not been submitted.</strong>
+          <p id="assessment-session-detail"></p>
+          <p><a id="assessment-sign-in" href="/login" target="_blank" rel="noopener">Sign in again as {{ user.username }} in a new tab ↗</a> <button class="button secondary small" id="retry-assessment" type="button">Retry submission</button></p>
+          <p><a href="/documents/{{ document.id }}{% if queue_filters|default({}) %}?{{ queue_filters|urlencode }}{% endif %}" target="_blank" rel="noopener">Inspect the current case in a new tab ↗</a></p>
+        </section>
         <button class="button primary full" id="assessment-submit" type="submit" aria-describedby="assessment-form-status">Submit disposition and load next record</button>
         <noscript><p class="field-help">Required items are checked before saving. Enable JavaScript to select candidate blackouts directly in the record.</p></noscript>
       </form>
     </section>
-  {% else %}
-    <section class="panel assessment-card">
-      <div class="step-label complete"><span>✓</span> Analyst disposition submitted</div>
-      <h2>{{ assessment.assessment|replace('_',' ')|title }}</h2>
-      <p>{{ assessment.rationale }}</p>
-      <small>Submitted by {{ assessment.display_name|default(assessment.username|default('analyst')) }} · {{ assessment.created_at }}</small>
-    </section>
-    <section class="panel routing-tracker">
-      <div class="panel-header"><div><span class="eyebrow">Read-only case tracking</span><h2>Review chain</h2></div><span class="status {{ document.status }}">{{ document.status|workflow_status_label }}</span></div>
-      <ol class="timeline">
-        <li><span class="timeline-dot complete"></span><div><strong>Analyst disposition submitted</strong><p>{{ assessment.assessment|replace('_',' ')|title }} · {{ assessment.created_at }}</p></div></li>
-        <li><span class="timeline-dot"></span><div><strong>{% if decision.action == 'specialist_review' %}Sent to specialist{% else %}Sent to internal DoD reviewer{% endif %}</strong><p>{% if document.status.startswith('awaiting_') %}Awaiting action from the receiving authority.{% else %}A downstream action has been recorded in the case history.{% endif %}</p></div></li>
-        {% if document.equity_agencies %}<li><span class="timeline-dot"></span><div><strong>External-equity review after DoD adjudication</strong><p>Pending internal DoD adjudication before routing to {{ document.equity_agencies|agency_names }}.</p></div></li>{% endif %}
-        {% for event in events if event.event_type in ['SUPERVISOR_REVIEW_RECORDED','REVIEWER_ACTION_RECORDED','SPECIALIST_ACTION_RECORDED','EQUITY_HOLDER_ACTION_RECORDED'] %}
-        <li><span class="timeline-dot complete"></span><div><strong>{{ event.event_type|replace('_',' ')|title }}</strong><p>{{ event.actor }} · {{ event.timestamp }}</p></div></li>
-        {% endfor %}
-      </ol>
-      <div class="warning-block compact"><strong>Tracking only.</strong> This initial-analyst view cannot record, edit, or simulate downstream actions.</div>
-    </section>
+  {% endif %}
+  <details class="review-reference" id="review-reference">
+    <summary>Analyst Guide and review checklist</summary>
+    {{ primary_guide_card(compact=true) }}
+  </details>
+  {% if recommendation and request.query_params.get('show_recommendation') == '1' %}
+    <section class="legacy-suggestions" aria-label="Full-page suggestions fallback">{% include "partials/suggestion_content.html" %}</section>
+    <script id="suggested-redactions-data" type="application/json">{{ suggested_redactions|tojson }}</script>
   {% endif %}
   </aside>
 </div>
@@ -246,6 +272,7 @@
 <dialog class="redaction-dialog" id="redaction-dialog" aria-labelledby="redaction-dialog-title">
   <div class="dialog-header"><p class="eyebrow">Redaction workbench</p><h2 id="redaction-dialog-title">Declassify with redactions</h2></div>
   <p>Select the smallest passage that still requires protection, then right-click and choose <strong>Black out selected text</strong>. Each candidate remains reversible and must include a reason.</p>
+  <p>For keyboard or touch use, open <strong>Find a passage using the keyboard or touch</strong> in the running list, enter exact record text and choose the occurrence to black out.</p>
   <ol><li>Select text in the record pane.</li><li>Right-click the selection and choose “Black out selected text,” or use the button above the record.</li><li>Enter the reason or authority and apply the blackout.</li><li>Review the running list beside the record. Edit reasons or remove candidates before submitting.</li></ol>
   <div class="warning-block"><strong>Candidate annotation only.</strong> This does not sanitize the source PDF or authorize release.</div>
   <div class="dialog-actions"><button class="button secondary" id="close-redaction-dialog" type="button">Close</button><button class="button primary" id="start-redacting" type="button">Start selecting text</button></div>
@@ -255,7 +282,7 @@
 <section class="panel audit-preview">
   <div class="panel-header"><div><span class="eyebrow">Case provenance</span><h2>Recent audit events</h2></div><span class="tag">SHA-256 chained</span></div>
   <ol class="timeline">
-  {% for event in events %}<li><span class="timeline-dot"></span><div><strong>{{ event.event_type|replace('_',' ')|title }}</strong><p>{{ event.actor }} · {{ event.timestamp }}</p><code>{{ event.event_hash[:16] }}…</code></div></li>{% endfor %}
+  {% for event in events %}<li><span class="timeline-dot"></span><div><strong>{{ event.event_type|replace('_',' ')|title }}</strong><p>{{ event.actor }} · <time datetime="{{ event.timestamp }}">{{ event.timestamp|utc_timestamp }}</time></p><code>{{ event.event_hash[:16] }}…</code></div></li>{% endfor %}
   </ol>
 </section>
 {% endblock %}

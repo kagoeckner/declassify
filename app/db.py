@@ -1366,6 +1366,22 @@ def list_saved_answers(
         return [_answer_dict(row) for row in rows]
 
 
+def list_draft_answers(
+    session_token: str, *, path: Path | str | None = None
+) -> list[dict[str, Any]]:
+    """Recover owned generated drafts while enforcing current case access."""
+    with connection(path) as conn:
+        conn.execute("BEGIN")
+        user = _require_answer_session(conn, session_token)
+        rows = conn.execute(
+            """SELECT a.* FROM generated_answers a JOIN documents d ON d.id = a.document_id
+            WHERE a.owner_id = ? AND a.saved_at IS NULL
+              AND (? IN ('admin', 'supervisor') OR d.assigned_to = ?)
+            ORDER BY a.created_at DESC, a.id DESC""", (user["id"], user["role"], user["id"])
+        ).fetchall()
+        return [_answer_dict(row) for row in rows]
+
+
 def delete_session(token: str | None, path: Path | str | None = None) -> None:
     if not token:
         return
