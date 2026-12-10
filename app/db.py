@@ -949,6 +949,15 @@ def assign_document(
         return _row_dict(conn.execute("SELECT * FROM documents WHERE id = ?", (document_id,)).fetchone())  # type: ignore[return-value]
 
 
+def recommendation_was_presented(document_id: str, user_id: int, *, path: Path | str | None = None) -> bool:
+    """Use server presentation history when restoring an analyst's form."""
+    with connection(path) as conn:
+        return conn.execute(
+            "SELECT 1 FROM recommendation_views WHERE document_id = ? AND user_id = ?",
+            (document_id, user_id),
+        ).fetchone() is not None
+
+
 def record_recommendation_view(
     document_id: str, user_id: int, session_token: str, *, path: Path | str | None = None
 ) -> None:

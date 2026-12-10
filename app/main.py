@@ -626,6 +626,24 @@ def review_document(request: Request, document_id: str):
     user, csrf = _auth(request)
     if not user:
         return _login_redirect()
+    return _render_review_page(
+        request, document_id, user, csrf,
+        reveal_requested=request.query_params.get("show_recommendation") == "1",
+    )
+
+
+def _render_review_page(
+    request: Request,
+    document_id: str,
+    user: dict[str, Any],
+    csrf: str | None,
+    *,
+    reveal_requested: bool = False,
+    form_state: dict[str, Any] | None = None,
+    form_errors: dict[str, str] | None = None,
+    status_code: int = 200,
+):
+    """Render the same authorized case for initial review and correctable errors."""
     if not DOCUMENT_ID_PATTERN.fullmatch(document_id):
         raise HTTPException(status_code=404)
     document = _accessible_document(document_id, user)
@@ -634,7 +652,6 @@ def review_document(request: Request, document_id: str):
     decision = db.get_latest_decision(document_id)
     own_assessment = db.get_assessment(document_id, user["id"])
     assessment = own_assessment or (db.get_latest_assessment(document_id) if decision else None)
-    reveal_requested = request.query_params.get("show_recommendation") == "1"
     if reveal_requested and db.get_recommendation(document_id):
         try:
             db.record_recommendation_view(document_id, user["id"], request.cookies.get("aegis_session"))
@@ -663,12 +680,15 @@ def review_document(request: Request, document_id: str):
     return TEMPLATES.TemplateResponse(
         request=request,
         name="review.html",
+        status_code=status_code,
         context=_context(
             request,
             user,
             csrf,
             document=document,
             assessment=assessment,
+            form_state=form_state or {"assessment": "", "rationale": "", "redactions": [], "finding_ids": []},
+            form_errors=form_errors or {},
             recommendation=recommendation_result,
             finding_evidence=finding_evidence,
             review_checks=review_checks,
@@ -689,6 +709,25 @@ def review_document(request: Request, document_id: str):
             next_document=queue_documents[queue_index + 1] if queue_index + 1 < len(queue_documents) else None,
             assignable_users=[item for item in db.list_users() if item["active"] and item["role"] == "analyst"] if user["role"] == "admin" else [],
         ),
+    )
+
+
+def _assessment_error_response(
+    request: Request,
+    document_id: str,
+    form_state: dict[str, Any],
+    form_errors: dict[str, str],
+    *,
+    status_code: int = 400,
+):
+    # Recheck current authorization before redisplaying a failed submission.
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    return _render_review_page(
+        request, document_id, user, csrf,
+        reveal_requested=db.recommendation_was_presented(document_id, user["id"]),
+        form_state=form_state, form_errors=form_errors, status_code=status_code,
     )
 
 
@@ -735,31 +774,57 @@ def assign_case(request: Request, document_id: str, analyst_id: int = Form(...),
 def submit_assessment(
     request: Request,
     document_id: str,
-    assessment: str = Form(...),
-    rationale: str = Form(..., min_length=20, max_length=4000),
+    assessment: str = Form(""),
+    rationale: str = Form(""),
     redactions_json: str = Form("[]"),
     finding_ids: list[str] = Form(default=[]),
-    csrf_token: str = Form(...),
+    csrf_token: str = Form(""),
 ):
     user, expected_csrf = _auth(request)
     if not user:
         return _login_redirect()
     _check_csrf(csrf_token, expected_csrf)
-    if assessment not in ALLOWED_ASSESSMENTS:
-        raise HTTPException(status_code=400, detail="Unsupported assessment")
     document = _accessible_document(document_id, user)
     if not _is_eligible(document.get("document_date")):
         raise HTTPException(status_code=404, detail="Document not found")
     existing_assessment = db.get_latest_assessment(document_id)
+    form_state = {"assessment": assessment, "rationale": rationale, "redactions": [], "finding_ids": finding_ids}
     if existing_assessment:
-        raise HTTPException(
+        return _assessment_error_response(
+            request, document_id, form_state,
+            {"form": "This case already has a submitted assessment. Review the recorded disposition below."},
             status_code=409,
-            detail=f"This case already has an independent assessment by {existing_assessment['display_name']}",
         )
-    redactions = _parse_redactions(redactions_json, len(document["body"]))
-    _validate_evidence_ids(document_id, finding_ids)
-    if assessment == "declassify_with_redactions" and not redactions and not finding_ids:
-        raise HTTPException(status_code=400, detail="Select at least one evidence finding or text span for redaction")
+    errors: dict[str, str] = {}
+    if assessment not in ALLOWED_ASSESSMENTS:
+        errors["assessment"] = "Choose one recommended disposition."
+    minimum = 40 if assessment == "retain_classification" else 20
+    if len(rationale.strip()) < minimum:
+        errors["rationale"] = (
+            "Explain the specific reason for retaining classification in at least 40 characters."
+            if minimum == 40 else "Explain your recommendation in at least 20 characters."
+        )
+    elif len(rationale) > 4000:
+        errors["rationale"] = "Shorten your rationale to 4,000 characters or fewer."
+    elif "\x00" in rationale:
+        errors["rationale"] = "Remove the unsupported control character from your rationale."
+    redactions = []
+    try:
+        redactions = _parse_redactions(redactions_json, len(document["body"]))
+        form_state["redactions"] = redactions
+    except HTTPException as exc:
+        errors["redactions"] = str(exc.detail)
+    try:
+        _validate_evidence_ids(document_id, finding_ids)
+    except HTTPException as exc:
+        errors["evidence"] = str(exc.detail)
+    if assessment == "declassify_with_redactions" and not redactions and not finding_ids and "redactions" not in errors:
+        errors["redactions"] = (
+            "For declassification with redactions, select at least one evidence finding "
+            "or mark a passage in the record and give a reason for its redaction."
+        )
+    if errors:
+        return _assessment_error_response(request, document_id, form_state, errors)
     action = {
         "declassify_without_redactions": "declassify_candidate",
         "declassify_with_redactions": "redact_then_release_candidate",
@@ -778,9 +843,15 @@ def submit_assessment(
     except LookupError as exc:
         raise HTTPException(status_code=404, detail="Document not found") from exc
     except sqlite3.IntegrityError as exc:
-        raise HTTPException(status_code=409, detail="Analyst disposition already submitted") from exc
+        return _assessment_error_response(
+            request, document_id, form_state,
+            {"form": "This case was already submitted. Review the recorded disposition below."},
+            status_code=409,
+        )
     except ValueError as exc:
-        raise HTTPException(status_code=409, detail=str(exc)) from exc
+        return _assessment_error_response(
+            request, document_id, form_state, {"form": str(exc)}, status_code=409,
+        )
     target = _next_accessible_case(user, document_id)
     return RedirectResponse(f"/documents/{target}", status_code=303)
 
@@ -800,13 +871,15 @@ def _parse_redactions(raw: str, body_length: int) -> list[dict[str, Any]]:
         if not isinstance(item, dict):
             raise HTTPException(status_code=400, detail="Invalid redaction item")
         start, end = item.get("start"), item.get("end")
-        reason = str(item.get("reason", "Analyst-selected candidate redaction")).strip()[:300]
+        reason = item.get("reason")
         if isinstance(start, bool) or isinstance(end, bool) or not isinstance(start, int) or not isinstance(end, int) or start < 0 or end <= start or end > body_length:
             raise HTTPException(status_code=400, detail="Redaction offsets are outside the document")
+        if not isinstance(reason, str) or not 1 <= len(reason.strip()) <= 300 or "\x00" in reason:
+            raise HTTPException(status_code=400, detail="Give each candidate redaction a reason of 1–300 characters.")
         if any(start < prior_end and end > prior_start for prior_start, prior_end in occupied):
             raise HTTPException(status_code=400, detail="Redaction spans may not overlap")
         occupied.append((start, end))
-        cleaned.append({"start": start, "end": end, "reason": reason})
+        cleaned.append({"start": start, "end": end, "reason": reason.strip()})
     return sorted(cleaned, key=lambda item: item["start"])
 
 

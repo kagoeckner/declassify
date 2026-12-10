@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{{ document.id }} · declassify{% endblock %}
 {% block content %}
+{% set draft = form_state|default({}) %}
+{% set errors = form_errors|default({}) %}
 <div class="page-heading review-heading" data-document-id="{{ document.id }}" data-previous-url="{{ '/documents/' ~ previous_document.id if previous_document else '' }}" data-next-url="{{ '/documents/' ~ next_document.id if next_document else '' }}">
   <div>
     <a class="back-link" href="/">← Review queue</a>
@@ -15,6 +17,14 @@
     <span class="status {{ document.status }}">{{ document.status|workflow_status_label }}</span>
   </div>
 </div>
+
+{% if errors %}
+<section class="alert error assessment-error-summary" id="assessment-validation-summary" role="alert" tabindex="-1" aria-labelledby="assessment-validation-title">
+  <h2 id="assessment-validation-title">Your recommendation has not been submitted.</h2>
+  <p>{% if assessment %}Review the case status below before making further changes.{% else %}Correct the items below. Your entries are still in the form.{% endif %}</p>
+  <ul>{% for field, message in errors.items() %}<li data-error-field="{{ field }}">{% if not assessment and field in ['assessment', 'rationale', 'redactions', 'evidence'] %}<a href="#{{ {'assessment': 'assessment-choice', 'rationale': 'analyst-rationale', 'redactions': 'analyst-redaction-tools', 'evidence': 'evidence-error'}[field] }}">{{ message }}</a>{% else %}{{ message }}{% endif %}</li>{% endfor %}</ul>
+</section>
+{% endif %}
 
 {% if user.role == 'admin' %}
 <section class="panel">
@@ -99,7 +109,7 @@
       <script id="suggested-redactions-data" type="application/json">{{ suggested_redactions|tojson }}</script>
     </section>
   {% else %}
-    <section class="panel decision-summary locked"><div class="eyebrow">Disposition support available</div><h2>Rule-based disposition support is hidden</h2><p>Record your own disposition first, or reveal the suggestion, evidence and review checks now.</p><a class="button primary" href="/documents/{{ document.id }}?show_recommendation=1">Show suggestion and supporting guidance</a></section>
+    <section class="panel decision-summary locked"><div class="eyebrow">Disposition support available</div><h2>Rule-based disposition support is hidden</h2><p>Record your own disposition first, or reveal the suggestion, evidence and review checks now.</p><a class="button primary" id="reveal-recommendation" href="/documents/{{ document.id }}?show_recommendation=1">Show suggestion and supporting guidance</a></section>
   {% endif %}
 
   {% if not assessment %}
@@ -110,9 +120,9 @@
       {% if document.equity_agencies %}<div class="warning-block compact"><strong>External equities tagged for later routing.</strong> The initial disposition goes to an internal DoD reviewer first. After internal DoD adjudication, the record can be routed to {{ document.equity_agencies|agency_names }}.</div>{% endif %}
       <form method="post" action="/documents/{{ document.id }}/assessment" class="stacked-form" id="assessment-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <input type="hidden" name="redactions_json" id="redactions-json" value="[]">
-        <fieldset class="choice-list">
-          <legend>Recommended disposition</legend>
+        <input type="hidden" name="redactions_json" id="redactions-json" value="{{ draft.get('redactions', [])|tojson|forceescape }}">
+        <fieldset class="choice-list" id="assessment-choice" aria-describedby="assessment-error"{% if errors.get('assessment') %} aria-invalid="true"{% endif %}>
+          <legend>Recommended disposition <span class="required-label">(required)</span></legend>
           {% for value, label, hint in [
             ('declassify_without_redactions','Declassify without redactions','Pass to a reviewer with no candidate blackouts'),
             ('declassify_with_redactions','Declassify with redactions','Pass to a reviewer with minimum-necessary candidate blackouts'),
@@ -120,25 +130,42 @@
             ('specialist_review','Specialist review','Pass to the appropriate special-control or subject-matter specialist'),
             ('human_review','Insufficient information','Pass to a reviewer for additional authority or context')
           ] %}
-          <label class="radio-card"><input type="radio" name="assessment" value="{{ value }}" required><span><strong>{{ label }}</strong><small>{{ hint }}</small></span></label>
+          <label class="radio-card"><input type="radio" name="assessment" value="{{ value }}" required{% if draft.get('assessment') == value %} checked{% endif %}><span><strong>{{ label }}</strong><small>{{ hint }}</small></span></label>
           {% endfor %}
         </fieldset>
+        <p class="form-field-error" id="assessment-error"{% if not errors.get('assessment') %} hidden{% endif %}>{{ errors.get('assessment', '') }}</p>
         {% if recommendation and recommendation.findings %}
-        <fieldset class="evidence-checks"><legend>Guidance findings passed forward</legend>
-          {% for finding in recommendation.findings %}<label><input type="checkbox" name="finding_ids" value="{{ finding.finding_id|default(finding.rule_id|default(finding.id|default(loop.index))) }}"> {{ finding.title|default(finding.label|default('Finding')) }}</label>{% endfor %}
+        <fieldset class="evidence-checks" aria-describedby="evidence-help evidence-error"{% if errors.get('evidence') %} aria-invalid="true"{% endif %}><legend>Guidance findings passed forward</legend>
+          <p class="field-help" id="evidence-help">For “Declassify with redactions,” select a supporting finding here or add a candidate blackout below.</p>
+          {% for finding in recommendation.findings %}{% set finding_id = finding.finding_id|default(finding.rule_id|default(finding.id|default(loop.index)))|string %}<label><input type="checkbox" name="finding_ids" value="{{ finding_id }}"{% if finding_id in draft.get('finding_ids', []) %} checked{% endif %}> {{ finding.title|default(finding.label|default('Finding')) }}</label>{% endfor %}
         </fieldset>
         {% endif %}
-        <div class="blackout-workbench" id="analyst-redaction-tools" hidden>
+        <p class="form-field-error" id="evidence-error"{% if not errors.get('evidence') %} hidden{% endif %}>{{ errors.get('evidence', '') }}</p>
+        <div class="blackout-workbench" id="analyst-redaction-tools"{% if draft.get('assessment') != 'declassify_with_redactions' and not errors.get('redactions') %} hidden{% endif %} tabindex="-1" aria-describedby="redaction-help redaction-error"{% if errors.get('redactions') %} aria-invalid="true"{% endif %}>
           <strong>Analyst blackout tool</strong>
-          <small>Select text in the record, then add it as a candidate blackout. Black bars are a visual proposal only—not a sanitized PDF.</small>
+          <small id="redaction-help">Required for “Declassify with redactions” unless you select a supporting finding above. Select text in the record and choose “Black out selected text,” then enter a reason. Candidate blackouts are annotations and do not sanitize the source PDF.</small>
           <div id="redaction-list" class="redaction-list"><small>No candidate blackouts captured. Select text in the record and choose “Black out selected text.”</small></div>
+          <p class="form-field-error" id="redaction-error"{% if not errors.get('redactions') %} hidden{% endif %}>{{ errors.get('redactions', '') }}</p>
           {% if recommendation %}<div class="suggested-redactions"><strong>System-suggested blackouts</strong>
             {% for item in suggested_redactions %}<div class="suggested-span"><span>“{{ item.text }}”</span><small>{{ item.reason }} · offsets {{ item.start }}–{{ item.end }}</small></div>{% else %}<small>No passage-level redactions suggested by this fixed screen.</small>{% endfor %}
           </div>{% endif %}
           {% if suggested_redactions %}<button class="button secondary small" id="use-suggested-redactions" type="button">Add all suggested blackouts</button>{% endif %}
         </div>
-        <label>Analyst rationale<textarea name="rationale" rows="6" minlength="20" maxlength="6000" required placeholder="Explain the controlling facts and reason for this disposition…"></textarea></label>
-        <button class="button primary full" type="submit">Submit disposition and load next record</button>
+        <label for="analyst-rationale">Analyst rationale <span class="required-label">(required)</span></label>
+        <textarea id="analyst-rationale" name="rationale" rows="6" minlength="{{ 40 if draft.get('assessment') == 'retain_classification' else 20 }}" maxlength="4000" required aria-describedby="rationale-help rationale-error"{% if errors.get('rationale') %} aria-invalid="true"{% endif %} placeholder="Explain the controlling facts and reason for this disposition…">{{ draft.get('rationale', '') }}</textarea>
+        <p class="field-help" id="rationale-help"><span id="rationale-requirement">At least {{ 40 if draft.get('assessment') == 'retain_classification' else 20 }} characters after removing surrounding spaces; maximum 4,000 total.</span> <span id="rationale-length">{{ draft.get('rationale', '')|length }}</span> entered.</p>
+        <p class="form-field-error" id="rationale-error"{% if not errors.get('rationale') %} hidden{% endif %}>{{ errors.get('rationale', '') }}</p>
+        <div class="assessment-completion" aria-labelledby="assessment-completion-title">
+          <h3 id="assessment-completion-title">Before you submit</h3>
+          <ul>
+            <li id="assessment-check-disposition">Choose a disposition.</li>
+            <li id="assessment-check-rationale">Write a complete rationale.</li>
+            <li id="assessment-check-redactions"{% if draft.get('assessment') != 'declassify_with_redactions' %} hidden{% endif %}>Select a supporting finding or add a candidate blackout with a reason.</li>
+          </ul>
+          <p id="assessment-form-status" role="status" aria-live="polite">Complete the required items to enable submission.</p>
+        </div>
+        <button class="button primary full" id="assessment-submit" type="submit" aria-describedby="assessment-form-status">Submit disposition and load next record</button>
+        <noscript><p class="field-help">Required items are checked before saving. Enable JavaScript to select candidate blackouts directly in the record.</p></noscript>
       </form>
     </section>
   {% else %}

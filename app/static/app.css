@@ -209,6 +209,22 @@ pre.rationale-text { white-space: pre-wrap; overflow-wrap: anywhere; font: inher
 .warning-block.compact { margin: .8rem 0; }
 .warning-block.prominent { margin-bottom: 1.2rem; }
 .alert.error { padding: .7rem; color: var(--red); background: var(--red-soft); border: 1px solid #efc4c4; border-radius: 5px; }
+.assessment-error-summary { margin-bottom: 1.2rem; padding: 1rem 1.2rem; }
+.assessment-error-summary h2 { color: var(--red); font-size: 1.1rem; }
+.assessment-error-summary p { margin-bottom: .4rem; }
+.assessment-error-summary ul { margin: 0; padding-left: 1.2rem; }
+.assessment-error-summary a { color: inherit; text-decoration: underline; }
+.required-label { color: var(--muted); font-size: .78rem; font-weight: 600; }
+.field-help { margin: -.35rem 0 0; color: var(--muted); font-size: .78rem; font-weight: 400; }
+.form-field-error { margin: -.35rem 0 0; color: var(--red); font-size: .82rem; font-weight: 650; }
+textarea[aria-invalid="true"], fieldset[aria-invalid="true"], .blackout-workbench[aria-invalid="true"] { border-color: var(--red); }
+.assessment-completion { padding: .85rem 1rem; background: var(--cyan-soft); border: 1px solid #b7d9e1; border-radius: 5px; }
+.assessment-completion h3 { margin: 0 0 .4rem; font-size: .9rem; }
+.assessment-completion ul { margin: 0; padding: 0; list-style: none; font-size: .8rem; }
+.assessment-completion li + li { margin-top: .3rem; }
+.assessment-completion li::before { display: inline-block; width: 1.2rem; content: "○"; color: var(--muted); }
+.assessment-completion li[data-complete="true"]::before { content: "✓"; color: var(--green); font-weight: 800; }
+.assessment-completion p { margin: .65rem 0 0; color: var(--navy); font-size: .8rem; font-weight: 650; }
 .assessment-card > strong { color: var(--navy); }
 .assessment-card p { margin: .3rem 0 0; color: var(--muted); }
 .recommendation-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
