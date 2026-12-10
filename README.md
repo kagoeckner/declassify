@@ -174,6 +174,11 @@ the record provides a touch/keyboard alternative. Submitting the recommendation
 saves these annotations, which appear read-only when the case is reopened.
 Candidate blackouts do not sanitize the original document or authorize release.
 
+**Show suggestions and guidance** opens the rule-based support in a closable box
+on the case page. Your disposition, rationale, finding choices and candidate
+blackouts stay in place. Use **Close** or Escape to return to the form. Opening
+the suggestions is recorded in the independent-review history.
+
 For a guidance comparison, choose **Compare the record with guidance**, select a
 verified passage and ask how it might apply to the record excerpt. The app sends
 only those short sources and the question. This mode is experimental: the current

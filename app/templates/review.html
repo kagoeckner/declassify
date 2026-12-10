@@ -97,10 +97,10 @@
       <div id="redaction-list" class="redaction-list"><small>Candidate passages and their reasons appear here as you add them.</small></div>
       <p id="redaction-live-status" class="redaction-live-status" role="status" aria-live="polite"></p>
       <p class="form-field-error" id="redaction-error"{% if not errors.get('redactions') %} hidden{% endif %}>{{ errors.get('redactions', '') }}</p>
-      {% if recommendation %}<div class="suggested-redactions"><strong>System-suggested blackouts</strong>
-        {% for item in suggested_redactions %}<div class="suggested-span"><span>“{{ item.text }}”</span><small>{{ item.reason }} · offsets {{ item.start }}–{{ item.end }}</small></div>{% else %}<small>No passage-level redactions suggested by this fixed screen.</small>{% endfor %}
-      </div>{% endif %}
-      {% if recommendation and suggested_redactions %}<button class="button secondary small" id="use-suggested-redactions" type="button">Add all suggested blackouts</button>{% endif %}
+      <div class="suggested-redactions" id="suggested-redactions-panel"{% if not recommendation or not suggested_redactions %} hidden{% endif %}><strong>System-suggested blackouts</strong>
+        {% if recommendation %}{% for item in suggested_redactions %}<div class="suggested-span"><span>“{{ item.text }}”</span><small>{{ item.reason }} · offsets {{ item.start }}–{{ item.end }}</small></div>{% endfor %}{% endif %}
+      </div>
+      <button class="button secondary small" id="use-suggested-redactions" type="button"{% if not recommendation or not suggested_redactions %} hidden{% endif %}>Add all suggested blackouts</button>
     </section>
   {% elif saved_redactions|default([]) or saved_redactions_invalid|default(false) %}
     <section class="panel blackout-workbench recorded-redactions" id="recorded-redactions" aria-labelledby="recorded-redactions-title">
@@ -121,60 +121,16 @@
     </section>
   {% endif %}
   {{ primary_guide_card(compact=true) }}
+  <section class="panel decision-summary suggestions-launcher{% if not recommendation %} locked{% endif %}">
+    <div class="eyebrow">Advisory disposition support</div>
+    <h2>{{ 'Suggestions and supporting guidance' if recommendation else 'Rule-based disposition support is hidden' }}</h2>
+    <p>Form your own assessment, then inspect the suggestion, cited evidence and review checks in a box on this page. Your rationale and candidate blackouts stay in place.</p>
+    <button class="button primary" id="reveal-recommendation" type="button" aria-haspopup="dialog" aria-controls="suggestions-dialog" data-url="/documents/{{ document.id }}/suggestions">Show suggestions and guidance</button>
+    <noscript><p><a href="/documents/{{ document.id }}?show_recommendation=1">Open suggestions in the full-page view</a>. Save any notes separately before leaving this page.</p></noscript>
+  </section>
   {% if recommendation %}
-    {% set suggested_disposition = disposition_scores|max(attribute='score') %}
-    <section class="panel decision-summary">
-      <div class="eyebrow">Rule-based suggested disposition</div>
-      <div class="recommendation-title"><h2>{{ suggested_disposition.label }}</h2><span class="tag">Advisory</span></div>
-      <p>{{ suggested_disposition.rationale }}</p>
-      <div class="logic-path detailed-reasoning"><strong>Why the system suggests this</strong>
-        <article class="reasoning-step"><span>1</span><div><h3>{{ security_review.headline }}</h3><p>{{ security_review.explanation }}</p></div></article>
-        {% if security_review.concerns %}<article class="reasoning-step"><span>2</span><div><h3>Potentially sensitive subjects found</h3><ul>{% for concern in security_review.concerns %}<li><strong>{{ concern.label }}:</strong> {{ concern.impact }}</li>{% endfor %}</ul></div></article>{% endif %}
-        <article class="reasoning-step"><span>{{ 3 if security_review.concerns else 2 }}</span><div><h3>What the analyst should verify</h3><p>{{ security_review.action }}</p><small>Use the cited guidance when recording the final rationale.</small></div></article>
-      </div>
-      <section class="review-checks" aria-labelledby="review-checks-title">
-        <h3 id="review-checks-title">What still needs checking</h3>
-        <ul>
-          {% for check in review_checks|default([]) %}<li>{{ check.text }}</li>
-          {% else %}<li>Confirm that the record metadata and applicable guidance support your rationale before submitting.</li>{% endfor %}
-        </ul>
-        <p class="muted">Rule matches identify points to review. They do not measure certainty or authorize release.</p>
-      </section>
-      <section class="finding-list" aria-labelledby="finding-evidence-title">
-        <h3 id="finding-evidence-title">Guidance and recorded evidence</h3>
-        {% for finding in finding_evidence|default([]) %}
-        <article class="finding">
-          <div class="eyebrow">{{ finding.id }}</div>
-          <h3>{{ finding.title }}</h3>
-          <p>{{ finding.explanation }}</p>
-          {% if finding.evidence %}
-          <strong class="evidence-label">Recorded inputs</strong>
-          <ul class="record-evidence">{% for evidence in finding.evidence %}<li>{{ evidence }}</li>{% endfor %}</ul>
-          {% endif %}
-          {% for citation in finding.citations %}
-          <div class="source-citation">
-            <strong>{{ citation.title }}</strong>
-            <span>{{ citation.section }}</span>
-            {% if citation.document_page %}<span>Printed page {{ citation.document_page }}</span>{% elif citation.page %}<span>Location {{ citation.page }}</span>{% endif %}
-            {% if citation.version_label %}<small>{{ citation.version_label }}</small>{% endif %}
-            {% if citation.quote %}<blockquote class="supporting-quote">{{ citation.quote }}</blockquote>{% endif %}
-            {% if citation.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] %}<small>Synthetic training aid</small>{% endif %}
-            <div class="source-actions">
-              {% set citation_reader = citation.app_reader_url|default(citation.reader_url, true) %}
-              {% if citation_reader %}<a href="{{ citation_reader|reader_page_url(citation.pdf_page|default(none)) }}" target="_blank" rel="noopener">{{ 'Analyst Guide' if citation.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Read publication' }}{% if citation.pdf_page %} · PDF page {{ citation.pdf_page }}{% endif %}</a>{% endif %}
-              {% if citation.pdf_url %}<a href="{{ citation.pdf_url }}" download>Download original PDF</a>{% endif %}
-            </div>
-            {% for warning in citation.warnings|default([]) %}<small>{{ warning }}</small>{% endfor %}
-          </div>
-          {% else %}<p class="muted">A source link is unavailable for this finding. Check the policy guidance before relying on it.</p>{% endfor %}
-          {% for warning in finding.warnings %}<small>{{ warning }}</small>{% endfor %}
-        </article>
-        {% else %}<p class="muted">No linked findings are available for this record. Consult the guidance library and record any unresolved questions.</p>{% endfor %}
-      </section>
-      <script id="suggested-redactions-data" type="application/json">{{ suggested_redactions|tojson }}</script>
-    </section>
-  {% else %}
-    <section class="panel decision-summary locked"><div class="eyebrow">Disposition support available</div><h2>Rule-based disposition support is hidden</h2><p>Record your own disposition first, or reveal the suggestion, evidence and review checks now.</p><a class="button primary" id="reveal-recommendation" href="/documents/{{ document.id }}?show_recommendation=1">Show suggestion and supporting guidance</a></section>
+    <div class="legacy-suggestions">{% include "partials/suggestion_content.html" %}</div>
+    <script id="suggested-redactions-data" type="application/json">{{ suggested_redactions|tojson }}</script>
   {% endif %}
 
   {% if not assessment %}
@@ -199,12 +155,12 @@
           {% endfor %}
         </fieldset>
         <p class="form-field-error" id="assessment-error"{% if not errors.get('assessment') %} hidden{% endif %}>{{ errors.get('assessment', '') }}</p>
-        {% if recommendation and recommendation.findings %}
-        <fieldset class="evidence-checks" aria-describedby="evidence-help evidence-error"{% if errors.get('evidence') %} aria-invalid="true"{% endif %}><legend>Guidance findings passed forward</legend>
+        <fieldset class="evidence-checks" id="guidance-finding-options" aria-describedby="evidence-help evidence-error"{% if not recommendation or not recommendation.findings %} hidden{% endif %}{% if errors.get('evidence') %} aria-invalid="true"{% endif %}><legend>Guidance findings passed forward</legend>
           <p class="field-help" id="evidence-help">For “Declassify with redactions,” select a supporting finding here or add a candidate blackout in the record. Review your candidates in the running list beside the record.</p>
-          {% for finding in recommendation.findings %}{% set finding_id = finding.finding_id|default(finding.rule_id|default(finding.id|default(loop.index)))|string %}<label><input type="checkbox" name="finding_ids" value="{{ finding_id }}"{% if finding_id in draft.get('finding_ids', []) %} checked{% endif %}> {{ finding.title|default(finding.label|default('Finding')) }}</label>{% endfor %}
+          <div id="guidance-finding-list" data-selected-findings="{{ draft.get('finding_ids', [])|tojson|forceescape }}">
+            {% if recommendation %}{% for finding in recommendation.findings %}{% set finding_id = finding.finding_id|default(finding.rule_id|default(finding.id|default(loop.index)))|string %}<label><input type="checkbox" name="finding_ids" value="{{ finding_id }}"{% if finding_id in draft.get('finding_ids', []) %} checked{% endif %}> {{ finding.title|default(finding.label|default('Finding')) }}</label>{% endfor %}{% endif %}
+          </div>
         </fieldset>
-        {% endif %}
         <p class="form-field-error" id="evidence-error"{% if not errors.get('evidence') %} hidden{% endif %}>{{ errors.get('evidence', '') }}</p>
         <label for="analyst-rationale">Analyst rationale <span class="required-label">(required)</span></label>
         <textarea id="analyst-rationale" name="rationale" rows="6" minlength="{{ 40 if draft.get('assessment') == 'retain_classification' else 20 }}" maxlength="4000" required aria-describedby="rationale-help rationale-error"{% if errors.get('rationale') %} aria-invalid="true"{% endif %} placeholder="Explain the controlling facts and reason for this disposition…">{{ draft.get('rationale', '') }}</textarea>
@@ -245,6 +201,18 @@
   {% endif %}
   </aside>
 </div>
+
+<dialog class="suggestions-dialog" id="suggestions-dialog" aria-labelledby="suggestions-title" aria-describedby="suggestions-notice">
+  <div class="suggestions-dialog-header">
+    <div><div class="eyebrow">Advisory disposition support</div><h2 id="suggestions-title">Suggestions and supporting guidance</h2></div>
+    <button class="button secondary small" id="close-suggestions" type="button" aria-label="Close suggestions">Close</button>
+  </div>
+  <div class="suggestions-dialog-body">
+    <p class="suggestions-notice" id="suggestions-notice">Check the record and cited guidance before relying on a suggestion. Your judgment controls the recommendation; viewing this support does not change your entries.</p>
+    <div class="suggestions-load-state"><p id="suggestions-status" role="status" aria-live="polite">Open suggestions to review the cited evidence and checks.</p><button class="button secondary small" id="retry-suggestions" type="button" hidden>Try again</button></div>
+    <div class="suggestions-content" id="suggestions-content" aria-busy="false"></div>
+  </div>
+</dialog>
 
 {% if assessment %}<script id="saved-redactions-data" type="application/json">{{ saved_redactions|default([])|tojson }}</script>{% endif %}
 

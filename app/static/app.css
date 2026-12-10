@@ -211,6 +211,23 @@ pre.rationale-text { white-space: pre-wrap; overflow-wrap: anywhere; font: inher
 .decision-summary { border-top: 5px solid var(--blue); box-shadow: 0 8px 24px rgba(22,46,81,.14); }
 .decision-summary.locked { color: var(--muted); background: #f5f6f7; border-top-color: #71767a; }
 .decision-summary > p { color: var(--muted); font-size: .8rem; }
+.suggestions-launcher .button { max-width: 100%; line-height: 1.3; text-align: center; }
+.suggestions-launcher noscript p { margin: .8rem 0 0; color: var(--muted); font-size: .8rem; }
+.suggestions-dialog { width: min(1080px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); padding: 0; color: var(--ink); background: white; border: 0; border-top: 7px solid var(--blue); border-radius: var(--radius); box-shadow: 0 18px 60px rgba(0,0,0,.35); }
+.suggestions-dialog[open] { display: flex; flex-direction: column; }
+.suggestions-dialog::backdrop { background: rgba(22,46,81,.72); }
+.suggestions-dialog-header { display: flex; flex-shrink: 0; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.4rem; background: white; border-bottom: 1px solid var(--line); }
+.suggestions-dialog-header > div { min-width: 0; }
+.suggestions-dialog-header h2 { margin-bottom: 0; font-size: 1.35rem; }
+.suggestions-dialog-header > button { flex-shrink: 0; }
+.suggestions-dialog-body { min-height: 0; padding: 1.2rem 1.4rem; overflow-y: auto; }
+.suggestions-notice { margin-bottom: .85rem; color: var(--muted); font-size: .85rem; }
+.suggestions-load-state { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.suggestions-load-state p { margin: 0; color: var(--muted); font-size: .85rem; }
+.suggestions-load-state:has(p:empty):not(:has(button:not([hidden]))) { display: none; }
+.suggestions-content { min-width: 0; overflow-wrap: anywhere; }
+.suggestions-content > .panel { margin-top: 1rem; padding: 1.2rem; }
+#guidance-finding-list { display: grid; gap: .5rem; }
 .detailed-reasoning > p { margin: .5rem 0; }
 .timeline-dot.complete { background: var(--green); }
 .redaction-dialog { width: min(620px,calc(100vw - 2rem)); padding: 1.35rem; color: var(--ink); background: white; border: 0; border-top: 8px solid var(--blue); border-radius: 3px; box-shadow: 0 18px 60px rgba(0,0,0,.35); }
@@ -483,6 +500,10 @@ summary { color: var(--blue); cursor: pointer; font-weight: 750; }
 }
 
 @media (max-width: 720px) {
+  .suggestions-dialog { width: calc(100vw - 1rem); max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); }
+  .suggestions-dialog-header, .suggestions-dialog-body { padding: 1rem; }
+  .suggestions-dialog-header h2 { font-size: 1.15rem; }
+  .suggestions-content > .panel { padding: 1rem; }
   .desk-guide-content { padding: 1rem; }
   .desk-guide-content h2 { scroll-margin-top: 9.5rem; }
   .page { padding: 1.3rem .8rem 3rem; }

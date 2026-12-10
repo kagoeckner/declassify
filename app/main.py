@@ -308,6 +308,28 @@ def _review_checks(result: dict[str, Any] | None) -> list[dict[str, str]]:
     return checks
 
 
+def _suggestion_context(document: dict[str, Any], result: dict[str, Any] | None) -> dict[str, Any]:
+    redactions = _suggested_redactions(document["body"])
+    evidence = guidance_data.get_finding_evidence(result, document) if result else []
+    checks = _review_checks(result)
+    known_checks = {check["text"] for check in checks}
+    for finding in evidence:
+        for warning in finding.get("warnings", []):
+            text = f"Check the supporting source for {finding['id']}: {warning}"
+            if text not in known_checks:
+                checks.append({"text": text, "kind": "source_warning"})
+                known_checks.add(text)
+    return {
+        "recommendation": result, "finding_evidence": evidence, "review_checks": checks,
+        "suggested_redactions": redactions,
+        "disposition_scores": _disposition_scores(
+            result, redactions, document.get("equity_agencies"),
+            document.get("retention_recommended") is True, document.get("retention_rationale"),
+        ),
+        "security_review": _security_review(document, result),
+    }
+
+
 def _bootstrap() -> None:
     settings.validate()
     db.init_database()
@@ -875,6 +897,39 @@ def review_document(request: Request, document_id: str):
     )
 
 
+@app.post("/documents/{document_id}/suggestions")
+def show_suggestions(request: Request, document_id: str, csrf_token: str = Form("")):
+    user, csrf = _auth(request)
+    if not user:
+        return JSONResponse({"detail": "Your session has expired. Sign in again before opening suggestions."}, status_code=401)
+    _check_csrf(csrf_token, csrf)
+    if not DOCUMENT_ID_PATTERN.fullmatch(document_id):
+        raise HTTPException(status_code=404, detail="Document not found")
+    document = _accessible_document(document_id, user)
+    if not _is_eligible(document.get("document_date")):
+        raise HTTPException(status_code=404, detail="Document not found")
+    stored = db.get_recommendation(document_id)
+    if not stored:
+        return JSONResponse({"detail": "Suggestions are temporarily unavailable for this record. Try again later."}, status_code=503)
+    result = stored["result"]
+    context = _suggestion_context(document, result)
+    content = TEMPLATES.get_template("partials/suggestion_content.html").render(**context)
+    findings = [
+        {"id": str(finding.get("finding_id", finding.get("rule_id", finding.get("id", index)))),
+         "title": str(finding.get("title", finding.get("label", "Finding")))}
+        for index, finding in enumerate(result.get("findings", []), 1) if isinstance(finding, dict)
+    ]
+    try:
+        # Track prepared delivery only after rendering succeeds, and recheck the
+        # current identity and assignment before releasing the response.
+        db.record_recommendation_view(document_id, user["id"], request.cookies.get("aegis_session"))
+    except PermissionError:
+        return JSONResponse({"detail": "Your session has expired. Sign in again before opening suggestions."}, status_code=401)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="Document not found") from exc
+    return JSONResponse({"html": content, "findings": findings, "suggested_redactions": context["suggested_redactions"]})
+
+
 def _render_review_page(
     request: Request,
     document_id: str,
@@ -905,7 +960,6 @@ def _render_review_page(
             raise HTTPException(status_code=404, detail="Document not found") from exc
     recommendation = db.get_recommendation(document_id) if assessment or reveal_requested else None
     recommendation_result = recommendation["result"] if recommendation else None
-    suggested_redactions = _suggested_redactions(document["body"])
     queue_documents = sorted(
         [item for item in db.list_accessible_documents(user) if _is_eligible(item.get("document_date"))],
         key=lambda item: (item.get("document_date") or "", item["id"]),
@@ -931,15 +985,7 @@ def _render_review_page(
     else:
         previous_reason = "This is the first record in the case history available to you."
         next_reason = "There are no other unreviewed cases available in this queue."
-    finding_evidence = guidance_data.get_finding_evidence(recommendation_result, document) if recommendation_result else []
-    review_checks = _review_checks(recommendation_result)
-    known_checks = {check["text"] for check in review_checks}
-    for finding in finding_evidence:
-        for warning in finding.get("warnings", []):
-            text = f"Check the supporting source for {finding['id']}: {warning}"
-            if text not in known_checks:
-                review_checks.append({"text": text, "kind": "source_warning"})
-                known_checks.add(text)
+    suggestions = _suggestion_context(document, recommendation_result)
     return TEMPLATES.TemplateResponse(
         request=request,
         name="review.html",
@@ -954,19 +1000,8 @@ def _render_review_page(
             saved_redactions_invalid=saved_redactions_invalid,
             form_state=form_state or {"assessment": "", "rationale": "", "redactions": [], "finding_ids": []},
             form_errors=form_errors or {},
-            recommendation=recommendation_result,
-            finding_evidence=finding_evidence,
-            review_checks=review_checks,
+            **suggestions,
             decision=decision,
-            suggested_redactions=suggested_redactions,
-            disposition_scores=_disposition_scores(
-                recommendation_result,
-                suggested_redactions,
-                document.get("equity_agencies"),
-                document.get("retention_recommended") is True,
-                document.get("retention_rationale"),
-            ),
-            security_review=_security_review(document, recommendation_result),
             eligible_on=_eligibility_date(document["document_date"]).isoformat(),
             events=db.list_audit_events(object_id=document_id, limit=25),
             actions=ALLOWED_DECISIONS,

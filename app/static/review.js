@@ -13,9 +13,7 @@
     if (!["http:", "https:"].includes(destination.protocol)) return;
     if (destination.origin === window.location.origin && destination.pathname === window.location.pathname
         && destination.search === window.location.search && link.getAttribute("href").includes("#")) return;
-    const message = link.id === "reveal-recommendation"
-      ? "Opening the suggestion reloads this page and clears unsubmitted entries. Continue?" : undefined;
-    if (!confirmNavigation(message)) event.preventDefault();
+    if (!confirmNavigation()) event.preventDefault();
     else leaving = true;
   });
   document.addEventListener("submit", event => {
@@ -45,6 +43,70 @@
 
   const serverSummary = document.getElementById("assessment-validation-summary");
   serverSummary?.focus();
+  const suggestionsTrigger = document.getElementById("reveal-recommendation");
+  const suggestionsDialog = document.getElementById("suggestions-dialog");
+  const suggestionsStatus = document.getElementById("suggestions-status");
+  const suggestionsContent = document.getElementById("suggestions-content");
+  const retrySuggestions = document.getElementById("retry-suggestions");
+  let applySuggestions = () => {};
+  let suggestionsRequest = 0;
+  let suggestionsController = null;
+
+  async function loadSuggestions() {
+    if (!suggestionsTrigger || !suggestionsDialog || !suggestionsStatus || !suggestionsContent) return;
+    const requestId = ++suggestionsRequest;
+    suggestionsController?.abort();
+    suggestionsController = new AbortController();
+    suggestionsContent.replaceChildren();
+    suggestionsContent.setAttribute("aria-busy", "true");
+    suggestionsStatus.textContent = "Loading suggestions and supporting guidance…";
+    if (retrySuggestions) retrySuggestions.hidden = true;
+    try {
+      const csrf = document.querySelector('input[name="csrf_token"]')?.value || "";
+      const response = await fetch(suggestionsTrigger.dataset.url, {
+        method: "POST", credentials: "same-origin",
+        headers: { "Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ csrf_token: csrf }), signal: suggestionsController.signal,
+      });
+      if (requestId !== suggestionsRequest) return;
+      if (!response.ok || response.redirected) {
+        const messages = {
+          401: "Your session has expired. Your entries are still on this page. Sign in again before continuing.",
+          403: "Your sign-in has changed or this request could not be verified. Your entries are still on this page.",
+          404: "Suggestions are unavailable or your access to this case has changed. Your entries are still on this page.",
+        };
+        throw new Error(messages[response.status] || "Suggestions could not be loaded. Your entries are still here; try again.");
+      }
+      const payload = await response.json();
+      if (requestId !== suggestionsRequest) return;
+      if (typeof payload.html !== "string" || !Array.isArray(payload.findings) || !Array.isArray(payload.suggested_redactions)) {
+        throw new Error("Suggestions could not be read. Your entries are still here; try again.");
+      }
+      // This markup is rendered by the authenticated same-origin Jinja partial;
+      // stored source text and findings are autoescaped on the server.
+      suggestionsContent.innerHTML = payload.html;
+      applySuggestions(payload);
+      suggestionsStatus.textContent = "Suggestions loaded. Close this box to continue your recommendation.";
+    } catch (error) {
+      if (requestId !== suggestionsRequest || error.name === "AbortError") return;
+      suggestionsStatus.textContent = error instanceof TypeError
+        ? "Suggestions could not be loaded. Your entries are still here; check the connection and try again."
+        : error.message || "Suggestions could not be loaded. Your entries are still here; try again.";
+      if (retrySuggestions) retrySuggestions.hidden = false;
+    } finally {
+      if (requestId === suggestionsRequest) suggestionsContent.setAttribute("aria-busy", "false");
+    }
+  }
+
+  suggestionsTrigger?.addEventListener("click", () => {
+    if (!suggestionsDialog) return;
+    if (!suggestionsDialog.open) suggestionsDialog.showModal();
+    loadSuggestions();
+  });
+  retrySuggestions?.addEventListener("click", loadSuggestions);
+  document.getElementById("close-suggestions")?.addEventListener("click", () => suggestionsDialog?.close());
+  suggestionsDialog?.addEventListener("close", () => suggestionsTrigger?.focus({ preventScroll: true }));
+
   const documentText = document.getElementById("document-text");
   // Keep one immutable copy. Wrapping passages must never change stored offsets.
   let originalText = documentText?.textContent || "";
@@ -101,7 +163,15 @@
   const suggestionData = document.getElementById("suggested-redactions-data");
   const useSuggestions = document.getElementById("use-suggested-redactions");
   const dispositionInputs = [...form.querySelectorAll('input[name="assessment"]')];
-  const findingInputs = [...form.querySelectorAll('input[name="finding_ids"]')];
+  let findingInputs = [...form.querySelectorAll('input[name="finding_ids"]')];
+  let suggestedCandidates = [];
+  let invalidSuggestionData = false;
+  if (suggestionData) {
+    try {
+      suggestedCandidates = JSON.parse(suggestionData.textContent || "[]");
+      if (!Array.isArray(suggestedCandidates)) throw new Error("Invalid suggestions");
+    } catch (_) { invalidSuggestionData = true; }
+  }
   const rationale = document.getElementById("analyst-rationale");
   const submitButton = document.getElementById("assessment-submit");
   const status = document.getElementById("assessment-form-status");
@@ -367,16 +437,76 @@
     touched.rationale = true;
     validate();
   });
-  findingInputs.forEach(input => input.addEventListener("change", () => {
-    dirty = true;
-    editedFields.add("evidence");
-    editedFields.add("redactions");
-    touched.redactions = true;
-    redactionInteractionError = "";
-    setError("evidence-error", "", false);
-    input.closest("fieldset")?.setAttribute("aria-invalid", "false");
+  function bindFindingInputs() {
+    findingInputs.forEach(input => input.addEventListener("change", () => {
+      dirty = true;
+      editedFields.add("evidence");
+      editedFields.add("redactions");
+      touched.redactions = true;
+      redactionInteractionError = "";
+      setError("evidence-error", "", false);
+      input.closest("fieldset")?.setAttribute("aria-invalid", "false");
+      validate();
+    }));
+  }
+  bindFindingInputs();
+
+  applySuggestions = payload => {
+    const findingList = document.getElementById("guidance-finding-list");
+    const findingOptions = document.getElementById("guidance-finding-options");
+    if (findingList && findingOptions) {
+      const checked = new Set(findingInputs.filter(input => input.checked).map(input => input.value));
+      if (!findingInputs.length) {
+        try {
+          const saved = JSON.parse(findingList.dataset.selectedFindings || "[]");
+          if (Array.isArray(saved)) saved.forEach(value => checked.add(String(value)));
+        } catch (_) { /* Keep the current valid selections. */ }
+      }
+      const choices = document.createDocumentFragment();
+      const seen = new Set();
+      payload.findings.forEach(finding => {
+        if (!finding || typeof finding.id !== "string" || seen.has(finding.id)) return;
+        seen.add(finding.id);
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = "finding_ids";
+        input.value = finding.id;
+        input.checked = checked.has(finding.id);
+        label.append(input, document.createTextNode(` ${finding.title || "Finding"}`));
+        choices.appendChild(label);
+      });
+      findingList.replaceChildren(choices);
+      findingInputs = [...findingList.querySelectorAll('input[name="finding_ids"]')];
+      findingOptions.hidden = findingInputs.length === 0;
+      // Draft defaults are consumed once; later opens preserve explicit unchecks.
+      findingList.dataset.selectedFindings = "[]";
+      bindFindingInputs();
+    }
+    suggestedCandidates = payload.suggested_redactions;
+    invalidSuggestionData = false;
+    const panel = document.getElementById("suggested-redactions-panel");
+    if (panel) {
+      panel.replaceChildren();
+      const title = document.createElement("strong");
+      title.textContent = "System-suggested blackouts";
+      panel.appendChild(title);
+      suggestedCandidates.forEach(item => {
+        if (!inRecord(item)) return;
+        const row = document.createElement("div");
+        row.className = "suggested-span";
+        const quote = document.createElement("span");
+        quote.textContent = `“${recordCharacters.slice(item.start, item.end).join("")}”`;
+        const reason = document.createElement("small");
+        reason.textContent = `${item.reason || "Reason required"} · offsets ${item.start}–${item.end}`;
+        row.append(quote, reason);
+        panel.appendChild(row);
+      });
+      panel.hidden = suggestedCandidates.length === 0;
+    }
+    if (useSuggestions) useSuggestions.hidden = suggestedCandidates.length === 0;
     validate();
-  }));
+  };
   form.addEventListener("submit", event => {
     const result = validate(true);
     if (result.valid && form.checkValidity()) {
@@ -389,13 +519,13 @@
     else redactionTools?.focus();
   });
 
-  if (useSuggestions && suggestionData) {
+  if (useSuggestions) {
     useSuggestions.addEventListener("click", () => {
-      let suggestions;
-      try { suggestions = JSON.parse(suggestionData.textContent || "[]"); } catch (_) {
+      if (invalidSuggestionData) {
         redactionError("Suggested blackouts could not be loaded. Select and explain your own candidate passages.");
         return;
       }
+      const suggestions = suggestedCandidates;
       if (!Array.isArray(suggestions)) return;
       let added = 0;
       for (const item of suggestions) {
