@@ -1,0 +1,63 @@
+DECLASSIFY -- DEEP ANALYST VISUAL AND KEYBOARD REVIEW
+Date: December 9, 2026 (America/New_York)
+Scope: fresh isolated port8014 copy; testuser and zeroqueue disposable accounts.
+
+Five confirmed baseline findings: repeated onboarding/worklists buried daily
+work; duplicate inline suggestions buried a submitted recommendation; source
+reading pane exceeded laptop height; source arrow keys navigated cases; normal
+focus could hide beneath the sticky header and repeated nav had no skip link.
+All five are fixed and retested. Functional peers own readonly/arrow/modal JS;
+this reviewer owned queue/base templates, shared CSS and queue.js.
+
+Worklist redesign keeps the required problem-framing introduction and prominent
+synthetic Analyst Guide while separating To review / Available cases / Case
+history. Repeated instructions and detailed progress are expandable. Training
+progress is labeled as recorded recommendations by UTC day, not authorized
+releases. Claiming stays in the list, with feedback and a nearby Start action.
+The existing configurable target is retained. Record/preview access and policy
+permissions remain controlled by the backend.
+
+Observed layout improvements:
+  Desktop queue heading y1410 -> y720.
+  Mobile at390px queue heading y3215 -> y1351; Start and worklist navigation are
+  available in the first viewport instead of requiring those long scrolls.
+  Laptop source bottom y880.86 -> y768.42 in a768px viewport, within rounding.
+  Expanded-reference Guide focus is visible below the header, rather than y15
+  behind it. Skip is the first Tab; Enter focuses main and the next Tab reaches
+  Start queue. Inactive guide emphasis is visually distinct from current page.
+  Narrow claim/redaction controls have44px minimum height.
+
+16 final check groups passed: four viewport worklist/manual/overflow checks;
+skip-to-work keyboard; available-search/claim/Start; history/readonly state;
+25-step Tab focus visibility with reference open plus source arrow safety; four-viewport
+long-source keyboard scroll; Ask form-first/unavailable state; zeroqueue and
+empty search recovery; exact keyboard passage picker/Escape; Unicode-preceded
+ALPHA-20 candidate/Locate; candidate reason completeness; suggestions internal
+scroll/Close/Escape/draft retention; Guide and Ask separate tabs preserving the
+active rationale; keyboard horizontal table scrolling; three-view oversized
+region focus alignment; long1200-character quote reason dialogs at390x844 and
+720x500 with touch emulation and keyboard Apply.
+
+An iterative check caught oversized table focus aligning its column headings
+behind the header after explicit keyboard regions were added. queue.js now
+measures the actual sticky header and aligns focus below it. Pending/available/
+history all passed. No open usability defect remains from this review.
+
+Evidence: baseline-observations.json, interaction-observations.json,
+findings.json, retest-results.json, mobile-workbench-retests.json and named PNGs.
+Exclude after-retest-failure.png and after-mobile-retest-failure.png from final
+retained evidence; these are harness-correction captures, not unresolved defects.
+Final720px Ask evidence uses after-reflow720-ask-form-first.png; actual390px Ask
+uses after-mobile-ask-form-first.png. Their JSON observations match the files.
+
+Test-method corrections: settle pending scroll before right-click; scope the
+search textbox rather than hidden inputs; allow subpixel viewport rounding;
+wait for Locate smooth-scroll visibility rather than a fixed400ms timeout.
+No app change was made for those test assertions. All browser contexts closed.
+Only disposable claims were written; no analyst recommendation was submitted
+by this reviewer. Real users/reviews and actual inference/AWS were untouched.
+Viewport/touch emulation is not physical mobile hardware or a formal complete
+accessibility audit. Actual Qwen quality was not evaluated here.
+
+
+Packaging note: only the selected screenshots in checks.json are retained. Other named temporary captures may be omitted; no private state or script is included.

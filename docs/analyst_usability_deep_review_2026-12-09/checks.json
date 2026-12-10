@@ -1,0 +1,895 @@
+{
+  "package": "Deep analyst/testuser usability review evidence",
+  "review_date_local": "2026-12-09",
+  "review_timezone": "America/New_York",
+  "generated_at_utc": "2026-12-10T03:58:33.832283+00:00",
+  "code_checkpoint": "fac53cbea3181c4c9299c17c3a0cfd7543c1b29c",
+  "code_checkpoint_note": "Final committed source; no more production source changes planned.",
+  "baseline_checkpoint": "3468aa3ae6a1679468cc73f0ae3025e9aceadc5c",
+  "scope": "Fresh real Chromium workflows on three isolated loopback copies; synthetic/public source text; local model unconfigured. Seeded/intercepted UI notes are not Qwen evaluation outputs.",
+  "selection": {
+    "screenshots": 54,
+    "structured_reports": 16,
+    "readable_summaries": 3,
+    "distinct_issues": 22,
+    "source_issue_groups": {
+      "functional": [
+        "J01",
+        "J02",
+        "J03",
+        "J04",
+        "J05",
+        "J06",
+        "J07",
+        "J08",
+        "J09",
+        "J10"
+      ],
+      "visual": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05"
+      ],
+      "support": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07"
+      ]
+    },
+    "path_base": "package root",
+    "omitted_capture_references": [
+      "functional/12-long-record-redaction-workbench.png",
+      "support/05-unsaved-answer.png",
+      "visual/after-available-one-result.png",
+      "visual/after-claim-builds-current-list.png",
+      "visual/after-desktop-long-source.png",
+      "visual/after-laptop-home.png",
+      "visual/after-mobile-ask-form-first.png",
+      "visual/after-mobile-empty-queue.png",
+      "visual/after-mobile-empty-search-recovery.png",
+      "visual/after-mobile-locate-unicode-offset-candidate.png",
+      "visual/after-mobile-long-source.png",
+      "visual/after-reflow720-ask-form-first.png",
+      "visual/after-reflow720-home.png",
+      "visual/after-reflow720-long-quote-dialog.png",
+      "visual/after-reflow720-long-source.png",
+      "visual/desktop-case-source.png",
+      "visual/desktop-queue-controls.png",
+      "visual/desktop-unassigned-cases.png",
+      "visual/laptop-case-first-viewport.png",
+      "visual/laptop-case-source.png",
+      "visual/laptop-home-first-viewport.png",
+      "visual/laptop-long-record-first-viewport.png",
+      "visual/laptop-queue-controls.png",
+      "visual/laptop-redaction-apply-focus.png",
+      "visual/laptop-redaction-contextmenu.png",
+      "visual/laptop-redaction-escape-focus.png",
+      "visual/laptop-redaction-reason-dialog.png",
+      "visual/laptop-source-arrow-navigation.png",
+      "visual/laptop-unassigned-cases.png",
+      "visual/mobile-case-first-viewport.png",
+      "visual/mobile-case-source.png",
+      "visual/mobile-queue-controls.png",
+      "visual/mobile-redaction-workbench.png",
+      "visual/mobile-unassigned-cases.png",
+      "visual/mobile-zeroqueue-available-heading.png",
+      "visual/mobile-zeroqueue-first-viewport.png",
+      "visual/reflow720-case-first-viewport.png",
+      "visual/reflow720-case-source.png",
+      "visual/reflow720-home-first-viewport.png",
+      "visual/reflow720-queue-controls.png",
+      "visual/reflow720-unassigned-cases.png"
+    ]
+  },
+  "verification": {
+    "initial_full_suite": {
+      "passed": 690,
+      "failed": 4,
+      "subtests_passed": 12,
+      "skipped": 1,
+      "warnings": 1,
+      "duration_seconds": 199.65,
+      "failure_note": "Four outdated copy/default-view assertions; updated to the intended UI, not production fixes."
+    },
+    "narrowed_updated_assertions": {
+      "passed": 4,
+      "duration_seconds": 22.27
+    },
+    "final_full_suite": {
+      "passed": 694,
+      "subtests_passed": 12,
+      "skipped": 1,
+      "skip_reason": "Optional local TLS integration requires NGINX_TEST_BINARY and OpenSSL.",
+      "warnings": 1,
+      "warning_reason": "Existing Starlette TestClient/httpx deprecation.",
+      "duration_seconds": 199.99,
+      "code_timing": "All new backend source was frozen before collection; final JS boundary/actualPOST race/focus/Ask-freeze behavior was verified separately in Chromium."
+    },
+    "affected_backend_run": {
+      "passed": 99,
+      "duration_seconds": 29.4
+    },
+    "initial_journey_http": {
+      "passed": 13,
+      "duration_seconds": 3.34
+    },
+    "draft_db_privacy": {
+      "passed": 5,
+      "duration_seconds": 1.1
+    },
+    "review_agent_focused": {
+      "passed": 41,
+      "duration_seconds": 12.34
+    },
+    "support_across_runs": {
+      "passed": 86,
+      "note": "85 initial passed cases plus one corrected fixture assertion rerun; overlapping runs are not added to the full-suite total."
+    },
+    "visual_browser_groups": 16,
+    "functional_browser_groups": {
+      "passed": 36,
+      "session": 7,
+      "late_post": 6,
+      "journey": 18,
+      "unicode_boundaries": 5
+    },
+    "support_browser_groups": {
+      "main": 11,
+      "readers_accessibility": 4,
+      "changed_identity_recovery": 1,
+      "all_passed": true,
+      "model_calls": 0
+    }
+  },
+  "privacy_scan": {
+    "private_password_source_files": 3,
+    "known_private_password_values": 12,
+    "raw_cookie_candidates_provided_or_found": 0,
+    "cookie_note": "Sessions existed only in browser memory; no raw cookie jar/auth state was persisted or provided. Do not interpret this as an exact-byte scan against unknown cookies.",
+    "structured_auth_key_scan": "passed; CSRF/session/password/authorization/cookie fields scrubbed by key even without a known literal",
+    "private_values_redacted_from_reports": 0,
+    "recursive_known_password_byte_scan": "passed",
+    "ocr_screenshots_scanned": 54,
+    "ocr_known_password_or_cookie_pattern_matches": 0,
+    "secret_values_printed": false,
+    "excluded": "All scripts, seeders, exports, browser auth state, DBs, private metadata, cookies, bytecode and *retest-failure.png captures.",
+    "retained_context": "Synthetic account/case labels, local loopback origins, synthetic record text, advisory UI fixture markers and public source metadata are retained intentionally."
+  },
+  "files": [
+    {
+      "path": "functional/02-preview-start-return-context.png",
+      "size_bytes": 226987,
+      "sha256": "9c7630999f72e35a7a392f5881e03c7de009bfd93defe3ad284917bb43503239",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/02-preview-start-return-context.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/03-inline-claim-race.png",
+      "size_bytes": 57792,
+      "sha256": "8f44bf557cb6f9b40ded4a867c420898ff03d433d54f59b47617854208373324",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/03-inline-claim-race.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/04-submit-next-no-receipt.png",
+      "size_bytes": 229729,
+      "sha256": "757dc890b36a27625ec8a982bf5c0479973dd3622103409c2352ddfb655b143e",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/04-submit-next-no-receipt.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/05-retain-routing-mismatch.png",
+      "size_bytes": 227023,
+      "sha256": "47b8398ef1be5a3fb0f646fea52279b80d7d8d79e6dcbe8c6078bc795b5974ad",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/05-retain-routing-mismatch.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/06-insufficient-label-mismatch.png",
+      "size_bytes": 220247,
+      "sha256": "64f2f139468dbd7b7cab733223648aa3ce2e40ba4ef5c28e51e43c97eca23ae2",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/06-insufficient-label-mismatch.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/09-context-reason-escape-focus.png",
+      "size_bytes": 243043,
+      "sha256": "5aeea7331672434ca77543ef2f15b39b6ffbf10fe310286a0211a01cdc142315",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/09-context-reason-escape-focus.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/11-repeated-redaction-tutorial.png",
+      "size_bytes": 264367,
+      "sha256": "7636489672fd4d3580d157058616c514121001a89091c56427e756501397f6f4",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/11-repeated-redaction-tutorial.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/13-expired-submit-draft-loss.png",
+      "size_bytes": 465728,
+      "sha256": "d4024b098f9c894a26489c618f673e96302178317edf3d8a0d3c57205b61af9e",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/13-expired-submit-draft-loss.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/14-stale-signin-submit-loss.png",
+      "size_bytes": 10805,
+      "sha256": "c84ce260c9c9eee7f452e56c945bd8c049a63686c999f3cf478b40c65db9e474",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/14-stale-signin-submit-loss.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/15-unicode-rationale-native-boundary.png",
+      "size_bytes": 213938,
+      "sha256": "85ed0883c2a54be6682beb41daa9080e193ef15a568e91746ced8f9fda8d51b4",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/15-unicode-rationale-native-boundary.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/after-13-expired-draft-retained.png",
+      "size_bytes": 218852,
+      "sha256": "2c3c186b995bd21b8b64adb0656e391ab44100170f16b384fc2a1b3ce6ad8321",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/after-13-expired-draft-retained.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/after-14-signin-retry-receipt.png",
+      "size_bytes": 219368,
+      "sha256": "f547aaeb5492ee9b23b7c881b86cd402c96d5b6536866fc04c97a9a4c4bfa604",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/after-14-signin-retry-receipt.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/after-19-late-csrf-retained.png",
+      "size_bytes": 209673,
+      "sha256": "b901f2355b88ab49bd5f652a2128a8c338b32dbea699c76eb42fe4aa863517d7",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/after-19-late-csrf-retained.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/after-20-late-reassignment-retained.png",
+      "size_bytes": 208214,
+      "sha256": "03617e959fd2c6e00f03e7cfd03b87dd86f33f5fdf2dc2862e20af6b92154b6a",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/after-20-late-reassignment-retained.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/after-22-committed-response-lost-retained.png",
+      "size_bytes": 205204,
+      "sha256": "37f1f8c845164afdaf29c8418e3439877cebafc2eb1253652d7031175b919cc8",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/after-22-committed-response-lost-retained.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/after-23-inflight-controls-frozen.png",
+      "size_bytes": 203580,
+      "sha256": "1be6113dc679ffbfa75af7494b08baafc88c1c6f9495370c6b6c826d53c16876",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/after-23-inflight-controls-frozen.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/after-25-preview-start-context.png",
+      "size_bytes": 226539,
+      "sha256": "c889860d2faa91cb7c738db0db3db5f98c9c95383e5aed406ce3eacc4a05b551",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/after-25-preview-start-context.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/after-26-inline-claim-recovery.png",
+      "size_bytes": 61736,
+      "sha256": "a473a02c49a16aea8ea97d57431ccdf71dc64615f563f5f94babcefc925fe762",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/after-26-inline-claim-recovery.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/after-27-readonly-recommendation-first.png",
+      "size_bytes": 212468,
+      "sha256": "fb44b00cc0cdb16e18368d6fccf7a9803c7390ebe41506fd5f9ba713b3912299",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/after-27-readonly-recommendation-first.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/after-29-unicode-rationale-4000.png",
+      "size_bytes": 213425,
+      "sha256": "533577b35f9c9639877c12b6638c81b68581d025ac994b8a780c5c51b492de10",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/after-29-unicode-rationale-4000.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/after-30-unicode-overflow-blocked.png",
+      "size_bytes": 205712,
+      "sha256": "7680e94ccb5dbf705205cd2c96a07f66d6a681c8c35722cbc2c3dd83da87d615",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/after-30-unicode-overflow-blocked.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/after-31-changed-account-recovery-instructions.png",
+      "size_bytes": 217867,
+      "sha256": "e5a466a70f2e74d2f7d78d1cca3ce77e1a625c905b1bf7a472df411ba425b51d",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/functional/after-31-changed-account-recovery-instructions.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "functional/baseline-findings.json",
+      "size_bytes": 13802,
+      "sha256": "71a842c4022fe71a75021669acc3843b1d0223ae7e3a46485f1b9123325e2bd3",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/functional/baseline-findings.json"
+      }
+    },
+    {
+      "path": "functional/functional-review.txt",
+      "size_bytes": 7333,
+      "sha256": "ebe8c39af2bc7b79a74eb69b18b1c805b7391f1b68d3d0dec282aef0d4c41a5a",
+      "provenance": {
+        "kind": "sanitized readable summary",
+        "source": "/tmp/declassify-analyst-deep/functional/functional-review.txt"
+      }
+    },
+    {
+      "path": "functional/journey-retests.json",
+      "size_bytes": 3219,
+      "sha256": "3e6ea1b9cf231b0ebc0136c9c90db68967e210f4046cc7c5de2b29a61f0394d2",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/functional/journey-retests.json"
+      }
+    },
+    {
+      "path": "functional/late-submission-retests.json",
+      "size_bytes": 1497,
+      "sha256": "f7b533e30686c7d85aab2c5fb5e7597365917f4fd92441eb2d7054564e1f2d3c",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/functional/late-submission-retests.json"
+      }
+    },
+    {
+      "path": "functional/session-retests.json",
+      "size_bytes": 1609,
+      "sha256": "bb64794846d8560cb7d493cb561c9f4daef1db0d111e157cfa0f763d8698f4e3",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/functional/session-retests.json"
+      }
+    },
+    {
+      "path": "functional/unicode-boundary-baseline.json",
+      "size_bytes": 462,
+      "sha256": "afbbad7671fe61c83e32753c74d5b3adb6e86f28f4f583b0e0bcceb185ca5858",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/functional/unicode-boundary-baseline.json"
+      }
+    },
+    {
+      "path": "functional/unicode-boundary-retests.json",
+      "size_bytes": 834,
+      "sha256": "e3f78ea596ea3413f7cda572eae3f35868c135dbfb96e8576d6f81d46928bfdf",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/functional/unicode-boundary-retests.json"
+      }
+    },
+    {
+      "path": "support/01-empty-saved-answers.png",
+      "size_bytes": 64867,
+      "sha256": "dedc81aa57ea7d6b3df8c86c8338904d63b1ff53c56680bdcef387d06d1646e3",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/01-empty-saved-answers.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/02-ask-filled-form.png",
+      "size_bytes": 243107,
+      "sha256": "8117884da1c62f6812b4b9d273f090e8087b4ff5637a6f580a9bd29980b5508d",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/02-ask-filled-form.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/03-ask-draft-lost.png",
+      "size_bytes": 209542,
+      "sha256": "1a7fc73dc510573426981c608bbd021a9df5e9997eff655a69fb7af9d90cadfd",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/03-ask-draft-lost.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/04-input-budget-surprise.png",
+      "size_bytes": 261437,
+      "sha256": "04fb2a4b3fd5f75a9d97cc32dbd1b37bb6d6c3d90d360824bbb89283e47f13cf",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/04-input-budget-surprise.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/06-draft-not-findable.png",
+      "size_bytes": 65869,
+      "sha256": "ca29bacb84e94955d8125be00a09b5de492f7e70c11c2c22bb4f62332c534b69",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/06-draft-not-findable.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/10-busy-fields-editable-before.png",
+      "size_bytes": 210315,
+      "sha256": "a24f872c786bbf7eded77fd1d9d52668017d594e65e86a00d49c54bb42560229",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/10-busy-fields-editable-before.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/after-01-ask-purpose-unavailable.png",
+      "size_bytes": 233738,
+      "sha256": "7d63a450fcdc6768eea80c3f9b016a33acc6ef82f2cad7de82cc8f24feeb7920",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/after-01-ask-purpose-unavailable.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/after-02-selection-and-guard.png",
+      "size_bytes": 241465,
+      "sha256": "c87d20deeb0170ac8d8db34999ea94e8a8775a3b9db839e0a521dd6dca6c056e",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/after-02-selection-and-guard.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/after-03-live-budget-feedback.png",
+      "size_bytes": 263711,
+      "sha256": "766a6d24ee07adaa5fb9c7d96baf040c847935f8a2dd26e27d59beb4eab1ab8b",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/after-03-live-budget-feedback.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/after-04-saved-and-draft-lists.png",
+      "size_bytes": 159628,
+      "sha256": "cef13d68629646bc3a9cb6582c90394ef4ef2201b59c84de446c108a591e3d38",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/after-04-saved-and-draft-lists.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/after-05-explicit-save-and-context.png",
+      "size_bytes": 159818,
+      "sha256": "0333b372954402bb887bab223719c681966d485be59a4268780980b80f8c543c",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/after-05-explicit-save-and-context.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/after-06-ask-mobile-390.png",
+      "size_bytes": 68022,
+      "sha256": "084a8880cbf1e1d5eaaf8e8d3d756dfb81dc03bcf8e0ea047ecf8cf15204357c",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/after-06-ask-mobile-390.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/after-07-busy-fields-locked.png",
+      "size_bytes": 147688,
+      "sha256": "f6ff59bc31b3be3859ee36f426adb0e6912da890899d2fe36964068ee3c32f88",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/after-07-busy-fields-locked.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/after-08-expired-session-preserves-preparation.png",
+      "size_bytes": 218186,
+      "sha256": "00bfb1d6167d2448133ca177da9a51b1a293563a75f503836a961ceecc1aff94",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/after-08-expired-session-preserves-preparation.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/after-09-changed-identity-refused.png",
+      "size_bytes": 214250,
+      "sha256": "33faeb682c8e758801532eb2e11a55a39c7fb2b7e38d4383ef61a10c5fe1f39f",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/after-09-changed-identity-refused.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/after-11-native-publication-readable.png",
+      "size_bytes": 199077,
+      "sha256": "cc7c5c2fc06b27086cf043e85531588f02809a9e7bf8aa117179649261e31122",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/support/after-11-native-publication-readable.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "support/baseline-findings.json",
+      "size_bytes": 7923,
+      "sha256": "79b7cba8ae0df05aa5cf4acf801583efad501433b6d69ae17ccfc2019ffe6f56",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/support/baseline-findings.json"
+      }
+    },
+    {
+      "path": "support/busy-edge-before.json",
+      "size_bytes": 345,
+      "sha256": "03ebd4aa4daceda31a66fc12ef2a0c348da6c5e9d0c2b408cd22a11bf6735850",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/support/busy-edge-before.json"
+      }
+    },
+    {
+      "path": "support/changed-identity-recovery.json",
+      "size_bytes": 447,
+      "sha256": "39f15bcb1d8d243c7a4e511db04cdf85c5c06e9252493f463b1956fc9228642e",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/support/changed-identity-recovery.json"
+      }
+    },
+    {
+      "path": "support/final-accessibility-readers.json",
+      "size_bytes": 3137,
+      "sha256": "bc8a7d76177bff42d06cd2c3b1f5581d0b6dc018758f0bd65e0ea7a4ed2f9943",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/support/final-accessibility-readers.json"
+      }
+    },
+    {
+      "path": "support/retest-results.json",
+      "size_bytes": 3914,
+      "sha256": "b34218b0116ae86915d2ab57d8c1a064fedcc16a60ef8b51297efcb183de83a4",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/support/retest-results.json"
+      }
+    },
+    {
+      "path": "support/support-review.txt",
+      "size_bytes": 4591,
+      "sha256": "d9be54e4b19dc12cb5209c384926c355082f133060da0d2100f5b4e5e28d9aaf",
+      "provenance": {
+        "kind": "sanitized readable summary",
+        "source": "/tmp/declassify-analyst-deep/support/support-review.txt"
+      }
+    },
+    {
+      "path": "visual/after-desktop-home.png",
+      "size_bytes": 165808,
+      "sha256": "879bb51f1680385d8d21760b0d3de57368099fab80686ae852da7575059dca6b",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/after-desktop-home.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/after-keyboard-reading-region.png",
+      "size_bytes": 159315,
+      "sha256": "c8cb3c6a750f179efd37f55ed48ed921a8034d0d1e9241fe91be321e00a0629e",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/after-keyboard-reading-region.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/after-keyboard-skip-to-work.png",
+      "size_bytes": 144827,
+      "sha256": "dd36c8124b99319bbbed70231a838958eb68dcb938502002221969f8a2f9b0b9",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/after-keyboard-skip-to-work.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/after-laptop-long-source.png",
+      "size_bytes": 193801,
+      "sha256": "dc7a77f4fce179a8ae80e46c48e554546dbc7dac862fad3155e5f42ab626db7c",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/after-laptop-long-source.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/after-mobile-home.png",
+      "size_bytes": 88083,
+      "sha256": "660a013264ca5b02ced867ceb1de81a6314737c60778223d42f1408a3cf1443b",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/after-mobile-home.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/after-mobile-keyboard-table-scroll.png",
+      "size_bytes": 38855,
+      "sha256": "1d58c87dc595e18531feda17ba02d9de4b88af719342a0f8540c1cf5736a2f5e",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/after-mobile-keyboard-table-scroll.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/after-mobile-long-quote-dialog.png",
+      "size_bytes": 83650,
+      "sha256": "7c0ac114e4d9214c7df94cecd1545612cd0087cd2e0fbae6a3516737c1ba1f5a",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/after-mobile-long-quote-dialog.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/after-mobile-picker-escape-focus.png",
+      "size_bytes": 73183,
+      "sha256": "ec82a00bee7020c1835b66cfe552dfc1edf9a996fc78155617c4175109987160",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/after-mobile-picker-escape-focus.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/after-mobile-picker-recorded-candidate.png",
+      "size_bytes": 56994,
+      "sha256": "fbda184b2021574596ee1076813de72d2734fa2f81ef3d0d1e4e1427d0e14cf5",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/after-mobile-picker-recorded-candidate.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/after-mobile-suggestions-scroll-close.png",
+      "size_bytes": 76706,
+      "sha256": "d3cd8d5b356203749c610957f00c2917699905e8132acaa5a4bc21cd35bb8571",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/after-mobile-suggestions-scroll-close.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/after-readonly-recorded-state.png",
+      "size_bytes": 143368,
+      "sha256": "25db400503615a8efad0dd5347448643702fe999c528d0ebdfd8c245ef682da1",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/after-readonly-recorded-state.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/baseline-observations.json",
+      "size_bytes": 32888,
+      "sha256": "ead7b9d8e8d7de11484048b300f8385064ebe584bf931217042c49c543909a29",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/visual/baseline-observations.json"
+      }
+    },
+    {
+      "path": "visual/desktop-case-first-viewport.png",
+      "size_bytes": 225763,
+      "sha256": "0192ff2bcdc441f4c89421bcb3ce38734c32f9a66fc24864258bda12f0329b6c",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/desktop-case-first-viewport.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/desktop-home-first-viewport.png",
+      "size_bytes": 248192,
+      "sha256": "b15d369634bb582e1913a915a238373cc075c78a8e0a8ccff3868b4221f45ee8",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/desktop-home-first-viewport.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/findings.json",
+      "size_bytes": 6635,
+      "sha256": "86060fad3336678125c6cbca659b3c451eed67d5882d3fbcb97d5e3c2b242ff0",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/visual/findings.json"
+      }
+    },
+    {
+      "path": "visual/interaction-observations.json",
+      "size_bytes": 42310,
+      "sha256": "5e9c7a1b32eb7f9f9afce3222578fa2695573efeaa5e7af372688da1b9a9fd94",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/visual/interaction-observations.json"
+      }
+    },
+    {
+      "path": "visual/laptop-case-keyboard-order.png",
+      "size_bytes": 150757,
+      "sha256": "537594bb3096f0fbcb2c7fbfe17fe42fc207ca508d6ea6f7e51954ce7fe256fb",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/laptop-case-keyboard-order.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/laptop-long-record-source-height.png",
+      "size_bytes": 223187,
+      "sha256": "68ff9ea2166c5c664340e90ee39d8fd7f3fd915416388842214ffd5f4c885596",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/laptop-long-record-source-height.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/mobile-home-first-viewport.png",
+      "size_bytes": 91564,
+      "sha256": "77b770be04c79374e1629058620c182d3363032c6b3be3edc878bf62acba8d6e",
+      "provenance": {
+        "kind": "selected original PNG",
+        "source": "/tmp/declassify-analyst-deep/visual/mobile-home-first-viewport.png",
+        "byte_equal_to_source": true
+      }
+    },
+    {
+      "path": "visual/mobile-workbench-retests.json",
+      "size_bytes": 9400,
+      "sha256": "29be4506f74774cef3d06be949199eab7a79991f4309580c1ed5972ea96293ac",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/visual/mobile-workbench-retests.json"
+      }
+    },
+    {
+      "path": "visual/retest-results.json",
+      "size_bytes": 23628,
+      "sha256": "823f67d602044e96816ea3092ed30fab2ee912f77c925f90802d92884a7b35e8",
+      "provenance": {
+        "kind": "sanitized structured report",
+        "source": "/tmp/declassify-analyst-deep/visual/retest-results.json"
+      }
+    },
+    {
+      "path": "visual/visual-review.txt",
+      "size_bytes": 4059,
+      "sha256": "d260c7fd4c1ab485a3ec1f14d0952e95ebec249c3431b7dc807c79105140e951",
+      "provenance": {
+        "kind": "sanitized readable summary",
+        "source": "/tmp/declassify-analyst-deep/visual/visual-review.txt"
+      }
+    }
+  ],
+  "manifest_note": "checks.json excludes its own hash; all other retained files are hashed. Package source files were confirmed frozen by their producing agents.",
+  "baseline_source_checkpoint": "25b1d5ec923a9dc34a3cb9bc30271260f494c840",
+  "delivery": {
+    "actual_preview": "http://127.0.0.1:8000",
+    "private_consistent_backup_verified": true,
+    "health": "ok",
+    "audit_chain_valid": true,
+    "existing_accounts_sessions_reviews_retained": true,
+    "test_mutations_on_actual_database": false,
+    "aws_operations": false,
+    "source": "Root confirmed after scoped owned-preview restart."
+  },
+  "package_checks": {
+    "all_listed_hashes_and_sizes_verified": 73,
+    "source_png_byte_matches_verified": 54,
+    "selected_json_capture_references_resolve": 47,
+    "harness_failure_captures_included": false
+  }
+}

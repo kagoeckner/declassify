@@ -1,0 +1,1602 @@
+{
+  "observations": [
+    {
+      "name": "mobile-zeroqueue-first-viewport",
+      "screenshot": "[not retained: visual/mobile-zeroqueue-first-viewport.png]",
+      "url": "http://127.0.0.1:8014/",
+      "width": 390,
+      "height": 844,
+      "scrollY": 0,
+      "bodyWidth": 390,
+      "documentWidth": 390,
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "text": "declassifyRecords review workspace\n    \n    \n      Review queue\n      Analyst Guide\n      Saved answ"
+      },
+      "regions": []
+    },
+    {
+      "name": "mobile-zeroqueue-available-heading",
+      "screenshot": "[not retained: visual/mobile-zeroqueue-available-heading.png]",
+      "url": "http://127.0.0.1:8014/",
+      "width": 390,
+      "height": 844,
+      "scrollY": 3222,
+      "bodyWidth": 390,
+      "documentWidth": 390,
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "text": "declassifyRecords review workspace\n    \n    \n      Review queue\n      Analyst Guide\n      Saved answ"
+      },
+      "regions": []
+    },
+    {
+      "name": "laptop-long-record-first-viewport",
+      "screenshot": "[not retained: visual/laptop-long-record-first-viewport.png]",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "width": 1366,
+      "height": 768,
+      "scrollY": 0,
+      "bodyWidth": 1366,
+      "documentWidth": 1366,
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "text": "declassifyRecords review workspace\n    \n    \n      Review queue\n      Analyst Guide\n      Saved answ"
+      },
+      "regions": [
+        {
+          "id": "",
+          "classes": "document-panel panel",
+          "rect": {
+            "x": 54.625,
+            "y": 415.03125,
+            "width": 744.4375,
+            "height": 793.859375,
+            "top": 415.03125,
+            "right": 799.0625,
+            "bottom": 1208.890625,
+            "left": 54.625
+          },
+          "scrollHeight": 792,
+          "clientHeight": 792,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "add-redaction",
+          "classes": "button ghost small",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "30px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "document-text",
+          "classes": "document-text",
+          "rect": {
+            "x": 55.625,
+            "y": 557.890625,
+            "width": 742.4375,
+            "height": 650,
+            "top": 557.890625,
+            "right": 798.0625,
+            "bottom": 1207.890625,
+            "left": 55.625
+          },
+          "scrollHeight": 7624,
+          "clientHeight": 650,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "650px",
+          "maxHeight": "568.32px"
+        },
+        {
+          "id": "analyst-redaction-tools",
+          "classes": "panel blackout-workbench",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0,
+          "tabindex": "-1",
+          "minHeight": "0px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "redaction-list",
+          "classes": "redaction-list",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "422.4px"
+        },
+        {
+          "id": "assessment-form",
+          "classes": "stacked-form",
+          "rect": {
+            "x": 835.25,
+            "y": 1050.53125,
+            "width": 455.9375,
+            "height": 938.6875,
+            "top": 1050.53125,
+            "right": 1291.1875,
+            "bottom": 1989.21875,
+            "left": 835.25
+          },
+          "scrollHeight": 939,
+          "clientHeight": 939,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "assessment-choice",
+          "classes": "choice-list",
+          "rect": {
+            "x": 835.25,
+            "y": 1050.53125,
+            "width": 455.9375,
+            "height": 438.171875,
+            "top": 1050.53125,
+            "right": 1291.1875,
+            "bottom": 1488.703125,
+            "left": 835.25
+          },
+          "scrollHeight": 410,
+          "clientHeight": 438,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        }
+      ]
+    },
+    {
+      "name": "laptop-long-record-source-height",
+      "screenshot": "visual/laptop-long-record-source-height.png",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "width": 1366,
+      "height": 768,
+      "scrollY": 440,
+      "bodyWidth": 1366,
+      "documentWidth": 1366,
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "text": "declassifyRecords review workspace\n    \n    \n      Review queue\n      Analyst Guide\n      Saved answ"
+      },
+      "regions": [
+        {
+          "id": "",
+          "classes": "document-panel panel",
+          "rect": {
+            "x": 54.625,
+            "y": 88,
+            "width": 744.4375,
+            "height": 793.859375,
+            "top": 88,
+            "right": 799.0625,
+            "bottom": 881.859375,
+            "left": 54.625
+          },
+          "scrollHeight": 792,
+          "clientHeight": 792,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "add-redaction",
+          "classes": "button ghost small",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "30px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "document-text",
+          "classes": "document-text",
+          "rect": {
+            "x": 55.625,
+            "y": 230.859375,
+            "width": 742.4375,
+            "height": 650,
+            "top": 230.859375,
+            "right": 798.0625,
+            "bottom": 880.859375,
+            "left": 55.625
+          },
+          "scrollHeight": 7624,
+          "clientHeight": 650,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "650px",
+          "maxHeight": "568.32px"
+        },
+        {
+          "id": "analyst-redaction-tools",
+          "classes": "panel blackout-workbench",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0,
+          "tabindex": "-1",
+          "minHeight": "0px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "redaction-list",
+          "classes": "redaction-list",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "422.4px"
+        },
+        {
+          "id": "assessment-form",
+          "classes": "stacked-form",
+          "rect": {
+            "x": 835.25,
+            "y": 610.53125,
+            "width": 455.9375,
+            "height": 938.6875,
+            "top": 610.53125,
+            "right": 1291.1875,
+            "bottom": 1549.21875,
+            "left": 835.25
+          },
+          "scrollHeight": 939,
+          "clientHeight": 939,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "assessment-choice",
+          "classes": "choice-list",
+          "rect": {
+            "x": 835.25,
+            "y": 610.53125,
+            "width": 455.9375,
+            "height": 438.171875,
+            "top": 610.53125,
+            "right": 1291.1875,
+            "bottom": 1048.703125,
+            "left": 835.25
+          },
+          "scrollHeight": 410,
+          "clientHeight": 438,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        }
+      ]
+    },
+    {
+      "name": "laptop-redaction-contextmenu",
+      "screenshot": "[not retained: visual/laptop-redaction-contextmenu.png]",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "width": 1366,
+      "height": 768,
+      "scrollY": 910,
+      "bodyWidth": 1366,
+      "documentWidth": 1366,
+      "active": {
+        "tag": "BUTTON",
+        "id": "redact-selection",
+        "text": "Black out selected text"
+      },
+      "regions": [
+        {
+          "id": "",
+          "classes": "document-panel panel",
+          "rect": {
+            "x": 54.625,
+            "y": 88,
+            "width": 744.4375,
+            "height": 793.859375,
+            "top": 88,
+            "right": 799.0625,
+            "bottom": 881.859375,
+            "left": 54.625
+          },
+          "scrollHeight": 792,
+          "clientHeight": 792,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "add-redaction",
+          "classes": "button ghost small",
+          "rect": {
+            "x": 618.734375,
+            "y": 116.484375,
+            "width": 159.328125,
+            "height": 30,
+            "top": 116.484375,
+            "right": 778.0625,
+            "bottom": 146.484375,
+            "left": 618.734375
+          },
+          "scrollHeight": 28,
+          "clientHeight": 28,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "30px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "document-text",
+          "classes": "document-text",
+          "rect": {
+            "x": 55.625,
+            "y": 230.859375,
+            "width": 742.4375,
+            "height": 650,
+            "top": 230.859375,
+            "right": 798.0625,
+            "bottom": 880.859375,
+            "left": 55.625
+          },
+          "scrollHeight": 7624,
+          "clientHeight": 650,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "650px",
+          "maxHeight": "568.32px"
+        },
+        {
+          "id": "analyst-redaction-tools",
+          "classes": "panel blackout-workbench",
+          "rect": {
+            "x": 815.0625,
+            "y": -494.96875,
+            "width": 496.3125,
+            "height": 341.203125,
+            "top": -494.96875,
+            "right": 1311.375,
+            "bottom": -153.765625,
+            "left": 815.0625
+          },
+          "scrollHeight": 335,
+          "clientHeight": 335,
+          "scrollTop": 0,
+          "tabindex": "-1",
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "redaction-list",
+          "classes": "redaction-list",
+          "rect": {
+            "x": 835.25,
+            "y": -294.078125,
+            "width": 455.9375,
+            "height": 64.6875,
+            "top": -294.078125,
+            "right": 1291.1875,
+            "bottom": -229.390625,
+            "left": 835.25
+          },
+          "scrollHeight": 63,
+          "clientHeight": 63,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "422.4px"
+        },
+        {
+          "id": "assessment-form",
+          "classes": "stacked-form",
+          "rect": {
+            "x": 835.25,
+            "y": 497.734375,
+            "width": 455.9375,
+            "height": 1022.796875,
+            "top": 497.734375,
+            "right": 1291.1875,
+            "bottom": 1520.53125,
+            "left": 835.25
+          },
+          "scrollHeight": 1023,
+          "clientHeight": 1023,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "assessment-choice",
+          "classes": "choice-list",
+          "rect": {
+            "x": 835.25,
+            "y": 497.734375,
+            "width": 455.9375,
+            "height": 438.171875,
+            "top": 497.734375,
+            "right": 1291.1875,
+            "bottom": 935.90625,
+            "left": 835.25
+          },
+          "scrollHeight": 410,
+          "clientHeight": 438,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        }
+      ]
+    },
+    {
+      "name": "laptop-redaction-reason-dialog",
+      "screenshot": "[not retained: visual/laptop-redaction-reason-dialog.png]",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "width": 1366,
+      "height": 768,
+      "scrollY": 910,
+      "bodyWidth": 1366,
+      "documentWidth": 1366,
+      "active": {
+        "tag": "TEXTAREA",
+        "id": "redaction-reason",
+        "text": ""
+      },
+      "regions": [
+        {
+          "id": "",
+          "classes": "document-panel panel",
+          "rect": {
+            "x": 54.625,
+            "y": 88,
+            "width": 744.4375,
+            "height": 793.859375,
+            "top": 88,
+            "right": 799.0625,
+            "bottom": 881.859375,
+            "left": 54.625
+          },
+          "scrollHeight": 792,
+          "clientHeight": 792,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "add-redaction",
+          "classes": "button ghost small",
+          "rect": {
+            "x": 618.734375,
+            "y": 116.484375,
+            "width": 159.328125,
+            "height": 30,
+            "top": 116.484375,
+            "right": 778.0625,
+            "bottom": 146.484375,
+            "left": 618.734375
+          },
+          "scrollHeight": 28,
+          "clientHeight": 28,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "30px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "document-text",
+          "classes": "document-text",
+          "rect": {
+            "x": 55.625,
+            "y": 230.859375,
+            "width": 742.4375,
+            "height": 650,
+            "top": 230.859375,
+            "right": 798.0625,
+            "bottom": 880.859375,
+            "left": 55.625
+          },
+          "scrollHeight": 7624,
+          "clientHeight": 650,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "650px",
+          "maxHeight": "568.32px"
+        },
+        {
+          "id": "analyst-redaction-tools",
+          "classes": "panel blackout-workbench",
+          "rect": {
+            "x": 815.0625,
+            "y": -494.96875,
+            "width": 496.3125,
+            "height": 341.203125,
+            "top": -494.96875,
+            "right": 1311.375,
+            "bottom": -153.765625,
+            "left": 815.0625
+          },
+          "scrollHeight": 335,
+          "clientHeight": 335,
+          "scrollTop": 0,
+          "tabindex": "-1",
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "redaction-list",
+          "classes": "redaction-list",
+          "rect": {
+            "x": 835.25,
+            "y": -294.078125,
+            "width": 455.9375,
+            "height": 64.6875,
+            "top": -294.078125,
+            "right": 1291.1875,
+            "bottom": -229.390625,
+            "left": 835.25
+          },
+          "scrollHeight": 63,
+          "clientHeight": 63,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "422.4px"
+        },
+        {
+          "id": "assessment-form",
+          "classes": "stacked-form",
+          "rect": {
+            "x": 835.25,
+            "y": 497.734375,
+            "width": 455.9375,
+            "height": 1022.796875,
+            "top": 497.734375,
+            "right": 1291.1875,
+            "bottom": 1520.53125,
+            "left": 835.25
+          },
+          "scrollHeight": 1023,
+          "clientHeight": 1023,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "assessment-choice",
+          "classes": "choice-list",
+          "rect": {
+            "x": 835.25,
+            "y": 497.734375,
+            "width": 455.9375,
+            "height": 438.171875,
+            "top": 497.734375,
+            "right": 1291.1875,
+            "bottom": 935.90625,
+            "left": 835.25
+          },
+          "scrollHeight": 410,
+          "clientHeight": 438,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        }
+      ]
+    },
+    {
+      "name": "laptop-redaction-escape-focus",
+      "screenshot": "[not retained: visual/laptop-redaction-escape-focus.png]",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "width": 1366,
+      "height": 768,
+      "scrollY": 910,
+      "bodyWidth": 1366,
+      "documentWidth": 1366,
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "text": "declassifyRecords review workspace\n    \n    \n      Review queue\n      Analyst Guide\n      Saved answ"
+      },
+      "regions": [
+        {
+          "id": "",
+          "classes": "document-panel panel",
+          "rect": {
+            "x": 54.625,
+            "y": 88,
+            "width": 744.4375,
+            "height": 793.859375,
+            "top": 88,
+            "right": 799.0625,
+            "bottom": 881.859375,
+            "left": 54.625
+          },
+          "scrollHeight": 792,
+          "clientHeight": 792,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "add-redaction",
+          "classes": "button ghost small",
+          "rect": {
+            "x": 618.734375,
+            "y": 116.484375,
+            "width": 159.328125,
+            "height": 30,
+            "top": 116.484375,
+            "right": 778.0625,
+            "bottom": 146.484375,
+            "left": 618.734375
+          },
+          "scrollHeight": 28,
+          "clientHeight": 28,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "30px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "document-text",
+          "classes": "document-text",
+          "rect": {
+            "x": 55.625,
+            "y": 230.859375,
+            "width": 742.4375,
+            "height": 650,
+            "top": 230.859375,
+            "right": 798.0625,
+            "bottom": 880.859375,
+            "left": 55.625
+          },
+          "scrollHeight": 7624,
+          "clientHeight": 650,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "650px",
+          "maxHeight": "568.32px"
+        },
+        {
+          "id": "analyst-redaction-tools",
+          "classes": "panel blackout-workbench",
+          "rect": {
+            "x": 815.0625,
+            "y": -494.96875,
+            "width": 496.3125,
+            "height": 341.203125,
+            "top": -494.96875,
+            "right": 1311.375,
+            "bottom": -153.765625,
+            "left": 815.0625
+          },
+          "scrollHeight": 335,
+          "clientHeight": 335,
+          "scrollTop": 0,
+          "tabindex": "-1",
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "redaction-list",
+          "classes": "redaction-list",
+          "rect": {
+            "x": 835.25,
+            "y": -294.078125,
+            "width": 455.9375,
+            "height": 64.6875,
+            "top": -294.078125,
+            "right": 1291.1875,
+            "bottom": -229.390625,
+            "left": 835.25
+          },
+          "scrollHeight": 63,
+          "clientHeight": 63,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "422.4px"
+        },
+        {
+          "id": "assessment-form",
+          "classes": "stacked-form",
+          "rect": {
+            "x": 835.25,
+            "y": 497.734375,
+            "width": 455.9375,
+            "height": 1022.796875,
+            "top": 497.734375,
+            "right": 1291.1875,
+            "bottom": 1520.53125,
+            "left": 835.25
+          },
+          "scrollHeight": 1023,
+          "clientHeight": 1023,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "assessment-choice",
+          "classes": "choice-list",
+          "rect": {
+            "x": 835.25,
+            "y": 497.734375,
+            "width": 455.9375,
+            "height": 438.171875,
+            "top": 497.734375,
+            "right": 1291.1875,
+            "bottom": 935.90625,
+            "left": 835.25
+          },
+          "scrollHeight": 410,
+          "clientHeight": 438,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        }
+      ]
+    },
+    {
+      "name": "laptop-redaction-apply-focus",
+      "screenshot": "[not retained: visual/laptop-redaction-apply-focus.png]",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "width": 1366,
+      "height": 768,
+      "scrollY": 1086,
+      "bodyWidth": 1366,
+      "documentWidth": 1366,
+      "active": {
+        "tag": "BUTTON",
+        "id": "add-redaction",
+        "text": "Black out selected text"
+      },
+      "regions": [
+        {
+          "id": "",
+          "classes": "document-panel panel",
+          "rect": {
+            "x": 54.625,
+            "y": 88,
+            "width": 744.4375,
+            "height": 793.859375,
+            "top": 88,
+            "right": 799.0625,
+            "bottom": 881.859375,
+            "left": 54.625
+          },
+          "scrollHeight": 792,
+          "clientHeight": 792,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "add-redaction",
+          "classes": "button ghost small",
+          "rect": {
+            "x": 618.734375,
+            "y": 116.484375,
+            "width": 159.328125,
+            "height": 30,
+            "top": 116.484375,
+            "right": 778.0625,
+            "bottom": 146.484375,
+            "left": 618.734375
+          },
+          "scrollHeight": 28,
+          "clientHeight": 28,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "30px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "document-text",
+          "classes": "document-text",
+          "rect": {
+            "x": 55.625,
+            "y": 230.859375,
+            "width": 742.4375,
+            "height": 650,
+            "top": 230.859375,
+            "right": 798.0625,
+            "bottom": 880.859375,
+            "left": 55.625
+          },
+          "scrollHeight": 7624,
+          "clientHeight": 650,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "650px",
+          "maxHeight": "568.32px"
+        },
+        {
+          "id": "analyst-redaction-tools",
+          "classes": "panel blackout-workbench",
+          "rect": {
+            "x": 815.0625,
+            "y": -670.96875,
+            "width": 496.3125,
+            "height": 517.09375,
+            "top": -670.96875,
+            "right": 1311.375,
+            "bottom": -153.875,
+            "left": 815.0625
+          },
+          "scrollHeight": 511,
+          "clientHeight": 511,
+          "scrollTop": 0,
+          "tabindex": "-1",
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "redaction-list",
+          "classes": "redaction-list",
+          "rect": {
+            "x": 835.25,
+            "y": -470.078125,
+            "width": 455.9375,
+            "height": 266.28125,
+            "top": -470.078125,
+            "right": 1291.1875,
+            "bottom": -203.796875,
+            "left": 835.25
+          },
+          "scrollHeight": 264,
+          "clientHeight": 264,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "422.4px"
+        },
+        {
+          "id": "assessment-form",
+          "classes": "stacked-form",
+          "rect": {
+            "x": 835.25,
+            "y": 497.625,
+            "width": 455.9375,
+            "height": 983.140625,
+            "top": 497.625,
+            "right": 1291.1875,
+            "bottom": 1480.765625,
+            "left": 835.25
+          },
+          "scrollHeight": 983,
+          "clientHeight": 983,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "assessment-choice",
+          "classes": "choice-list",
+          "rect": {
+            "x": 835.25,
+            "y": 497.625,
+            "width": 455.9375,
+            "height": 438.171875,
+            "top": 497.625,
+            "right": 1291.1875,
+            "bottom": 935.796875,
+            "left": 835.25
+          },
+          "scrollHeight": 410,
+          "clientHeight": 438,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        }
+      ]
+    },
+    {
+      "name": "mobile-redaction-workbench",
+      "screenshot": "[not retained: visual/mobile-redaction-workbench.png]",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "width": 390,
+      "height": 844,
+      "scrollY": 1412,
+      "bodyWidth": 390,
+      "documentWidth": 390,
+      "active": {
+        "tag": "BUTTON",
+        "id": "add-redaction",
+        "text": "Black out selected text"
+      },
+      "regions": [
+        {
+          "id": "",
+          "classes": "document-panel panel",
+          "rect": {
+            "x": 12.796875,
+            "y": -645.21875,
+            "width": 364.40625,
+            "height": 851.390625,
+            "top": -645.21875,
+            "right": 377.203125,
+            "bottom": 206.171875,
+            "left": 12.796875
+          },
+          "scrollHeight": 849,
+          "clientHeight": 849,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "add-redaction",
+          "classes": "button ghost small",
+          "rect": {
+            "x": 33.796875,
+            "y": -552.828125,
+            "width": 159.328125,
+            "height": 30,
+            "top": -552.828125,
+            "right": 193.125,
+            "bottom": -522.828125,
+            "left": 33.796875
+          },
+          "scrollHeight": 28,
+          "clientHeight": 28,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "30px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "document-text",
+          "classes": "document-text",
+          "rect": {
+            "x": 13.796875,
+            "y": -394.828125,
+            "width": 362.40625,
+            "height": 600,
+            "top": -394.828125,
+            "right": 376.203125,
+            "bottom": 205.171875,
+            "left": 13.796875
+          },
+          "scrollHeight": 15208,
+          "clientHeight": 600,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "420px",
+          "maxHeight": "600px"
+        },
+        {
+          "id": "analyst-redaction-tools",
+          "classes": "panel blackout-workbench",
+          "rect": {
+            "x": 12.796875,
+            "y": 222.171875,
+            "width": 364.40625,
+            "height": 621.515625,
+            "top": 222.171875,
+            "right": 377.203125,
+            "bottom": 843.6875,
+            "left": 12.796875
+          },
+          "scrollHeight": 616,
+          "clientHeight": 616,
+          "scrollTop": 0,
+          "tabindex": "-1",
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "redaction-list",
+          "classes": "redaction-list",
+          "rect": {
+            "x": 32.984375,
+            "y": 462.71875,
+            "width": 324.03125,
+            "height": 331.046875,
+            "top": 462.71875,
+            "right": 357.015625,
+            "bottom": 793.765625,
+            "left": 32.984375
+          },
+          "scrollHeight": 329,
+          "clientHeight": 329,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "464.2px"
+        },
+        {
+          "id": "assessment-form",
+          "classes": "stacked-form",
+          "rect": {
+            "x": 32.984375,
+            "y": 1585.15625,
+            "width": 324.03125,
+            "height": 1061.484375,
+            "top": 1585.15625,
+            "right": 357.015625,
+            "bottom": 2646.640625,
+            "left": 32.984375
+          },
+          "scrollHeight": 1061,
+          "clientHeight": 1061,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "assessment-choice",
+          "classes": "choice-list",
+          "rect": {
+            "x": 32.984375,
+            "y": 1585.15625,
+            "width": 324.03125,
+            "height": 476.859375,
+            "top": 1585.15625,
+            "right": 357.015625,
+            "bottom": 2062.015625,
+            "left": 32.984375
+          },
+          "scrollHeight": 449,
+          "clientHeight": 477,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        }
+      ]
+    },
+    {
+      "name": "laptop-case-keyboard-order",
+      "screenshot": "visual/laptop-case-keyboard-order.png",
+      "url": "http://127.0.0.1:8014/documents/DOD-SYN-2001-001",
+      "width": 1366,
+      "height": 768,
+      "scrollY": 0,
+      "bodyWidth": 1366,
+      "documentWidth": 1366,
+      "active": {
+        "tag": "A",
+        "id": "review-next",
+        "text": "Next \u2192"
+      },
+      "regions": [
+        {
+          "id": "",
+          "classes": "document-panel panel",
+          "rect": {
+            "x": 54.625,
+            "y": 415.03125,
+            "width": 744.4375,
+            "height": 793.859375,
+            "top": 415.03125,
+            "right": 799.0625,
+            "bottom": 1208.890625,
+            "left": 54.625
+          },
+          "scrollHeight": 792,
+          "clientHeight": 792,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "document-text",
+          "classes": "document-text",
+          "rect": {
+            "x": 55.625,
+            "y": 557.890625,
+            "width": 742.4375,
+            "height": 650,
+            "top": 557.890625,
+            "right": 798.0625,
+            "bottom": 1207.890625,
+            "left": 55.625
+          },
+          "scrollHeight": 2354,
+          "clientHeight": 650,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "650px",
+          "maxHeight": "568.32px"
+        }
+      ],
+      "tabs": [
+        {
+          "n": 1,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "declassifyRecords review workspace",
+          "top": 13
+        },
+        {
+          "n": 2,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Review queue",
+          "top": 16
+        },
+        {
+          "n": 3,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Analyst Guide",
+          "top": 16
+        },
+        {
+          "n": 4,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Saved answers",
+          "top": 16
+        },
+        {
+          "n": 5,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Policy Guidance",
+          "top": 16
+        },
+        {
+          "n": 6,
+          "id": "",
+          "tag": "BUTTON",
+          "name": null,
+          "text": "Sign out",
+          "top": 20
+        },
+        {
+          "n": 7,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "\u2190 Review queue",
+          "top": 114
+        },
+        {
+          "n": 8,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Ask a question",
+          "top": 161
+        },
+        {
+          "n": 9,
+          "id": "review-previous",
+          "tag": "SPAN",
+          "name": null,
+          "text": "\u2190 PreviousThis is the first record in your assigned case history.",
+          "top": 161
+        },
+        {
+          "n": 10,
+          "id": "review-next",
+          "tag": "A",
+          "name": null,
+          "text": "Next \u2192",
+          "top": 161
+        },
+        {
+          "n": 11,
+          "id": "document-text",
+          "tag": "PRE",
+          "name": null,
+          "text": "CUI\nSYNTHETIC DEMONSTRATION DOCUMENT\nDEPARTMENT OF DEFENSE\nOFFICE OF THE SECRETA",
+          "top": 231
+        },
+        {
+          "n": 12,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Analyst Guide \u2197",
+          "top": 15
+        },
+        {
+          "n": 13,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Recommendations",
+          "top": 116
+        },
+        {
+          "n": 14,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Redactions",
+          "top": 116
+        },
+        {
+          "n": 15,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Quality check",
+          "top": 116
+        },
+        {
+          "n": 16,
+          "id": "reveal-recommendation",
+          "tag": "BUTTON",
+          "name": null,
+          "text": "Show suggestions and guidance",
+          "top": 352
+        },
+        {
+          "n": 17,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Read publication \u00b7 PDF page 3",
+          "top": 375
+        },
+        {
+          "n": 18,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Download original PDF",
+          "top": 375
+        },
+        {
+          "n": 19,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Read publication \u00b7 PDF page 52",
+          "top": 632
+        },
+        {
+          "n": 20,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Download original PDF",
+          "top": 632
+        },
+        {
+          "n": 21,
+          "id": "",
+          "tag": "BODY",
+          "name": null,
+          "text": "declassifyRecords review workspace\n    \n    \n      Review queue\n      Analyst Gu",
+          "top": -1556
+        },
+        {
+          "n": 22,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "declassifyRecords review workspace",
+          "top": 13
+        },
+        {
+          "n": 23,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Review queue",
+          "top": 16
+        },
+        {
+          "n": 24,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Analyst Guide",
+          "top": 16
+        },
+        {
+          "n": 25,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Saved answers",
+          "top": 16
+        },
+        {
+          "n": 26,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Policy Guidance",
+          "top": 16
+        },
+        {
+          "n": 27,
+          "id": "",
+          "tag": "BUTTON",
+          "name": null,
+          "text": "Sign out",
+          "top": 20
+        },
+        {
+          "n": 28,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "\u2190 Review queue",
+          "top": 114
+        },
+        {
+          "n": 29,
+          "id": "",
+          "tag": "A",
+          "name": null,
+          "text": "Ask a question",
+          "top": 161
+        },
+        {
+          "n": 30,
+          "id": "review-previous",
+          "tag": "SPAN",
+          "name": null,
+          "text": "\u2190 PreviousThis is the first record in your assigned case history.",
+          "top": 161
+        },
+        {
+          "n": 31,
+          "id": "review-next",
+          "tag": "A",
+          "name": null,
+          "text": "Next \u2192",
+          "top": 161
+        }
+      ]
+    },
+    {
+      "name": "laptop-source-arrow-navigation",
+      "screenshot": "[not retained: visual/laptop-source-arrow-navigation.png]",
+      "url": "http://127.0.0.1:8014/documents/DOD-SYN-2001-002",
+      "width": 1366,
+      "height": 768,
+      "scrollY": 0,
+      "bodyWidth": 1366,
+      "documentWidth": 1366,
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "text": "declassifyRecords review workspace\n    \n    \n      Review queue\n      Analyst Guide\n      Saved answ"
+      },
+      "regions": [
+        {
+          "id": "",
+          "classes": "document-panel panel",
+          "rect": {
+            "x": 54.625,
+            "y": 415.03125,
+            "width": 744.4375,
+            "height": 793.859375,
+            "top": 415.03125,
+            "right": 799.0625,
+            "bottom": 1208.890625,
+            "left": 54.625
+          },
+          "scrollHeight": 792,
+          "clientHeight": 792,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        },
+        {
+          "id": "add-redaction",
+          "classes": "button ghost small",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "30px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "document-text",
+          "classes": "document-text",
+          "rect": {
+            "x": 55.625,
+            "y": 557.890625,
+            "width": 742.4375,
+            "height": 650,
+            "top": 557.890625,
+            "right": 798.0625,
+            "bottom": 1207.890625,
+            "left": 55.625
+          },
+          "scrollHeight": 2330,
+          "clientHeight": 650,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "650px",
+          "maxHeight": "568.32px"
+        },
+        {
+          "id": "analyst-redaction-tools",
+          "classes": "panel blackout-workbench",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0,
+          "tabindex": "-1",
+          "minHeight": "0px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "redaction-list",
+          "classes": "redaction-list",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "422.4px"
+        },
+        {
+          "id": "assessment-form",
+          "classes": "stacked-form",
+          "rect": {
+            "x": 835.25,
+            "y": 1152,
+            "width": 455.9375,
+            "height": 938.6875,
+            "top": 1152,
+            "right": 1291.1875,
+            "bottom": 2090.6875,
+            "left": 835.25
+          },
+          "scrollHeight": 939,
+          "clientHeight": 939,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "0px",
+          "maxHeight": "none"
+        },
+        {
+          "id": "assessment-choice",
+          "classes": "choice-list",
+          "rect": {
+            "x": 835.25,
+            "y": 1152,
+            "width": 455.9375,
+            "height": 438.171875,
+            "top": 1152,
+            "right": 1291.1875,
+            "bottom": 1590.171875,
+            "left": 835.25
+          },
+          "scrollHeight": 410,
+          "clientHeight": 438,
+          "scrollTop": 0,
+          "tabindex": null,
+          "minHeight": "auto",
+          "maxHeight": "none"
+        }
+      ],
+      "beforeUrl": "http://127.0.0.1:8014/documents/DOD-SYN-2001-001",
+      "afterUrl": "http://127.0.0.1:8014/documents/DOD-SYN-2001-002"
+    }
+  ],
+  "errors": []
+}

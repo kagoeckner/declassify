@@ -1,0 +1,93 @@
+{
+  "checks": [
+    {
+      "title": "Zero-queue analyst sees a disabled Start and an actionable Available cases path",
+      "result": "pass"
+    },
+    {
+      "title": "Claim builds a zero-queue analyst workload; Start opens that pending assignment",
+      "result": "pass"
+    },
+    {
+      "title": "Preview Start and Back retain the searched available worklist",
+      "result": "pass",
+      "case": "DOD-SYN-2001-031",
+      "back": "/?q=DOD-SYN-2001-031&view=available#unassigned-cases"
+    },
+    {
+      "title": "Inline competing claim gives a localized explanation and preserves recovery context",
+      "result": "pass",
+      "case": "DOD-SYN-2001-032"
+    },
+    {
+      "title": "Optional Ask opens separately without disturbing the analyst rationale",
+      "result": "pass"
+    },
+    {
+      "title": "Final UI saves and reopens Declassify without redactions",
+      "result": "pass",
+      "case": "DOD-SYN-2001-033",
+      "status": "awaiting_reviewer"
+    },
+    {
+      "title": "Final UI saves and reopens Declassify with redactions",
+      "result": "pass",
+      "case": "DOD-SYN-2001-034",
+      "status": "awaiting_reviewer"
+    },
+    {
+      "title": "Final UI saves and reopens Retain classification",
+      "result": "pass",
+      "case": "DOD-SYN-2001-035",
+      "status": "awaiting_supervisor"
+    },
+    {
+      "title": "Final UI saves and reopens Specialist review",
+      "result": "pass",
+      "case": "DOD-SYN-2001-036",
+      "status": "awaiting_specialist"
+    },
+    {
+      "title": "Final UI saves and reopens Insufficient information",
+      "result": "pass",
+      "case": "DOD-SYN-2001-037",
+      "status": "awaiting_reviewer"
+    },
+    {
+      "title": "Focused source arrow keys do not navigate to another case",
+      "result": "pass"
+    },
+    {
+      "title": "Keyboard passage selection preserves Unicode code-point offsets and useful apply focus",
+      "result": "pass",
+      "start": 439
+    },
+    {
+      "title": "Repeated passage results are bounded clearly and Escape returns to the chosen occurrence",
+      "result": "pass"
+    },
+    {
+      "title": "Redaction tutorial stays dismissed on mode revisit and remains available on demand",
+      "result": "pass"
+    },
+    {
+      "title": "Context-menu reason Escape restores the visible redaction action",
+      "result": "pass"
+    },
+    {
+      "title": "No-match and overlapping passage choices leave valid candidates intact",
+      "result": "pass"
+    },
+    {
+      "title": "Suggestions remain modal and preserve candidate and rationale state",
+      "result": "pass"
+    },
+    {
+      "title": "Browser Back after verified submission shows saved readonly state",
+      "result": "pass"
+    }
+  ],
+  "javascript_errors": [],
+  "credentials_included": false,
+  "qa_method_correction": "The initial script treated the present empty HTML open attribute as false and closed the passage picker; corrected with explicit is None, then resumed final groups. Its overlap helper also expected a reason dialog for a deliberately rejected overlap; final check correctly asserts the inline rejection instead. No product defect or production-code rollback was needed for either harness correction."
+}

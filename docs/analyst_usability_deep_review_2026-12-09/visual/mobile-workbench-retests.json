@@ -1,0 +1,349 @@
+{
+  "scope": "Fresh mobile/keyboard/passage/modal/empty-state analyst tasks, isolated8014 only",
+  "checks": [
+    {
+      "name": "Zero-queue action explanation, available view,44px touch controls and empty-search recovery",
+      "result": "pass"
+    },
+    {
+      "name": "Keyboard passage search and Escape return to a visible control",
+      "result": "pass",
+      "id": "",
+      "visible": true,
+      "top": 794.453125,
+      "header": 158.703125
+    },
+    {
+      "name": "Unicode-preceded exact occurrence becomes candidate, touch actions fit, Locate shows the correct source passage",
+      "result": "pass"
+    },
+    {
+      "name": "Editing every candidate reason updates recommendation completeness",
+      "result": "pass"
+    },
+    {
+      "name": "Suggestions scroll internally, Close stays visible, Escape restores focus and preserves rationale/candidate",
+      "result": "pass"
+    },
+    {
+      "name": "Guide and optional Ask open separately without discarding the active recommendation",
+      "result": "pass"
+    },
+    {
+      "name": "Narrow queue table can be focused and scrolled with keyboard arrows",
+      "result": "pass"
+    },
+    {
+      "name": "Oversized worklist focus keeps column headings below the sticky header in all three views",
+      "result": "pass",
+      "details": [
+        {
+          "view": "pending",
+          "regionTop": 174.453125,
+          "headerBottom": 158.703125,
+          "scrollLeft": 480
+        },
+        {
+          "view": "available",
+          "regionTop": 175.0625,
+          "headerBottom": 158.703125,
+          "scrollLeft": 0
+        },
+        {
+          "view": "history",
+          "regionTop": 174.234375,
+          "headerBottom": 158.703125,
+          "scrollLeft": 480
+        }
+      ]
+    },
+    {
+      "name": "Touch-emulated long passage selection and long-quote reason dialog fit390/720px and keyboard Apply remains visible",
+      "result": "pass",
+      "details": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "dialog": {
+            "x": 19,
+            "y": 114.671875,
+            "width": 352,
+            "height": 614.640625
+          },
+          "applyControl": {
+            "x": 220.609375,
+            "y": 669.71875,
+            "width": 128.796875,
+            "height": 38
+          },
+          "screenshot": "visual/after-mobile-long-quote-dialog.png"
+        },
+        {
+          "viewport": {
+            "width": 720,
+            "height": 500
+          },
+          "dialog": {
+            "x": 50,
+            "y": 16,
+            "width": 620,
+            "height": 468
+          },
+          "applyControl": {
+            "x": 519.609375,
+            "y": 424.390625,
+            "width": 128.796875,
+            "height": 38
+          },
+          "screenshot": "[not retained: visual/after-reflow720-long-quote-dialog.png]"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "name": "mobile-empty-queue",
+      "screenshot": "[not retained: visual/after-mobile-empty-queue.png]",
+      "url": "http://127.0.0.1:8014/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bodyWidth": 390,
+      "width": 390,
+      "headerBottom": 158.703125,
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "text": "Skip to main content\n  \n  \n    \n      \n      declassifyRecords review workspace\n    \n    \n",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 2079.921875,
+          "top": 0,
+          "right": 390,
+          "bottom": 2079.921875,
+          "left": 0
+        }
+      },
+      "dialogs": []
+    },
+    {
+      "name": "mobile-empty-search-recovery",
+      "screenshot": "[not retained: visual/after-mobile-empty-search-recovery.png]",
+      "url": "http://127.0.0.1:8014/?view=available#unassigned-cases",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bodyWidth": 390,
+      "width": 390,
+      "headerBottom": 158.703125,
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "text": "Skip to main content\n  \n  \n    \n      \n      declassifyRecords review workspace\n    \n    \n",
+        "rect": {
+          "x": 0,
+          "y": -1124,
+          "width": 390,
+          "height": 15564,
+          "top": -1124,
+          "right": 390,
+          "bottom": 14440,
+          "left": 0
+        }
+      },
+      "dialogs": []
+    },
+    {
+      "name": "mobile-picker-escape-focus",
+      "screenshot": "visual/after-mobile-picker-escape-focus.png",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bodyWidth": 390,
+      "width": 390,
+      "headerBottom": 158.703125,
+      "active": {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "Black out occurrence 1",
+        "rect": {
+          "x": 70.765625,
+          "y": 794.453125,
+          "width": 158.65625,
+          "height": 44,
+          "top": 794.453125,
+          "right": 229.421875,
+          "bottom": 838.453125,
+          "left": 70.765625
+        }
+      },
+      "dialogs": []
+    },
+    {
+      "name": "mobile-picker-recorded-candidate",
+      "screenshot": "visual/after-mobile-picker-recorded-candidate.png",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bodyWidth": 390,
+      "width": 390,
+      "headerBottom": 158.703125,
+      "active": {
+        "tag": "TEXTAREA",
+        "id": "candidate-reason-0",
+        "text": "",
+        "rect": {
+          "x": 61.78125,
+          "y": 751.765625,
+          "width": 268.4375,
+          "height": 76,
+          "top": 751.765625,
+          "right": 330.21875,
+          "bottom": 827.765625,
+          "left": 61.78125
+        }
+      },
+      "dialogs": []
+    },
+    {
+      "name": "mobile-locate-unicode-offset-candidate",
+      "screenshot": "[not retained: visual/after-mobile-locate-unicode-offset-candidate.png]",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bodyWidth": 390,
+      "width": 390,
+      "headerBottom": 158.703125,
+      "active": {
+        "tag": "MARK",
+        "id": "candidate-blackout-0",
+        "text": "ALPHA-20",
+        "rect": {
+          "x": 29.796875,
+          "y": 532,
+          "width": 67.8125,
+          "height": 16,
+          "top": 532,
+          "right": 97.609375,
+          "bottom": 548,
+          "left": 29.796875
+        }
+      },
+      "dialogs": []
+    },
+    {
+      "name": "mobile-suggestions-scroll-close",
+      "screenshot": "visual/after-mobile-suggestions-scroll-close.png",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bodyWidth": 390,
+      "width": 390,
+      "headerBottom": 158.703125,
+      "active": {
+        "tag": "BUTTON",
+        "id": "close-suggestions",
+        "text": "Close",
+        "rect": {
+          "x": 300.421875,
+          "y": 31,
+          "width": 54.578125,
+          "height": 30,
+          "top": 31,
+          "right": 355,
+          "bottom": 61,
+          "left": 300.421875
+        }
+      },
+      "dialogs": [
+        {
+          "id": "suggestions-dialog",
+          "rect": {
+            "x": 19,
+            "y": 8,
+            "width": 352,
+            "height": 828,
+            "top": 8,
+            "right": 371,
+            "bottom": 836,
+            "left": 19
+          },
+          "client": 821,
+          "scroll": 821
+        }
+      ]
+    },
+    {
+      "name": "mobile-ask-form-first",
+      "screenshot": "[not retained: visual/after-mobile-ask-form-first.png]",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD/ask",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bodyWidth": 390,
+      "width": 390,
+      "headerBottom": 158.703125,
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "text": "Skip to main content\n  \n  \n    \n      \n      declassifyRecords review workspace\n    \n    \n",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 2723.671875,
+          "top": 0,
+          "right": 390,
+          "bottom": 2723.671875,
+          "left": 0
+        }
+      },
+      "dialogs": []
+    },
+    {
+      "name": "mobile-keyboard-table-scroll",
+      "screenshot": "visual/after-mobile-keyboard-table-scroll.png",
+      "url": "http://127.0.0.1:8014/?view=pending",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bodyWidth": 390,
+      "width": 390,
+      "headerBottom": 158.703125,
+      "active": {
+        "tag": "DIV",
+        "id": "",
+        "text": "Record \u2195SummarySource \u2195Record date \u2191Marking \u2195Status \u2195Assigned \u2195\n      \n      \n        \n   ",
+        "rect": {
+          "x": 13.796875,
+          "y": 174.453125,
+          "width": 362.40625,
+          "height": 2756.375,
+          "top": 174.453125,
+          "right": 376.203125,
+          "bottom": 2930.828125,
+          "left": 13.796875
+        }
+      },
+      "dialogs": []
+    }
+  ],
+  "javascript_errors": [],
+  "credentials_included": false
+}

@@ -1,0 +1,348 @@
+{
+  "scope": "Fresh analyst functional task journey",
+  "findings": [
+    {
+      "id": "J01",
+      "severity": "medium",
+      "title": "Starting a filtered preview loses the worklist context",
+      "steps": [
+        "Search an available record and choose New.",
+        "Preview that record.",
+        "Choose Start working now.",
+        "Use the review back link."
+      ],
+      "expected": "The back link restores the searched/filtered worklist used to select this record.",
+      "actual": "Starting opens a plain record URL and the back link no longer contains the preview search/status.",
+      "evidence": [
+        "functional/02-preview-start-return-context.png"
+      ],
+      "review_url": "http://127.0.0.1:8013/documents/DOD-SYN-2001-018",
+      "back_link": "/#review-queue"
+    },
+    {
+      "id": "J02",
+      "severity": "medium",
+      "title": "A stale inline claim shows a generic unavailable page instead of a case-selection recovery",
+      "steps": [
+        "Keep an available case visible in the homepage list.",
+        "Another analyst claims that case.",
+        "Choose the stale inline Claim case button."
+      ],
+      "expected": "Explain that the case was claimed by another analyst, retain search/view context and return to the available-case list.",
+      "actual": "A generic styled404 says the page is unavailable or access changed; it gives no claim-specific explanation and its generic return link loses the selection context. Ownership remains correctly protected.",
+      "evidence": [
+        "functional/03-inline-claim-race.png"
+      ],
+      "hypothesis_correction": "The initial raw-JSON hypothesis was not confirmed: the existing HTML404 handler supplies a styled generic page."
+    },
+    {
+      "id": "J03",
+      "severity": "medium",
+      "title": "Auto-advancing after submission gives no receipt for the case just saved",
+      "steps": [
+        "Complete a valid recommendation.",
+        "Choose Submit disposition and load next record.",
+        "Read the page that appears."
+      ],
+      "expected": "Name the saved case and chosen recommendation, explain routing, and make the submitted record easy to reopen.",
+      "actual": "A different record appears with no success message identifying the saved case; the analyst must reconstruct whether the submission succeeded.",
+      "evidence": [
+        "functional/04-submit-next-no-receipt.png"
+      ],
+      "landed": "http://127.0.0.1:8013/documents/DOD-SYN-2001-002",
+      "notices": []
+    },
+    {
+      "id": "J04",
+      "severity": "medium",
+      "title": "Retain-classification tracking names the wrong receiving authority",
+      "steps": [
+        "Submit Retain classification with a valid rationale.",
+        "Reopen the submitted case.",
+        "Compare the status with its Review chain."
+      ],
+      "expected": "Awaiting supervisor and the receiving-authority description agree.",
+      "actual": "The status awaits a supervisor but the review chain says Sent to internal DoD reviewer.",
+      "evidence": [
+        "functional/05-retain-routing-mismatch.png"
+      ],
+      "routing": "READ-ONLY CASE TRACKING\nReview chain\nAWAITING SUPERVISOR\nAnalyst disposition submitted\n\nRetain Classification \u00b7 2026-12-10T03:29:29+00:00\n\nSent to internal DoD reviewer\n\nAwaiting action from the receiving authority.\n\nTracking only. This initial-analyst view cannot record, edit, or simulate downstream actions."
+    },
+    {
+      "id": "J05",
+      "severity": "low",
+      "title": "The submitted label changes Insufficient information to Human Review",
+      "steps": [
+        "Choose Insufficient information and submit.",
+        "Reopen the submitted record."
+      ],
+      "expected": "Use the same choice label in the form, submitted summary, dashboard and history.",
+      "actual": "The saved assessment heading is 'Human Review', replacing the analyst-facing choice with an internal action name.",
+      "evidence": [
+        "functional/06-insufficient-label-mismatch.png"
+      ]
+    },
+    {
+      "id": "J06",
+      "severity": "medium",
+      "title": "Escaping the redaction reason dialog loses a usable keyboard focus target",
+      "steps": [
+        "Choose Declassify with redactions.",
+        "Select record text and use its context-menu Black out selected text action.",
+        "Press Escape in Explain this blackout."
+      ],
+      "expected": "Return focus to the visible record selection or Black out selected text control.",
+      "actual": "The dismissed dialog restores focus to a hidden menu item or the document body, leaving keyboard users without a clear return point.",
+      "evidence": [
+        "functional/09-context-reason-escape-focus.png"
+      ],
+      "focus": {
+        "id": "redaction-reason",
+        "tag": "TEXTAREA",
+        "visible": false,
+        "top": 0
+      }
+    },
+    {
+      "id": "J07",
+      "severity": "low",
+      "title": "The full redaction tutorial interrupts every return to the redaction choice",
+      "steps": [
+        "Choose Declassify with redactions and dismiss the instructions.",
+        "Add a candidate.",
+        "Temporarily inspect a different recommendation choice.",
+        "Return to Declassify with redactions."
+      ],
+      "expected": "Keep help available on demand without repeatedly covering an already-started workbench.",
+      "actual": "The same modal tutorial opens again even though the analyst has already added and explained a candidate.",
+      "evidence": [
+        "functional/11-repeated-redaction-tutorial.png"
+      ]
+    },
+    {
+      "id": "J08",
+      "severity": "medium",
+      "title": "Manual passage selection lacks a discoverable keyboard or touch equivalent",
+      "steps": [
+        "Open a pending record using only the keyboard.",
+        "Choose Declassify with redactions.",
+        "Try to focus/select a passage without a mouse."
+      ],
+      "expected": "Provide a keyboard-reachable selection method or an equivalent passage-search workflow with clear instructions.",
+      "actual": "There is no passage chooser or search-to-redact workflow. Selecting static text requires a pointer or undisclosed browser caret browsing. Chromium can auto-focus the scrollable pane despite tabIndex=-1, so the issue is passage selection rather than universal inability to receive Tab.",
+      "evidence": [
+        "[not retained: functional/12-long-record-redaction-workbench.png]"
+      ],
+      "record_focusability": {
+        "ownTab": -1,
+        "children": 0
+      }
+    },
+    {
+      "id": "J09",
+      "severity": "high",
+      "title": "Submitting after sign-in expiry or renewal discards the analyst draft",
+      "steps": [
+        "Write a valid pending-case recommendation.",
+        "Expire the shared sign-in by signing out in a second tab, with or without signing back in there.",
+        "Submit the original recommendation."
+      ],
+      "expected": "Keep the recommendation, reasons and candidates in place; explain that sign-in needs renewal and let the analyst retry with a fresh verified session.",
+      "actual": "Expired sign-in redirects to Login; signing back in first causes a raw CSRF403. Both replace the original page and lose the draft without saving it.",
+      "evidence": [
+        "functional/13-expired-submit-draft-loss.png",
+        "functional/14-stale-signin-submit-loss.png"
+      ],
+      "variants": [
+        {
+          "variant": "expired_signin",
+          "status": 200,
+          "landed": "http://127.0.0.1:8013/login",
+          "draft_present": false,
+          "assessment_unchanged": true,
+          "evidence": "functional/13-expired-submit-draft-loss.png"
+        },
+        {
+          "variant": "stale_csrf_after_same_user_relogin",
+          "status": 403,
+          "landed": "http://127.0.0.1:8013/documents/DOD-SYN-2001-002/assessment",
+          "draft_present": false,
+          "assessment_unchanged": true,
+          "evidence": "functional/14-stale-signin-submit-loss.png"
+        }
+      ]
+    },
+    {
+      "id": "J10",
+      "severity": "low",
+      "title": "Native Unicode length limits contradict the rationale counter",
+      "steps": [
+        "Focus Analyst rationale with a normal keyboard editing operation.",
+        "Insert2000 astral Unicode characters.",
+        "Try inserting one more while the helper still permits4000characters."
+      ],
+      "expected": "Allow up to4000 Unicode characters in the rationale, consistently with server validation and the displayed counter.",
+      "actual": "Native maxlength counts UTF16 units and blocks the next astral character at2000 while the page counter reports2000of4000. Passage search similarly stops at1000astralcharacters despite a2000codepoint policy. The reason dialog already correctly allows300astralcharacters.",
+      "evidence": [
+        "functional/15-unicode-rationale-native-boundary.png"
+      ],
+      "keyboard_insert_text_probe": {
+        "rationale": {
+          "characters_before": 2000,
+          "characters_after_one_more": 2000,
+          "native_maxlength": "4000",
+          "displayed_requirement": "At least 20 characters after removing surrounding spaces; maximum 4,000 total.",
+          "displayed_length": "2000"
+        },
+        "passage": {
+          "characters_before": 1000,
+          "characters_after_one_more": 1000,
+          "native_maxlength": "2000"
+        },
+        "reason": {
+          "characters": 300,
+          "native_maxlength": "600"
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "title": "Read-only preview does not reserve or submit a case",
+      "result": "pass",
+      "case": "DOD-SYN-2001-018",
+      "body_chars": 3596
+    },
+    {
+      "title": "Claim case builds queue and remains on homepage",
+      "result": "pass",
+      "case": "DOD-SYN-2001-020",
+      "url": "http://127.0.0.1:8013/?queue=added&case=DOD-SYN-2001-020#review-queue",
+      "notice": "DOD-SYN-2001-020 is in your review queue. Add more cases below, then choose Start queue when ready."
+    },
+    {
+      "title": "Recommendation remains disabled for missing or whitespace rationale",
+      "result": "pass"
+    },
+    {
+      "title": "Unredacted disposition saved once and advances",
+      "result": "pass",
+      "case": "DOD-SYN-2001-020",
+      "state": {
+        "id": "DOD-SYN-2001-020",
+        "status": "awaiting_reviewer",
+        "assigned_to": 2,
+        "username": "testuser",
+        "assessments": 1,
+        "decisions": 1
+      },
+      "landed": "http://127.0.0.1:8013/documents/DOD-SYN-2001-002"
+    },
+    {
+      "title": "Specialist recommendation submits and tracks the specialist path",
+      "result": "pass",
+      "case": "DOD-SYN-2001-023"
+    },
+    {
+      "title": "Manual candidate records text, reason and running count",
+      "result": "pass",
+      "candidate_count": 1,
+      "focus_after_apply": {
+        "id": "add-redaction",
+        "tag": "BUTTON",
+        "visible": true,
+        "top": 116.484375
+      }
+    },
+    {
+      "title": "Overlap rejected without losing original candidate",
+      "result": "pass",
+      "count": 1
+    },
+    {
+      "title": "Without-redactions blocks contradictory retained candidates",
+      "result": "pass",
+      "message": "Remove the candidate blackouts before recommending declassification without redactions, or choose Declassify with redactions."
+    },
+    {
+      "title": "Redacted recommendation submits and reopens readonly with recorded candidate",
+      "result": "pass"
+    },
+    {
+      "title": "Long-record draft survives suggestion modal and Escape",
+      "result": "pass",
+      "restored_focus": {
+        "id": "reveal-recommendation",
+        "tag": "BUTTON",
+        "visible": true,
+        "top": 119.953125
+      }
+    }
+  ],
+  "notes": [
+    {
+      "title": "Analyst landing state",
+      "heading": "Review records and explain your recommendation",
+      "pending": [
+        "DOD-SYN-2001-002",
+        "DOD-SYN-2001-007",
+        "DOD-SYN-2001-008",
+        "DOD-SYN-2001-009",
+        "DOD-SYN-2001-010",
+        "DOD-SYN-2001-011",
+        "DOD-SYN-2001-012",
+        "DOD-SYN-2001-013",
+        "DOD-SYN-2001-014",
+        "DOD-SYN-2001-015",
+        "QA-LONG-RECORD"
+      ],
+      "metrics": "DAILY QUOTA\n5 / 100\n95 remaining today\nREVIEWS STARTED\n5\nAcross your queue\nSUBMITTED\n5\nAnalyst dispositions today",
+      "queue_top": 1391.296875,
+      "available_top": 3499.0625
+    },
+    {
+      "title": "Detailed redaction work case",
+      "case": "DOD-SYN-2001-024",
+      "extra_case": "DOD-SYN-2001-025"
+    },
+    {
+      "title": "Long record reader metrics",
+      "characters": 19314,
+      "record": {
+        "tabindex": null,
+        "role": null,
+        "clientHeight": 740,
+        "scrollHeight": 7624,
+        "clientWidth": 783,
+        "scrollWidth": 783
+      }
+    },
+    {
+      "title": "Native submit expiry baseline",
+      "variants": [
+        {
+          "variant": "expired_signin",
+          "status": 200,
+          "landed": "http://127.0.0.1:8013/login",
+          "draft_present": false,
+          "assessment_unchanged": true,
+          "evidence": "functional/13-expired-submit-draft-loss.png"
+        },
+        {
+          "variant": "stale_csrf_after_same_user_relogin",
+          "status": 403,
+          "landed": "http://127.0.0.1:8013/documents/DOD-SYN-2001-002/assessment",
+          "draft_present": false,
+          "assessment_unchanged": true,
+          "evidence": "functional/14-stale-signin-submit-loss.png"
+        }
+      ]
+    }
+  ],
+  "javascript_errors": [],
+  "credentials_included": false,
+  "source_edits": false,
+  "baseline_checkpoint": "3468aa3",
+  "baseline_source_checkpoint": "25b1d5e",
+  "final_issue_status": "All10 findings fixed and retested"
+}

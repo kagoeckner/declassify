@@ -1,0 +1,129 @@
+{
+  "scope": "Fresh extremely picky analyst visual/keyboard walkthrough; isolated8014 only",
+  "baseline_checkpoint": "3468aa3",
+  "fixtures": "Disposable synthetic main/empty-queue accounts and long record; no actual model evaluation",
+  "findings": [
+    {
+      "id": "V01",
+      "severity": "medium",
+      "title": "Repeated onboarding and stacked history bury the analyst worklists",
+      "steps": [
+        "Sign in as testuser on desktop or390px mobile.",
+        "Try to find pending assignments or choose an available case without using browser search."
+      ],
+      "expected": "Daily work and case selection are immediately discoverable while the main training guide remains prominent.",
+      "actual": "Your review queue begins at y1410 desktop/y3215 mobile; available cases start y3500/y6774. Pending and routed cases share one table, followed by a second long pool.",
+      "fix": "Provide separate To review/Available cases/Case history views with early count links; preserve the problem framing and a compact prominent main manual, collapse repeat instructions/progress.",
+      "evidence": [
+        "visual/desktop-home-first-viewport.png",
+        "visual/mobile-home-first-viewport.png",
+        "[not retained: visual/mobile-zeroqueue-first-viewport.png]"
+      ],
+      "status": "fixed and retested"
+    },
+    {
+      "id": "V02",
+      "severity": "medium",
+      "title": "Submitted case repeats inline suggestions and buries its recorded recommendation",
+      "steps": [
+        "Open already submitted case001.",
+        "Find the saved analyst recommendation and review chain."
+      ],
+      "expected": "Saved recommendation/status should be apparent, and suggestions should remain in the requested dialog.",
+      "actual": "Full .legacy-suggestions content appears inline below the dialog launcher, putting saved disposition at document y2317.",
+      "fix": "Functional agent owns readonly ordering and intentional fallback-only inline suggestions.",
+      "evidence": [
+        "visual/desktop-case-first-viewport.png",
+        "visual/laptop-case-keyboard-order.png"
+      ],
+      "status": "fixed and retested"
+    },
+    {
+      "id": "V03",
+      "severity": "medium",
+      "title": "The long-source sticky pane is taller than a normal laptop viewport",
+      "steps": [
+        "Open QA-LONG-RECORD at1366x768.",
+        "Scroll to read the source and try to use its lower edge/scrollbar."
+      ],
+      "expected": "The reading pane fits between the sticky header and viewport bottom.",
+      "actual": "Pane top88/bottom881.86, text min-height650 while max-height568.32; min-height wins, leaving its bottom114px below viewport.",
+      "fix": "Use a bounded flex reading pane with min-height0 and viewport-relative height; keep a bounded standalone source region on narrow screens.",
+      "evidence": [
+        "visual/laptop-long-record-source-height.png"
+      ],
+      "status": "fixed and retested"
+    },
+    {
+      "id": "V04",
+      "severity": "medium",
+      "title": "A reading-region arrow key changes case unexpectedly",
+      "steps": [
+        "Open submitted case001.",
+        "Tab naturally to the source PRE (step11 in baseline), then press ArrowRight."
+      ],
+      "expected": "Reading/source keyboard use must not change cases.",
+      "actual": "Focused source ArrowRight navigates from001 to002 through the global case shortcut.",
+      "fix": "Functional agent will exclude source/read/selection controls from global navigation and keep explicit navigation buttons.",
+      "evidence": [
+        "visual/laptop-case-keyboard-order.png",
+        "[not retained: visual/laptop-source-arrow-navigation.png]"
+      ],
+      "status": "fixed and retested"
+    },
+    {
+      "id": "V05",
+      "severity": "medium",
+      "title": "Keyboard focus is hidden by the sticky header and navigation must be traversed repeatedly",
+      "steps": [
+        "Open a case and move through its controls with Tab.",
+        "Reach the aside Analyst Guide link after the source."
+      ],
+      "expected": "Focused controls remain visible, and repeated site navigation can be skipped.",
+      "actual": "The Analyst Guide link is scrolled to viewport y15 behind the76px header; the first six Tabs always traverse site navigation, with no skip link.",
+      "fix": "Add a visible-on-focus Skip to main content link, focusable main target, appropriate focus scroll margins, and clear current-page navigation semantics.",
+      "evidence": [
+        "visual/laptop-case-keyboard-order.png"
+      ],
+      "status": "fixed and retested"
+    }
+  ],
+  "additional_fixes": [
+    "Training target/recorded recommendations labeled by UTC day, not release quota",
+    "Keyboard-focusable queue table regions and narrow-screen scroll hints",
+    "Form-first Ask layout and compact keyboard/touch passage picker styles coordinated with peer agents"
+  ],
+  "test_method_corrections": [
+    "The first context-menu capture happened before pending source scroll events settled and the menu immediately closed. A250ms settle then the same real right-click workflow succeeded; not counted as a product defect.",
+    "The first after-run search selector matched hidden claim-form fields; scoping to the visible accessible textbox resolved it without app changes.",
+    "A strict5px viewport-bottom margin was replaced with1px rounding tolerance; final laptop source bottom is768.42 in768px viewport.",
+    "Locate smooth scrolling was checked after its target became visible, instead of an arbitrary400ms delay."
+  ],
+  "credentials_included": false,
+  "production_data_mutations": false,
+  "iteration_findings": [
+    {
+      "title": "Oversized keyboard worklist region aligned beneath sticky header",
+      "actual": "After making the narrow results table keyboard-focusable, Chromium placed its top at y0 while the sticky header covered the column labels.",
+      "fix": "Scoped queue.js focus handling runs after native focus and aligns the region16px below the measured sticky-header bottom.",
+      "retest": "All three worklists checked at390px; column headings visible and keyboard horizontal scrolling preserved.",
+      "evidence": "visual/after-mobile-keyboard-table-scroll.png",
+      "status": "fixed and retested"
+    }
+  ],
+  "final_checks": {
+    "layout_and_navigation_groups": 7,
+    "mobile_workbench_and_focus_groups": 9,
+    "all_passed": true,
+    "javascript_errors": 0,
+    "widths": [
+      1440,
+      1366,
+      720,
+      390
+    ],
+    "real_touch_hardware_tested": false,
+    "touch_emulation_tested": true,
+    "actual_model_generation_tested": false
+  }
+}

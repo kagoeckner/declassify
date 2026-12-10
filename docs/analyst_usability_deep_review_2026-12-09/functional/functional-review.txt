@@ -1,0 +1,109 @@
+DECLASSIFY -- DEEP ANALYST FUNCTIONAL REVIEW
+December 9,2026 (America/New_York)
+
+Scope
+  Fresh, agent-led Chromium work through the actual analyst interface using only
+  a disposable loopback fixture. Main testuser began with pending and submitted
+  work; new-analyst began with an empty queue; another analyst and admin supported
+  controlled claim/assignment/session races. The source included100 bundled
+  synthetic cases and one 44-paragraph,20k-character Unicode record. No actual
+  user database, real model endpoint, AWS resource or dependency was changed by
+  this reviewer. No human participants are claimed.
+
+Confirmed functional findings: 10, all fixed and retested
+  J01 -- Preview Start dropped the original worklist filters. Fixed by carrying
+         bounded search/status/view through Start, case navigation and Back.
+  J02 -- Stale inline Claim showed a generic unavailable page. Fixed with a
+         claim-specific explanation and contextual recovery. The initial raw
+         JSON hypothesis was not confirmed: the baseline was already styled 404.
+  J03 -- Auto-advancing after submit showed no receipt. Fixed by naming the
+         saved case, recommendation and receiving authority, with a reopen link.
+  J04 -- Retain classification awaited supervisor but named an internal reviewer
+         in the review chain. Fixed to describe the current authority correctly.
+  J05 -- Saved Insufficient information became Human Review. Fixed with shared
+         analyst-facing labels in saved summaries and tracking.
+  J06 -- Escape from a context-menu blackout reason dialog restored hidden-menu
+         focus. Fixed to return to a visible action; applying focuses the new
+         candidate reason. Picker cancellation returns to its selected occurrence.
+  J07 -- The full redaction tutorial interrupted every mode revisit. Fixed with
+         first-use display and a persistent on-demand Redaction help action.
+  J08 -- Pointer/caret browsing was the only manual passage-selection method.
+         Added keyboard/touch exact passage search with occurrence context and
+         blackout actions. Chromium can auto-focus scrollable PRE despite its
+         old tabIndex=-1, so this finding concerns selection, not all Tab access.
+  J09 -- Valid submit after logout lost the draft at Login; renewed sign-in lost
+         it at raw CSRF 403. Fixed with fresh current-actor/session checks plus
+         protected actual submission. Late failures keep rationale, choice and
+         candidates. Committed-but-lost responses explicitly state uncertainty;
+         there is no automatic resubmit. Actual POST freezes editing until its
+         result, while the server still enforces authorization/CSRF/atomic writes.
+         A different signed-in account cannot sign the old analyst's draft;
+         new-tab recovery explicitly instructs sign-out then original sign-in.
+  J10 -- Native UTF16 maxlength blocked 2000 astral rationale characters while
+         the counter allowed 4000; passage entry stopped at 1000. Verified using
+         keyboard.insert_text rather than fill. JS native bounds now allow the
+         Unicode code-point policy, with the original server limits unchanged.
+         Mixed 4001-character rationale and 2001-character passage stay rejected.
+
+Cross-review fixes integrated and browser checked
+  Recommendation form appears before detailed reference material on pending
+  cases; saved recommendation is first on readonly cases. Full inline advisory
+  content appears only for explicit legacy/full-page reveal, not automatically
+  on submitted records. Main guide access precedes suggestions near the heading.
+  Optional Ask opens in a new tab to preserve active work. Reader arrows do not
+  trigger case navigation. Persisted dates explicitly identify UTC. Successful
+  browser Back returns to saved readonly state; confirmed saved BFCache pages
+  are refreshed, while unsubmitted restored drafts retain their leave guard.
+
+Final browser results: 36 distinct check groups, all passed
+  session-retests.json: 7 groups. Expired sign-in preservation; new-tab sign-in and
+  retry; renewed same-user CSRF; different actor refusal; connection recovery;
+  already-submitted case; actual different-account sign-out/original-sign-in
+  recovery. The first six were replayed against the final fetch submission path.
+
+  late-submission-retests.json: 6 groups. Sign-out after successful preflight;
+  actual final-server CSRF 403; reassignment after check yielding 404; concurrent
+  real assessment yielding 409; successful 303 commit followed by a lost browser
+  response; frozen controls and exactly one POST despite duplicate submit events.
+  Controlled request interception surrounds real application transactions and is
+  explicitly recorded; it is not model simulation or an inference result.
+
+  journey-retests.json: 18 groups. Empty queue; claim/build/start; filtered preview
+  and contextual Back; competing claim recovery; optional Ask/draft continuity;
+  all five recommendations saved/reopened; source keyboard safety; code-point
+  offsets after Unicode; 44 repeated passage matches with 20 clearly displayed;
+  tutorial/help; visible context-menu focus; no-match/overlap handling; modal
+  candidate/rationale preservation; Back after save gives readonly state.
+
+  unicode-boundary-retests.json: 5 groups. Actual keyboard 4000-astral rationale,
+  mixed overflow, 2000-astral passage, passage overflow and 300-astral reason.
+  These boundary probes submitted no decisions.
+
+Automated checks from this reviewer
+  Seven new HTTP cases plus existing guidance, saved-redaction and suggestion
+  checks: 41 passed in 12.34 seconds. Root's complete final suite subsequently
+  passed 694 tests and 12 subtests with one optional TLS skip and one existing
+  Starlette warning in 199.99 seconds. Final JS syntax and diff checks passed.
+  The new tests verify actual saved state, matching user labels/routing, no
+  hidden duplicate advice/audit writes, safe new-tab/context links, and preserved
+  explicit legacy presentation semantics. Browser checks cover the JS behaviors.
+
+Method corrections and limits
+  A boolean HTML open attribute returns an empty string when present. The first
+  long-record QA helper incorrectly treated it as closed and toggled the picker;
+  this was corrected to test presence, and the last three groups resumed. Its
+  overlap helper also wrongly expected a reason dialog for a deliberately rejected
+  overlap; the final check correctly asserts the inline rejection. Neither was a
+  product defect. All groups ultimately passed and no failure capture is needed.
+  Actual local inference was unconfigured, so this review makes no inference
+  quality claim. Keyboard/mobile affordances were evaluated by agents, not by a
+  recruited user study. Private metadata, credentials, cookies, scripts, exports
+  and task-state files must be excluded from retained evidence.
+
+Final state
+  Source edits are frozen: review.html, review.js, new review HTTP tests and the
+  intentionally updated old guide-priority assertion. All browser contexts are
+  closed; root owns listener lifecycle and final local-preview update/commits.
+
+
+Packaging note: only the selected screenshots in checks.json are retained. Other named temporary captures may be omitted; no private state or script is included.

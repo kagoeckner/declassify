@@ -1,0 +1,7 @@
+{
+  "input_readonly_while_busy": false,
+  "submitted_question": "What does this synthetic record describe?",
+  "edited_question_while_busy": "A newly revised question typed while the answer is pending",
+  "new_edits_discarded_by_navigation": true,
+  "model_calls": "none; POST interrupted and redirected to explicitly labeled storage fixture"
+}
