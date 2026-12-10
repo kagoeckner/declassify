@@ -1272,9 +1272,22 @@ def guidance(request: Request, q: str = ""):
 
 @app.get("/guidance/files/{filename}")
 def guidance_file(request: Request, filename: str):
-    user, _ = _auth(request)
+    user, csrf = _auth(request)
     if not user:
         return _login_redirect()
+    if filename == guidance_data.DESK_GUIDE_FILENAME:
+        view = guidance_data.get_desk_guide_view()
+        return TEMPLATES.TemplateResponse(
+            request=request,
+            name="desk_guide.html",
+            status_code=200 if view else 503,
+            context=_context(
+                request, user, csrf,
+                guide_source=view["source"] if view else None,
+                guide_content=view["content"] if view else "",
+                guide_unavailable=view is None,
+            ),
+        )
     manifest_path = PROJECT_ROOT / "data" / "guidance" / "guidance_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     source = next(

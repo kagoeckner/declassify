@@ -33,6 +33,7 @@ _SOURCE_FILES = {
     "DOD-SYNTHETIC-ANALYST-GUIDE-1.0": "dod_synthetic_declassification_analyst_desk_guide.html",
 }
 _SYNTHETIC_ID = "DOD-SYNTHETIC-ANALYST-GUIDE-1.0"
+DESK_GUIDE_FILENAME = _SOURCE_FILES[_SYNTHETIC_ID]
 _SOURCE_URLS = {
     "DODI-5200.01-CH2": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/520001p.pdf",
     "DODM-5200.01-V1-CH3": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/520001m_vol1.PDF",
@@ -180,6 +181,29 @@ def get_guidance_catalog() -> list[dict[str, Any]]:
             "warnings": warnings,
         })
     return result
+
+
+def get_desk_guide_view() -> dict[str, Any] | None:
+    """Present the fixed, verified training guide inside the application layout.
+
+    Only this allowlisted source supplies HTML. Uploaded records, model output
+    and browser parameters never become trusted markup. Its original bytes and
+    citation hashes remain unchanged by the presentation wrapper.
+    """
+    source = next((item for item in get_guidance_catalog() if item["id"] == _SYNTHETIC_ID), None)
+    if not source or not source["local_verified"]:
+        return None
+    local = _local_file(DESK_GUIDE_FILENAME)
+    if local is None or local[1] != source["source_sha256"]:
+        return None
+    try:
+        document = local[0].decode("utf-8")
+    except UnicodeError:
+        return None
+    bodies = list(re.finditer(r"<main\b[^>]*>(.*?)</main\s*>", document, flags=re.IGNORECASE | re.DOTALL))
+    if len(bodies) != 1 or re.search(r"<main\b", bodies[0].group(1), flags=re.IGNORECASE):
+        return None
+    return {"source": source, "content": bodies[0].group(1).strip()}
 
 
 @lru_cache(maxsize=80)
