@@ -149,6 +149,32 @@ def _suggested_redactions(body: str) -> list[dict[str, Any]]:
     ]
 
 
+def _saved_redaction_view(body: str, decision: dict[str, Any] | None) -> tuple[list[dict[str, Any]], bool]:
+    """Display compatible saved annotations without rewriting historical data."""
+    recorded = (decision or {}).get("redactions", [])
+    if not isinstance(recorded, list):
+        return [], True
+    candidates: list[dict[str, Any]] = []
+    invalid = False
+    for item in recorded:
+        if not isinstance(item, dict):
+            invalid = True
+            continue
+        start, end, reason = item.get("start"), item.get("end"), item.get("reason")
+        if (type(start) is not int or type(end) is not int or not 0 <= start < end <= len(body)
+                or not isinstance(reason, str) or not 1 <= len(reason.strip()) <= 300 or "\0" in reason):
+            invalid = True
+            continue
+        candidates.append({"start": start, "end": end, "reason": reason, "text": body[start:end]})
+    valid = []
+    for item in sorted(candidates, key=lambda span: (span["start"], span["end"])):
+        if valid and item["start"] < valid[-1]["end"]:
+            invalid = True
+            continue
+        valid.append(item)
+    return valid, invalid
+
+
 def _disposition_scores(
     result: dict[str, Any] | None,
     redactions: list[dict[str, Any]],
@@ -758,6 +784,7 @@ def _render_review_page(
     decision = db.get_latest_decision(document_id)
     own_assessment = db.get_assessment(document_id, user["id"])
     assessment = own_assessment or (db.get_latest_assessment(document_id) if decision else None)
+    saved_redactions, saved_redactions_invalid = _saved_redaction_view(document["body"], decision)
     if reveal_requested and db.get_recommendation(document_id):
         try:
             db.record_recommendation_view(document_id, user["id"], request.cookies.get("aegis_session"))
@@ -812,6 +839,8 @@ def _render_review_page(
             csrf,
             document=document,
             assessment=assessment,
+            saved_redactions=saved_redactions,
+            saved_redactions_invalid=saved_redactions_invalid,
             form_state=form_state or {"assessment": "", "rationale": "", "redactions": [], "finding_ids": []},
             form_errors=form_errors or {},
             recommendation=recommendation_result,

@@ -79,11 +79,42 @@
       <div><span class="eyebrow">Record text</span><h2>Extracted content</h2></div>
       {% if not assessment %}<button class="button ghost small" id="add-redaction" type="button" hidden>Black out selected text</button>{% endif %}
     </div>
-    <div class="document-notice">Candidate blackouts are reversible annotations passed forward with the analyst disposition. They do not alter or sanitize the source record.</div>
+    <div class="document-notice">Candidate blackouts are reversible annotations passed forward with the analyst disposition. They do not alter or sanitize the source record. {% if not assessment %}For “Declassify with redactions,” select a passage and right-click to black it out, or use the button above.{% endif %}</div>
     <pre class="document-text" id="document-text">{{ document.body }}</pre>
+    <script id="record-source-data" type="application/json">{{ document.body|tojson }}</script>
   </section>
 
   <aside class="decision-panel">
+  {% if not assessment %}
+    <section class="panel blackout-workbench" id="analyst-redaction-tools"{% if draft.get('assessment') != 'declassify_with_redactions' and not errors.get('redactions') and not draft.get('redactions') %} hidden{% endif %} tabindex="-1" aria-labelledby="redaction-workbench-title" aria-describedby="redaction-help redaction-error"{% if errors.get('redactions') %} aria-invalid="true"{% endif %}>
+      <div class="blackout-workbench-heading"><div><div class="eyebrow">Your candidate annotations</div><h2 id="redaction-workbench-title">Candidate blackouts</h2></div><span class="tag"><span id="redaction-count">{{ draft.get('redactions', [])|length }}</span> total</span></div>
+      <p id="redaction-help" class="redaction-help">Select the smallest necessary passage in the record, then right-click and choose <strong>Black out selected text</strong>. You can also use the button above the record. Add a reason for each candidate and review the running list here.</p>
+      <p class="redaction-annotation-note">These blackouts are review annotations. They do not sanitize the source PDF or authorize release.</p>
+      <div id="redaction-list" class="redaction-list"><small>Candidate passages and their reasons appear here as you add them.</small></div>
+      <p id="redaction-live-status" class="redaction-live-status" role="status" aria-live="polite"></p>
+      <p class="form-field-error" id="redaction-error"{% if not errors.get('redactions') %} hidden{% endif %}>{{ errors.get('redactions', '') }}</p>
+      {% if recommendation %}<div class="suggested-redactions"><strong>System-suggested blackouts</strong>
+        {% for item in suggested_redactions %}<div class="suggested-span"><span>“{{ item.text }}”</span><small>{{ item.reason }} · offsets {{ item.start }}–{{ item.end }}</small></div>{% else %}<small>No passage-level redactions suggested by this fixed screen.</small>{% endfor %}
+      </div>{% endif %}
+      {% if recommendation and suggested_redactions %}<button class="button secondary small" id="use-suggested-redactions" type="button">Add all suggested blackouts</button>{% endif %}
+    </section>
+  {% elif saved_redactions|default([]) or saved_redactions_invalid|default(false) %}
+    <section class="panel blackout-workbench recorded-redactions" id="recorded-redactions" aria-labelledby="recorded-redactions-title">
+      <div class="blackout-workbench-heading"><div><div class="eyebrow">Submitted annotations · read only</div><h2 id="recorded-redactions-title">Recorded candidate redactions</h2></div><span class="tag">{{ saved_redactions|default([])|length }} total</span></div>
+      <p class="redaction-annotation-note">These candidates were passed forward with the analyst recommendation. The blackouts shown in the record are review annotations; they do not sanitize the source PDF or authorize release.</p>
+      {% if saved_redactions_invalid|default(false) %}<p class="warning-block compact" id="saved-redactions-warning" role="status">Some recorded candidate annotations could not be displayed because their saved data was invalid. Consult the case history before relying on this view.</p>{% endif %}
+      <div class="redaction-list">
+      {% for item in saved_redactions|default([]) %}
+        <article class="redaction-item">
+          <div class="redaction-item-header"><h3>Blackout {{ loop.index }}</h3></div>
+          <blockquote class="redaction-quote">{{ item.text }}</blockquote>
+          <div class="redaction-reason-readonly"><strong>Reason or authority</strong><p>{{ item.reason }}</p></div>
+          <small class="redaction-item-meta">Source offsets {{ item.start }}–{{ item.end }}</small>
+        </article>
+      {% else %}<small>No valid candidate annotations are available to display.</small>{% endfor %}
+      </div>
+    </section>
+  {% endif %}
   {{ primary_guide_card(compact=true) }}
   {% if recommendation %}
     {% set suggested_disposition = disposition_scores|max(attribute='score') %}
@@ -165,21 +196,11 @@
         <p class="form-field-error" id="assessment-error"{% if not errors.get('assessment') %} hidden{% endif %}>{{ errors.get('assessment', '') }}</p>
         {% if recommendation and recommendation.findings %}
         <fieldset class="evidence-checks" aria-describedby="evidence-help evidence-error"{% if errors.get('evidence') %} aria-invalid="true"{% endif %}><legend>Guidance findings passed forward</legend>
-          <p class="field-help" id="evidence-help">For “Declassify with redactions,” select a supporting finding here or add a candidate blackout below.</p>
+          <p class="field-help" id="evidence-help">For “Declassify with redactions,” select a supporting finding here or add a candidate blackout in the record. Review your candidates in the running list beside the record.</p>
           {% for finding in recommendation.findings %}{% set finding_id = finding.finding_id|default(finding.rule_id|default(finding.id|default(loop.index)))|string %}<label><input type="checkbox" name="finding_ids" value="{{ finding_id }}"{% if finding_id in draft.get('finding_ids', []) %} checked{% endif %}> {{ finding.title|default(finding.label|default('Finding')) }}</label>{% endfor %}
         </fieldset>
         {% endif %}
         <p class="form-field-error" id="evidence-error"{% if not errors.get('evidence') %} hidden{% endif %}>{{ errors.get('evidence', '') }}</p>
-        <div class="blackout-workbench" id="analyst-redaction-tools"{% if draft.get('assessment') != 'declassify_with_redactions' and not errors.get('redactions') %} hidden{% endif %} tabindex="-1" aria-describedby="redaction-help redaction-error"{% if errors.get('redactions') %} aria-invalid="true"{% endif %}>
-          <strong>Analyst blackout tool</strong>
-          <small id="redaction-help">Required for “Declassify with redactions” unless you select a supporting finding above. Select text in the record and choose “Black out selected text,” then enter a reason. Candidate blackouts are annotations and do not sanitize the source PDF.</small>
-          <div id="redaction-list" class="redaction-list"><small>No candidate blackouts captured. Select text in the record and choose “Black out selected text.”</small></div>
-          <p class="form-field-error" id="redaction-error"{% if not errors.get('redactions') %} hidden{% endif %}>{{ errors.get('redactions', '') }}</p>
-          {% if recommendation %}<div class="suggested-redactions"><strong>System-suggested blackouts</strong>
-            {% for item in suggested_redactions %}<div class="suggested-span"><span>“{{ item.text }}”</span><small>{{ item.reason }} · offsets {{ item.start }}–{{ item.end }}</small></div>{% else %}<small>No passage-level redactions suggested by this fixed screen.</small>{% endfor %}
-          </div>{% endif %}
-          {% if suggested_redactions %}<button class="button secondary small" id="use-suggested-redactions" type="button">Add all suggested blackouts</button>{% endif %}
-        </div>
         <label for="analyst-rationale">Analyst rationale <span class="required-label">(required)</span></label>
         <textarea id="analyst-rationale" name="rationale" rows="6" minlength="{{ 40 if draft.get('assessment') == 'retain_classification' else 20 }}" maxlength="4000" required aria-describedby="rationale-help rationale-error"{% if errors.get('rationale') %} aria-invalid="true"{% endif %} placeholder="Explain the controlling facts and reason for this disposition…">{{ draft.get('rationale', '') }}</textarea>
         <p class="field-help" id="rationale-help"><span id="rationale-requirement">At least {{ 40 if draft.get('assessment') == 'retain_classification' else 20 }} characters after removing surrounding spaces; maximum 4,000 total.</span> <span id="rationale-length">{{ draft.get('rationale', '')|length }}</span> entered.</p>
@@ -220,11 +241,30 @@
   </aside>
 </div>
 
+{% if assessment %}<script id="saved-redactions-data" type="application/json">{{ saved_redactions|default([])|tojson }}</script>{% endif %}
+
 {% if not assessment %}
+<div class="redaction-context-menu" id="redaction-context-menu" role="menu" aria-label="Selected record text" hidden>
+  <button id="redact-selection" type="button" role="menuitem" tabindex="-1">Black out selected text</button>
+</div>
+
+<dialog class="redaction-dialog redaction-reason-dialog" id="redaction-reason-dialog" aria-labelledby="redaction-reason-title" aria-describedby="redaction-reason-help">
+  <form id="redaction-reason-form" method="dialog">
+    <div class="dialog-header"><p class="eyebrow">Candidate annotation</p><h2 id="redaction-reason-title">Explain this blackout</h2></div>
+    <p id="redaction-reason-help">Give a specific reason or authority for protecting this passage. The candidate will appear in the running list beside the record.</p>
+    <blockquote class="redaction-selection-preview" id="redaction-selection-preview"></blockquote>
+    <label for="redaction-reason">Reason or authority <span class="required-label">(required)</span></label>
+    <textarea id="redaction-reason" rows="3" minlength="1" maxlength="300" required aria-describedby="redaction-reason-length-help redaction-reason-error"></textarea>
+    <p class="field-help" id="redaction-reason-length-help">Enter 1–300 characters. You can edit the reason in the running list.</p>
+    <p class="form-field-error" id="redaction-reason-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button class="button secondary" id="cancel-redaction-reason" type="button">Cancel</button><button class="button primary" type="submit">Apply blackout</button></div>
+  </form>
+</dialog>
+
 <dialog class="redaction-dialog" id="redaction-dialog" aria-labelledby="redaction-dialog-title">
   <div class="dialog-header"><p class="eyebrow">Redaction workbench</p><h2 id="redaction-dialog-title">Declassify with redactions</h2></div>
-  <p>Select the smallest passage that still requires protection, then choose <strong>Black out selected text</strong>. Each candidate remains reversible and must include a reason.</p>
-  <ol><li>Select text in the document pane.</li><li>Choose “Black out selected text.”</li><li>Enter the authority or reason.</li><li>Review the candidate before submitting.</li></ol>
+  <p>Select the smallest passage that still requires protection, then right-click and choose <strong>Black out selected text</strong>. Each candidate remains reversible and must include a reason.</p>
+  <ol><li>Select text in the record pane.</li><li>Right-click the selection and choose “Black out selected text,” or use the button above the record.</li><li>Enter the reason or authority and apply the blackout.</li><li>Review the running list beside the record. Edit reasons or remove candidates before submitting.</li></ol>
   <div class="warning-block"><strong>Candidate annotation only.</strong> This does not sanitize the source PDF or authorize release.</div>
   <div class="dialog-actions"><button class="button secondary" id="close-redaction-dialog" type="button">Close</button><button class="button primary" id="start-redacting" type="button">Start selecting text</button></div>
 </dialog>

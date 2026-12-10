@@ -166,6 +166,14 @@ was made before the earlier answer-workflow change in `.local/backups`.
 4. Choose **Save answer**. The draft then appears in your **Saved answers** list.
 5. Sign out, restart the app with the same database, sign in again and retrieve it.
 
+For candidate redactions, choose **Declassify with redactions**, highlight a
+passage in the record, then right-click and choose **Black out selected text**.
+Enter a reason and choose **Apply blackout**. The running list beside the record
+lets you edit reasons, locate passages and remove candidates; the button above
+the record provides a touch/keyboard alternative. Submitting the recommendation
+saves these annotations, which appear read-only when the case is reopened.
+Candidate blackouts do not sanitize the original document or authorize release.
+
 For a guidance comparison, choose **Compare the record with guidance**, select a
 verified passage and ask how it might apply to the record excerpt. The app sends
 only those short sources and the question. This mode is experimental: the current
