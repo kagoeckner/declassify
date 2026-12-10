@@ -43,7 +43,7 @@ def assign(case, user):
     return db.assign_document("ONE", user["id"], case.admin["id"], case.tokens[case.admin["id"]], path=case.path)
 
 
-def test_unassigned_catalog_has_metadata_only_and_no_analyst_body_access(cases):
+def test_unassigned_catalog_is_metadata_only_and_direct_review_or_inference_requires_claim(cases):
     case = cases
     public = db.list_claimable_documents(case.alice, path=case.path)
     assert len(public) == 2
@@ -158,3 +158,65 @@ def test_old_cohort_is_not_claimable_by_guessed_identifier(cases):
     db.insert_document({"id": "OLD", "body": "Older synthetic record", "document_date": "1980-01-01"}, path=case.path)
     with pytest.raises(LookupError):
         db.claim_document("OLD", case.alice["id"], case.tokens[case.alice["id"]], path=case.path)
+
+
+def test_unassigned_preview_records_observation_without_granting_review_access(cases):
+    case = cases
+    before = db.get_document("ONE", case.path)
+    before_sequence = db.verify_audit_chain(case.path)["events"]
+    preview = db.get_case_preview("ONE", case.alice["id"], case.tokens[case.alice["id"]], path=case.path)
+    assert preview["already_claimed"] is False and preview["document"] == before
+    assert db.get_document("ONE", case.path) == before
+    assert not db.can_access_document(preview["document"], case.alice, path=case.path)
+    assert not db.recommendation_was_presented("ONE", case.alice["id"], path=case.path)
+    events = [event for event in db.list_audit_events(object_id="ONE", path=case.path)
+              if event["sequence"] > before_sequence]
+    assert len(events) == 1 and events[0]["event_type"] == "CASE_PREVIEWED"
+    assert events[0]["details"] == {"assignment_changed": False}
+    with pytest.raises(LookupError):
+        begin(case, case.tokens[case.alice["id"]])
+
+
+@pytest.mark.parametrize("reason", ["forged_actor", "logout", "deactivated", "privileged_role"])
+def test_preview_requires_a_current_analyst_session_not_supplied_identity(cases, reason):
+    case = cases
+    actor = case.alice
+    token = case.tokens[case.alice["id"]]
+    if reason == "forged_actor":
+        actor = case.bob
+    elif reason == "logout":
+        db.delete_session(token, case.path)
+    elif reason == "deactivated":
+        db.deactivate_regular_user(case.admin["id"], actor["id"], path=case.path)
+    else:
+        with db.connection(case.path) as conn:
+            conn.execute("UPDATE users SET role='supervisor' WHERE id=?", (actor["id"],))
+    before = db.verify_audit_chain(case.path)
+    with pytest.raises(PermissionError):
+        db.get_case_preview("ONE", actor["id"], token, path=case.path)
+    assert db.get_document("ONE", case.path)["assigned_to"] is None
+    assert db.verify_audit_chain(case.path) == before
+
+
+def test_concurrent_previews_do_not_reserve_and_only_one_claim_can_win(cases):
+    case = cases
+    ready = Barrier(2)
+    def preview_then_claim(actor):
+        preview = db.get_case_preview("ONE", actor["id"], case.tokens[actor["id"]], path=case.path)
+        ready.wait(timeout=10)
+        try:
+            claim = db.claim_document("ONE", actor["id"], case.tokens[actor["id"]], path=case.path)
+        except LookupError:
+            claim = None
+        return preview, claim
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(preview_then_claim, (case.alice, case.bob)))
+    assert all(preview["already_claimed"] is False and preview["document"]["body"] == "BODY MUST NOT APPEAR BEFORE CLAIM."
+               for preview, _ in results)
+    winners = [claim for _, claim in results if claim is not None]
+    assert len(winners) == 1 and db.get_document("ONE", case.path)["assigned_to"] == winners[0]["assigned_to"]
+    events = db.list_audit_events(object_id="ONE", path=case.path)
+    assert sum(event["event_type"] == "CASE_PREVIEWED" for event in events) == 2
+    assert sum(event["event_type"] == "CASE_CLAIMED" for event in events) == 1
+    assert not any(event["event_type"] == "RECOMMENDATION_PRESENTED" for event in events)
+    assert db.verify_audit_chain(case.path)["valid"]

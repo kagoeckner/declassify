@@ -893,6 +893,42 @@ def can_access_document(
         return bool(current and _document_accessible(conn, document.get("id"), dict(current)))
 
 
+def get_case_preview(
+    document_id: str, user_id: int, session_token: str, *, path: Path | str | None = None
+) -> dict[str, Any]:
+    """Authorize a read-only look at currently available work without reserving it.
+
+    Availability, current identity and the preview audit entry share a transaction.
+    Assigned-case permissions remain unchanged outside this dedicated read path.
+    """
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        user = _require_session_actor(conn, user_id, session_token)
+        if user["role"] != "analyst":
+            raise PermissionError("Only an analyst can preview unassigned work")
+        document = conn.execute("SELECT * FROM documents WHERE id = ?", (document_id,)).fetchone()
+        if document is None:
+            raise LookupError("Case not available")
+        try:
+            eligible = date.fromisoformat(document["document_date"]).year + 25 == datetime.now(UTC).year
+        except (TypeError, ValueError):
+            eligible = False
+        if not eligible:
+            raise LookupError("Case not available")
+        if document["assigned_to"] == user_id:
+            return {"document": _row_dict(document), "already_claimed": True}
+        if document["assigned_to"] is not None or document["status"] != "new" or conn.execute(
+            "SELECT 1 FROM assessments WHERE document_id = ? UNION ALL SELECT 1 FROM decisions WHERE document_id = ? LIMIT 1",
+            (document_id, document_id),
+        ).fetchone():
+            raise LookupError("Case not available")
+        _append_audit(
+            conn, actor=user["username"], event_type="CASE_PREVIEWED", object_type="document", object_id=document_id,
+            details={"assignment_changed": False},
+        )
+        return {"document": _row_dict(document), "already_claimed": False}
+
+
 def claim_document(
     document_id: str, user_id: int, session_token: str, *, path: Path | str | None = None
 ) -> dict[str, Any]:

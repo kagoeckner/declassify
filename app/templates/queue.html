@@ -35,7 +35,7 @@
   <div>
     <h2 id="analyst-overview-title">How to review a case</h2>
     <ol class="analyst-steps">
-      <li><strong>{% if user.role == 'analyst' %}Build and start your queue.{% else %}Open a case.{% endif %}</strong> {% if user.role == 'analyst' %}<strong>Claim case</strong> adds a training record to your queue and keeps you on this page. Choose <strong>Start queue</strong> when you are ready to open your oldest assignment awaiting a recommendation. You can also open a specific record from your queue below.{% else %}Open a record from the queue. Administrators can assign cases from the record page.{% endif %} Confirm its date, originator, markings and completeness before reviewing the text.</li>
+      <li><strong>{% if user.role == 'analyst' %}Build and start your queue.{% else %}Open a case.{% endif %}</strong> {% if user.role == 'analyst' %}Use <strong>Preview case</strong> to inspect an unassigned record before selecting it. <strong>Claim case</strong> adds it to your queue and keeps you on this page. Choose <strong>Start queue</strong> when you are ready to open your oldest assignment awaiting a recommendation, or choose <strong>Start working now</strong> from a preview to open that specific case.{% else %}Open a record from the queue. Administrators can assign cases from the record page.{% endif %} Confirm its date, originator, markings and completeness before reviewing the text.</li>
       <li><strong>Check the record against the guidance.</strong> Read the relevant passages and form your own assessment. Verify system suggestions and any AI answer against the record and the applicable guidance. Follow the source links in case findings to check what supports them.</li>
       <li><strong>Submit a supported recommendation.</strong> Recommend declassification with or without redactions, retain classification, request specialist review, or identify insufficient information. Explain the decisive facts and guidance in your rationale, and justify each candidate redaction. Submission routes your recommendation and opens the next queued record.</li>
     </ol>
@@ -116,17 +116,21 @@
 {% if user.role == 'analyst' %}
 <section class="panel" id="unassigned-cases" aria-labelledby="unassigned-cases-title">
   <h2 id="unassigned-cases-title">Unassigned training cases</h2>
-  <p id="queue-claim-help">Claim a case to add it to your review queue. You stay on this page so you can select more cases; choose <strong>Start queue</strong> above when you are ready to review. Other analysts cannot open a case assigned to you. Supervisors and administrators retain case access.</p>
+  <p id="queue-claim-help"><strong>Preview case</strong> lets you read a record before selecting it; a preview does not reserve the case. <strong>Claim case</strong> adds it to your queue and keeps you here so you can select more cases. Choose <strong>Start queue</strong> above when you are ready, or start a specific case from its preview. Claiming removes it from other analysts' available list.</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Record</th><th>Date</th><th>Assignment</th></tr></thead>
+    <thead><tr><th>Record</th><th>Date</th><th>Actions</th></tr></thead>
     <tbody>{% for document in claimable_documents|default([]) %}
       <tr><td><strong>{{ document.title }}</strong><small>{{ document.id }}</small></td><td>{{ document.document_date or 'Missing' }}</td><td>
+        <div class="case-selection-actions">
+        <a class="button secondary small case-preview-link" href="{{ document.preview_url }}" aria-label="Preview {{ document.title }}" aria-describedby="queue-claim-help">Preview case</a>
         <form method="post" action="/documents/{{ document.id }}/claim">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
           <input type="hidden" name="q" value="{{ query }}">
           <input type="hidden" name="status" value="{{ selected_status or '' }}">
+          <input type="hidden" name="intent" value="queue">
           <button class="button secondary small" type="submit" aria-label="Claim {{ document.title }} and add it to your review queue" aria-describedby="queue-claim-help">Claim case</button>
         </form>
+        </div>
       </td></tr>
     {% else %}<tr><td colspan="3">{% if query %}No unassigned cases match this search. <a href="/?status={{ selected_status|default('', true)|urlencode }}#unassigned-cases">Clear search</a> to see available cases.{% else %}No unassigned cases are available.{% endif %}</td></tr>{% endfor %}</tbody>
   </table></div>

@@ -160,7 +160,7 @@ Restart the app after updating the code; startup adds the needed tables without
 replacing existing accounts or review history. A consistent local SQLite backup
 was made before the earlier answer-workflow change in `.local/backups`.
 
-1. As a regular user, use **Claim case** to add one or more records while staying on the home page. Choose **Start queue** at the top to open your oldest pending assignment, or open a specific assigned case from **Your review queue**. Choose **Ask a question** from the case.
+1. As a regular user, use **Preview case** to read available work without reserving it. From the preview, **Claim and add to queue** reserves it for later; **Start working now** claims and opens that specific case. The row's **Claim case** button also adds it while keeping you home. Use **Start queue** to open your oldest pending assignment, or open a specific assigned case from **Your review queue**. Choose **Ask a question** from the claimed case.
 2. Copy a short passage exactly into **Exact excerpt** and ask one factual question.
 3. Choose **Generate answer**. Review the returned draft against its source excerpt.
 4. Choose **Save answer**. The draft then appears in your **Saved answers** list.
@@ -475,7 +475,11 @@ The app now enforces private database files, current case assignments for regula
 analysts, atomic session-authorized policy changes, valid evidence references and
 accurate support-presentation history. Administrators assign/reassign cases from
 the record page; supervisors and administrators retain all-case access. Unassigned
-training-case titles, IDs and dates remain visible for claiming. These are simple
+training-case titles, IDs and dates remain visible for claiming. A dedicated,
+audited read-only preview permits an active analyst to inspect a currently
+unassigned, eligible new record before claiming it. It does not reserve work or
+reveal the recommendation; review, annotations and AI questions still require
+case access. Another analyst's assigned case remains unavailable. These are simple
 assignment controls, not clearance/compartment authorization. Answer ownership
 still applies even to administrators; losing case access also hides case-linked
 answers and request history from the previous analyst.

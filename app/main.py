@@ -455,6 +455,36 @@ def _queue_message(request: Request, user: dict[str, Any], documents: list[dict[
     return ""
 
 
+def _queue_filter_parameters(q: str, status: str) -> dict[str, str]:
+    parameters = {}
+    if q.strip():
+        parameters["q"] = q.strip()[:200]
+    if status in {
+        "new", "in_review", "awaiting_reviewer", "awaiting_specialist",
+        "awaiting_equity_review", "reviewer_action_recorded", "completed",
+    }:
+        parameters["status"] = status
+    return parameters
+
+
+def _case_preview_response(
+    request: Request, user: dict[str, Any], csrf: str | None,
+    *, document: dict[str, Any] | None = None, q: str = "", status: str = "",
+    error: str = "", status_code: int = 200,
+):
+    filters = _queue_filter_parameters(q, status)
+    query = urlencode(filters)
+    return TEMPLATES.TemplateResponse(
+        request=request, name="case_preview.html", status_code=status_code,
+        context=_context(
+            request, user, csrf, document=document,
+            query=filters.get("q", ""), selected_status=filters.get("status", ""),
+            back_to_queue_url=(f"/?{query}" if query else "/") + "#unassigned-cases",
+            preview_unavailable=document is None, claim_error=error,
+        ),
+    )
+
+
 def _login_redirect() -> RedirectResponse:
     return RedirectResponse("/login", status_code=303)
 
@@ -731,6 +761,9 @@ def queue(request: Request, status: str | None = None, q: str | None = None, ass
     if q:
         claimable = [item for item in db.list_claimable_documents(user, query=q.strip())
                      if _is_eligible(item.get("document_date"))]
+    preview_filters = urlencode(_queue_filter_parameters(q or "", status_filter or ""))
+    for item in claimable:
+        item["preview_url"] = f"/documents/{item['id']}/preview" + (f"?{preview_filters}" if preview_filters else "")
     metrics = {"total": len(visible), "new": sum(item["status"] == "new" for item in visible)}
     disposition_metrics = {key: 0 for key in ALLOWED_ASSESSMENTS}
     action_to_assessment = {"declassify_candidate": "declassify_without_redactions",
@@ -809,6 +842,26 @@ def open_next_case(
     if current_document_id and not DOCUMENT_ID_PATTERN.fullmatch(current_document_id):
         raise HTTPException(status_code=404, detail="Document not found")
     return _next_review_response(request, user, current_document_id or None)
+
+
+@app.get("/documents/{document_id}/preview", response_class=HTMLResponse)
+def preview_case(request: Request, document_id: str, q: str = "", status: str = ""):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    if user["role"] != "analyst":
+        raise HTTPException(status_code=403, detail="Analyst role required")
+    if not DOCUMENT_ID_PATTERN.fullmatch(document_id):
+        raise HTTPException(status_code=404, detail="Case not available")
+    try:
+        preview = db.get_case_preview(document_id, user["id"], request.cookies.get("aegis_session"))
+    except PermissionError:
+        return _login_redirect()
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="Case not available") from exc
+    if preview["already_claimed"]:
+        return RedirectResponse(f"/documents/{document_id}", status_code=303)
+    return _case_preview_response(request, user, csrf, document=preview["document"], q=q, status=status)
 
 
 @app.get("/documents/{document_id}", response_class=HTMLResponse)
@@ -957,11 +1010,18 @@ def claim_case(
     csrf_token: str = Form(""),
     q: str = Form(""),
     status: str = Form(""),
+    intent: str = Form("queue"),
+    from_preview: str = Form(""),
 ):
     user, csrf = _auth(request)
     if not user:
         return _login_redirect()
     _check_csrf(csrf_token, csrf)
+    if intent not in {"queue", "start"}:
+        return _case_preview_response(
+            request, user, csrf, q=q, status=status, status_code=400,
+            error="Choose whether to add this case to your queue or start working now.",
+        )
     try:
         document = db.get_document(document_id)
         if not document or not _is_eligible(document.get("document_date")):
@@ -970,17 +1030,23 @@ def claim_case(
     except PermissionError:
         return _login_redirect()
     except LookupError as exc:
+        if from_preview == "1":
+            return _case_preview_response(
+                request, user, csrf, q=q, status=status, status_code=409,
+                error="This case is no longer available to claim. Return to the unassigned cases and choose another record.",
+            )
         raise HTTPException(status_code=404, detail="Case not available") from exc
     except ValueError as exc:
+        if from_preview == "1":
+            return _case_preview_response(
+                request, user, csrf, q=q, status=status, status_code=409,
+                error="This case is no longer available to claim. Return to the unassigned cases and choose another record.",
+            )
         raise HTTPException(status_code=409, detail=str(exc)) from exc
+    if intent == "start":
+        return RedirectResponse(f"/documents/{document_id}", status_code=303)
     parameters = {"queue": "added", "case": document_id}
-    if q.strip():
-        parameters["q"] = q.strip()[:200]
-    if status in {
-        "new", "in_review", "awaiting_reviewer", "awaiting_specialist",
-        "awaiting_equity_review", "reviewer_action_recorded", "completed",
-    }:
-        parameters["status"] = status
+    parameters.update(_queue_filter_parameters(q, status))
     return RedirectResponse(f"/?{urlencode(parameters)}#review-queue", status_code=303)
 
 
