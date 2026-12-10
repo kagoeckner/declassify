@@ -2,14 +2,28 @@
 
 (() => {
   const heading = document.querySelector(".review-heading[data-document-id]");
+  let confirmNavigation = () => true;
+  document.querySelectorAll("[data-review-navigation-link]").forEach(link => {
+    link.addEventListener("click", event => {
+      if (!confirmNavigation()) event.preventDefault();
+    });
+  });
+  document.getElementById("review-claim-next-form")?.addEventListener("submit", event => {
+    if (!confirmNavigation()) event.preventDefault();
+  });
   document.addEventListener("keydown", (event) => {
     if (!heading || !["ArrowLeft", "ArrowRight"].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target;
     if (target instanceof HTMLElement && (target.matches("input, textarea, select, button, a") || target.isContentEditable)) return;
-    const url = event.key === "ArrowLeft" ? heading.dataset.previousUrl : heading.dataset.nextUrl;
-    if (!url) return;
+    if (document.querySelector("dialog[open]")) return;
+    const control = event.key === "ArrowLeft"
+      ? document.getElementById("review-previous")
+      : document.getElementById("review-next") || document.getElementById("review-claim-next");
+    if (!control || control.getAttribute("aria-disabled") === "true" || control.disabled) return;
     event.preventDefault();
-    window.location.assign(url);
+    // Clicking the actual control follows the same draft guard and CSRF-protected
+    // POST as the mouse. Arrow navigation never claims a case through a GET.
+    control.click();
   });
 
   const serverSummary = document.getElementById("assessment-validation-summary");
@@ -47,6 +61,7 @@
   }
   let redactionInteractionError = "";
   let dirty = Boolean(disposition() || rationale.value || redactions.length);
+  confirmNavigation = () => !dirty || window.confirm("Leave this record? Your unsubmitted entries will be cleared.");
   const editedFields = new Set();
   const touched = {
     assessment: Boolean(document.getElementById("assessment-error")?.textContent.trim()),

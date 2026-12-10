@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Review queue · declassify{% endblock %}
 {% block content %}
+{% set pending_total = pending_case_count|default(metrics.new or 0) %}
+{% set unassigned_total = claimable_count|default(claimable_documents|default([])|length) %}
 <div class="page-heading split-heading">
   <div>
     <div class="eyebrow">Analyst workspace</div>
@@ -10,11 +12,27 @@
   {% if upload_enabled %}<a class="button primary" href="/upload">Ingest training record</a>{% endif %}
 </div>
 
+{% if navigation_message|default('') %}<p class="navigation-notice" role="status">{{ navigation_message }}</p>{% endif %}
+{% if user.role == 'analyst' %}
+<div class="queue-next-case">
+  {% if pending_total > 0 or unassigned_total > 0 %}
+  <form method="post" action="/queue/next">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="button primary" id="queue-open-next" type="submit">Open next case →</button>
+  </form>
+  <p>Your queue is built automatically from assigned and claimed cases. Open next case uses an unreviewed assignment first, then claims an unassigned case.</p>
+  {% else %}
+  <span class="case-nav-disabled" role="button" aria-label="Open next case unavailable" aria-disabled="true" tabindex="0" title="No assigned or unassigned cases are ready for review."><span class="button primary disabled" aria-hidden="true">Open next case →</span></span>
+  <p>No assigned or unassigned cases are ready for review. An administrator can assign more work when it is available.</p>
+  {% endif %}
+</div>
+{% endif %}
+
 <section class="panel analyst-overview" aria-labelledby="analyst-overview-title">
   <div>
     <h2 id="analyst-overview-title">How to review a case</h2>
     <ol class="analyst-steps">
-      <li><strong>Open your next case.</strong> {% if user.role == 'analyst' %}Open a record assigned to you, or use <strong>Claim case</strong> in <strong>Unassigned training cases</strong> below.{% else %}Open a record from the queue. Administrators can assign cases from the record page.{% endif %} Confirm its date, originator, markings and completeness before reviewing the text.</li>
+      <li><strong>Open your next case.</strong> {% if user.role == 'analyst' %}Use <strong>Open next case</strong> to start with an unreviewed assignment or claim the next unassigned case. You can also choose a specific record below.{% else %}Open a record from the queue. Administrators can assign cases from the record page.{% endif %} Confirm its date, originator, markings and completeness before reviewing the text.</li>
       <li><strong>Check the record against the guidance.</strong> Read the relevant passages and form your own assessment. Verify system suggestions and any AI answer against the record and the applicable guidance. Follow the source links in case findings to check what supports them.</li>
       <li><strong>Submit a supported recommendation.</strong> Recommend declassification with or without redactions, retain classification, request specialist review, or identify insufficient information. Explain the decisive facts and guidance in your rationale, and justify each candidate redaction. Submission routes your recommendation and opens the next queued record.</li>
     </ol>
@@ -79,7 +97,7 @@
           <td>{{ document.assigned_name or 'Unassigned' }}</td>
         </tr>
       {% else %}
-        <tr><td colspan="7" class="empty-state">No records match this view.</td></tr>
+        <tr><td colspan="7" class="empty-state">{% if user.role == 'analyst' and not metrics.total and not query and not selected_status %}Your queue has no assigned records yet. {% if unassigned_total > 0 %}Use Open next case above, or claim a specific training case below.{% else %}No unassigned cases are available right now.{% endif %}{% else %}No records match this view.{% endif %}</td></tr>
       {% endfor %}
       </tbody>
     </table>

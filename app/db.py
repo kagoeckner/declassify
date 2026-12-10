@@ -14,7 +14,7 @@ import re
 import sqlite3
 import unicodedata
 from contextlib import contextmanager
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Iterator
 
@@ -918,6 +918,80 @@ def claim_document(
             details={"assigned_to": user_id},
         )
         return _row_dict(conn.execute("SELECT * FROM documents WHERE id = ?", (document_id,)).fetchone())  # type: ignore[return-value]
+
+
+def next_review_document(
+    user_id: int,
+    session_token: str,
+    *,
+    excluding: str | None = None,
+    path: Path | str | None = None,
+) -> str | None:
+    """Open pending assigned work first, otherwise atomically claim one case.
+
+    Selection and assignment share the same write transaction, so duplicate
+    navigation requests reuse newly assigned work instead of reserving two cases.
+    Only analysts claim; supervisors and administrators navigate visible work.
+    """
+    def openable_current_cohort(document: sqlite3.Row) -> bool:
+        try:
+            return date.fromisoformat(document["document_date"]).year + 25 == datetime.now(UTC).year
+        except (TypeError, ValueError):
+            return False
+
+    with connection(path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        user = _require_session_actor(conn, user_id, session_token)
+        if excluding is not None:
+            current = _require_document_access(conn, excluding, user)
+            if not openable_current_cohort(current):
+                raise LookupError("Case not available")
+
+        clauses = [
+            "d.status = 'new'",
+            "CAST(strftime('%Y', d.document_date) AS INTEGER) = ?",
+            "NOT EXISTS (SELECT 1 FROM assessments a WHERE a.document_id = d.id)",
+            "NOT EXISTS (SELECT 1 FROM decisions x WHERE x.document_id = d.id)",
+        ]
+        parameters: list[Any] = [datetime.now(UTC).year - 25]
+        if excluding is not None:
+            clauses.append("d.id != ?")
+            parameters.append(excluding)
+
+        def select_case(ownership_clause: str, ownership_parameters: list[Any]) -> str | None:
+            rows = conn.execute(
+                f"""SELECT d.id, d.document_date FROM documents d
+                WHERE {' AND '.join(clauses)} AND {ownership_clause}
+                ORDER BY d.document_date, d.id""",
+                parameters + ownership_parameters,
+            )
+            # Match the review page's date parser. A timestamp can pass SQLite's
+            # year filter but cannot be opened by that date-only route.
+            return next((row["id"] for row in rows if openable_current_cohort(row)), None)
+
+        if user["role"] == "analyst":
+            assigned = select_case("d.assigned_to = ?", [user_id])
+        else:
+            assigned = select_case("1 = 1", [])
+        if assigned is not None or user["role"] != "analyst":
+            return assigned
+
+        selected = select_case("d.assigned_to IS NULL", [])
+        if selected is None:
+            return None
+        changed = conn.execute(
+            """UPDATE documents SET assigned_to = ?, updated_at = ?
+            WHERE id = ? AND assigned_to IS NULL AND status = 'new'""",
+            (user_id, utc_now(), selected),
+        ).rowcount
+        if changed != 1:
+            raise LookupError("Case no longer available")
+        _append_audit(
+            conn, actor=user["username"], event_type="CASE_CLAIMED",
+            object_type="document", object_id=selected,
+            details={"assigned_to": user_id, "selection": "next_available"},
+        )
+        return selected
 
 
 def assign_document(

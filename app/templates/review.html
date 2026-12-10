@@ -3,20 +3,46 @@
 {% block content %}
 {% set draft = form_state|default({}) %}
 {% set errors = form_errors|default({}) %}
+{% set previous_reason = previous_unavailable_reason|default('This is the first record in your queue. There is no previous record to open.') %}
+{% set next_reason = next_unavailable_reason|default('There are no later assigned records or unassigned cases available right now.') %}
 <div class="page-heading review-heading" data-document-id="{{ document.id }}" data-previous-url="{{ '/documents/' ~ previous_document.id if previous_document else '' }}" data-next-url="{{ '/documents/' ~ next_document.id if next_document else '' }}">
   <div>
     <a class="back-link" href="/">← Review queue</a>
     <div class="eyebrow">Case {{ document.id }}</div>
     <h1>{{ document.title }}</h1>
-    <small class="keyboard-hint">Use ← and → to move through the queue when you are not typing.</small>
+    <small class="keyboard-hint">Use ← and → to move through the queue{% if user.role == 'analyst' %} or claim the next available case{% endif %} when you are not typing.</small>
   </div>
   <div class="heading-actions">
     {% if document.source_type in ['synthetic', 'bundled_text_pdf'] %}<a class="button primary" href="/documents/{{ document.id }}/ask">Ask a question</a>{% endif %}
-    <a class="button secondary {{ 'disabled' if not previous_document }}" {% if previous_document %}href="/documents/{{ previous_document.id }}"{% else %}aria-disabled="true"{% endif %}>← Previous</a>
-    <a class="button secondary {{ 'disabled' if not next_document }}" {% if next_document %}href="/documents/{{ next_document.id }}"{% else %}aria-disabled="true"{% endif %}>Next →</a>
+    {% if previous_document %}
+    <a class="button secondary" id="review-previous" data-review-navigation-link href="/documents/{{ previous_document.id }}" title="Open the previous record in your queue">← Previous</a>
+    {% else %}
+    <span class="case-nav-disabled" id="review-previous" role="link" aria-label="Previous unavailable" aria-disabled="true" tabindex="0" aria-describedby="previous-unavailable-help" title="{{ previous_reason }}"><span class="button secondary disabled" aria-hidden="true">← Previous</span><span class="sr-only" id="previous-unavailable-help">{{ previous_reason }}</span></span>
+    {% endif %}
+    {% if next_document %}
+    <a class="button secondary" id="review-next" data-review-navigation-link href="/documents/{{ next_document.id }}" title="{{ 'Open the next assigned case awaiting your review' if next_document_is_pending|default(false) else 'Open the next record in your queue' }}">Next →</a>
+    {% elif can_claim_next|default(false) %}
+    <form method="post" action="/queue/next" id="review-claim-next-form" class="case-nav-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="current_document_id" value="{{ document.id }}">
+      <button class="button secondary" id="review-claim-next" type="submit" title="No assigned cases remain awaiting your review. Claim and open the next unassigned case." aria-describedby="case-navigation-help">Claim next case →</button>
+    </form>
+    {% else %}
+    <span class="case-nav-disabled" id="review-next" role="link" aria-label="Next unavailable" aria-disabled="true" tabindex="0" aria-describedby="next-unavailable-help" title="{{ next_reason }}"><span class="button secondary disabled" aria-hidden="true">Next →</span><span class="sr-only" id="next-unavailable-help">{{ next_reason }}</span></span>
+    {% endif %}
     <span class="status {{ document.status }}">{{ document.status|workflow_status_label }}</span>
   </div>
 </div>
+
+<p class="case-navigation-help" id="case-navigation-help">
+  {% if user.role == 'analyst' %}
+    {% if assigned_case_count|default(0) == 1 %}You have one assigned record in your queue.{% else %}Your queue contains {{ assigned_case_count|default(0) }} assigned records.{% endif %}
+    {% if can_claim_next|default(false) %}Use <strong>Claim next case</strong> to continue with an unassigned case. No separate queue setup is needed.
+    {% elif not next_document %}{{ next_reason }}
+    {% else %}Previous browses assigned case history. Next opens the oldest assigned case still awaiting your review.{% endif %}
+  {% else %}Previous and Next open records available to your role.{% if not next_document %} {{ next_reason }}{% endif %}{% endif %}
+</p>
+{% if navigation_message|default('') %}<p class="navigation-notice" role="status">{{ navigation_message }}</p>{% endif %}
 
 {% if errors %}
 <section class="alert error assessment-error-summary" id="assessment-validation-summary" role="alert" tabindex="-1" aria-labelledby="assessment-validation-title">

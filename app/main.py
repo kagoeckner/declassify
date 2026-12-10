@@ -346,11 +346,28 @@ def _accessible_document(document_id: str, user: dict[str, Any]) -> dict[str, An
     return document
 
 
-def _next_accessible_case(user: dict[str, Any], excluding: str) -> str:
-    candidates = db.list_accessible_documents(user)
-    return next((item["id"] for item in candidates
-                 if item["id"] != excluding and _is_eligible(item.get("document_date"))
-                 and not item.get("latest_action")), excluding)
+def _next_review_response(
+    request: Request, user: dict[str, Any], current_document_id: str | None = None
+) -> RedirectResponse:
+    """Advance only after an explicit POST, with current authorization in the DB."""
+    try:
+        target = db.next_review_document(
+            user["id"], request.cookies.get("aegis_session"), excluding=current_document_id,
+        )
+    except PermissionError:
+        return _login_redirect()
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="Document not found") from exc
+    if target is not None:
+        return RedirectResponse(f"/documents/{target}", status_code=303)
+    fallback = f"/documents/{current_document_id}" if current_document_id else "/"
+    return RedirectResponse(f"{fallback}?navigation=empty", status_code=303)
+
+
+def _navigation_message(request: Request) -> str:
+    if request.query_params.get("navigation") == "empty":
+        return "No additional case was available. Check the review queue for new assignments or unassigned cases."
+    return ""
 
 
 def _login_redirect() -> RedirectResponse:
@@ -577,7 +594,13 @@ def queue(request: Request, status: str | None = None, q: str | None = None):
     status_filter = status if status in allowed_statuses else None
     documents = db.list_accessible_documents(user, status=status_filter, query=(q or "").strip() or None)
     visible = db.list_accessible_documents(user)
-    claimable = db.list_claimable_documents(user)
+    claimable = [item for item in db.list_claimable_documents(user) if _is_eligible(item.get("document_date"))]
+    claimable_count = len(claimable)
+    pending_case_count = sum(
+        item["status"] == "new" and _is_eligible(item.get("document_date"))
+        and not item.get("latest_action") and not item.get("assessment_count")
+        for item in visible
+    )
     if q:
         claimable = [item for item in claimable if q.strip().casefold() in
                      f"{item['id']} {item['title']}".casefold()]
@@ -615,10 +638,28 @@ def queue(request: Request, status: str | None = None, q: str | None = None):
             metrics=metrics,
             disposition_metrics=disposition_metrics,
             claimable_documents=claimable,
+            claimable_count=claimable_count,
+            pending_case_count=pending_case_count,
+            navigation_message=_navigation_message(request),
             selected_status=status_filter,
             query=q or "",
         ),
     )
+
+
+@app.post("/queue/next")
+def open_next_case(
+    request: Request,
+    current_document_id: str = Form(""),
+    csrf_token: str = Form(""),
+):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    _check_csrf(csrf_token, csrf)
+    if current_document_id and not DOCUMENT_ID_PATTERN.fullmatch(current_document_id):
+        raise HTTPException(status_code=404, detail="Document not found")
+    return _next_review_response(request, user, current_document_id or None)
 
 
 @app.get("/documents/{document_id}", response_class=HTMLResponse)
@@ -663,11 +704,30 @@ def _render_review_page(
     recommendation_result = recommendation["result"] if recommendation else None
     suggested_redactions = _suggested_redactions(document["body"])
     queue_documents = sorted(
-        db.list_accessible_documents(user), key=lambda item: (item.get("document_date") or "", item["id"])
+        [item for item in db.list_accessible_documents(user) if _is_eligible(item.get("document_date"))],
+        key=lambda item: (item.get("document_date") or "", item["id"]),
     )
     queue_index = next(
         (index for index, item in enumerate(queue_documents) if item["id"] == document_id), 0
     )
+    previous_document = queue_documents[queue_index - 1] if queue_index > 0 else None
+    pending_documents = [
+        item for item in queue_documents
+        if item["id"] != document_id and item["status"] == "new"
+        and not item.get("latest_action") and not item.get("assessment_count")
+    ]
+    next_document = pending_documents[0] if pending_documents else None
+    claimable_count = sum(_is_eligible(item.get("document_date")) for item in db.list_claimable_documents(user))
+    can_claim_next = user["role"] == "analyst" and next_document is None and claimable_count > 0
+    if user["role"] == "analyst":
+        previous_reason = (
+            "This is the only record in your assigned case history."
+            if len(queue_documents) == 1 else "This is the first record in your assigned case history."
+        )
+        next_reason = "No other unreviewed assigned cases or unassigned training cases are available right now."
+    else:
+        previous_reason = "This is the first record in the case history available to you."
+        next_reason = "There are no other unreviewed cases available in this queue."
     finding_evidence = guidance_data.get_finding_evidence(recommendation_result, document) if recommendation_result else []
     review_checks = _review_checks(recommendation_result)
     known_checks = {check["text"] for check in review_checks}
@@ -705,8 +765,15 @@ def _render_review_page(
             eligible_on=_eligibility_date(document["document_date"]).isoformat(),
             events=db.list_audit_events(object_id=document_id, limit=25),
             actions=ALLOWED_DECISIONS,
-            previous_document=queue_documents[queue_index - 1] if queue_index > 0 else None,
-            next_document=queue_documents[queue_index + 1] if queue_index + 1 < len(queue_documents) else None,
+            previous_document=previous_document,
+            next_document=next_document,
+            next_document_is_pending=next_document is not None,
+            assigned_case_count=len(queue_documents),
+            claimable_count=claimable_count,
+            can_claim_next=can_claim_next,
+            previous_unavailable_reason=previous_reason,
+            next_unavailable_reason=next_reason,
+            navigation_message=_navigation_message(request),
             assignable_users=[item for item in db.list_users() if item["active"] and item["role"] == "analyst"] if user["role"] == "admin" else [],
         ),
     )
@@ -852,8 +919,7 @@ def submit_assessment(
         return _assessment_error_response(
             request, document_id, form_state, {"form": str(exc)}, status_code=409,
         )
-    target = _next_accessible_case(user, document_id)
-    return RedirectResponse(f"/documents/{target}", status_code=303)
+    return _next_review_response(request, user, document_id)
 
 
 def _parse_redactions(raw: str, body_length: int) -> list[dict[str, Any]]:
@@ -957,8 +1023,7 @@ def submit_decision(
                 "rationale_recorded": True,
             },
         )
-    target = _next_accessible_case(user, document_id)
-    return RedirectResponse(f"/documents/{target}", status_code=303)
+    return _next_review_response(request, user, document_id)
 
 
 @app.post("/decisions/{decision_id}/supervisor-review")
