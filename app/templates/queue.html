@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Review queue · declassify{% endblock %}
 {% block content %}
+{% from "partials/primary_guide.html" import primary_guide_card with context %}
 {% set pending_total = pending_case_count|default(metrics.new or 0) %}
 {% set unassigned_total = claimable_count|default(claimable_documents|default([])|length) %}
 <div class="page-heading split-heading">
@@ -11,6 +12,8 @@
   </div>
   {% if upload_enabled %}<a class="button primary" href="/upload">Ingest training record</a>{% endif %}
 </div>
+
+{{ primary_guide_card() }}
 
 {% if navigation_message|default('') %}<p class="navigation-notice" role="status">{{ navigation_message }}</p>{% endif %}
 {% if user.role == 'analyst' %}
@@ -39,12 +42,10 @@
     <p class="analyst-overview-note">Your submission goes forward for review. Candidate blackouts are annotations; final declassification and public release require the appropriate authority.</p>
   </div>
   <aside class="analyst-guidance" aria-labelledby="analyst-guidance-title">
-    <div class="eyebrow">Start here</div>
-    <h2 id="analyst-guidance-title">Keep the guidance at hand</h2>
-    <p>Our mock <strong>Historical Declassification Analyst Desk Guide</strong> walks you through the review workflow, disposition options, redaction rules and quality checklist.</p>
-    <a class="button primary" href="/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html#workflow" target="_blank" rel="noopener">Open mock analyst desk guide</a>
-    <small class="analyst-guide-status">Synthetic training aid created for this prototype.</small>
-    <p>Use <a href="/guidance"><strong>Policy Guidance</strong></a> in the top navigation to search the library and open reference PDFs. Consult the relevant section, confirm its version and applicability, and cite it in your rationale.</p>
+    <div class="eyebrow">A supported recommendation</div>
+    <h2 id="analyst-guidance-title">Make your reasoning easy to follow</h2>
+    <p>Identify the decisive facts, cite the guidance you consulted and explain how it supports your recommendation. Record unresolved questions for the next authority in the workflow.</p>
+    <p>Use the <a href="{{ analyst_guide_url|default('/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html', true) }}#quality">Analyst Guide quality checklist</a> before submitting. Use <a href="/guidance#supporting-publications">Policy Guidance</a> to read supporting publications and confirm their version and applicability.</p>
   </aside>
 </section>
 

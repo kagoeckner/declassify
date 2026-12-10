@@ -16,6 +16,7 @@
     </a>
     <nav aria-label="Primary navigation">
       <a href="/">Review queue</a>
+      <a class="analyst-guide-nav" href="{{ analyst_guide_url|default('/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html', true) }}">Analyst Guide</a>
       <a href="/answers">Saved answers</a>
       {% if upload_enabled %}<a href="/upload">Ingest</a>{% endif %}
       <a href="/guidance">Policy Guidance</a>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ publication.title if publication else 'Reference publication unavailable' }} · declassify{% endblock %}
+{% block page_class %}publication-reader-page{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <a class="back-link" href="/guidance#supporting-publications">← Policy Guidance</a>
+  <div class="eyebrow">Supporting reference publication</div>
+  <h1>{% if publication_unavailable %}Publication temporarily unavailable{% else %}{{ publication.title }}{% endif %}</h1>
+  {% if publication and not publication_unavailable %}<p>{{ publication.role }}</p>{% endif %}
+</div>
+
+{% if publication_unavailable %}
+<section class="panel publication-unavailable" role="alert">
+  <h2>The reference copy could not be opened</h2>
+  <p>Return to the library to consult another publication, or use the Analyst Guide for the demonstration workflow.</p>
+  <div class="source-actions"><a class="button secondary" href="/guidance#supporting-publications">Return to Policy Guidance</a><a class="button primary" href="{{ analyst_guide_url|default('/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html', true) }}#workflow">Open the Analyst Guide</a></div>
+</section>
+{% else %}
+<section class="panel publication-context" aria-label="About this reference publication">
+  <div class="publication-reference-details">
+    <div class="source-id">{{ publication.id }}</div>
+    <p>{{ publication.version_label or 'See publication for version' }}{% if publication.effective_date %} · Effective {{ publication.effective_date }}{% endif %}</p>
+    <small>The original reference PDF is displayed below. Use it alongside the <a href="{{ analyst_guide_url|default('/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html', true) }}#workflow">main Analyst Guide</a>, which explains how to conduct a review in this training exercise.</small>
+    {% if publication.authority_notice %}<small class="reader-notice">{{ publication.authority_notice }}</small>{% endif %}
+  </div>
+  <div class="publication-download"><a class="button secondary" href="{{ publication.pdf_url }}" download>Download original PDF</a><small>Original file · unchanged contents</small></div>
+</section>
+
+<section class="panel publication-viewer" id="publication-reader" aria-labelledby="publication-reader-title">
+  <div class="publication-viewer-toolbar">
+    <div><h2 id="publication-reader-title">Read the publication</h2><p>Use the PDF controls to browse or search. A PDF page number may differ from the printed page number.</p></div>
+    <form method="get" action="{{ publication.app_reader_url }}" class="publication-page-form">
+      <label for="publication-page">Open at PDF page</label>
+      <div class="publication-page-controls"><input id="publication-page" type="number" name="page" value="{{ pdf_page }}" min="1" max="{{ pdf_page_count }}" required aria-describedby="publication-page-count"><span id="publication-page-count">of {{ pdf_page_count }}</span><button class="button secondary small" type="submit">Open page</button></div>
+    </form>
+  </div>
+  <iframe class="publication-pdf" title="Original PDF: {{ publication.title }}" src="{{ publication.pdf_url }}#page={{ pdf_page }}&amp;view=FitH"></iframe>
+  <p class="publication-viewer-help">If your browser cannot display the document, <a href="{{ publication.pdf_url }}" download>download the original PDF</a> and open it in a PDF reader.</p>
+</section>
+
+<section class="publication-provenance" aria-label="Reference provenance">
+  <p><strong>Local copy:</strong> {{ 'Verified against its recorded file hash' if publication.local_verified else 'Verification unavailable' }}{% if publication.source_sha256 %} · <code title="{{ publication.source_sha256 }}">{{ publication.source_sha256[:16] }}…</code>{% endif %}. A matching hash does not establish current policy or agency approval.</p>
+  {% if publication.source_url %}<a href="{{ publication.source_url }}" target="_blank" rel="noopener">Publisher source location ↗</a>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

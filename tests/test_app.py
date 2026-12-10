@@ -208,10 +208,11 @@ def test_guidance_page_renders_only_locally_hosted_dod_sources():
         assert "DoD declassification guidance library" not in response.text
         assert "Authority limitation" not in response.text
         assert "Open local copy" not in response.text
-        assert "/guidance/files/dodm_5200_01_volume_1_change_3_demonstration_reader.html" in response.text
+        assert "/guidance/read/DODM-5200.01-V1-CH3" in response.text
         reader = client.get("/guidance/files/dodm_5200_01_volume_1_change_3_demonstration_reader.html")
         assert reader.status_code == 200
-        assert "SYNTHETIC DEMONSTRATION READER" in reader.text
+        assert "Supporting reference publication" in reader.text
+        assert '<iframe class="publication-pdf"' in reader.text
         local_copy = client.get("/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html")
         assert local_copy.status_code == 200
         assert "SYNTHETIC DEMONSTRATION AID" in local_copy.text

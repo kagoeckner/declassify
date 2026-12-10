@@ -52,8 +52,9 @@
         <small>{{ passage.version_label }}</small>
         {% if passage.source_sha256 %}<small>Source hash <code title="{{ passage.source_sha256 }}">{{ passage.source_sha256[:16] }}…</code></small>{% endif %}
         <div class="source-actions">
-          {% if passage.pdf_url %}<a href="{{ passage.pdf_url }}" target="_blank" rel="noopener">Original reference PDF{% if passage.pdf_page %} · PDF page {{ passage.pdf_page }}{% endif %}</a>{% endif %}
-          {% if passage.reader_url %}<a href="{{ passage.reader_url }}" target="_blank" rel="noopener">{{ 'Training aid' if passage.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Reader view' }}</a>{% endif %}
+          {% set passage_reader = passage.app_reader_url|default(passage.reader_url, true) %}
+          {% if passage_reader %}<a href="{{ passage_reader|reader_page_url(passage.pdf_page|default(none)) }}" target="_blank" rel="noopener">{{ 'Analyst Guide' if passage.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Read publication' }}{% if passage.pdf_page %} · PDF page {{ passage.pdf_page }}{% endif %}</a>{% endif %}
+          {% if passage.pdf_url %}<a href="{{ passage.pdf_url }}" download>Download original PDF</a>{% endif %}
         </div>
       </article>
       {% else %}<p>No curated passage is available for this record. You can still ask a factual question about the record excerpt.</p>{% endfor %}

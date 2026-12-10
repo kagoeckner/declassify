@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from pypdf import PdfReader
+from pypdf.errors import PdfReadError
 
 from .settings import PROJECT_ROOT
 
@@ -34,6 +35,7 @@ _SOURCE_FILES = {
 }
 _SYNTHETIC_ID = "DOD-SYNTHETIC-ANALYST-GUIDE-1.0"
 DESK_GUIDE_FILENAME = _SOURCE_FILES[_SYNTHETIC_ID]
+DESK_GUIDE_URL = f"/guidance/files/{DESK_GUIDE_FILENAME}"
 _SOURCE_URLS = {
     "DODI-5200.01-CH2": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/520001p.pdf",
     "DODM-5200.01-V1-CH3": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/520001m_vol1.PDF",
@@ -153,7 +155,7 @@ def get_guidance_catalog() -> list[dict[str, Any]]:
         reader = _local_file(expected_reader) if expected_reader else local
         reader_verified = bool(reader and (reader[1] == source.get("reader_sha256") == original.get("reader_sha256") if expected_reader else verified))
         if expected_reader and not reader_verified:
-            warnings.append("The synthetic reader wrapper could not be verified; open the PDF directly.")
+            warnings.append("The archived synthetic reader wrapper could not be verified; the application reader uses the original PDF independently.")
         source_url = _SOURCE_URLS[source_id]
         result.append({
             "id": source_id,
@@ -178,9 +180,40 @@ def get_guidance_catalog() -> list[dict[str, Any]]:
             "reader_verified": reader_verified,
             "pdf_url": f"/guidance/files/{filename}" if not synthetic else None,
             "reader_url": f"/guidance/files/{expected_reader or filename}" if reader_verified else None,
+            "app_reader_url": f"/guidance/read/{source_id}" if verified else None,
             "warnings": warnings,
         })
     return result
+
+
+def source_id_for_file(filename: str) -> str | None:
+    """Resolve only fixed source filenames and their historical reader aliases."""
+    for source_id, original in _SOURCE_FILES.items():
+        if filename == original or (
+            source_id != _SYNTHETIC_ID
+            and filename == f"{Path(original).stem}_demonstration_reader.html"
+        ):
+            return source_id
+    return None
+
+
+def get_reference_reader(source_id: str) -> dict[str, Any] | None:
+    """Wrap verified original PDF bytes without trusting archived reader markup."""
+    if source_id not in _SOURCE_FILES or source_id == _SYNTHETIC_ID:
+        return None
+    source = next(item for item in get_guidance_catalog() if item["id"] == source_id)
+    if not source["local_verified"]:
+        return None
+    local = _local_file(_SOURCE_FILES[source_id])
+    if local is None or local[1] != source["source_sha256"]:
+        return None
+    try:
+        page_count = len(PdfReader(io.BytesIO(local[0])).pages)
+    except (OSError, ValueError, PdfReadError):
+        return None
+    if not page_count:
+        return None
+    return {"source": source, "content": local[0], "pdf_page_count": page_count}
 
 
 def get_desk_guide_view() -> dict[str, Any] | None:
@@ -244,8 +277,11 @@ def _verified_passages() -> list[dict[str, Any]]:
         if _normalized(text) not in extracted:
             continue
         reader_url = source["reader_url"]
+        app_reader_url = source["app_reader_url"]
         if reader_url and anchor:
             reader_url += f"#{anchor}"
+        if app_reader_url and anchor:
+            app_reader_url += f"#{anchor}"
         passages.append({
             "id": passage_id, "source_id": source["id"],
             "title": configured["title"], "source_title": source["title"],
@@ -259,6 +295,7 @@ def _verified_passages() -> list[dict[str, Any]]:
             "authority_notice": source["authority_notice"],
             "pdf_url": f"{source['pdf_url']}#page={page}" if page is not None else None,
             "reader_url": reader_url,
+            "app_reader_url": app_reader_url,
         })
     return passages
 
@@ -296,6 +333,7 @@ def _citation(passage: dict[str, Any]) -> dict[str, Any]:
         "section": passage["section"], "page": passage["page"],
         "pdf_page": passage["pdf_page"], "document_page": passage["document_page"],
         "pdf_url": passage["pdf_url"], "reader_url": passage["reader_url"],
+        "app_reader_url": passage["app_reader_url"],
         "source_sha256": passage["source_sha256"], "version_label": passage["version_label"],
         "kind": passage["kind"], "local_verified": True, "page_verified": True,
         "quote": passage["text"], "warnings": [],
@@ -347,6 +385,7 @@ def get_finding_evidence(result: dict[str, Any], document: dict[str, Any]) -> li
                     "section": str(reference.get("section", "")), "page": reference.get("page"),
                     "document_page": reference.get("page"), "pdf_page": None,
                     "pdf_url": source["pdf_url"], "reader_url": source["reader_url"],
+                    "app_reader_url": source["app_reader_url"],
                     "source_sha256": source["sha256"], "version_label": source["version_label"],
                     "local_verified": source["local_verified"], "page_verified": False,
                     "quote": None, "warnings": ["Source copy identified; this particular pinpoint has not been independently verified."],

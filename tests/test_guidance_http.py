@@ -96,14 +96,15 @@ def test_library_separates_source_provenance_and_supports_search(workspace):
             await login(browser)
             page = await browser.get("/guidance")
             assert page.status_code == 200
-            for label in ("Original reference PDF", "Reader view", "Synthetic training aid", "Local copy checked", "Agency approval", "Unknown"):
+            for label in ("Download original PDF", "Read publication", "Synthetic training aid", "Local copy checked", "Agency approval", "Unknown"):
                 assert label in page.text
             assert "/guidance/files/dodm_5200_01_volume_1_change_3.pdf" in page.text
             assert "test-only-model-key" not in page.text
             filtered = await browser.get("/guidance?q=5230.30")
             assert "DoD Mandatory Declassification Review Program" in filtered.text
-            assert "DoD Historical Declassification Analyst Desk Guide" not in filtered.text
-            assert "No guidance matches" in (await browser.get("/guidance?q=not-a-real-publication")).text
+            assert "Historical Declassification Analyst Desk Guide" in filtered.text
+            assert "DoD Information Security Program: Overview, Classification, and Declassification" not in filtered.text
+            assert "No reference publications match" in (await browser.get("/guidance?q=not-a-real-publication")).text
     asyncio.run(scenario())
 
 
@@ -114,8 +115,9 @@ def test_review_reveal_shows_sources_record_inputs_and_actionable_checks(workspa
             hidden = await browser.get(f"/documents/{DOCUMENT_ID}")
             assert "Rule-based disposition support is hidden" in hidden.text
             assert "Guidance and recorded evidence" not in hidden.text
+            assert hidden.text.index('class="panel primary-guide-callout"') < hidden.text.index('id="reveal-recommendation"')
             shown = await browser.get(f"/documents/{DOCUMENT_ID}?show_recommendation=1")
-            for label in ("Guidance and recorded evidence", "Recorded inputs", "What still needs checking", "Original reference PDF"):
+            for label in ("Guidance and recorded evidence", "Recorded inputs", "What still needs checking", "Download original PDF"):
                 assert label in shown.text
             assert "% confidence" not in shown.text
             assert "not measure certainty" in shown.text

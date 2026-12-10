@@ -11,7 +11,7 @@ from contextlib import asynccontextmanager
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
@@ -58,9 +58,29 @@ def _workflow_status_label(value: Any) -> str:
     return str(value).replace("_", " ").title()
 
 
+def _reader_page_url(value: Any, page: Any = None) -> str:
+    """Keep citation page queries inside the local guidance reader."""
+    try:
+        parsed = urlsplit(str(value))
+    except ValueError:
+        return guidance_data.DESK_GUIDE_URL
+    if parsed.scheme or parsed.netloc or not parsed.path.startswith("/guidance/"):
+        return guidance_data.DESK_GUIDE_URL
+    if page is None or page == "":
+        return str(value)
+    try:
+        number = min(1000, max(1, int(page)))
+    except (TypeError, ValueError, OverflowError):
+        number = 1
+    query = [(key, value) for key, value in parse_qsl(parsed.query) if key != "page"]
+    query.append(("page", str(number)))
+    return urlunsplit(parsed._replace(query=urlencode(query)))
+
+
 TEMPLATES.env.filters["agency_names"] = _agency_names
 TEMPLATES.env.filters["confidence_label"] = _confidence_label
 TEMPLATES.env.filters["workflow_status_label"] = _workflow_status_label
+TEMPLATES.env.filters["reader_page_url"] = _reader_page_url
 ALLOWED_ASSESSMENTS = {
     "declassify_without_redactions",
     "declassify_with_redactions",
@@ -316,13 +336,27 @@ async def security_headers(request: Request, call_next):
             response = await call_next(request)
     else:
         response = await call_next(request)
+    # Only fixed, authenticated original PDF responses may be embedded in the
+    # application's reader. Every HTML page remains protected from framing.
+    filename = request.url.path.removeprefix("/guidance/files/")
+    embeddable_pdf = (
+        request.url.path.startswith("/guidance/files/")
+        and filename.endswith(".pdf")
+        and guidance_data.source_id_for_file(filename) is not None
+        and response.status_code == 200
+        and response.headers.get("content-type", "").startswith("application/pdf")
+    )
+    ancestors = "'self'" if embeddable_pdf else "'none'"
+    # Chromium's native PDF viewer needs its internal PDF object. This exception
+    # applies only to verified PDF responses, never to application HTML.
+    objects = "'self'" if embeddable_pdf else "'none'"
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; "
-        "font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        f"font-src 'self'; object-src {objects}; frame-src 'self'; base-uri 'self'; frame-ancestors {ancestors}; form-action 'self'"
     )
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["X-Frame-Options"] = "SAMEORIGIN" if embeddable_pdf else "DENY"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     response.headers["Cache-Control"] = "no-store"
     response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
@@ -393,6 +427,7 @@ def _context(
         "demo_mode": settings.local_demo,
         "upload_enabled": settings.local_demo,
         "version": __version__,
+        "analyst_guide_url": guidance_data.DESK_GUIDE_URL,
         "daily_quota": db.daily_quota_progress(
             user["id"], target=settings.daily_review_quota
         )
@@ -1256,7 +1291,9 @@ def guidance(request: Request, q: str = ""):
     manifest_path = PROJECT_ROOT / "data" / "guidance" / "guidance_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"sources": []}
     query = q.strip()[:200]
-    catalog = guidance_data.get_guidance_catalog()
+    sources = guidance_data.get_guidance_catalog()
+    primary_guide = next((source for source in sources if source["kind"] == "synthetic_aid"), None)
+    catalog = [source for source in sources if source["kind"] != "synthetic_aid"]
     if query:
         terms = query.casefold().split()
         catalog = [source for source in catalog if all(
@@ -1266,16 +1303,16 @@ def guidance(request: Request, q: str = ""):
     return TEMPLATES.TemplateResponse(
         request=request,
         name="guidance.html",
-        context=_context(request, user, csrf, manifest=manifest, guidance_catalog=catalog, guidance_query=query),
+        context=_context(request, user, csrf, manifest=manifest, primary_guide=primary_guide,
+                         guidance_catalog=catalog, guidance_query=query),
     )
 
 
-@app.get("/guidance/files/{filename}")
-def guidance_file(request: Request, filename: str):
-    user, csrf = _auth(request)
-    if not user:
-        return _login_redirect()
-    if filename == guidance_data.DESK_GUIDE_FILENAME:
+def _guidance_reader_response(request: Request, user: dict[str, Any], csrf: str | None, source_id: str):
+    source = next((item for item in guidance_data.get_guidance_catalog() if item["id"] == source_id), None)
+    if source is None:
+        raise HTTPException(status_code=404, detail="Guidance reader not found")
+    if source["kind"] == "synthetic_aid":
         view = guidance_data.get_desk_guide_view()
         return TEMPLATES.TemplateResponse(
             request=request,
@@ -1288,19 +1325,47 @@ def guidance_file(request: Request, filename: str):
                 guide_unavailable=view is None,
             ),
         )
-    manifest_path = PROJECT_ROOT / "data" / "guidance" / "guidance_manifest.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    source = next(
-        (item for item in manifest.get("sources", []) if filename in {item.get("filename"), item.get("reader_filename")}),
-        None,
+    view = guidance_data.get_reference_reader(source_id)
+    page_count = view["pdf_page_count"] if view else 1
+    try:
+        page = min(page_count, max(1, int(request.query_params.get("page", "1"))))
+    except ValueError:
+        page = 1
+    return TEMPLATES.TemplateResponse(
+        request=request,
+        name="publication_reader.html",
+        status_code=200 if view else 503,
+        context=_context(
+            request, user, csrf,
+            publication=view["source"] if view else None,
+            publication_unavailable=view is None,
+            pdf_page=page, pdf_page_count=page_count,
+        ),
     )
-    if not source:
+
+
+@app.get("/guidance/read/{source_id}", response_class=HTMLResponse)
+def guidance_reader(request: Request, source_id: str):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    return _guidance_reader_response(request, user, csrf, source_id)
+
+
+@app.get("/guidance/files/{filename}")
+def guidance_file(request: Request, filename: str):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    source_id = guidance_data.source_id_for_file(filename)
+    if source_id is None:
         raise HTTPException(status_code=404, detail="Guidance file not found")
-    target = PROJECT_ROOT / "data" / "guidance" / "source" / filename
-    if not target.is_file():
-        raise HTTPException(status_code=404, detail="Guidance file not found")
-    media_type = "text/html" if filename.endswith(".html") else source.get("media_type")
-    return FileResponse(target, media_type=media_type, filename=None)
+    if filename.endswith(".html"):
+        return _guidance_reader_response(request, user, csrf, source_id)
+    view = guidance_data.get_reference_reader(source_id)
+    if view is None:
+        return _guidance_reader_response(request, user, csrf, source_id)
+    return Response(content=view["content"], media_type="application/pdf")
 
 
 @app.get("/audit", response_class=HTMLResponse)

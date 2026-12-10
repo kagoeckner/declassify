@@ -4,9 +4,9 @@
 {% block content %}
 <div class="page-heading">
   <a class="back-link" href="/guidance">← Policy Guidance</a>
-  <div class="eyebrow">Mock declassification guidance</div>
+  <div class="eyebrow">Main guide for this training exercise</div>
   <h1>{% if guide_unavailable|default(false) %}Guide temporarily unavailable{% else %}Historical Declassification Analyst Desk Guide{% endif %}</h1>
-  {% if not guide_unavailable|default(false) %}<p>Follow the review workflow, compare the recommendation options, and check the requirements for candidate redactions before passing a case to the next authority in the workflow.</p>{% endif %}
+  {% if not guide_unavailable|default(false) %}<p>Your starting point for a demonstration review. Follow the workflow, compare the recommendation options, and check candidate redactions before passing a supported recommendation to the next authority in the workflow.</p>{% endif %}
 </div>
 
 {% if guide_unavailable|default(false) %}
@@ -17,8 +17,8 @@
 {% else %}
 <section class="panel desk-guide-introduction" aria-label="About this training guide">
   <div class="desk-guide-edition"><span class="tag">SYNTHETIC DEMONSTRATION AID</span><span>{{ guide_source.version_label }}</span></div>
-  <p>This mock guide was created for analysts reviewing the prototype's authorized demonstration records. It is a synthetic training aid, not official DoD guidance or declassification authority.</p>
-  <p>Find the supporting reference publications in <a href="/guidance">Policy Guidance</a>. Confirm the current applicable guidance and your reviewing authority before operational use.</p>
+  <p>This is the primary analyst manual for the prototype's authorized demonstration records. Keep it at hand while you review, explain your rationale and complete the quality check. It is a synthetic training aid, not official DoD guidance or declassification authority.</p>
+  <p>Find the supporting reference publications in <a href="/guidance#supporting-publications">Policy Guidance</a>. Confirm the current applicable guidance and your reviewing authority before operational use.</p>
 </section>
 
 <article class="panel desk-guide-content" aria-label="Analyst desk guide contents">

@@ -59,8 +59,9 @@
       <small>{{ saved_guidance.version_label }}</small>
       {% if saved_guidance.source_sha256 %}<small>Source hash <code title="{{ saved_guidance.source_sha256 }}">{{ saved_guidance.source_sha256[:16] }}…</code></small>{% endif %}
       <div class="source-actions">
-        {% if saved_guidance.pdf_url %}<a href="{{ saved_guidance.pdf_url }}" target="_blank" rel="noopener">Original reference PDF{% if saved_guidance.pdf_page %} · PDF page {{ saved_guidance.pdf_page }}{% endif %}</a>{% endif %}
-        {% if saved_guidance.reader_url %}<a href="{{ saved_guidance.reader_url }}" target="_blank" rel="noopener">{{ 'Training aid' if saved_guidance.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Reader view' }}</a>{% endif %}
+        {% set guidance_reader = saved_guidance.app_reader_url|default(saved_guidance.reader_url, true) %}
+        {% if guidance_reader %}<a href="{{ guidance_reader|reader_page_url(saved_guidance.pdf_page|default(none)) }}" target="_blank" rel="noopener">{{ 'Analyst Guide' if saved_guidance.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Read publication' }}{% if saved_guidance.pdf_page %} · PDF page {{ saved_guidance.pdf_page }}{% endif %}</a>{% endif %}
+        {% if saved_guidance.pdf_url %}<a href="{{ saved_guidance.pdf_url }}" download>Download original PDF</a>{% endif %}
       </div>
     </section>
     {% endif %}

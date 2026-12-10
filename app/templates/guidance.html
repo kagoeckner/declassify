@@ -1,26 +1,37 @@
 {% extends "base.html" %}
 {% block title %}Policy Guidance · declassify{% endblock %}
 {% block content %}
+{% from "partials/primary_guide.html" import primary_guide_card with context %}
 <div class="page-heading">
   <div class="eyebrow">Reference library</div>
   <h1>Policy guidance</h1>
-  <p>Find a reference publication or training aid, then check the cited section against the record you are reviewing.</p>
+  <p>Start with the Analyst Guide for the demonstration workflow. Consult the supporting reference publications to check a cited section against the record you are reviewing.</p>
 </div>
-<form method="get" action="/guidance" class="filter-bar guidance-filter" role="search">
-  <label class="search-field">Find guidance<input type="search" name="q" value="{{ guidance_query|default('') }}" placeholder="Search titles, subjects or publication IDs"></label>
-  <button class="button secondary" type="submit">Search guidance</button>
-  {% if guidance_query %}<a class="button secondary" href="/guidance">Clear</a>{% endif %}
+
+{{ primary_guide_card(source=primary_guide|default(none)) }}
+
+<section class="supporting-publications" aria-labelledby="supporting-publications">
+<div class="guidance-section-heading">
+  <div class="eyebrow">Supporting references</div>
+  <h2 id="supporting-publications">Reference publications</h2>
+  <p>These publications support the training guide. Check the applicable section, version and reviewing authority before relying on a reference.</p>
+</div>
+<form method="get" action="/guidance#supporting-publications" class="filter-bar guidance-filter" role="search">
+  <label class="search-field">Find a reference publication<input type="search" name="q" value="{{ guidance_query|default('') }}" placeholder="Search titles, subjects or publication IDs"></label>
+  <button class="button secondary" type="submit">Search references</button>
+  {% if guidance_query %}<a class="button secondary" href="/guidance#supporting-publications">Clear</a>{% endif %}
 </form>
-<p class="guidance-provenance-note">A verified local copy matches its recorded file hash. That check does not establish that a publication is current or approved for a particular agency. Reader pages and training aids are identified separately.</p>
-<section class="source-grid guidance-library">
+<p class="guidance-provenance-note">A verified local copy matches its recorded file hash. That check does not establish that a publication is current or approved for a particular agency. Open a publication to read it in the workspace, or download its original PDF.</p>
+<div class="source-grid guidance-library">
 {% for source in guidance_catalog %}
+  {% set reader_url = source.app_reader_url|default(source.reader_url, true) %}
   <article class="panel source-card">
-    <div class="source-id">{{ 'Synthetic training aid' if source.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Reference publication' }}</div>
-    <h2>{{ source.title }}</h2>
+    <div class="source-id">Reference publication · {{ source.id }}</div>
+    <h3>{{ source.title }}</h3>
     <p>{{ source.role }}</p>
     <div class="source-actions">
-      {% if source.pdf_url %}<a class="button secondary small" href="{{ source.pdf_url }}" target="_blank" rel="noopener">Original reference PDF</a>{% endif %}
-      {% if source.reader_url %}<a class="button secondary small" href="{{ source.reader_url }}" target="_blank" rel="noopener">{{ 'Open training aid' if source.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Reader view' }}</a>{% endif %}
+      {% if reader_url %}<a class="button primary small" href="{{ reader_url }}">Read publication</a>{% endif %}
+      {% if source.pdf_url %}<a class="button secondary small" href="{{ source.pdf_url }}" download>Download original PDF</a>{% endif %}
     </div>
     {% if source.reader_notice %}<small class="reader-notice">{{ source.reader_notice }}</small>{% endif %}
     {% if source.authority_notice %}<small class="reader-notice">{{ source.authority_notice }}</small>{% endif %}
@@ -32,10 +43,11 @@
       <dt>Local copy checked</dt><dd>{{ source.local_checked_at or 'Not checked' }}<small>{{ 'Verified against recorded hash' if source.local_verified else 'Not verified' }}</small></dd>
       <dt>Agency approval</dt><dd>{{ source.approval_status or 'Unknown' }}</dd>
     </dl>
-    {% if source.source_url %}<a class="source-origin" href="{{ source.source_url }}" target="_blank" rel="noopener">Source location: {{ source.source_url }}</a>{% endif %}
+    {% if source.source_url %}<a class="source-origin" href="{{ source.source_url }}" target="_blank" rel="noopener">Publisher source location ↗</a>{% endif %}
   </article>
 {% else %}
-  <div class="empty-state"><h2>No guidance matches this search</h2><p>Try a publication number or a broader subject.</p><a href="/guidance">View all guidance</a></div>
+  <div class="empty-state"><h3>No reference publications match this search</h3><p>Try a publication number or a broader subject. The main Analyst Guide remains available above.</p><a href="/guidance#supporting-publications">View all reference publications</a></div>
 {% endfor %}
+</div>
 </section>
 {% endblock %}

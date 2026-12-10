@@ -196,8 +196,8 @@ def test_unverified_or_unreadable_guide_has_a_safe_app_error(workspace, mutation
     asyncio.run(scenario())
 
 
-@pytest.mark.parametrize("filename", ["dodi_5200_01_change_2.pdf", "dodi_5200_01_change_2_demonstration_reader.html"])
-def test_other_publications_and_readers_are_served_as_unchanged_files(workspace, filename):
+def test_original_publication_pdf_is_served_as_unchanged_bytes(workspace):
+    filename = "dodi_5200_01_change_2.pdf"
     raw = (ORIGINAL_ROOT / "source" / filename).read_bytes()
 
     async def scenario():
@@ -206,6 +206,21 @@ def test_other_publications_and_readers_are_served_as_unchanged_files(workspace,
             response = await client.get("/guidance/files/" + filename)
             assert response.status_code == 200
             assert response.content == raw
-            if filename.endswith(".pdf"):
-                assert response.headers["content-type"].startswith("application/pdf")
+            assert response.headers["content-type"].startswith("application/pdf")
+    asyncio.run(scenario())
+
+
+def test_original_reader_alias_uses_app_layout_without_changing_its_frozen_source(workspace):
+    filename = "dodi_5200_01_change_2_demonstration_reader.html"
+    raw = (ORIGINAL_ROOT / "source" / filename).read_bytes()
+
+    async def scenario():
+        async with browser() as client:
+            await login(client)
+            response = await client.get("/guidance/files/" + filename)
+            assert response.status_code == 200
+            assert response.content != raw
+            assert any(tag == "header" and "site-header" in attrs.get("class", "")
+                       for tag, attrs in Page(response.text).elements)
+            assert (ORIGINAL_ROOT / "source" / filename).read_bytes() == raw
     asyncio.run(scenario())

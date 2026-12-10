@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ document.id }} · declassify{% endblock %}
 {% block content %}
+{% from "partials/primary_guide.html" import primary_guide_card with context %}
 {% set draft = form_state|default({}) %}
 {% set errors = form_errors|default({}) %}
 {% set previous_reason = previous_unavailable_reason|default('This is the first record in your queue. There is no previous record to open.') %}
@@ -83,6 +84,7 @@
   </section>
 
   <aside class="decision-panel">
+  {{ primary_guide_card(compact=true) }}
   {% if recommendation %}
     {% set suggested_disposition = disposition_scores|max(attribute='score') %}
     <section class="panel decision-summary">
@@ -122,8 +124,9 @@
             {% if citation.quote %}<blockquote class="supporting-quote">{{ citation.quote }}</blockquote>{% endif %}
             {% if citation.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] %}<small>Synthetic training aid</small>{% endif %}
             <div class="source-actions">
-              {% if citation.pdf_url %}<a href="{{ citation.pdf_url }}" target="_blank" rel="noopener">Original reference PDF{% if citation.pdf_page %} · PDF page {{ citation.pdf_page }}{% endif %}</a>{% endif %}
-              {% if citation.reader_url %}<a href="{{ citation.reader_url }}" target="_blank" rel="noopener">{{ 'Training aid' if citation.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Reader view' }}</a>{% endif %}
+              {% set citation_reader = citation.app_reader_url|default(citation.reader_url, true) %}
+              {% if citation_reader %}<a href="{{ citation_reader|reader_page_url(citation.pdf_page|default(none)) }}" target="_blank" rel="noopener">{{ 'Analyst Guide' if citation.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Read publication' }}{% if citation.pdf_page %} · PDF page {{ citation.pdf_page }}{% endif %}</a>{% endif %}
+              {% if citation.pdf_url %}<a href="{{ citation.pdf_url }}" download>Download original PDF</a>{% endif %}
             </div>
             {% for warning in citation.warnings|default([]) %}<small>{{ warning }}</small>{% endfor %}
           </div>
