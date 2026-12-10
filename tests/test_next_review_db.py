@@ -277,3 +277,31 @@ def test_failed_audit_append_rolls_back_assignment(workspace, monkeypatch):
         advance(case)
     assert db.get_document("AVAILABLE", case.path)["assigned_to"] is None
     assert db.verify_audit_chain(case.path) == before
+
+
+def test_assigned_only_selection_never_claims_available_work(workspace):
+    case = workspace
+    add(case, "UNASSIGNED")
+    add(case, "PRIVATE", owner=case.bob)
+    before = db.verify_audit_chain(case.path)
+    assert db.next_review_document(case.alice["id"], case.tokens[case.alice["id"]],
+                                   claim_unassigned=False, path=case.path) is None
+    assert db.get_document("UNASSIGNED", case.path)["assigned_to"] is None
+    assert db.get_document("PRIVATE", case.path)["assigned_to"] == case.bob["id"]
+    assert db.verify_audit_chain(case.path) == before and claims(case) == []
+
+
+def test_assigned_only_selection_uses_oldest_unreviewed_owned_case(workspace):
+    case = workspace
+    add(case, "UNASSIGNED", date=f"{YEAR}-01-01")
+    add(case, "DONE", date=f"{YEAR}-01-01", owner=case.alice)
+    db.save_assessment("DONE", case.alice, "human_review", "A synthetic review already exists.", path=case.path)
+    with db.connection(case.path) as conn:
+        conn.execute("UPDATE documents SET status='new' WHERE id='DONE'")
+    add(case, "LATER", date=f"{YEAR}-03-01", owner=case.alice)
+    add(case, "EARLIER", date=f"{YEAR}-02-01", owner=case.alice)
+    before = db.verify_audit_chain(case.path)
+    assert db.next_review_document(case.alice["id"], case.tokens[case.alice["id"]],
+                                   claim_unassigned=False, path=case.path) == "EARLIER"
+    assert db.get_document("UNASSIGNED", case.path)["assigned_to"] is None
+    assert db.verify_audit_chain(case.path) == before and claims(case) == []

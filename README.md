@@ -160,7 +160,7 @@ Restart the app after updating the code; startup adds the needed tables without
 replacing existing accounts or review history. A consistent local SQLite backup
 was made before the earlier answer-workflow change in `.local/backups`.
 
-1. As a regular user, **Claim case** from the queue, or open a case assigned to you by the administrator. Choose **Ask a question**.
+1. As a regular user, use **Claim case** to add one or more records while staying on the home page. Choose **Start queue** at the top to open your oldest pending assignment, or open a specific assigned case from **Your review queue**. Choose **Ask a question** from the case.
 2. Copy a short passage exactly into **Exact excerpt** and ask one factual question.
 3. Choose **Generate answer**. Review the returned draft against its source excerpt.
 4. Choose **Save answer**. The draft then appears in your **Saved answers** list.

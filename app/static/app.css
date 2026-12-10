@@ -69,6 +69,8 @@ code { color: #41566a; font: .78rem/1.4 ui-monospace, SFMono-Regular, Menlo, Con
 .queue-next-case { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.2rem; margin-bottom: 1.5rem; }
 .queue-next-case form { margin: 0; }
 .queue-next-case p { flex: 1 1 300px; max-width: 850px; margin: 0; color: var(--muted); font-size: .85rem; }
+#review-queue, #unassigned-cases { scroll-margin-top: 11rem; }
+.queue-confirmation { margin: 0; border-bottom: 1px solid #b8d8e3; }
 .eyebrow { margin-bottom: .35rem; color: var(--blue); font-size: .7rem; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
 .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .panel-header { padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--line); }
@@ -456,7 +458,7 @@ summary { color: var(--blue); cursor: pointer; font-weight: 750; }
   .brand { gap: .5rem; }
   .brand small { max-width: 130px; font-size: .6rem; letter-spacing: .03em; }
   .site-header { gap: .5rem; }
-  .desk-guide-content h2, .guidance-section-heading h2 { scroll-margin-top: 13rem; }
+  .desk-guide-content h2, .guidance-section-heading h2, #review-queue, #unassigned-cases { scroll-margin-top: 13rem; }
 }
 
 @media print {

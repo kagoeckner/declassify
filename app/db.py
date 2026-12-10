@@ -925,6 +925,7 @@ def next_review_document(
     session_token: str,
     *,
     excluding: str | None = None,
+    claim_unassigned: bool = True,
     path: Path | str | None = None,
 ) -> str | None:
     """Open pending assigned work first, otherwise atomically claim one case.
@@ -932,6 +933,7 @@ def next_review_document(
     Selection and assignment share the same write transaction, so duplicate
     navigation requests reuse newly assigned work instead of reserving two cases.
     Only analysts claim; supervisors and administrators navigate visible work.
+    Starting a prepared queue disables the unassigned-case fallback.
     """
     def openable_current_cohort(document: sqlite3.Row) -> bool:
         try:
@@ -973,7 +975,7 @@ def next_review_document(
             assigned = select_case("d.assigned_to = ?", [user_id])
         else:
             assigned = select_case("1 = 1", [])
-        if assigned is not None or user["role"] != "analyst":
+        if assigned is not None or user["role"] != "analyst" or not claim_unassigned:
             return assigned
 
         selected = select_case("d.assigned_to IS NULL", [])

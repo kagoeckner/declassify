@@ -404,6 +404,16 @@ def _navigation_message(request: Request) -> str:
     return ""
 
 
+def _queue_message(request: Request, user: dict[str, Any], documents: list[dict[str, Any]]) -> str:
+    if request.query_params.get("queue") == "empty":
+        return "Your queue has no unreviewed cases ready. Claim cases below to build it, then choose Start queue."
+    if request.query_params.get("queue") == "added" and user["role"] == "analyst":
+        document_id = request.query_params.get("case", "")
+        if any(item["id"] == document_id and item.get("assigned_to") == user["id"] for item in documents):
+            return f"{document_id} is in your review queue. Add more cases below, then choose Start queue when ready."
+    return ""
+
+
 def _login_redirect() -> RedirectResponse:
     return RedirectResponse("/login", status_code=303)
 
@@ -675,11 +685,31 @@ def queue(request: Request, status: str | None = None, q: str | None = None):
             claimable_documents=claimable,
             claimable_count=claimable_count,
             pending_case_count=pending_case_count,
+            queue_message=_queue_message(request, user, visible),
             navigation_message=_navigation_message(request),
             selected_status=status_filter,
             query=q or "",
         ),
     )
+
+
+@app.post("/queue/start")
+def start_queue(request: Request, csrf_token: str = Form("")):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    if user["role"] != "analyst":
+        raise HTTPException(status_code=403, detail="Analyst role required")
+    _check_csrf(csrf_token, csrf)
+    try:
+        target = db.next_review_document(
+            user["id"], request.cookies.get("aegis_session"), claim_unassigned=False,
+        )
+    except PermissionError:
+        return _login_redirect()
+    if target is None:
+        return RedirectResponse("/?queue=empty#review-queue", status_code=303)
+    return RedirectResponse(f"/documents/{target}", status_code=303)
 
 
 @app.post("/queue/next")
@@ -834,7 +864,13 @@ def _assessment_error_response(
 
 
 @app.post("/documents/{document_id}/claim")
-def claim_case(request: Request, document_id: str, csrf_token: str = Form("")):
+def claim_case(
+    request: Request,
+    document_id: str,
+    csrf_token: str = Form(""),
+    q: str = Form(""),
+    status: str = Form(""),
+):
     user, csrf = _auth(request)
     if not user:
         return _login_redirect()
@@ -850,7 +886,15 @@ def claim_case(request: Request, document_id: str, csrf_token: str = Form("")):
         raise HTTPException(status_code=404, detail="Case not available") from exc
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
-    return RedirectResponse(f"/documents/{document_id}", status_code=303)
+    parameters = {"queue": "added", "case": document_id}
+    if q.strip():
+        parameters["q"] = q.strip()[:200]
+    if status in {
+        "new", "in_review", "awaiting_reviewer", "awaiting_specialist",
+        "awaiting_equity_review", "reviewer_action_recorded", "completed",
+    }:
+        parameters["status"] = status
+    return RedirectResponse(f"/?{urlencode(parameters)}#review-queue", status_code=303)
 
 
 @app.post("/documents/{document_id}/assign")

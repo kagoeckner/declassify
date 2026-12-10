@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from html.parser import HTMLParser
 from types import SimpleNamespace
+from urllib.parse import parse_qs, urlsplit
 
 import httpx
 import pytest
@@ -46,6 +47,9 @@ class Page(HTMLParser):
 
     def next_forms(self):
         return [form for form in self.forms if form["attrs"].get("action") == "/queue/next"]
+
+    def start_forms(self):
+        return [form for form in self.forms if form["attrs"].get("action") == "/queue/start"]
 
 
 @pytest.fixture
@@ -312,8 +316,208 @@ def test_queue_search_filter_does_not_disable_global_next_work(workspace):
             await login(client)
             queue = await client.get("/?q=no-match-for-navigation")
             assert queue.status_code == 200
-            assert len(Page(queue.text).next_forms()) == 1
+            assert len(Page(queue.text).start_forms()) == 1
             response = await client.post("/queue/next", data={"csrf_token": Page(queue.text).csrf()})
             assert response.status_code == 303 and response.headers["location"] == "/documents/NAV-A"
+            assert db.get_document("NAV-B")["assigned_to"] is None and claimed() == []
+    asyncio.run(scenario())
+
+
+def test_claiming_multiple_cases_builds_queue_without_opening_or_revealing(workspace):
+    async def scenario():
+        async with browser() as client:
+            await login(client)
+            before = db.verify_audit_chain()
+            queue = await client.get("/")
+            assert queue.status_code == 200 and db.verify_audit_chain() == before
+            assert "PRIVATE BODY FOR" not in queue.text
+            for document_id in ("NAV-B", "NAV-C"):
+                response = await client.post(f"/documents/{document_id}/claim", data={"csrf_token": Page(queue.text).csrf()})
+                assert response.status_code == 303
+                location = urlsplit(response.headers["location"])
+                assert not location.scheme and not location.netloc and location.path == "/"
+                assert location.fragment == "review-queue"
+                assert parse_qs(location.query) == {"queue": ["added"], "case": [document_id]}
+                assert db.get_document(document_id)["assigned_to"] == workspace.alpha["id"]
+                after_claim = db.verify_audit_chain()
+                queue = await client.get(response.headers["location"])
+                assert queue.status_code == 200 and db.verify_audit_chain() == after_claim
+                assert f"{document_id} is in your review queue" in queue.text
+                assert "PRIVATE BODY FOR" not in queue.text
+                assert not db.recommendation_was_presented(document_id, workspace.alpha["id"])
+            assert [event["object_id"] for event in reversed(claimed())] == ["NAV-B", "NAV-C"]
+            assert "Start queue · 3 pending" in queue.text
+            before_duplicate = db.verify_audit_chain()
+            repeat = await client.post("/documents/NAV-B/claim", data={"csrf_token": Page(queue.text).csrf()})
+            assert repeat.status_code == 303 and urlsplit(repeat.headers["location"]).path == "/"
+            assert db.verify_audit_chain() == before_duplicate and len(claimed()) == 2
+            assert db.get_document("NAV-PRIVATE")["assigned_to"] == workspace.beta["id"]
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("status", ["new", "//example.invalid/redirect"])
+def test_claim_preserves_encoded_filters_without_a_redirect_target(workspace, status):
+    query = "  NAV-B &status=completed#fragment?next=https://example.invalid/  "
+    async def scenario():
+        async with browser() as client:
+            await login(client)
+            queue = await client.get("/", params={"q": "NAV-B", "status": "new"})
+            form = next(form for form in Page(queue.text).forms if form["attrs"].get("action") == "/documents/NAV-B/claim")
+            fields = {item.get("name"): item.get("value") for item in form["inputs"]}
+            assert fields["q"] == "NAV-B" and fields["status"] == "new"
+            response = await client.post("/documents/NAV-B/claim", data={
+                "csrf_token": Page(queue.text).csrf(), "q": query, "status": status,
+                "next": "https://example.invalid/redirect"})
+            assert response.status_code == 303
+            target = urlsplit(response.headers["location"])
+            assert target.path == "/" and not target.scheme and not target.netloc
+            assert target.fragment == "review-queue"
+            expected = {"queue": ["added"], "case": ["NAV-B"], "q": [query.strip()]}
+            if status == "new":
+                expected["status"] = ["new"]
+            assert parse_qs(target.query) == expected
+            returned = await client.get(response.headers["location"])
+            assert "NAV-B is in your review queue" in returned.text
+            assert "PRIVATE BODY FOR" not in returned.text
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("document_id", ["NAV-PRIVATE", "NAV-B", "UNKNOWN-NOT-OWNED"])
+def test_queue_confirmation_does_not_echo_unowned_case_identifiers(workspace, document_id):
+    async def scenario():
+        async with browser() as client:
+            await login(client)
+            before = db.verify_audit_chain()
+            response = await client.get("/", params={"queue": "added", "case": document_id})
+            assert response.status_code == 200
+            assert not any("queue-confirmation" in attrs.get("class", "") for _, attrs in Page(response.text).elements)
+            assert "PRIVATE BODY FOR" not in response.text
+            assert "NAV-PRIVATE" not in response.text and "UNKNOWN-NOT-OWNED" not in response.text
+            assert db.verify_audit_chain() == before and claimed() == []
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("document_id", ["NAV-PRIVATE", "MISSING"])
+def test_claiming_unavailable_case_does_not_expose_it_or_change_assignments(workspace, document_id):
+    async def scenario():
+        async with browser() as client:
+            await login(client)
+            queue = await client.get("/")
+            response = await client.post(f"/documents/{document_id}/claim", data={"csrf_token": Page(queue.text).csrf()})
+            assert response.status_code == 404 and "PRIVATE BODY FOR" not in response.text
+            assert db.get_document("NAV-PRIVATE")["assigned_to"] == workspace.beta["id"]
+            assert db.get_document("NAV-B")["assigned_to"] is None and claimed() == []
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("endpoint", ["/documents/NAV-B/claim", "/queue/start"])
+@pytest.mark.parametrize("kind", ["anonymous", "missing_csrf", "bad_csrf", "revoked_session"])
+def test_claim_and_start_require_a_current_session_and_csrf(workspace, endpoint, kind):
+    async def scenario():
+        async with browser() as client:
+            data = {}
+            if kind != "anonymous":
+                await login(client)
+                queue = await client.get("/")
+                data["csrf_token"] = Page(queue.text).csrf()
+                if kind == "missing_csrf":
+                    data.pop("csrf_token")
+                elif kind == "bad_csrf":
+                    data["csrf_token"] = "incorrect"
+                else:
+                    db.delete_session(client.cookies.get("aegis_session"))
+            response = await client.post(endpoint, data=data)
+            if kind in {"anonymous", "revoked_session"}:
+                assert response.status_code == 303 and response.headers["location"] == "/login"
+            else:
+                assert response.status_code == 403
+            assert db.get_document("NAV-B")["assigned_to"] is None and claimed() == []
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("role", ["admin", "supervisor"])
+def test_only_analysts_can_claim_and_start_prepared_queues(workspace, role):
+    if role == "supervisor":
+        user = db.create_regular_user(workspace.admin["id"], "nav-supervisor", PASSWORD)
+        with db.connection() as conn:
+            conn.execute("UPDATE users SET role='supervisor' WHERE id=?", (user["id"],))
+        username = "nav-supervisor"
+    else:
+        username = "nav-admin"
+    async def scenario():
+        async with browser() as client:
+            await login(client, username)
+            queue = await client.get("/")
+            assert Page(queue.text).start_forms() == []
+            token = Page(queue.text).csrf()
+            response = await client.post("/queue/start", data={"csrf_token": token})
+            assert response.status_code == 403
+            response = await client.post("/documents/NAV-B/claim", data={"csrf_token": token})
+            assert response.status_code == 303 and response.headers["location"] == "/login"
+            assert db.get_document("NAV-B")["assigned_to"] is None and claimed() == []
+    asyncio.run(scenario())
+
+
+def test_start_uses_oldest_pending_assignment_despite_queue_filters(workspace):
+    assign(workspace, "NAV-B", workspace.alpha)
+    assign(workspace, "NAV-C", workspace.alpha)
+    db.submit_policy_assessment("NAV-A", workspace.alpha["id"], db.create_session(workspace.alpha["id"])[0],
+                                "human_review", RATIONALE, "human_review", [], [])
+    db.insert_document({"id": "NAV-OLDER-OPEN", "title": "Available earlier record", "body": "PRIVATE AVAILABLE BODY",
+                        "document_date": f"{datetime.now(UTC).year - 25}-01-01"})
+    async def scenario():
+        async with browser() as client:
+            await login(client)
+            queue = await client.get("/?q=not-a-case&status=completed")
+            assert queue.status_code == 200 and "Start queue · 2 pending" in queue.text
+            forms = Page(queue.text).start_forms()
+            assert len(forms) == 1 and forms[0]["attrs"].get("method", "").lower() == "post"
+            before = db.verify_audit_chain()
+            response = await client.post("/queue/start", data={"csrf_token": Page(queue.text).csrf(),
+                                                               "current_document_id": "NAV-PRIVATE"})
+            assert response.status_code == 303 and response.headers["location"] == "/documents/NAV-B"
+            assert db.verify_audit_chain() == before and claimed() == []
+            assert db.get_document("NAV-OLDER-OPEN")["assigned_to"] is None
+            assert not db.recommendation_was_presented("NAV-B", workspace.alpha["id"])
+            opened = await client.get(response.headers["location"])
+            assert opened.status_code == 200 and "PRIVATE BODY FOR NAV-B" in opened.text
+    asyncio.run(scenario())
+
+
+def test_start_empty_queue_never_claims_available_work_or_runs_on_get(workspace):
+    assign(workspace, "NAV-A", workspace.beta)
+    async def scenario():
+        async with browser() as client:
+            await login(client)
+            queue = await client.get("/")
+            control = next(attrs for _, attrs in Page(queue.text).elements if attrs.get("id") == "queue-open-next")
+            assert control.get("aria-disabled") == "true" and control.get("title")
+            assert "Start queue · 0 pending" in queue.text and Page(queue.text).start_forms() == []
+            before = db.verify_audit_chain()
+            assert (await client.get("/queue/start")).status_code == 405
+            response = await client.post("/queue/start", data={"csrf_token": Page(queue.text).csrf()})
+            assert response.status_code == 303 and response.headers["location"] == "/?queue=empty#review-queue"
+            returned = await client.get(response.headers["location"])
+            assert "Your queue has no unreviewed cases ready" in returned.text
+            assert "PRIVATE BODY FOR" not in returned.text
+            assert db.get_document("NAV-B")["assigned_to"] is None
+            assert db.get_document("NAV-C")["assigned_to"] is None
+            assert db.verify_audit_chain() == before and claimed() == []
+    asyncio.run(scenario())
+
+
+def test_start_rechecks_session_after_route_authentication(workspace, monkeypatch):
+    original = db.next_review_document
+    def revoke_then_select(*args, **kwargs):
+        assert kwargs.get("claim_unassigned") is False
+        db.deactivate_regular_user(workspace.admin["id"], workspace.alpha["id"])
+        return original(*args, **kwargs)
+    monkeypatch.setattr(db, "next_review_document", revoke_then_select)
+    async def scenario():
+        async with browser() as client:
+            await login(client)
+            queue = await client.get("/")
+            response = await client.post("/queue/start", data={"csrf_token": Page(queue.text).csrf()})
+            assert response.status_code == 303 and response.headers["location"] == "/login"
             assert db.get_document("NAV-B")["assigned_to"] is None and claimed() == []
     asyncio.run(scenario())

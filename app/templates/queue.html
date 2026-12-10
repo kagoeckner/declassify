@@ -13,29 +13,29 @@
   {% if upload_enabled %}<a class="button primary" href="/upload">Ingest training record</a>{% endif %}
 </div>
 
-{{ primary_guide_card() }}
-
 {% if navigation_message|default('') %}<p class="navigation-notice" role="status">{{ navigation_message }}</p>{% endif %}
 {% if user.role == 'analyst' %}
 <div class="queue-next-case">
-  {% if pending_total > 0 or unassigned_total > 0 %}
-  <form method="post" action="/queue/next">
+  {% if pending_total > 0 %}
+  <form method="post" action="/queue/start">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <button class="button primary" id="queue-open-next" type="submit">Open next case →</button>
+    <button class="button primary" id="queue-open-next" type="submit">Start queue · {{ pending_total }} pending →</button>
   </form>
-  <p>Your queue is built automatically from assigned and claimed cases. Open next case uses an unreviewed assignment first, then claims an unassigned case.</p>
+  <p>Start with the oldest assigned case awaiting your recommendation. <a href="#unassigned-cases">Claim more cases below</a> to add them to your queue without opening them.</p>
   {% else %}
-  <span class="case-nav-disabled" role="button" aria-label="Open next case unavailable" aria-disabled="true" tabindex="0" title="No assigned or unassigned cases are ready for review."><span class="button primary disabled" aria-hidden="true">Open next case →</span></span>
-  <p>No assigned or unassigned cases are ready for review. An administrator can assign more work when it is available.</p>
+  <span class="case-nav-disabled" id="queue-open-next" role="button" aria-label="Start queue unavailable: no cases awaiting your recommendation" aria-disabled="true" tabindex="0" title="Claim a case below to add it to your queue, then choose Start queue."><span class="button primary disabled" aria-hidden="true">Start queue · 0 pending →</span></span>
+  <p>{% if unassigned_total > 0 %}<a href="#unassigned-cases">Claim one or more training cases below</a> to build your queue, then choose <strong>Start queue</strong> when you are ready.{% else %}No cases are ready in your queue. An administrator can assign more work when it is available.{% endif %}</p>
   {% endif %}
 </div>
 {% endif %}
+
+{{ primary_guide_card() }}
 
 <section class="panel analyst-overview" aria-labelledby="analyst-overview-title">
   <div>
     <h2 id="analyst-overview-title">How to review a case</h2>
     <ol class="analyst-steps">
-      <li><strong>Open your next case.</strong> {% if user.role == 'analyst' %}Use <strong>Open next case</strong> to start with an unreviewed assignment or claim the next unassigned case. You can also choose a specific record below.{% else %}Open a record from the queue. Administrators can assign cases from the record page.{% endif %} Confirm its date, originator, markings and completeness before reviewing the text.</li>
+      <li><strong>{% if user.role == 'analyst' %}Build and start your queue.{% else %}Open a case.{% endif %}</strong> {% if user.role == 'analyst' %}<strong>Claim case</strong> adds a training record to your queue and keeps you on this page. Choose <strong>Start queue</strong> when you are ready to open your oldest assignment awaiting a recommendation. You can also open a specific record from your queue below.{% else %}Open a record from the queue. Administrators can assign cases from the record page.{% endif %} Confirm its date, originator, markings and completeness before reviewing the text.</li>
       <li><strong>Check the record against the guidance.</strong> Read the relevant passages and form your own assessment. Verify system suggestions and any AI answer against the record and the applicable guidance. Follow the source links in case findings to check what supports them.</li>
       <li><strong>Submit a supported recommendation.</strong> Recommend declassification with or without redactions, retain classification, request specialist review, or identify insufficient information. Explain the decisive facts and guidance in your rationale, and justify each candidate redaction. Submission routes your recommendation and opens the next queued record.</li>
     </ol>
@@ -69,8 +69,9 @@
   </div>
 </section>
 
-<section class="panel">
-  <div class="panel-header queue-panel-header"><div><h2>Records available for review</h2><div class="record-counts"><span><strong>{{ metrics.total or 0 }}</strong> Total documents</span><span><strong>{{ metrics.new or 0 }}</strong> Unreviewed</span></div></div></div>
+<section class="panel" id="review-queue" aria-labelledby="review-queue-title">
+  {% if queue_message|default('') %}<p class="navigation-notice queue-confirmation" role="status">{{ queue_message }}</p>{% endif %}
+  <div class="panel-header queue-panel-header"><div><h2 id="review-queue-title">Your review queue</h2><div class="record-counts"><span><strong>{{ metrics.total or 0 }}</strong> Total documents</span><span><strong>{{ metrics.new or 0 }}</strong> Unreviewed</span></div></div></div>
   <form class="filter-bar" method="get" action="/">
     <label class="search-field"><span class="sr-only">Search records</span><input name="q" value="{{ query }}" placeholder="Search title, ID, or agency"></label>
     <label><span class="sr-only">Filter by status</span>
@@ -98,21 +99,26 @@
           <td>{{ document.assigned_name or 'Unassigned' }}</td>
         </tr>
       {% else %}
-        <tr><td colspan="7" class="empty-state">{% if user.role == 'analyst' and not metrics.total and not query and not selected_status %}Your queue has no assigned records yet. {% if unassigned_total > 0 %}Use Open next case above, or claim a specific training case below.{% else %}No unassigned cases are available right now.{% endif %}{% else %}No records match this view.{% endif %}</td></tr>
+        <tr><td colspan="7" class="empty-state">{% if user.role == 'analyst' and not metrics.total and not query and not selected_status %}Your queue has no assigned records yet. {% if unassigned_total > 0 %}Claim training cases below to add them to your queue, then choose Start queue above.{% else %}No unassigned cases are available right now.{% endif %}{% else %}No records match this view.{% endif %}</td></tr>
       {% endfor %}
       </tbody>
     </table>
   </div>
 </section>
 {% if user.role == 'analyst' %}
-<section class="panel">
-  <h2>Unassigned training cases</h2>
-  <p>Claim a case to open its contents. Other analysts cannot open a case assigned to you. Supervisors and administrators retain case access.</p>
+<section class="panel" id="unassigned-cases" aria-labelledby="unassigned-cases-title">
+  <h2 id="unassigned-cases-title">Unassigned training cases</h2>
+  <p id="queue-claim-help">Claim a case to add it to your review queue. You stay on this page so you can select more cases; choose <strong>Start queue</strong> above when you are ready to review. Other analysts cannot open a case assigned to you. Supervisors and administrators retain case access.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Record</th><th>Date</th><th>Assignment</th></tr></thead>
     <tbody>{% for document in claimable_documents|default([]) %}
       <tr><td><strong>{{ document.title }}</strong><small>{{ document.id }}</small></td><td>{{ document.document_date or 'Missing' }}</td><td>
-        <form method="post" action="/documents/{{ document.id }}/claim"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button secondary small" type="submit">Claim case</button></form>
+        <form method="post" action="/documents/{{ document.id }}/claim">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="q" value="{{ query }}">
+          <input type="hidden" name="status" value="{{ selected_status or '' }}">
+          <button class="button secondary small" type="submit" aria-label="Claim {{ document.title }} and add it to your review queue" aria-describedby="queue-claim-help">Claim case</button>
+        </form>
       </td></tr>
     {% else %}<tr><td colspan="3">No unassigned cases are available.</td></tr>{% endfor %}</tbody>
   </table></div>
