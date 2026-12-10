@@ -389,6 +389,14 @@ not establish that AWS deployment or an independent browser walkthrough passed.
 Baseline evidence remains in `docs/baseline_checks.json`; account milestone
 evidence is recorded separately in `docs/account_checks.json`.
 
+The December 9 agent browser review exercised administrator and analyst workflows,
+fixed 16 findings and reran the full app suite (591 passed, 12 subtests passed,
+one optional TLS integration skipped). See
+[`docs/usability_review_2026-12-09.txt`](docs/usability_review_2026-12-09.txt)
+for each issue, fix, retest and the retained before/after evidence. Actual Qwen
+generation was unavailable locally; the saved-answer UI used a labeled storage
+fixture, not a model result.
+
 ## Assignment requirement map
 
 | Requirement | Current evidence | Remaining delivery work |
