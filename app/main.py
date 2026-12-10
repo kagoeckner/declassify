@@ -14,10 +14,12 @@ from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.exception_handlers import http_exception_handler
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pypdf import PdfReader
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import __version__, db, guidance as guidance_data
 from .answers import make_answers_router
@@ -345,6 +347,19 @@ app = FastAPI(
 app.mount("/static", StaticFiles(directory=PROJECT_ROOT / "app" / "static"), name="static")
 
 
+@app.exception_handler(StarletteHTTPException)
+async def unavailable_page(request: Request, exc: StarletteHTTPException):
+    wants_html = any(part.split(";", 1)[0].strip().lower() == "text/html"
+                     for part in request.headers.get("accept", "").split(","))
+    if exc.status_code != 404 or request.url.path.startswith("/api/") or not wants_html:
+        return await http_exception_handler(request, exc)
+    user, csrf = _auth(request)
+    return TEMPLATES.TemplateResponse(
+        request=request, name="unavailable.html", status_code=404,
+        context=_context(request, user, csrf),
+    )
+
+
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
     if settings.is_production and request.url.path != "/healthz":
@@ -485,16 +500,13 @@ def health() -> dict[str, Any]:
     }
 
 
-@app.get("/login", response_class=HTMLResponse)
-def login_page(request: Request):
-    user, _ = _auth(request)
-    if user:
-        return RedirectResponse("/", status_code=303)
+def _login_form(request: Request, *, error: str | None = None, username: str = "", status_code: int = 200):
     login_csrf = new_token(24)
     response = TEMPLATES.TemplateResponse(
         request=request,
         name="login.html",
-        context=_context(request, None, login_csrf, error=None),
+        context=_context(request, None, login_csrf, error=error, username=username),
+        status_code=status_code,
     )
     response.set_cookie(
         "aegis_login_csrf",
@@ -507,15 +519,35 @@ def login_page(request: Request):
     return response
 
 
+@app.get("/login", response_class=HTMLResponse)
+def login_page(request: Request):
+    user, _ = _auth(request)
+    if user:
+        return RedirectResponse("/", status_code=303)
+    return _login_form(request)
+
+
 @app.post("/login", response_class=HTMLResponse)
 def login(
     request: Request,
-    username: str = Form(..., max_length=64),
-    password: str = Form(..., max_length=256),
-    csrf_token: str = Form(...),
+    username: str = Form(""),
+    password: str = Form(""),
+    csrf_token: str = Form(""),
 ):
     cookie_csrf = request.cookies.get("aegis_login_csrf")
-    _check_csrf(csrf_token, cookie_csrf)
+    try:
+        _check_csrf(csrf_token, cookie_csrf)
+    except HTTPException:
+        return _login_form(
+            request, username=username,
+            error="This sign-in form expired or was replaced in another tab. Enter your password and try again.",
+            status_code=403,
+        )
+    if not username.strip() or len(username) > 64 or not password or len(password) > 256:
+        return _login_form(
+            request, username=username,
+            error="Enter a username of 1–64 characters and a password of 1–256 characters.", status_code=400,
+        )
     user = db.get_user(username.strip())
     session_token = None
     valid, replacement_hash = (
@@ -537,13 +569,7 @@ def login(
             object_id="login",
             details={"reason": "invalid_credentials"},
         )
-        response = TEMPLATES.TemplateResponse(
-            request=request,
-            name="login.html",
-            context=_context(request, None, csrf_token, error="Invalid username or password."),
-            status_code=401,
-        )
-        return response
+        return _login_form(request, username=username, error="Invalid username or password.", status_code=401)
     db.append_audit(
         actor=user["username"],
         event_type="LOGIN_SUCCEEDED",
@@ -591,24 +617,38 @@ def _accounts_page(
     error: str | None = None,
     message: str | None = None,
     status_code: int = 200,
+    account_form: dict[str, str] | None = None,
+    deleted_account_id: str = "",
 ):
+    accounts = db.list_users()
+    visible = [item for item in db.list_accessible_documents(user) if _is_eligible(item.get("document_date"))]
+    for account in accounts:
+        assigned = [item for item in visible if item.get("assigned_to") == account["id"]]
+        account["assigned_count"] = len(assigned)
+        account["pending_count"] = sum(item["status"] == "new" and not item.get("latest_action")
+                                       and not item.get("assessment_count") for item in assigned)
+        account["assignment_url"] = f"/?assignee={account['id']}#review-queue"
+    deleted_account = next((account for account in accounts
+                            if str(account["id"]) == deleted_account_id and not account["active"]), None)
     return TEMPLATES.TemplateResponse(
         request=request,
         name="accounts.html",
-        context=_context(request, user, csrf, accounts=db.list_users(), error=error, message=message),
+        context=_context(request, user, csrf, accounts=accounts, error=error, message=message,
+                         account_form=account_form or {}, deleted_account=deleted_account),
         status_code=status_code,
     )
 
 
 @app.get("/admin/users", response_class=HTMLResponse)
-def accounts_page(request: Request, completed: str | None = None):
+def accounts_page(request: Request, completed: str | None = None, account: str = ""):
     user, csrf = _auth(request)
     if not user:
         return _login_redirect()
     if user["role"] != "admin":
         raise HTTPException(status_code=403, detail="Administrator role required")
     messages = {"created": "Regular account created.", "deleted": "Account deleted and its sessions revoked."}
-    return _accounts_page(request, user, csrf, message=messages.get(completed))
+    return _accounts_page(request, user, csrf, message=messages.get(completed),
+                          deleted_account_id=account if completed == "deleted" else "")
 
 
 @app.post("/admin/users", response_class=HTMLResponse)
@@ -630,7 +670,8 @@ def create_regular_account(
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail="Administrator role required") from exc
     except ValueError as exc:
-        return _accounts_page(request, user, expected_csrf, error=str(exc), status_code=400)
+        return _accounts_page(request, user, expected_csrf, error=str(exc), status_code=400,
+                              account_form={"username": username, "display_name": display_name})
     return RedirectResponse("/admin/users?completed=created", status_code=303)
 
 
@@ -650,11 +691,11 @@ def delete_regular_account(request: Request, user_id: int, csrf_token: str = For
         raise HTTPException(status_code=404, detail="Account not found") from exc
     except ValueError as exc:
         return _accounts_page(request, user, expected_csrf, error=str(exc), status_code=400)
-    return RedirectResponse("/admin/users?completed=deleted", status_code=303)
+    return RedirectResponse(f"/admin/users?completed=deleted&account={user_id}", status_code=303)
 
 
 @app.get("/", response_class=HTMLResponse)
-def queue(request: Request, status: str | None = None, q: str | None = None):
+def queue(request: Request, status: str | None = None, q: str | None = None, assignee: str = ""):
     user, csrf = _auth(request)
     if not user:
         return _login_redirect()
@@ -663,8 +704,23 @@ def queue(request: Request, status: str | None = None, q: str | None = None):
         "awaiting_equity_review", "reviewer_action_recorded", "completed",
     }
     status_filter = status if status in allowed_statuses else None
-    documents = db.list_accessible_documents(user, status=status_filter, query=(q or "").strip() or None)
-    visible = db.list_accessible_documents(user)
+    documents = [item for item in db.list_accessible_documents(
+        user, status=status_filter, query=(q or "").strip() or None,
+    ) if _is_eligible(item.get("document_date"))]
+    visible = [item for item in db.list_accessible_documents(user) if _is_eligible(item.get("document_date"))]
+    selected_assignee = ""
+    assignment_options = []
+    if user["role"] in {"admin", "supervisor"}:
+        assignment_options = [{"value": "unassigned", "label": "Unassigned"}] + [
+            {"value": str(account["id"]),
+             "label": f"{account['display_name']} ({account['username']})" + (" · deleted" if not account["active"] else "")}
+            for account in db.list_users()
+        ]
+        if assignee in {option["value"] for option in assignment_options}:
+            selected_assignee = assignee
+            documents = [item for item in documents if
+                         (item.get("assigned_to") is None if assignee == "unassigned"
+                          else str(item.get("assigned_to")) == assignee)]
     claimable = [item for item in db.list_claimable_documents(user) if _is_eligible(item.get("document_date"))]
     claimable_count = len(claimable)
     pending_case_count = sum(
@@ -673,8 +729,8 @@ def queue(request: Request, status: str | None = None, q: str | None = None):
         for item in visible
     )
     if q:
-        claimable = [item for item in claimable if q.strip().casefold() in
-                     f"{item['id']} {item['title']}".casefold()]
+        claimable = [item for item in db.list_claimable_documents(user, query=q.strip())
+                     if _is_eligible(item.get("document_date"))]
     metrics = {"total": len(visible), "new": sum(item["status"] == "new" for item in visible)}
     disposition_metrics = {key: 0 for key in ALLOWED_ASSESSMENTS}
     action_to_assessment = {"declassify_candidate": "declassify_without_redactions",
@@ -714,6 +770,8 @@ def queue(request: Request, status: str | None = None, q: str | None = None):
             queue_message=_queue_message(request, user, visible),
             navigation_message=_navigation_message(request),
             selected_status=status_filter,
+            selected_assignee=selected_assignee,
+            assignment_options=assignment_options,
             query=q or "",
         ),
     )
@@ -993,6 +1051,11 @@ def submit_assessment(
         _validate_evidence_ids(document_id, finding_ids)
     except HTTPException as exc:
         errors["evidence"] = str(exc.detail)
+    if assessment == "declassify_without_redactions" and redactions:
+        errors["redactions"] = (
+            "Remove the candidate blackouts before recommending declassification without redactions, "
+            "or choose Declassify with redactions."
+        )
     if assessment == "declassify_with_redactions" and not redactions and not finding_ids and "redactions" not in errors:
         errors["redactions"] = (
             "For declassification with redactions, select at least one evidence finding "
@@ -1442,12 +1505,27 @@ def guidance_file(request: Request, filename: str):
 
 
 @app.get("/audit", response_class=HTMLResponse)
-def audit_log(request: Request):
+def audit_log(request: Request, q: str = "", page: str = "1"):
     user, csrf = _auth(request)
     if not user:
         return _login_redirect()
     if user["role"] not in {"supervisor", "admin"}:
         raise HTTPException(status_code=403, detail="Supervisor or administrator role required")
+    recent = db.list_audit_events(limit=500)
+    verification = db.verify_audit_chain()
+    query = q.strip()
+    matching = [event for event in recent if not query or query.casefold() in " ".join(
+        str(event.get(key, "")) for key in ("actor", "event_type", "object_type", "object_id", "details")
+    ).casefold()]
+    page_count = max(1, (len(matching) + 49) // 50)
+    try:
+        page_number = int(page)
+    except ValueError:
+        page_number = 1
+    if not 1 <= page_number <= page_count:
+        page_number = 1
+    def page_url(number: int) -> str:
+        return "/audit?" + urlencode({"q": query, "page": number})
     return TEMPLATES.TemplateResponse(
         request=request,
         name="audit.html",
@@ -1455,8 +1533,13 @@ def audit_log(request: Request):
             request,
             user,
             csrf,
-            events=db.list_audit_events(limit=500),
-            verification=db.verify_audit_chain(),
+            events=matching[(page_number - 1) * 50:page_number * 50],
+            verification=verification,
+            audit_query=query, audit_page=page_number, audit_page_count=page_count,
+            audit_filtered_count=len(matching), audit_recent_count=len(recent),
+            audit_total_count=verification["events"],
+            audit_previous_url=page_url(page_number - 1) if page_number > 1 else None,
+            audit_next_url=page_url(page_number + 1) if page_number < page_count else None,
         ),
     )
 

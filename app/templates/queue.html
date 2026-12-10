@@ -52,7 +52,7 @@
 {% set reviews_started = (metrics.total or 0) - (metrics.new or 0) %}
 <section class="metric-grid queue-summary" aria-label="Queue metrics">
   <div class="metric accent"><span>Daily quota</span><strong>{{ daily_quota.cleared }} / {{ daily_quota.target }}</strong><small>{{ daily_quota.remaining }} remaining today</small></div>
-  <div class="metric"><span>Reviews started</span><strong>{{ reviews_started }}</strong><small>Current session</small></div>
+  <div class="metric"><span>Reviews started</span><strong>{{ reviews_started }}</strong><small>{{ 'Across your queue' if user.role == 'analyst' else 'Across visible cases' }}</small></div>
   <div class="metric"><span>Submitted</span><strong>{{ daily_quota.cleared }}</strong><small>Analyst dispositions today</small></div>
 </section>
 
@@ -72,7 +72,7 @@
 <section class="panel" id="review-queue" aria-labelledby="review-queue-title">
   {% if queue_message|default('') %}<p class="navigation-notice queue-confirmation" role="status">{{ queue_message }}</p>{% endif %}
   <div class="panel-header queue-panel-header"><div><h2 id="review-queue-title">Your review queue</h2><div class="record-counts"><span><strong>{{ metrics.total or 0 }}</strong> Total documents</span><span><strong>{{ metrics.new or 0 }}</strong> Unreviewed</span></div></div></div>
-  <form class="filter-bar" method="get" action="/">
+  <form class="filter-bar queue-filter-bar" method="get" action="/">
     <label class="search-field"><span class="sr-only">Search records</span><input name="q" value="{{ query }}" placeholder="Search title, ID, or agency"></label>
     <label><span class="sr-only">Filter by status</span>
       <select name="status">
@@ -82,6 +82,14 @@
         {% endfor %}
       </select>
     </label>
+    {% if user.role in ['supervisor', 'admin'] %}
+    <label class="assignment-filter" for="queue-assignee">Assignment
+      <select name="assignee" id="queue-assignee">
+        <option value="">All assignments</option>
+        {% for option in assignment_options|default([]) %}<option value="{{ option.value }}"{% if selected_assignee|default('') == option.value %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
+      </select>
+    </label>
+    {% endif %}
     <button class="button secondary" type="submit">Apply</button>
   </form>
   <div class="table-wrap">
@@ -120,7 +128,7 @@
           <button class="button secondary small" type="submit" aria-label="Claim {{ document.title }} and add it to your review queue" aria-describedby="queue-claim-help">Claim case</button>
         </form>
       </td></tr>
-    {% else %}<tr><td colspan="3">No unassigned cases are available.</td></tr>{% endfor %}</tbody>
+    {% else %}<tr><td colspan="3">{% if query %}No unassigned cases match this search. <a href="/?status={{ selected_status|default('', true)|urlencode }}#unassigned-cases">Clear search</a> to see available cases.{% else %}No unassigned cases are available.{% endif %}</td></tr>{% endfor %}</tbody>
   </table></div>
 </section>
 {% endif %}

@@ -3,13 +3,30 @@
 (() => {
   const heading = document.querySelector(".review-heading[data-document-id]");
   let confirmNavigation = () => true;
-  document.querySelectorAll("[data-review-navigation-link]").forEach(link => {
-    link.addEventListener("click", event => {
-      if (!confirmNavigation()) event.preventDefault();
-    });
+  let hasDraft = () => false;
+  let leaving = false;
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (!link || link.hasAttribute("download") || link.target && link.target !== "_self") return;
+    const destination = new URL(link.href, window.location.href);
+    if (!["http:", "https:"].includes(destination.protocol)) return;
+    if (destination.origin === window.location.origin && destination.pathname === window.location.pathname
+        && destination.search === window.location.search && link.getAttribute("href").includes("#")) return;
+    const message = link.id === "reveal-recommendation"
+      ? "Opening the suggestion reloads this page and clears unsubmitted entries. Continue?" : undefined;
+    if (!confirmNavigation(message)) event.preventDefault();
+    else leaving = true;
   });
-  document.getElementById("review-claim-next-form")?.addEventListener("submit", event => {
+  document.addEventListener("submit", event => {
+    if (event.defaultPrevented || ["assessment-form", "redaction-reason-form"].includes(event.target.id)) return;
     if (!confirmNavigation()) event.preventDefault();
+    else leaving = true;
+  });
+  window.addEventListener("beforeunload", event => {
+    if (!hasDraft() || leaving) return;
+    event.preventDefault();
+    event.returnValue = "";
   });
   document.addEventListener("keydown", (event) => {
     if (!heading || !["ArrowLeft", "ArrowRight"].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -112,7 +129,8 @@
   let menuSelection = null;
   let pendingSelection = null;
   let dirty = Boolean(disposition() || rationale.value || redactions.length);
-  confirmNavigation = () => !dirty || window.confirm("Leave this record? Your unsubmitted entries will be cleared.");
+  hasDraft = () => dirty;
+  confirmNavigation = message => !dirty || window.confirm(message || "Leave this record? Your unsubmitted entries will be cleared.");
   const editedFields = new Set();
   const touched = {
     assessment: Boolean(document.getElementById("assessment-error")?.textContent.trim()),
@@ -164,6 +182,9 @@
       : characterLength(rationale.value) > 4000 ? "Keep the rationale to 4,000 total characters or fewer, including surrounding spaces."
       : length < minimum ? `Write at least ${minimum} characters explaining the controlling facts and reason. Spaces alone do not count.` : "";
     let candidateError = validateCandidates();
+    if (!candidateError && selected === "declassify_without_redactions" && redactions.length) {
+      candidateError = "Remove the candidate blackouts before recommending declassification without redactions, or choose Declassify with redactions.";
+    }
     if (!candidateError && redactionMode && !redactions.length && !findingInputs.some(input => input.checked)) {
       candidateError = findingInputs.length
         ? "Select at least one supporting finding above, or select a passage in the record and add a candidate blackout with a reason."
@@ -358,14 +379,14 @@
   }));
   form.addEventListener("submit", event => {
     const result = validate(true);
-    if (result.valid && form.checkValidity()) return;
+    if (result.valid && form.checkValidity()) {
+      leaving = true;
+      return;
+    }
     event.preventDefault();
     if (result.assessmentError) dispositionInputs[0]?.focus();
     else if (result.rationaleError) rationale.focus();
     else redactionTools?.focus();
-  });
-  document.getElementById("reveal-recommendation")?.addEventListener("click", event => {
-    if (dirty && !window.confirm("Opening the suggestion reloads this page and clears unsubmitted entries. Continue?")) event.preventDefault();
   });
 
   if (useSuggestions && suggestionData) {

@@ -1419,8 +1419,8 @@ def list_claimable_documents(
         ]
         values = []
         if query:
-            clauses.append("(d.title LIKE ? OR d.id LIKE ?)")
-            values.extend([f"%{query}%"] * 2)
+            clauses.append("(d.title LIKE ? OR d.id LIKE ? OR d.originating_agency LIKE ?)")
+            values.extend([f"%{query}%"] * 3)
         return [dict(row) for row in conn.execute(
             f"SELECT d.id, d.title, d.document_date FROM documents d WHERE {' AND '.join(clauses)} ORDER BY d.document_date, d.id", values
         ).fetchall()]
@@ -1574,6 +1574,11 @@ def _validate_policy_payload(
             raise ValueError("Redaction spans may not overlap")
         intervals.append((start, end))
         cleaned.append({"start": start, "end": end, "reason": reason.strip()})
+    if action == "declassify_candidate" and cleaned:
+        raise ValueError(
+            "Remove the candidate blackouts before recommending declassification without redactions, "
+            "or choose Declassify with redactions."
+        )
     if action == "redact_then_release_candidate" and not cleaned and not finding_ids:
         raise ValueError("Select at least one available evidence finding or valid text span for redaction")
     return sorted(cleaned, key=lambda item: item["start"])

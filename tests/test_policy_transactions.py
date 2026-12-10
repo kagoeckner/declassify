@@ -156,6 +156,16 @@ def test_empty_redaction_and_mismatched_assessment_are_rejected(policy_case):
     assert_unsubmitted(case)
 
 
+def test_without_redactions_cannot_atomically_save_candidate_spans(policy_case):
+    case = policy_case
+    before = db.verify_audit_chain(case.path)
+    with pytest.raises(ValueError, match="candidate blackouts"):
+        submit(case, redactions=[{"start": 0, "end": 9, "reason": "This candidate requires a compatible disposition."}])
+    assert_unsubmitted(case)
+    assert db.get_document("CASE", case.path)["assigned_to"] == case.analyst["id"]
+    assert db.verify_audit_chain(case.path) == before
+
+
 def test_server_presentation_tracking_overrides_claim_of_hidden_support(policy_case):
     case = policy_case
     token = case.tokens[case.analyst["id"]]

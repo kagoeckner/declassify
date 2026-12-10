@@ -54,7 +54,11 @@
 {% endif %}
 
 {% if user.role == 'admin' %}
-<section class="panel">
+<section class="panel admin-case-controls">
+  <div class="admin-case-export">
+    <a class="button secondary" id="case-record-export" href="/documents/{{ document.id }}/export" download>Download case record (JSON)</a>
+    <p>This export includes the source record and candidate annotations. It is not a sanitized release copy.</p>
+  </div>
   <h2>Case assignment</h2>
   <p>Assign this case to one analyst. Reassignment also removes the previous analyst's access to case-linked answers and request history.</p>
   <form method="post" action="/documents/{{ document.id }}/assign" class="filter-bar">
@@ -101,6 +105,7 @@
   {% elif saved_redactions|default([]) or saved_redactions_invalid|default(false) %}
     <section class="panel blackout-workbench recorded-redactions" id="recorded-redactions" aria-labelledby="recorded-redactions-title">
       <div class="blackout-workbench-heading"><div><div class="eyebrow">Submitted annotations · read only</div><h2 id="recorded-redactions-title">Recorded candidate redactions</h2></div><span class="tag">{{ saved_redactions|default([])|length }} total</span></div>
+      {% if assessment.assessment == 'declassify_without_redactions' and saved_redactions|default([]) %}<p class="warning-block compact" id="saved-disposition-conflict" role="status">This saved recommendation combines “without redactions” with candidate blackouts. Check the recorded case history with the next authority in the workflow.</p>{% endif %}
       <p class="redaction-annotation-note">These candidates were passed forward with the analyst recommendation. The blackouts shown in the record are review annotations; they do not sanitize the source PDF or authorize release.</p>
       {% if saved_redactions_invalid|default(false) %}<p class="warning-block compact" id="saved-redactions-warning" role="status">Some recorded candidate annotations could not be displayed because their saved data was invalid. Consult the case history before relying on this view.</p>{% endif %}
       <div class="redaction-list">
