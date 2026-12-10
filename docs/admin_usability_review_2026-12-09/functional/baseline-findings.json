@@ -1,0 +1,441 @@
+{
+  "baseline_commit": "c40d603",
+  "scope": "Fresh task-oriented administrator functional/usability walkthrough",
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "P2",
+      "category": "workflow_friction",
+      "title": "Admin landing prioritizes analyst instructions and hides assignment work below the fold",
+      "steps": [
+        "Sign in as administrator.",
+        "Look for the next action to find unassigned work or recover inactive-owner work."
+      ],
+      "expected": "The administrator landing makes case assignment, inactive-owner work and account administration visible as primary tasks.",
+      "actual": "The first heading is \"Review records and explain your recommendation\"; the large primary action is the Analyst Guide. The Assignment filter begins 1417px down the page.",
+      "evidence": [
+        "functional/01-admin-first-screen.png"
+      ]
+    },
+    {
+      "id": "F02",
+      "severity": "P2",
+      "category": "workflow_friction",
+      "title": "Applying a queue filter returns to the long page introduction instead of the results",
+      "steps": [
+        "Scroll to the queue filters.",
+        "Choose New and Unassigned.",
+        "Select Apply."
+      ],
+      "expected": "Keep the filtered worklist visible or navigate directly to it.",
+      "actual": "The browser returns to scrollY=0; the results start 1281px below the viewport top, so the user must find them again.",
+      "evidence": [
+        "functional/02-filter-returns-to-top.png"
+      ]
+    },
+    {
+      "id": "F03",
+      "severity": "P2",
+      "category": "misleading_feedback",
+      "title": "Filtered worklist counts still describe all visible cases",
+      "steps": [
+        "Filter the administrator queue to New and Unassigned.",
+        "Compare the matching rows with the counts directly above the filtered table."
+      ],
+      "expected": "State the number of matching cases clearly, while labeling any workspace-wide totals separately.",
+      "actual": "The table has 91 matching rows but its heading reports '100\\nTotal documents\\n95\\nUnreviewed'; there is no matching-results count.",
+      "evidence": [
+        "functional/03-filtered-counts.png",
+        "functional/09-missing-supervisor-filter.png"
+      ],
+      "matching_rows": 91,
+      "displayed_counts": "100\nTotal documents\n95\nUnreviewed",
+      "additional_visual_reproduction": "A search for case005 shows one matching row, but the same table heading still reports100 Total documents/95 Unreviewed; screenshot09 captures this clearly."
+    },
+    {
+      "id": "F04",
+      "severity": "P2",
+      "category": "misleading_state",
+      "title": "Assignment dropdown presents an active analyst as the owner of an unassigned or deleted-owner case",
+      "steps": [
+        "Open an unassigned case as administrator.",
+        "Read the Case assignment selector before changing it.",
+        "Compare with a case whose owner is inactive."
+      ],
+      "expected": "Show the actual current assignment, including Unassigned or the inactive owner, and require an explicit new selection when appropriate.",
+      "actual": "Case DOD-SYN-2001-010 is unassigned, but the selector already displays 'Records Other (other-analyst)'. The same first-active-option fallback is checked for the inactive-owner case below.",
+      "evidence": [
+        "functional/04-unassigned-default-owner.png",
+        "functional/05-inactive-owner-default.png"
+      ],
+      "unassigned_state": {
+        "status": "new",
+        "owner_id": null,
+        "owner_username": null,
+        "owner_name": null,
+        "owner_active": null,
+        "assessments": 0,
+        "decisions": 0
+      },
+      "selected_control": {
+        "value": "3",
+        "text": "Records Other (other-analyst)",
+        "options": [
+          {
+            "value": "3",
+            "text": "Records Other (other-analyst)",
+            "selected": true
+          },
+          {
+            "value": "4",
+            "text": "Records Analyst 04 (records-analyst-04)",
+            "selected": false
+          },
+          {
+            "value": "5",
+            "text": "Records Analyst 05 (records-analyst-05)",
+            "selected": false
+          },
+          {
+            "value": "6",
+            "text": "Records Analyst 06 (records-analyst-06)",
+            "selected": false
+          },
+          {
+            "value": "7",
+            "text": "Records Analyst 07 (records-analyst-07)",
+            "selected": false
+          },
+          {
+            "value": "8",
+            "text": "Records Review Team – Northeast Operations and Historical Access Unit (records-analyst-08)",
+            "selected": false
+          },
+          {
+            "value": "10",
+            "text": "Records Analyst 10 (records-analyst-10)",
+            "selected": false
+          },
+          {
+            "value": "11",
+            "text": "Records Analyst 11 (records-analyst-11)",
+            "selected": false
+          },
+          {
+            "value": "12",
+            "text": "Records Analyst 12 (records-analyst-12)",
+            "selected": false
+          },
+          {
+            "value": "13",
+            "text": "Records Analyst 13 (records-analyst-13)",
+            "selected": false
+          },
+          {
+            "value": "14",
+            "text": "Records Analyst 14 (records-analyst-14)",
+            "selected": false
+          },
+          {
+            "value": "15",
+            "text": "Records Analyst 15 (records-analyst-15)",
+            "selected": false
+          },
+          {
+            "value": "16",
+            "text": "Records Analyst 16 (records-analyst-16)",
+            "selected": false
+          },
+          {
+            "value": "2",
+            "text": "Records Analyst (test-analyst)",
+            "selected": false
+          }
+        ]
+      },
+      "inactive_case_actual": {
+        "status": "new",
+        "owner_id": 9,
+        "owner_username": "former-analyst",
+        "owner_name": "Records Analyst 09",
+        "owner_active": 0,
+        "assessments": 0,
+        "decisions": 0
+      },
+      "inactive_case_selected": {
+        "value": "3",
+        "text": "Records Other (other-analyst)",
+        "options": [
+          {
+            "value": "3",
+            "text": "Records Other (other-analyst)",
+            "selected": true
+          },
+          {
+            "value": "4",
+            "text": "Records Analyst 04 (records-analyst-04)",
+            "selected": false
+          },
+          {
+            "value": "5",
+            "text": "Records Analyst 05 (records-analyst-05)",
+            "selected": false
+          },
+          {
+            "value": "6",
+            "text": "Records Analyst 06 (records-analyst-06)",
+            "selected": false
+          },
+          {
+            "value": "7",
+            "text": "Records Analyst 07 (records-analyst-07)",
+            "selected": false
+          },
+          {
+            "value": "8",
+            "text": "Records Review Team – Northeast Operations and Historical Access Unit (records-analyst-08)",
+            "selected": false
+          },
+          {
+            "value": "10",
+            "text": "Records Analyst 10 (records-analyst-10)",
+            "selected": false
+          },
+          {
+            "value": "11",
+            "text": "Records Analyst 11 (records-analyst-11)",
+            "selected": false
+          },
+          {
+            "value": "12",
+            "text": "Records Analyst 12 (records-analyst-12)",
+            "selected": false
+          },
+          {
+            "value": "13",
+            "text": "Records Analyst 13 (records-analyst-13)",
+            "selected": false
+          },
+          {
+            "value": "14",
+            "text": "Records Analyst 14 (records-analyst-14)",
+            "selected": false
+          },
+          {
+            "value": "15",
+            "text": "Records Analyst 15 (records-analyst-15)",
+            "selected": false
+          },
+          {
+            "value": "16",
+            "text": "Records Analyst 16 (records-analyst-16)",
+            "selected": false
+          },
+          {
+            "value": "2",
+            "text": "Records Analyst (test-analyst)",
+            "selected": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "F05",
+      "severity": "P2",
+      "category": "functional_error",
+      "title": "An assignment target deleted in another tab produces a raw409 page",
+      "steps": [
+        "Select an active disposable analyst in a case’s assignment form.",
+        "Delete that analyst in a second administrator tab.",
+        "Submit the original assignment form."
+      ],
+      "expected": "Keep the administrator in a styled case view with a clear message and refreshed assignment choices; do not assign the inactive target.",
+      "actual": "The case remains safely unassigned, but the browser is stranded on a bare409 JSON response with no application controls.",
+      "evidence": [
+        "functional/06-deleted-target-assignment-error.png"
+      ],
+      "status": 409,
+      "case_after": {
+        "status": "new",
+        "owner_id": null,
+        "owner_username": null,
+        "owner_name": null,
+        "owner_active": null,
+        "assessments": 0,
+        "decisions": 0
+      }
+    },
+    {
+      "id": "F06",
+      "severity": "P2",
+      "category": "missing_feedback",
+      "title": "Successful assignment has no visible confirmation",
+      "steps": [
+        "Choose a different active analyst in Case assignment.",
+        "Select Assign case."
+      ],
+      "expected": "Confirm that the case was assigned and name the resulting owner.",
+      "actual": "The POST succeeds and the case remains open, but no success notice appears. The selector looks the same as immediately before clicking, so there is no clear saved-state feedback.",
+      "evidence": [
+        "functional/07-assignment-no-feedback.png"
+      ],
+      "case_after": {
+        "status": "new",
+        "owner_id": 2,
+        "owner_username": "test-analyst",
+        "owner_name": "Records Analyst",
+        "owner_active": 1,
+        "assessments": 0,
+        "decisions": 0
+      }
+    },
+    {
+      "id": "F07",
+      "severity": "P2",
+      "category": "workflow_friction",
+      "title": "Returning from a case loses the administrator’s search/status/assignment worklist context",
+      "steps": [
+        "Filter the queue to New and Unassigned.",
+        "Open a case and assign it.",
+        "Use the case’s Back to Review queue link."
+      ],
+      "expected": "Return to the worklist and filters used to open the case, so the administrator can continue assigning work.",
+      "actual": "The opening queue URL was 'http://127.0.0.1:8013/?q=&status=new&assignee=unassigned'; Back returns to 'http://127.0.0.1:8013/', clearing the selected assignment/status filters and returning to the long introduction.",
+      "evidence": [
+        "functional/08-return-loses-filter.png"
+      ],
+      "before_url": "http://127.0.0.1:8013/?q=&status=new&assignee=unassigned",
+      "after_url": "http://127.0.0.1:8013/"
+    },
+    {
+      "id": "F08",
+      "severity": "P2",
+      "category": "missing_state",
+      "title": "Awaiting supervisor cases cannot be selected in the status filter",
+      "steps": [
+        "Find the retained-classification example case005 and note its Awaiting Supervisor status.",
+        "Open the queue status filter to isolate cases in that state."
+      ],
+      "expected": "Offer every active workflow state represented in the case list, including Awaiting Supervisor.",
+      "actual": "The retained case is Awaiting Supervisor, but that option is absent; the administrator cannot filter to it.",
+      "evidence": [
+        "functional/09-missing-supervisor-filter.png"
+      ],
+      "case": "DOD-SYN-2001-005",
+      "state": "awaiting_supervisor",
+      "status_options": [
+        {
+          "value": "",
+          "label": "All statuses"
+        },
+        {
+          "value": "new",
+          "label": "New"
+        },
+        {
+          "value": "in_review",
+          "label": "In analyst review"
+        },
+        {
+          "value": "awaiting_reviewer",
+          "label": "Awaiting reviewer"
+        },
+        {
+          "value": "awaiting_specialist",
+          "label": "Awaiting specialist"
+        },
+        {
+          "value": "awaiting_equity_review",
+          "label": "Awaiting external agency"
+        },
+        {
+          "value": "reviewer_action_recorded",
+          "label": "Reviewer action recorded"
+        },
+        {
+          "value": "completed",
+          "label": "Completed"
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "severity": "P2",
+      "category": "functional_error",
+      "title": "Audit search cannot find an event by its displayed event name",
+      "steps": [
+        "Open Audit and copy a visible event label.",
+        "Paste that exact visible label into Find an audit event and select Search events."
+      ],
+      "expected": "Find the event already visible in the recent-event window using its displayed name.",
+      "actual": "Searching 'Decision Record Exported', copied from sequence 242, returns no matching events because the displayed spaces do not match stored underscore-separated event names.",
+      "evidence": [
+        "functional/10-visible-event-search-misses.png"
+      ],
+      "visible_event": "Decision Record Exported",
+      "visible_sequence": "242"
+    },
+    {
+      "id": "F10",
+      "severity": "P3",
+      "category": "input_correction",
+      "title": "A whitespace-only optional display name fails instead of using the documented username default",
+      "steps": [
+        "Create a regular account with a valid username/password.",
+        "Put only spaces in the optional Display name field and submit."
+      ],
+      "expected": "Treat a visually blank optional name as omitted and use the username, or explain the whitespace rule directly at that field.",
+      "actual": "The server returns400 with 'Display name must contain 1–120 characters without control characters'; the field still looks empty although the helper says it is optional and defaults to the username.",
+      "evidence": [
+        "functional/11-optional-whitespace-name.png"
+      ]
+    },
+    {
+      "id": "F12",
+      "severity": "P3",
+      "category": "label_ambiguity",
+      "title": "Priority / record sorting actually sorts record titles only",
+      "steps": [
+        "Open the mixed-status queue.",
+        "Choose the Priority / record column sort.",
+        "Compare the urgent-dot rows with alphabetical record-title order."
+      ],
+      "expected": "Label the action as record-title sorting, or clearly define and apply a priority sort if that is intended.",
+      "actual": "The action sorts data-record/title strings; high-priority dots remain at row positions [12], rather than the label explaining which dimension is sorted.",
+      "evidence": [
+        "functional/14-priority-title-sort.png"
+      ],
+      "high_priority_positions": [
+        12
+      ],
+      "classification": "Usability ambiguity; not an authorization or data-integrity defect"
+    }
+  ],
+  "observations": [],
+  "observations_packaging_note": "Retained 0 observations linked to selected screenshots; other source observations omitted.",
+  "credentials_included": false,
+  "source_edits": false,
+  "status": "baseline_complete_awaiting_coordinated_fixes",
+  "prior_audit_reused": false,
+  "finding_count": 11,
+  "severity_counts": {
+    "P2": 9,
+    "P3": 2
+  },
+  "cleanup": {
+    "browser_processes_closed": true,
+    "fixture_lifecycle": "Root manages shared disposable8013",
+    "source_edits": false
+  },
+  "intentional_or_nonissues": [
+    "Visible latest500 audit search scope",
+    "Deleted-account case ownership/history retention is disclosed",
+    "Admin read-only suggestions/export do not create a new assessment or decision",
+    "A valid120-character analyst display name fits390px assignment controls"
+  ],
+  "limits": [
+    "No cloud or model generation tested",
+    "Dedicated keyboard task flow will be checked during focused post-fix retesting"
+  ],
+  "evidence_package_note": "Screenshot paths are relative to the package root. This is a selected, sanitized subset of the original browser evidence; omitted screenshots and execution/private files are not included."
+}

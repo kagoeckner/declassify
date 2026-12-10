@@ -1,0 +1,24 @@
+Current administrator visual/workflow review — complete
+All app changes were root-owned; this visual reviewer changed no production code.
+Fresh Chromium sessions on a disposable100-case,16-account mixed-state dataset.
+
+V01 (medium): Admin landing page presents an analyst role and buries administrative work — fixed
+Admin home now leads with account/assignment/audit actions and current-cohort workload, with a compact reference link instead of analyst onboarding/quota.
+
+V02 (medium): On mobile, account creation is hidden after the entire account roster — fixed
+Mobile creation heading moved from y2284 to y488;720px reflow moved from y1582 to y371. Jump links and keyboard-focused roster heading work; narrow-table scroll hint is visible.
+
+V03 (medium): A case with a deleted owner appears to be assigned to the first active analyst — fixed
+Current inactive owner is named and the new analyst field starts with an explicit required placeholder; a retained pending case was recovered through the real form.
+
+V04 (low): Successful assignment has no clear confirmation — fixed
+Successful reassignment now shows a visible current-assignment status naming the selected analyst. Return to the originating assignee filter works and exposes its new zero-match result. Final reload verified the explicit Assignment saved notice and matching current owner.
+
+Actual tasks: created a disposable analyst; assigned a pending case; deleted that disposable account; recovered its retained case; restored the filtered worklist; opened and closed suggestions with Escape/focus restoration.
+Visual checks: desktop/mobile/reflow task hierarchy, form placement, counts/scopes, internal table scrolling, keyboard roster focus and no horizontal page overflow.
+All browser contexts closed. Final assignment wording passed; root manages fixture cleanup.
+Evidence: visual/findings.json
+
+Final Accounts accessibility follow-up: natural Tab reaches Username at11, Password at13 and first roster control at16 in desktop1440/mobile390/reflow720; final screenshots updated. All38 recorded evidence observations complete; all browser contexts closed.
+
+Packaging note: the original visual review covered 38 observations. The JSON package retains selected screenshot observations and all three final natural Tab checks; omitted original screenshots are not included. Functional evidence covers overlapping visual findings.
