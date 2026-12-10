@@ -26,7 +26,7 @@ def _login(client: TestClient, username: str = "analyst", password: str = "analy
         follow_redirects=True,
     )
     assert response.status_code == 200
-    assert "Declassification review queue" in response.text
+    assert "<title>Review queue" in response.text
     if username == "analyst":
         user = db.get_user(username)
         token = client.cookies.get("aegis_session")

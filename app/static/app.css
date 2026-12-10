@@ -64,6 +64,18 @@ code { color: #41566a; font: .78rem/1.4 ui-monospace, SFMono-Regular, Menlo, Con
 .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .panel-header { padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--line); }
 .panel-header h2 { margin-bottom: 0; }
+.workspace-introduction { max-width: 1050px; margin-bottom: 0; color: var(--muted); }
+.analyst-overview { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem; margin-bottom: 1.5rem; padding: 1.4rem; }
+.analyst-overview h2 { font-size: 1.1rem; }
+.analyst-overview p, .analyst-steps { font-size: .9rem; }
+.analyst-steps { margin: 0; padding-left: 1.3rem; }
+.analyst-steps li { padding-left: .2rem; }
+.analyst-steps li + li { margin-top: .8rem; }
+.analyst-guidance { min-width: 0; padding-left: 1.5rem; border-left: 1px solid var(--line); }
+.analyst-guidance .button { max-width: 100%; line-height: 1.3; text-align: center; }
+.analyst-guide-status { margin: .5rem 0 1rem; }
+.analyst-guidance > p:last-child { margin-bottom: 0; }
+.analyst-overview .analyst-overview-note { margin: 1rem 0 0; color: var(--muted); font-size: .8rem; }
 .record-counts { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; margin-top: .45rem; color: var(--muted); font-size: .78rem; }
 .record-counts span { display: inline-flex; align-items: baseline; gap: .35rem; }
 .record-counts strong { color: var(--navy); font-size: 1rem; }
@@ -321,6 +333,8 @@ summary { color: var(--blue); cursor: pointer; font-weight: 750; }
 
 @media (max-width: 720px) {
   .page { padding: 1.3rem .8rem 3rem; }
+  .analyst-overview { grid-template-columns: 1fr; padding: 1rem; }
+  .analyst-guidance { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .site-header { gap: .6rem; padding: .6rem .8rem; }
   .site-header nav { overflow-x: auto; }
   .user-menu > span { display: none; }
