@@ -6,9 +6,15 @@
 {% set unassigned_total = claimable_count|default(claimable_documents|default([])|length) %}
 <div class="page-heading split-heading">
   <div>
+    {% if user.role == 'admin' %}
+    <div class="eyebrow">Administrator workspace</div>
+    <h1>Manage case assignments and access</h1>
+    <p class="workspace-introduction">Keep the review workload moving: assign available cases, recover work retained by deleted accounts, and check recommendations waiting for the next authority. Open a record to inspect its history or change its analyst. Use Accounts to manage access and Audit to trace recorded actions.</p>
+    {% else %}
     <div class="eyebrow">Analyst workspace</div>
     <h1>Review records and explain your recommendation</h1>
     <p class="workspace-introduction">Declassification review is harder when the record, applicable guidance, redaction notes and earlier decisions are scattered across separate files. You have to keep switching sources and piecing together the case history before you can explain your recommendation. declassify brings those materials into one workspace so you can focus on evaluating the record, document your reasoning and pass a supported recommendation to the next authority in the workflow.</p>
+    {% endif %}
   </div>
   {% if upload_enabled %}<a class="button primary" href="/upload">Ingest training record</a>{% endif %}
 </div>
@@ -29,6 +35,19 @@
 </div>
 {% endif %}
 
+{% if user.role == 'admin' %}
+<nav class="admin-workspace-actions" aria-label="Administrator tasks">
+  <a class="button primary" href="/admin/users">Manage accounts and retained assignments</a>
+  <a class="button secondary" href="/?assignee=unassigned#review-queue">Assign unassigned cases</a>
+  <a class="button secondary" href="/audit">Review audit activity</a>
+</nav>
+<section class="metric-grid queue-summary admin-summary" aria-label="All current-cohort case counts">
+  <div class="metric accent"><span>Unassigned cases</span><strong>{{ admin_counts.unassigned }}</strong><small>Available for assignment</small></div>
+  <div class="metric"><span>Assigned · awaiting recommendation</span><strong>{{ admin_counts.assigned_pending }}</strong><small>Includes work retained by deleted accounts</small></div>
+  <div class="metric"><span>Awaiting next authority</span><strong>{{ admin_counts.awaiting_authority }}</strong><small>Routed recommendations awaiting review</small></div>
+</section>
+<p class="admin-guide-reference">Training reference: <a href="{{ analyst_guide_url }}#workflow">Synthetic Analyst Desk Guide</a> · <a href="/guidance">Supporting policy guidance</a>. These guides support the exercise; they do not authorize public release.</p>
+{% else %}
 {{ primary_guide_card() }}
 
 <section class="panel analyst-overview" aria-labelledby="analyst-overview-title">
@@ -55,8 +74,10 @@
   <div class="metric"><span>Reviews started</span><strong>{{ reviews_started }}</strong><small>{{ 'Across your queue' if user.role == 'analyst' else 'Across visible cases' }}</small></div>
   <div class="metric"><span>Submitted</span><strong>{{ daily_quota.cleared }}</strong><small>Analyst dispositions today</small></div>
 </section>
+{% endif %}
 
 {% set reviewed_total = disposition_metrics.values()|sum %}
+{% if user.role == 'admin' %}<details class="admin-disposition-details"><summary>View disposition totals across the current cohort</summary>{% endif %}
 <section class="panel disposition-dashboard" aria-labelledby="disposition-dashboard-title">
   <div class="dashboard-heading"><div><div class="eyebrow">Queue progress</div><h2 id="disposition-dashboard-title">Analyst disposition dashboard</h2></div><span><strong>{{ (metrics.total or 0) - reviewed_total }}</strong> documents to go</span></div>
   <div class="disposition-totals">
@@ -68,16 +89,17 @@
     <div class="remaining"><strong>{{ (metrics.total or 0) - reviewed_total }}</strong><span>Unreviewed</span></div>
   </div>
 </section>
+{% if user.role == 'admin' %}</details>{% endif %}
 
 <section class="panel" id="review-queue" aria-labelledby="review-queue-title">
   {% if queue_message|default('') %}<p class="navigation-notice queue-confirmation" role="status">{{ queue_message }}</p>{% endif %}
-  <div class="panel-header queue-panel-header"><div><h2 id="review-queue-title">Your review queue</h2><div class="record-counts"><span><strong>{{ metrics.total or 0 }}</strong> Total documents</span><span><strong>{{ metrics.new or 0 }}</strong> Unreviewed</span></div></div></div>
-  <form class="filter-bar queue-filter-bar" method="get" action="/">
+  <div class="panel-header queue-panel-header"><div><h2 id="review-queue-title">{{ 'Case management' if user.role == 'admin' else 'Your review queue' }}</h2><div class="record-counts"><span><strong>{{ metrics.total or 0 }}</strong> Total documents</span><span><strong>{{ metrics.new or 0 }}</strong> Unreviewed</span><small>{{ 'Across your queue' if user.role == 'analyst' else 'Across the current cohort' }} · before filters</small></div></div></div>
+  <form class="filter-bar queue-filter-bar" method="get" action="/#review-queue">
     <label class="search-field"><span class="sr-only">Search records</span><input name="q" value="{{ query }}" placeholder="Search title, ID, or agency"></label>
     <label><span class="sr-only">Filter by status</span>
       <select name="status">
         <option value="">All statuses</option>
-        {% for value, label in [('new','New'),('in_review','In analyst review'),('awaiting_reviewer','Awaiting reviewer'),('awaiting_specialist','Awaiting specialist'),('awaiting_equity_review','Awaiting external agency'),('reviewer_action_recorded','Reviewer action recorded'),('completed','Completed')] %}
+        {% for value, label in [('new','New'),('in_review','In analyst review'),('awaiting_reviewer','Awaiting reviewer'),('awaiting_supervisor','Awaiting supervisor'),('awaiting_specialist','Awaiting specialist'),('awaiting_equity_review','Awaiting external agency'),('reviewer_action_recorded','Reviewer action recorded'),('completed','Completed')] %}
         <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>
         {% endfor %}
       </select>
@@ -91,14 +113,16 @@
     </label>
     {% endif %}
     <button class="button secondary" type="submit">Apply</button>
+    {% if query or selected_status or selected_assignee|default('') %}<a class="button secondary" href="/#review-queue">Clear filters</a>{% endif %}
   </form>
+  <p class="queue-result-scope" role="status"><strong>{{ filtered_result_count|default(documents|length) }}</strong> matching records{% if selected_assignee|default('') %} · {{ selected_assignee_label }}{% endif %}{% if selected_status %} · {{ selected_status|workflow_status_label }}{% endif %}{% if query %} · Search: “{{ query }}”{% endif %}.</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th aria-sort="none"><button class="sort-button" data-sort="record" type="button">Priority / record <span aria-hidden="true">↕</span></button></th><th>Summary</th><th aria-sort="none"><button class="sort-button" data-sort="source" type="button">Source <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" data-sort="date" type="button">Record date <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" data-sort="marking" type="button">Marking <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" data-sort="status" type="button">Status <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" data-sort="assigned" type="button">Assigned <span aria-hidden="true">↕</span></button></th></tr></thead>
+      <thead><tr><th aria-sort="none"><button class="sort-button" data-sort="record" type="button">Record <span aria-hidden="true">↕</span></button></th><th>Summary</th><th aria-sort="none"><button class="sort-button" data-sort="source" type="button">Source <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" data-sort="date" type="button">Record date <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" data-sort="marking" type="button">Marking <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" data-sort="status" type="button">Status <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" data-sort="assigned" type="button">Assigned <span aria-hidden="true">↕</span></button></th></tr></thead>
       <tbody>
       {% for document in documents %}
         <tr data-record="{{ document.title }} {{ document.id }}" data-source="{{ document.originating_agency or 'Unknown' }}" data-date="{{ document.document_date or '' }}" data-marking="{{ document.classification }}" data-status="{{ document.status }}" data-assigned="{{ document.assigned_name or 'Unassigned' }}">
-          <td><a class="record-link" href="/documents/{{ document.id }}"><span class="priority-dot {{ 'high' if document.status in ['awaiting_specialist','awaiting_equity_review'] else 'normal' }}" aria-hidden="true"></span><strong>{{ document.title }}</strong><small>{{ document.id }}</small></a></td>
+          <td><a class="record-link" href="{{ document.review_url|default('/documents/' ~ document.id) }}"><span class="priority-dot {{ 'high' if document.status in ['awaiting_specialist','awaiting_equity_review'] else 'normal' }}" aria-hidden="true"></span><strong>{{ document.title }}</strong><small>{{ document.id }}</small></a></td>
           <td class="summary-cell">{{ document.summary }}</td>
           <td>{{ document.originating_agency or 'Unknown' }}<small>{{ document.equity_agencies|agency_names or 'No equities supplied' }}</small></td>
           <td>{{ document.document_date or 'Missing' }}<small>Review due {{ document.review_due_date }}</small></td>

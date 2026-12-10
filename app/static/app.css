@@ -104,6 +104,15 @@ code { color: #41566a; font: .78rem/1.4 ui-monospace, SFMono-Regular, Menlo, Con
 .record-counts { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; margin-top: .45rem; color: var(--muted); font-size: .78rem; }
 .record-counts span { display: inline-flex; align-items: baseline; gap: .35rem; }
 .record-counts strong { color: var(--navy); font-size: 1rem; }
+.admin-workspace-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.2rem; }
+.admin-guide-reference { margin: 0 0 1rem; color: var(--muted); font-size: .82rem; }
+.admin-disposition-details { margin-bottom: 1rem; }
+.admin-disposition-details > summary { padding: .65rem 0; color: var(--navy); font-size: .85rem; font-weight: 700; cursor: pointer; }
+.admin-disposition-details .disposition-dashboard { margin: .35rem 0 0; }
+.queue-result-scope { margin: 0; padding: .7rem 1rem; color: var(--muted); border-bottom: 1px solid var(--line); font-size: .82rem; overflow-wrap: anywhere; }
+.assignment-owner { overflow-wrap: anywhere; }
+#create-account-title, #account-roster-title { scroll-margin-top: 13rem; }
+.account-table-help { color: var(--muted); font-size: .8rem; }
 .site-footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem clamp(1rem,4vw,4rem); color: #b9c8d4; background: var(--navy); border-top: 1px solid rgba(255,255,255,.1); font-size: .72rem; }
 
 .button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; padding: .55rem .9rem; border: 1px solid transparent; border-radius: 5px; font-size: .82rem; font-weight: 750; line-height: 1; transition: .15s ease; }
@@ -336,6 +345,7 @@ summary { color: var(--blue); cursor: pointer; font-weight: 750; }
 .timeline p { margin: .1rem 0; color: var(--muted); font-size: .68rem; }
 
 .two-column-form { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 1rem; align-items: start; }
+.accounts-layout { grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr); }
 .two-column-form > .panel { min-width: 0; padding: 1.3rem; }
 .attestation { display: flex !important; grid-template-columns: none !important; gap: .7rem !important; padding: .9rem; background: #eef5f7; border: 1px solid #cedde3; border-radius: 6px; }
 .advanced-ingest { margin: 0; padding: .9rem; background: #f8fafb; border: 1px solid var(--line); border-radius: 6px; }
@@ -523,6 +533,7 @@ summary { color: var(--blue); cursor: pointer; font-weight: 750; }
   .publication-pdf { height: 68vh; min-height: 440px; }
   .publication-viewer-help { padding: .8rem 1rem; }
   .metric-grid, .metric-grid.queue-summary, .form-grid, .two-column-form, .login-shell { grid-template-columns: 1fr; }
+  .admin-workspace-actions .button { max-width: 100%; line-height: 1.35; text-align: left; }
   .disposition-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .checkbox-grid, .signal-grid { grid-template-columns: 1fr; }
   .metadata-strip { grid-template-columns: 1fr 1fr; }

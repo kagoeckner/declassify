@@ -1,18 +1,33 @@
 {% extends "base.html" %}
 {% block title %}Accounts · declassify{% endblock %}
 {% block content %}
-<div class="page-heading">
+<div class="page-heading split-heading">
+  <div>
   <div class="eyebrow">Administrator</div>
   <h1>Manage accounts</h1>
   <p>Create regular accounts and remove their access when needed. Deleted accounts cannot sign in or use an existing session.</p>
+  </div>
+  <div class="heading-actions"><a class="button primary" href="#create-account-title">Create a regular account</a><a class="button secondary" href="#account-roster-title">View account roster</a></div>
 </div>
 {% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
 {% if message %}<div class="alert" role="status">{{ message }}</div>{% endif %}
 {% if deleted_account %}<div class="alert" role="status"><strong>{{ deleted_account.username }} no longer has access.</strong> Ownership and history are retained. {{ deleted_account.assigned_count }} current-cohort cases remain assigned, including {{ deleted_account.pending_count }} awaiting a recommendation. <a href="{{ deleted_account.assignment_url }}">Review retained assignments and reassign cases</a>.</div>{% endif %}
-<div class="two-column-form">
+<div class="two-column-form accounts-layout">
+  <section class="panel account-create-panel">
+    <h2 id="create-account-title" tabindex="-1">Create a regular account</h2>
+    <form method="post" action="/admin/users" class="stacked-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Username<input name="username" autocomplete="off" value="{{ account_form.get('username', '') }}" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,63}" required><small>Letters, numbers, underscores, periods and hyphens; start with a letter or number.</small></label>
+      <label>Display name<input name="display_name" autocomplete="off" value="{{ account_form.get('display_name', '') }}" maxlength="120"><small>Optional. Defaults to the username.</small></label>
+      <label>Password<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="256" required><small>Use 12–256 characters. Share it directly with the account holder.</small></label>
+      <button class="button primary" type="submit">Create account</button>
+    </form>
+    <p class="muted">Regular users can claim unassigned training cases and review their assigned records. They cannot create or delete accounts. Deletion immediately revokes access and keeps case ownership and review history. Use the assignment links to review retained work and reassign cases from each record page. Counts cover openable records in the current review cohort. Deleted usernames remain reserved.</p>
+  </section>
   <section class="panel">
-    <h2>Accounts</h2>
-    <div class="table-wrap">
+    <h2 id="account-roster-title" tabindex="-1">Accounts</h2>
+    <p class="account-table-help" id="account-table-help">On a narrow screen, scroll the table sideways to see assignment links and account access controls.</p>
+    <div class="table-wrap" role="region" aria-label="Account roster" aria-describedby="account-table-help" tabindex="0">
       <table>
         <thead><tr><th>Username / name</th><th>Role</th><th>Status</th><th>Current-cohort assignments</th><th>Access</th></tr></thead>
         <tbody>
@@ -37,17 +52,6 @@
         </tbody>
       </table>
     </div>
-  </section>
-  <section class="panel">
-    <h2>Create a regular account</h2>
-    <form method="post" action="/admin/users" class="stacked-form">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <label>Username<input name="username" autocomplete="off" value="{{ account_form.get('username', '') }}" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,63}" required><small>Letters, numbers, underscores, periods and hyphens; start with a letter or number.</small></label>
-      <label>Display name<input name="display_name" autocomplete="off" value="{{ account_form.get('display_name', '') }}" maxlength="120"><small>Optional. Defaults to the username.</small></label>
-      <label>Password<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="256" required><small>Use 12–256 characters. Share it directly with the account holder.</small></label>
-      <button class="button primary" type="submit">Create account</button>
-    </form>
-    <p class="muted">Regular users can claim unassigned training cases and review their assigned records. They cannot create or delete accounts. Deletion immediately revokes access and keeps case ownership and review history. Use the assignment links to review retained work and reassign cases from each record page. Counts cover openable records in the current review cohort. Deleted usernames remain reserved.</p>
   </section>
 </div>
 {% endblock %}

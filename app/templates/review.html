@@ -6,9 +6,9 @@
 {% set errors = form_errors|default({}) %}
 {% set previous_reason = previous_unavailable_reason|default('This is the first record in your queue. There is no previous record to open.') %}
 {% set next_reason = next_unavailable_reason|default('There are no later assigned records or unassigned cases available right now.') %}
-<div class="page-heading review-heading" data-document-id="{{ document.id }}" data-previous-url="{{ '/documents/' ~ previous_document.id if previous_document else '' }}" data-next-url="{{ '/documents/' ~ next_document.id if next_document else '' }}">
+<div class="page-heading review-heading" data-document-id="{{ document.id }}" data-previous-url="{{ previous_review_url|default('/documents/' ~ previous_document.id if previous_document else '') }}" data-next-url="{{ next_review_url|default('/documents/' ~ next_document.id if next_document else '') }}">
   <div>
-    <a class="back-link" href="/">← Review queue</a>
+    <a class="back-link" href="{{ queue_url|default('/#review-queue') }}">← {{ 'Back to case list' if user.role == 'admin' else 'Review queue' }}</a>
     <div class="eyebrow">Case {{ document.id }}</div>
     <h1>{{ document.title }}</h1>
     <small class="keyboard-hint">Use ← and → to move through the queue{% if user.role == 'analyst' %} or claim the next available case{% endif %} when you are not typing.</small>
@@ -16,16 +16,17 @@
   <div class="heading-actions">
     {% if document.source_type in ['synthetic', 'bundled_text_pdf'] %}<a class="button primary" href="/documents/{{ document.id }}/ask">Ask a question</a>{% endif %}
     {% if previous_document %}
-    <a class="button secondary" id="review-previous" data-review-navigation-link href="/documents/{{ previous_document.id }}" title="Open the previous record in your queue">← Previous</a>
+    <a class="button secondary" id="review-previous" data-review-navigation-link href="{{ previous_review_url|default('/documents/' ~ previous_document.id) }}" title="Open the previous accessible record">← Previous</a>
     {% else %}
     <span class="case-nav-disabled" id="review-previous" role="link" aria-label="Previous unavailable" aria-disabled="true" tabindex="0" aria-describedby="previous-unavailable-help" title="{{ previous_reason }}"><span class="button secondary disabled" aria-hidden="true">← Previous</span><span class="sr-only" id="previous-unavailable-help">{{ previous_reason }}</span></span>
     {% endif %}
     {% if next_document %}
-    <a class="button secondary" id="review-next" data-review-navigation-link href="/documents/{{ next_document.id }}" title="{{ 'Open the next assigned case awaiting your review' if next_document_is_pending|default(false) else 'Open the next record in your queue' }}">Next →</a>
+    <a class="button secondary" id="review-next" data-review-navigation-link href="{{ next_review_url|default('/documents/' ~ next_document.id) }}" title="{{ 'Open the next assigned case awaiting your review' if next_document_is_pending|default(false) else 'Open the next accessible record awaiting a recommendation' }}">Next →</a>
     {% elif can_claim_next|default(false) %}
     <form method="post" action="/queue/next" id="review-claim-next-form" class="case-nav-form">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="current_document_id" value="{{ document.id }}">
+      {% for key, value in queue_filters|default({})|items %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
       <button class="button secondary" id="review-claim-next" type="submit" title="No assigned cases remain awaiting your review. Claim and open the next unassigned case." aria-describedby="case-navigation-help">Claim next case →</button>
     </form>
     {% else %}
@@ -41,7 +42,7 @@
     {% if can_claim_next|default(false) %}Use <strong>Claim next case</strong> to continue with an unassigned case. No separate queue setup is needed.
     {% elif not next_document %}{{ next_reason }}
     {% else %}Previous browses assigned case history. Next opens the oldest assigned case still awaiting your review.{% endif %}
-  {% else %}Previous and Next open records available to your role.{% if not next_document %} {{ next_reason }}{% endif %}{% endif %}
+  {% else %}Previous and Next browse records available to your role, across all list filters. Use the back link to restore your filtered case list.{% if not next_document %} {{ next_reason }}{% endif %}{% endif %}
 </p>
 {% if navigation_message|default('') %}<p class="navigation-notice" role="status">{{ navigation_message }}</p>{% endif %}
 
@@ -57,15 +58,22 @@
 <section class="panel admin-case-controls">
   <div class="admin-case-export">
     <a class="button secondary" id="case-record-export" href="/documents/{{ document.id }}/export" download>Download case record (JSON)</a>
-    <p>This export includes the source record and candidate annotations. It is not a sanitized release copy.</p>
+    <p>This export includes the source record and saved candidate annotations. Unsaved changes on this page are not included. It is not a sanitized release copy.</p>
   </div>
   <h2>Case assignment</h2>
+  {% if assignment_message|default('') %}<p class="navigation-notice" id="assignment-confirmation" role="status">{{ assignment_message }}</p>{% endif %}
+  {% if assignment_error|default('') %}<div class="alert error" id="assignment-error" role="alert"><strong>Assignment was not saved.</strong> {{ assignment_error }}</div>{% endif %}
+  <p class="assignment-owner" id="assignment-owner"><strong>Current assignment:</strong> {% if assignment_owner|default(none) %}{{ assignment_owner.display_name }} ({{ assignment_owner.username }}){% if not assignment_owner.active %} · <strong>Account deleted — reassignment needed</strong>{% endif %}{% else %}Unassigned{% endif %}</p>
   <p>Assign this case to one analyst. Reassignment also removes the previous analyst's access to case-linked answers and request history.</p>
   <form method="post" action="/documents/{{ document.id }}/assign" class="filter-bar">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <label>Analyst<select name="analyst_id" required>{% for account in assignable_users %}<option value="{{ account.id }}" {% if document.assigned_to == account.id %}selected{% endif %}>{{ account.display_name }} ({{ account.username }})</option>{% endfor %}</select></label>
+    {% for key, value in queue_filters|default({})|items %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+    <label for="assignment-analyst">Assign to analyst<select id="assignment-analyst" name="analyst_id" required{% if assignment_error|default('') %} aria-invalid="true" aria-describedby="assignment-error"{% endif %}>
+      <option value=""{% if not selected_analyst_id|default('') %} selected{% endif %}>Choose an active analyst</option>
+      {% for account in assignable_users %}<option value="{{ account.id }}" {% if selected_analyst_id|default('') == account.id|string %}selected{% endif %}>{{ account.display_name }} ({{ account.username }})</option>{% endfor %}</select></label>
     <button class="button secondary" type="submit" {% if not assignable_users %}disabled{% endif %}>Assign case</button>
   </form>
+  {% if not assignable_users %}<p>No active analyst accounts are available. <a href="/admin/users#create-account-title">Create a regular account</a> before assigning this case.</p>{% endif %}
 </section>
 {% endif %}
 
@@ -141,6 +149,7 @@
       {% if document.equity_agencies %}<div class="warning-block compact"><strong>External equities tagged for later routing.</strong> The initial disposition goes to an internal DoD reviewer first. After internal DoD adjudication, the record can be routed to {{ document.equity_agencies|agency_names }}.</div>{% endif %}
       <form method="post" action="/documents/{{ document.id }}/assessment" class="stacked-form" id="assessment-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {% for key, value in queue_filters|default({})|items %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
         <input type="hidden" name="redactions_json" id="redactions-json" value="{{ draft.get('redactions', [])|tojson|forceescape }}">
         <fieldset class="choice-list" id="assessment-choice" aria-describedby="assessment-error"{% if errors.get('assessment') %} aria-invalid="true"{% endif %}>
           <legend>Recommended disposition <span class="required-label">(required)</span></legend>
