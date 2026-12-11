@@ -235,8 +235,9 @@ function renderProjectHome() {
       <p class="eyebrow">AI 504 Ethics in Artificial Intelligence · Final project</p>
       <h1>Accountable AI for declassification review</h1>
       <p>declassify is a course demonstration of a human-led records-review workspace. It helps analysts examine synthetic records and prepare disposition recommendations; it does not declassify records or authorize public release.</p>
+      <p>Try the demo opens the AWS sign-in page. Use your assigned analyst or administrator account; the workspace is available during scheduled demonstration windows.</p>
       <div class="project-actions" aria-label="Final project materials">
-        <a class="button primary" href="#/queue">Try the demo</a>
+        <a class="button primary" href="https://44.211.243.97/login" rel="noreferrer">Try the demo</a>
         <a class="button secondary" href="#/technical-presentation">View the final presentation</a>
         <a class="button secondary" href="#/ethics-paper">Read the final ethics paper</a>
       </div>
