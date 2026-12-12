@@ -1,0 +1,34 @@
+# Private configuration and generated local state.
+.env
+.env.*
+!.env.example
+.local/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+
+# Recordings and their captions remain local.
+*.mp4
+*.webm
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.srt
+*.vtt
+
+# Model artifacts are provisioned separately.
+*.safetensors
+*.pt
+*.pth
