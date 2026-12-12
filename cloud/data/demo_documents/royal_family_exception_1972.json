@@ -1,0 +1,41 @@
+{
+  "id": "SYN-1972-002",
+  "title": "Synthetic cable containing a royal-family discussion",
+  "handling_notice": "UNCLASSIFIED // SYNTHETIC TRAINING DATA ONLY",
+  "synthetic": true,
+  "document_date": "1972-09-03",
+  "classification": "SECRET",
+  "original_classification": "SECRET",
+  "review_type": "AUTOMATIC",
+  "permanent_historical_value": true,
+  "originating_agency": "Central Intelligence Agency",
+  "reviewing_agency": "Central Intelligence Agency",
+  "state_equity": true,
+  "equity_review_complete": true,
+  "equity_agencies": [
+    {
+      "agency": "Department of State",
+      "equity_present": true
+    }
+  ],
+  "markings": [
+    "SECRET"
+  ],
+  "content_signals": [
+    "royal_family_discussion",
+    "equity_review_complete"
+  ],
+  "prior_declassification": "NONE",
+  "release_review": {
+    "completed": false
+  },
+  "text": "Training scenario: this fictional cable is deliberately nonspecific. The analyst-applied signal, not this text, drives the referral rule.",
+  "expected_screening": {
+    "recommendation": "REFER",
+    "candidate_disposition": "REFER",
+    "state_referral_status": "REQUIRED_EXCEPTION",
+    "referral_agencies": [
+      "Department of State"
+    ]
+  }
+}

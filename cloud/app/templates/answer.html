@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Saved answer' if answer.saved_at else 'Review answer' }} · declassify{% endblock %}
+{% block content %}
+{% set answer_mode = mode|default(answer.generation_settings.mode|default('historical')) %}
+{% set answer_support = support|default(answer.generation_settings.support|default({})) %}
+{% set saved_guidance = guidance_snapshot|default(answer.generation_settings.guidance|default({})) %}
+<div class="page-heading split-heading">
+  <div>
+    <a class="back-link" href="{{ answer_list_url }}">← Saved answers and drafts</a>
+    <div class="eyebrow">Record {{ answer.document_id }}</div>
+    <h1>{{ 'Saved answer' if answer.saved_at else 'Review your answer' }}</h1>
+    <p>This optional AI note is separate from your case recommendation. Check it against the source and any supporting quotations before relying on it.</p>
+  </div>
+  <div class="heading-actions"><a class="button secondary" href="{{ revise_url }}">Revise this question</a><a class="button secondary" href="{{ ask_url }}">Ask another question</a><a class="button secondary" href="{{ record_url }}">Return to record</a></div>
+</div>
+<div class="two-column-form">
+  <section class="panel">
+    <div class="eyebrow">{{ 'Guidance comparison' if answer_mode == 'guidance' else 'Factual question' if answer_mode == 'factual' else 'Earlier answer' }}</div>
+    <h2>{{ answer.question }}</h2>
+    <div class="eyebrow">Model answer</div>
+    <pre class="rationale-text">{{ answer.output }}</pre>
+    {% if answer_support.status == 'supported' %}
+    <section class="answer-support" aria-labelledby="answer-support-title">
+      <h3 id="answer-support-title">Supporting quotations</h3>
+      {% if answer_support.record_quote %}<strong class="evidence-label">Exact quote from the record excerpt</strong><blockquote class="supporting-quote">{{ answer_support.record_quote }}</blockquote>{% endif %}
+      {% if answer_support.guidance_quote %}<strong class="evidence-label">Exact quote from the selected guidance</strong><blockquote class="supporting-quote">{{ answer_support.guidance_quote }}</blockquote>{% endif %}
+      <p class="muted">These quotations match the saved source text. That match does not verify the model's reasoning or establish that a rule applies.</p>
+    </section>
+    {% elif answer_support.status == 'insufficient_evidence' %}
+    <section class="answer-support insufficient" role="status"><h3>Insufficient evidence</h3><p>The selected material did not establish a supported answer. No supporting quotation is presented.</p></section>
+    {% elif answer_mode == 'historical' %}
+    <p class="muted">This earlier answer has no structured supporting quotations. Check it directly against the saved excerpt.</p>
+    {% else %}
+    <p class="muted">Check this factual answer directly against the saved excerpt.</p>
+    {% endif %}
+    {% if answer.saved_at %}
+      <p role="status">Saved {{ answer.saved_at|utc_timestamp }}. You can retrieve this answer after signing in again.</p>
+    {% else %}
+      <form method="post" action="/answers/{{ answer.id }}/save">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {% for key, value in queue_filters.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+        <button class="button primary" type="submit">Save answer</button>
+      </form>
+      <p class="muted">This draft is stored under <a href="{{ answer_list_url }}#answer-drafts">Drafts awaiting review</a>. It joins your saved answers only after you choose Save answer.</p>
+    {% endif %}
+    <p class="muted">Advisory draft only. Your policy findings and disposition remain separate.</p>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">Source excerpt</div>
+    <h2>Check the supporting passage</h2>
+    <pre class="rationale-text">{{ answer.excerpt }}</pre>
+    <a href="{{ record_url }}">Open source record</a>
+    {% if saved_guidance %}
+    <section class="saved-guidance">
+      <div class="eyebrow">Selected guidance</div>
+      <h3>{{ saved_guidance.title }}</h3>
+      <p>{{ saved_guidance.section }}{% if saved_guidance.document_page %} · Printed page {{ saved_guidance.document_page }}{% elif saved_guidance.page %} · {{ saved_guidance.page }}{% endif %}</p>
+      {% if saved_guidance.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] %}<p class="tag">Synthetic training aid</p>{% endif %}
+      <blockquote class="supporting-quote">{{ saved_guidance.text }}</blockquote>
+      <small>{{ saved_guidance.version_label }}</small>
+      {% if saved_guidance.source_sha256 %}<small>Source hash <code title="{{ saved_guidance.source_sha256 }}">{{ saved_guidance.source_sha256[:16] }}…</code></small>{% endif %}
+      <div class="source-actions">
+        {% set guidance_reader = saved_guidance.app_reader_url|default(saved_guidance.reader_url, true) %}
+        {% if guidance_reader %}<a href="{{ guidance_reader|reader_page_url(saved_guidance.pdf_page|default(none)) }}" target="_blank" rel="noopener">{{ 'Analyst Guide' if saved_guidance.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Read publication' }}{% if saved_guidance.pdf_page %} · PDF page {{ saved_guidance.pdf_page }}{% endif %}</a>{% endif %}
+        {% if saved_guidance.pdf_url %}<a href="{{ saved_guidance.pdf_url }}" download>Download original PDF</a>{% endif %}
+      </div>
+    </section>
+    {% endif %}
+    <details>
+      <summary>Answer details</summary>
+      <p>Generated {{ answer.created_at|utc_timestamp }}</p>
+      <p>Model: {{ answer.model }}</p>
+      <p>Model revision: {{ answer.model_revision }}</p>
+      <p>Response time: {{ '%.2f'|format(answer.elapsed_seconds) }} seconds, excluding model startup.</p>
+    </details>
+  </section>
+</div>
+{% endblock %}

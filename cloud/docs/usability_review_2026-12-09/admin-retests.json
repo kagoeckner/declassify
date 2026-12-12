@@ -1,0 +1,201 @@
+{
+  "scope": "Targeted admin before/after retests",
+  "results": [
+    {
+      "id": "LOGIN-long-username",
+      "title": "Native username limit and forced overlong recovery",
+      "status": "passed",
+      "before": {
+        "status": 422,
+        "content_type": "application/json",
+        "login_form_present": false
+      },
+      "after": {
+        "native_maxlength": 64,
+        "forced_post_status": 400,
+        "friendly_html_form": true,
+        "password_retained": false,
+        "evidence": [
+          "screenshots/admin/after-login-username-limit.png"
+        ]
+      }
+    },
+    {
+      "id": "LOGIN-long-password",
+      "title": "Native password limit and forced overlong recovery",
+      "status": "passed",
+      "before": {
+        "status": 422,
+        "content_type": "application/json",
+        "login_form_present": false
+      },
+      "after": {
+        "native_maxlength": 256,
+        "forced_post_status": 400,
+        "friendly_html_form": true,
+        "password_retained": false,
+        "evidence": [
+          "screenshots/admin/after-login-password-limit.png"
+        ]
+      }
+    },
+    {
+      "id": "LOGIN-two-tabs",
+      "title": "Two-tab CSRF recovery supplies a fresh form and permits retry",
+      "status": "passed",
+      "before": {
+        "status": 403,
+        "content_type": "application/json",
+        "login_form_present": false
+      },
+      "after": {
+        "stale_status": 403,
+        "fresh_nonce": true,
+        "password_retained": false,
+        "valid_retry_succeeds": true,
+        "evidence": [
+          "screenshots/admin/after-two-login-tabs-recovery.png"
+        ]
+      }
+    },
+    {
+      "id": "ADMIN-01",
+      "title": "Invalid username spaces block before POST",
+      "status": "passed",
+      "before": "checkValidity() returned true; the pattern cannot compile with the browser v flag, and the form submitted to a server validation error (HTTP 400).",
+      "after": {
+        "pattern_compiles_v_mode": true,
+        "spaces_rejected_natively": true,
+        "post_requests": 0,
+        "evidence": [
+          "screenshots/admin/after-username-pattern-native-validation.png"
+        ]
+      }
+    },
+    {
+      "id": "ADMIN-02",
+      "title": "Duplicate errors retain only nonsecret fields",
+      "status": "passed",
+      "before": "The duplicate error is shown, but both username and display name are reset to empty. Password clearing is appropriate.",
+      "after": {
+        "status": 400,
+        "username_retained": true,
+        "display_name_retained_escaped": true,
+        "password_retained": false,
+        "evidence": [
+          "screenshots/admin/after-duplicate-account-retained-draft.png"
+        ]
+      }
+    },
+    {
+      "id": "ADMIN-03",
+      "title": "Reassigned browser case gets friendly HTML404 while API keeps JSON404",
+      "status": "passed",
+      "before": "The browser shows a bare 404 JSON body and loses the application navigation. Access is correctly revoked.",
+      "after": {
+        "browser_status": 404,
+        "browser_shared_html": true,
+        "queue_return_link_works": true,
+        "regular_user_admin_api_status": 403,
+        "admin_missing_api_status": 404,
+        "api_stays_json_even_accept_html": true,
+        "evidence": [
+          "screenshots/admin/after-reassignment-friendly-404.png"
+        ]
+      }
+    },
+    {
+      "id": "ADMIN-04",
+      "title": "Visible admin export link downloads the case JSON",
+      "status": "passed",
+      "before": "No case export link is present; the known direct route successfully downloads a JSON decision record.",
+      "after": {
+        "visible_link": true,
+        "download_filename": "DOD-SYN-2001-010-decision-record.json",
+        "parseable_json": true,
+        "unsanitized_export_notice": true,
+        "evidence": [
+          "screenshots/admin/after-visible-case-export.png"
+        ]
+      }
+    },
+    {
+      "id": "ADMIN-05",
+      "title": "Audit search, page bounds, navigation and search scope are clear",
+      "status": "passed",
+      "before": "The page renders 217 rows (27795 px high) with no search input or pagination controls. Browser Find is the only visible search option.",
+      "after": {
+        "search_and_clear_work": true,
+        "case_filtered_rows": 12,
+        "page_size_at_most_50": true,
+        "next_previous_pages_disjoint": true,
+        "invalid_pages_recover_to_first": [
+          "-5",
+          "0",
+          "999999",
+          "not-a-number"
+        ],
+        "scope_explicit_latest_500_vs_whole_chain": true,
+        "encoded_empty_query_roundtrip": true,
+        "evidence": [
+          "screenshots/admin/after-audit-filtered.png"
+        ]
+      }
+    },
+    {
+      "id": "ADMIN-06",
+      "title": "Deletion retains ownership and exposes accurate counts and a working recovery path",
+      "status": "passed",
+      "before": "The account is deleted immediately, but its new/unreviewed case remains assigned to the now-inactive account and is not claimable. The UI does not mention pending assigned work.",
+      "after": {
+        "assigned_pending_counts_before_delete": [
+          1,
+          1
+        ],
+        "immediate_session_revocation": true,
+        "retained_owner_until_explicit_reassign": true,
+        "deletion_notice_counts_and_recovery_link": true,
+        "inactive_assignee_filter_finds_case": true,
+        "explicit_reassignment_restores_active_access": true,
+        "evidence": [
+          "screenshots/admin/after-deleted-account-recovery-filter.png"
+        ]
+      }
+    },
+    {
+      "id": "ADMIN-07",
+      "title": "Accounts and Audit fit 390px with usable form focus",
+      "status": "passed",
+      "before": "Accounts has a 500px body/document width at a 390px viewport; its create form and header are clipped. Audit stays within 390px.",
+      "after": {
+        "accounts_geometry": {
+          "width": 390,
+          "body": 390,
+          "document": 390
+        },
+        "audit_geometry": {
+          "width": 390,
+          "body": 390,
+          "document": 390
+        },
+        "input_inside_viewport": true,
+        "keyboard_order": [
+          "username",
+          "display_name",
+          "password",
+          "Create account"
+        ],
+        "evidence": [
+          "screenshots/admin/after-accounts-mobile-create.png",
+          "screenshots/admin/after-audit-mobile.png"
+        ]
+      }
+    }
+  ],
+  "credentials_included": false,
+  "source_edits": false,
+  "summary": {
+    "findings_retested": 10,
+    "passed": 10
+  }
+}

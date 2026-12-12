@@ -1,0 +1,635 @@
+{
+  "checked_at_utc": "2026-12-06T22:01:56+00:00",
+  "service": "OSV querybatch",
+  "endpoint": "https://api.osv.dev/v1/querybatch",
+  "status": "completed",
+  "scope": "The 33 exact Python package versions in requirements-lock.txt; excludes container OS, vLLM image dependencies, model artifacts and deployment configuration.",
+  "advisory_data_sha256": "76537472bb2fd8ad8839c6f864d877099c8f7d145e459121d0b5d6fc94da3203",
+  "packages": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "argon2-cffi",
+      "version": "25.1.0",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "argon2-cffi-bindings",
+      "version": "26.2.0",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "fastapi",
+      "version": "0.139.0",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "idna",
+      "version": "3.21",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pwdlib",
+      "version": "0.4.2",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pypdf",
+      "version": "6.14.2",
+      "vulnerability_ids": [
+        "GHSA-23w6-3w8w-8484",
+        "GHSA-39mj-jf6j-2qj3",
+        "GHSA-42gh-23hr-vphw",
+        "GHSA-4vqv-7265-gm2w",
+        "GHSA-5849-834g-hvw5",
+        "GHSA-5hx5-vpf9-5wcv",
+        "GHSA-5jq2-8x83-x246",
+        "GHSA-62m5-6wh8-28x7",
+        "GHSA-6c7f-9265-g8fw",
+        "GHSA-6vvc-x485-93v7",
+        "GHSA-763m-79hh-57f2",
+        "GHSA-7mh2-4gg2-979f",
+        "GHSA-9mx8-4j7g-633p",
+        "GHSA-cgf9-327m-v77c",
+        "GHSA-cggf-277g-3q54",
+        "GHSA-f54x-cmq8-qg57",
+        "GHSA-fc8x-2rww-xw9m",
+        "GHSA-fp3f-mc75-235c",
+        "GHSA-fp3h-c4fm-7vvf",
+        "GHSA-fwg2-594c-jp42",
+        "GHSA-g9cg-prrw-2r8q",
+        "GHSA-gmh7-3g9r-mjh5",
+        "GHSA-jp53-mhqp-8xcg",
+        "GHSA-jr96-gvgh-j3r4",
+        "GHSA-jw7q-gvrg-4vj3",
+        "GHSA-mfr5-77xh-9j7h",
+        "GHSA-php9-fj8v-98fj",
+        "GHSA-qfv9-64jg-mh7p",
+        "GHSA-qv6h-rv94-w285",
+        "GHSA-v247-6f48-mgcj",
+        "GHSA-w23x-9jrw-r45c",
+        "GHSA-x3rh-gjgm-fmqc",
+        "PYSEC-2026-3655",
+        "PYSEC-2026-3656",
+        "PYSEC-2026-3910",
+        "PYSEC-2026-3911",
+        "PYSEC-2026-3912",
+        "PYSEC-2026-3913",
+        "PYSEC-2026-4153",
+        "PYSEC-2026-4154",
+        "PYSEC-2026-4155",
+        "PYSEC-2026-4156",
+        "PYSEC-2026-4157",
+        "PYSEC-2026-4158",
+        "PYSEC-2026-4159",
+        "PYSEC-2026-4160"
+      ]
+    },
+    {
+      "name": "pytest",
+      "version": "9.1.1",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.32",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.51.0",
+      "vulnerability_ids": []
+    }
+  ],
+  "limitations": [
+    "Known-advisory database matches are not a security guarantee.",
+    "No exploitation, container-image or OS-package scan was performed."
+  ],
+  "initial_scan": {
+    "checked_at_utc": "2026-12-06T22:01:56+00:00",
+    "packages": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "argon2-cffi",
+        "version": "25.1.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "argon2-cffi-bindings",
+        "version": "26.2.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.5.3",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "click",
+        "version": "8.5.1",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "fastapi",
+        "version": "0.139.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "httpx",
+        "version": "0.28.1",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "idna",
+        "version": "3.21",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "Jinja2",
+        "version": "3.1.6",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "MarkupSafe",
+        "version": "3.0.4",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "packaging",
+        "version": "26.4",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "pwdlib",
+        "version": "0.4.2",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "pycparser",
+        "version": "3.12",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "pypdf",
+        "version": "6.14.2",
+        "vulnerability_ids": [
+          "GHSA-23w6-3w8w-8484",
+          "GHSA-39mj-jf6j-2qj3",
+          "GHSA-42gh-23hr-vphw",
+          "GHSA-4vqv-7265-gm2w",
+          "GHSA-5849-834g-hvw5",
+          "GHSA-5hx5-vpf9-5wcv",
+          "GHSA-5jq2-8x83-x246",
+          "GHSA-62m5-6wh8-28x7",
+          "GHSA-6c7f-9265-g8fw",
+          "GHSA-6vvc-x485-93v7",
+          "GHSA-763m-79hh-57f2",
+          "GHSA-7mh2-4gg2-979f",
+          "GHSA-9mx8-4j7g-633p",
+          "GHSA-cgf9-327m-v77c",
+          "GHSA-cggf-277g-3q54",
+          "GHSA-f54x-cmq8-qg57",
+          "GHSA-fc8x-2rww-xw9m",
+          "GHSA-fp3f-mc75-235c",
+          "GHSA-fp3h-c4fm-7vvf",
+          "GHSA-fwg2-594c-jp42",
+          "GHSA-g9cg-prrw-2r8q",
+          "GHSA-gmh7-3g9r-mjh5",
+          "GHSA-jp53-mhqp-8xcg",
+          "GHSA-jr96-gvgh-j3r4",
+          "GHSA-jw7q-gvrg-4vj3",
+          "GHSA-mfr5-77xh-9j7h",
+          "GHSA-php9-fj8v-98fj",
+          "GHSA-qfv9-64jg-mh7p",
+          "GHSA-qv6h-rv94-w285",
+          "GHSA-v247-6f48-mgcj",
+          "GHSA-w23x-9jrw-r45c",
+          "GHSA-x3rh-gjgm-fmqc",
+          "PYSEC-2026-3655",
+          "PYSEC-2026-3656",
+          "PYSEC-2026-3910",
+          "PYSEC-2026-3911",
+          "PYSEC-2026-3912",
+          "PYSEC-2026-3913",
+          "PYSEC-2026-4153",
+          "PYSEC-2026-4154",
+          "PYSEC-2026-4155",
+          "PYSEC-2026-4156",
+          "PYSEC-2026-4157",
+          "PYSEC-2026-4158",
+          "PYSEC-2026-4159",
+          "PYSEC-2026-4160"
+        ]
+      },
+      {
+        "name": "pytest",
+        "version": "9.1.1",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "python-multipart",
+        "version": "0.0.32",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "requests",
+        "version": "2.34.2",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "starlette",
+        "version": "1.10.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "urllib3",
+        "version": "2.8.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.51.0",
+        "vulnerability_ids": []
+      }
+    ],
+    "advisory_data_sha256": "76537472bb2fd8ad8839c6f864d877099c8f7d145e459121d0b5d6fc94da3203",
+    "raw_response_file": "deploy/dependency-audit-raw-baseline-2026-12-06.json",
+    "raw_response_sha256": "76537472bb2fd8ad8839c6f864d877099c8f7d145e459121d0b5d6fc94da3203",
+    "repeated_baseline_query_matches_original_bytes": true
+  },
+  "initial_advisory_identifier_count": 46,
+  "initial_distinct_cve_count": 32,
+  "affected_packages_before_patch": [
+    "pypdf==6.14.2"
+  ],
+  "pypdf_fix": {
+    "from": "6.14.2",
+    "to": "6.21.4",
+    "primary_maintainer_advisories": [
+      "https://github.com/py-pdf/pypdf/security/advisories/GHSA-cggf-277g-3q54",
+      "https://github.com/py-pdf/pypdf/security/advisories/GHSA-mfr5-77xh-9j7h"
+    ],
+    "new_resource_abuse_controls_added": false
+  },
+  "after_patch": {
+    "checked_at_utc": "2026-12-06T22:14:40+00:00",
+    "packages": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "argon2-cffi",
+        "version": "25.1.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "argon2-cffi-bindings",
+        "version": "26.2.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.5.3",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "click",
+        "version": "8.5.1",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "fastapi",
+        "version": "0.139.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "httpx",
+        "version": "0.28.1",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "idna",
+        "version": "3.21",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "Jinja2",
+        "version": "3.1.6",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "MarkupSafe",
+        "version": "3.0.4",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "packaging",
+        "version": "26.4",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "pwdlib",
+        "version": "0.4.2",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "pycparser",
+        "version": "3.12",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "pypdf",
+        "version": "6.21.4",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "pytest",
+        "version": "9.1.1",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "python-multipart",
+        "version": "0.0.32",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "requests",
+        "version": "2.34.2",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "starlette",
+        "version": "1.10.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "urllib3",
+        "version": "2.8.0",
+        "vulnerability_ids": []
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.51.0",
+        "vulnerability_ids": []
+      }
+    ],
+    "raw_response_file": "deploy/dependency-audit-raw-after-2026-12-06.json",
+    "raw_response_sha256": "39c4530494ce14614c5f456dbdcc5bb29de7edbcc7e2891ad32e643b41d76be0",
+    "advisory_identifier_matches": 0
+  },
+  "interpretation": "The original scan returned46 advisory IDs representing32 distinct CVE aliases for pypdf6.14.2. The corrected33-package set returned no known-advisory IDs at this check; this does not establish absence of vulnerabilities or cover the vLLM/container OS images."
+}

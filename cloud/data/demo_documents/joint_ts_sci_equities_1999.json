@@ -1,0 +1,47 @@
+{
+  "id": "SYN-1999-004",
+  "title": "Synthetic joint record awaiting equity-holder review",
+  "handling_notice": "UNCLASSIFIED // SYNTHETIC TRAINING DATA ONLY",
+  "synthetic": true,
+  "document_date": "1999-11-21",
+  "classification": "TOP SECRET//SCI",
+  "original_classification": "TOP SECRET//SCI",
+  "review_type": "AUTOMATIC",
+  "permanent_historical_value": true,
+  "originating_agency": "National Security Agency",
+  "reviewing_agency": "Central Intelligence Agency",
+  "other_agency_record": true,
+  "state_equity": true,
+  "equity_review_complete": true,
+  "equity_agencies": [
+    {
+      "agency": "Department of State",
+      "equity_present": true
+    },
+    {
+      "agency": "National Security Agency",
+      "equity_present": true,
+      "referral_required": true,
+      "potential_approved_exemption": true
+    }
+  ],
+  "markings": [
+    "TOP SECRET//SCI"
+  ],
+  "content_signals": [
+    "equity_review_complete"
+  ],
+  "prior_declassification": "NONE",
+  "release_review": {
+    "completed": false
+  },
+  "text": "Training scenario: a fictional joint record with no operational facts. Metadata demonstrates referral sequencing only.",
+  "expected_screening": {
+    "recommendation": "REFER",
+    "candidate_disposition": "REFER",
+    "state_referral_status": "HUMAN_REVIEW_REQUIRED",
+    "referral_agencies": [
+      "National Security Agency"
+    ]
+  }
+}

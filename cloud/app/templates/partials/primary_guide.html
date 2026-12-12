@@ -1,0 +1,29 @@
+{% macro primary_guide_card(compact=false, source=none) %}
+{% set guide_url = analyst_guide_url|default('/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html', true) %}
+{% if compact %}
+<section class="panel primary-guide-callout" aria-label="Main analyst training guide">
+  <div class="eyebrow">Main guide for this training exercise</div>
+  <h2><a href="{{ guide_url }}#workflow" target="_blank" rel="noopener">Analyst Guide ↗</a></h2>
+  <p>Keep the mock desk guide open as you review. Check the workflow, recommendation options and redaction checklist before submitting your rationale.</p>
+  <div class="guide-section-links"><a href="{{ guide_url }}#decisions" target="_blank" rel="noopener">Recommendations</a><a href="{{ guide_url }}#redaction" target="_blank" rel="noopener">Redactions</a><a href="{{ guide_url }}#quality" target="_blank" rel="noopener">Quality check</a></div>
+  <small>Synthetic training aid · not official declassification authority</small>
+</section>
+{% else %}
+{% set guide_unverified = source and source.local_verified is defined and not source.local_verified %}
+<section class="panel primary-guide-feature" aria-labelledby="primary-guide-title">
+  <div class="primary-guide-copy">
+    <div class="eyebrow">Start here · main guide for this training exercise</div>
+    <h2 id="primary-guide-title">Historical Declassification Analyst Desk Guide</h2>
+    <p>Use this mock desk guide throughout each demonstration review. Follow the workflow, compare the five recommendation options, explain your rationale and candidate redactions, and identify when a case needs specialist review or the next authority in the workflow.</p>
+    <div class="desk-guide-edition"><span class="tag">Synthetic training aid</span>{% if source and source.version_label %}<span>{{ source.version_label }}</span>{% endif %}</div>
+    <small>This is the primary analyst manual for the prototype. It is not official DoD guidance or declassification authority.</small>
+    {% if guide_unverified %}<p class="guide-availability-note" role="status">The local guide copy could not be verified. Check its availability notice or consult the supporting references while it is unavailable.</p>{% endif %}
+  </div>
+  <div class="primary-guide-actions">
+    <a class="button primary" href="{{ guide_url }}#workflow">{{ 'Check guide availability' if guide_unverified else 'Open the Analyst Guide →' }}</a>
+    <div class="guide-section-links" aria-label="Analyst Guide sections"><a href="{{ guide_url }}#decisions">Recommendation options</a><a href="{{ guide_url }}#redaction">Redaction requirements</a><a href="{{ guide_url }}#quality">Before you submit</a></div>
+    <a class="guide-reference-link" href="/guidance#supporting-publications">Find supporting reference publications</a>
+  </div>
+</section>
+{% endif %}
+{% endmacro %}

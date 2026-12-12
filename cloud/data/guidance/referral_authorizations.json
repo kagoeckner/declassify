@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0.0",
+  "authorization": {
+    "id": "DOD-SYNTHETIC-EQUITY-ROUTING-1.0",
+    "name": "DoD Synthetic External-Equity Routing Training Profile",
+    "waiver_date": "2026-08-09",
+    "published_by_isoo": null,
+    "version": "2026.07.09",
+    "decision_scope": "Whether another department or agency should refer identified Department of State equity for review. This waiver is not authority for the software to declassify or release a record.",
+    "exception_precedence": [
+      "A record already declassified in full by proper authority does not need a new State referral.",
+      "A content category identifying an external equity routes the case automatically after the analyst records a substantive recommendation.",
+      "A category expressly routed to a technical equity agency or DoD specialist is not resolved by another agency.",
+      "An explicit other-agency or RD/FRD gate remains independently controlling.",
+      "If no published category resolves the case, require human review rather than inventing a waiver."
+    ],
+    "is_final_declassification_authority": false,
+    "is_public_release_authority": false
+  },
+  "sources": {
+    "attachment_page_1": {
+      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
+      "uri": "/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html",
+      "page": "HTML",
+      "section": "Section 3: External equities and special controls"
+    },
+    "attachment_page_2": {
+      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
+      "uri": "/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html",
+      "page": "HTML",
+      "section": "Sections 2 and 3: analyst recommendations and automatic routing"
+    },
+    "isoo_notice_page_1": {
+      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
+      "uri": "/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html",
+      "page": "HTML",
+      "section": "Authority boundary and section 1"
+    },
+    "isoo_notice_page_2": {
+      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
+      "uri": "/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html",
+      "page": "HTML",
+      "section": "Section 6: Quality-control checklist"
+    }
+  },
+  "state": {
+    "canonical_agency": "Department of State",
+    "aliases": [
+      "STATE",
+      "DOS",
+      "DEPARTMENT OF STATE",
+      "U.S. DEPARTMENT OF STATE"
+    ],
+    "conservative_scope": {
+      "unconditional_age_cutoff_year": 1976,
+      "confidential_or_sbu_cutoff_year": 2006,
+      "qualifying_original_markings": [
+        "CONFIDENTIAL",
+        "SBU"
+      ],
+      "note": "The executable profile encodes the attachment's explicit DO NOT REFER examples. It sends unresolved Secret or Top Secret cases from 1977-2006 to human review instead of treating the examples as an exhaustive waiver."
+    },
+    "refer_categories": [
+      {
+        "id": "STATE-REFER-CONFIDENTIAL-SOURCE",
+        "priority": 200,
+        "title": "Department of State confidential source",
+        "signals_any": [
+          "state_confidential_source",
+          "state_protect_marking",
+          "state_strictly_protect_marking"
+        ],
+        "marking_phrases_any": [
+          "(PROTECT)",
+          "(STRICTLY PROTECT)"
+        ],
+        "route": "Department of State",
+        "source": "attachment_page_1"
+      },
+      {
+        "id": "STATE-REFER-ROYAL-FAMILY",
+        "priority": 201,
+        "title": "Classified discussion with or comment about a member of a royal family",
+        "signals_any": [
+          "royal_family_discussion"
+        ],
+        "route": "Department of State",
+        "source": "attachment_page_1"
+      },
+      {
+        "id": "STATE-REFER-CANDID-FOREIGN-OFFICIAL",
+        "priority": 202,
+        "title": "Long-term-sensitive candid foreign-official observation or information provided in confidence",
+        "signals_any": [
+          "candid_foreign_official_long_term"
+        ],
+        "route": "Department of State",
+        "source": "attachment_page_1"
+      },
+      {
+        "id": "STATE-REFER-NUCLEAR-NONPROLIF-POLICY",
+        "priority": 203,
+        "title": "Nuclear-weapons non-proliferation policy negotiation",
+        "signals_any": [
+          "nuclear_nonproliferation_policy_negotiation",
+          "scc_arms_control_policy",
+          "start_inf_policy_delegation",
+          "nuclear_space_arms_talks_policy",
+          "non_proliferation_talks_policy"
+        ],
+        "route": "Department of State",
+        "source": "attachment_page_1"
+      },
+      {
+        "id": "STATE-ROUTE-NUCLEAR-TECHNICAL-EQUITY",
+        "priority": 204,
+        "title": "Technical nuclear/non-proliferation information",
+        "signals_any": [
+          "nuclear_nonproliferation_technical"
+        ],
+        "route": "TECHNICAL_EQUITY_AGENCY",
+        "source": "attachment_page_1"
+      },
+      {
+        "id": "STATE-REFER-TREATY-IN-FORCE",
+        "priority": 205,
+        "title": "Treaty or international-agreement protection that remains in effect",
+        "signals_any": [
+          "treaty_or_agreement_in_force"
+        ],
+        "route": "Department of State",
+        "source": "attachment_page_2"
+      },
+      {
+        "id": "STATE-REFER-NATO-POLICY",
+        "priority": 206,
+        "title": "Classified NATO policy information",
+        "signals_any": [
+          "nato_policy_diplomatic"
+        ],
+        "route": "Department of State",
+        "source": "attachment_page_2"
+      },
+      {
+        "id": "STATE-ROUTE-NATO-MILITARY",
+        "priority": 207,
+        "title": "NATO information solely concerning military and defense matters",
+        "signals_any": [
+          "nato_military_defense"
+        ],
+        "route": "Department of War",
+        "source": "attachment_page_2"
+      },
+      {
+        "id": "STATE-REFER-NUCLEAR-PLACEMENT-MOVEMENT",
+        "priority": 208,
+        "title": "Policy or diplomatic deliberation about placement or movement of nuclear weapons",
+        "signals_any": [
+          "nuclear_weapon_placement_policy",
+          "nuclear_weapon_movement_policy"
+        ],
+        "route": "Department of State",
+        "source": "attachment_page_2"
+      }
+    ],
+    "do_not_refer_categories": [
+      {
+        "id": "STATE-WAIVE-PRE-1977",
+        "priority": 600,
+        "title": "Record dated 1976 or earlier",
+        "criteria": {
+          "document_year_lte": 1976
+        },
+        "source": "attachment_page_2"
+      },
+      {
+        "id": "STATE-WAIVE-CONFIDENTIAL-SBU-2006",
+        "priority": 601,
+        "title": "Record dated 2006 or earlier and originally Confidential or SBU",
+        "criteria": {
+          "document_year_lte": 2006,
+          "original_marking_in": [
+            "CONFIDENTIAL",
+            "SBU"
+          ]
+        },
+        "source": "attachment_page_2"
+      },
+      {
+        "id": "STATE-WAIVE-PREVIOUSLY-DECLASSIFIED-FULL",
+        "priority": 50,
+        "title": "Record previously declassified in full",
+        "criteria": {
+          "prior_declassification_status": "FULL"
+        },
+        "source": "attachment_page_2"
+      },
+      {
+        "id": "STATE-WAIVE-PREVIOUSLY-DECLASSIFIED-PART-NO-EQUITY",
+        "priority": 51,
+        "title": "Record previously declassified in part with no State equity in remaining redactions",
+        "criteria": {
+          "prior_declassification_status": "PARTIAL",
+          "remaining_state_equity": false
+        },
+        "source": "attachment_page_2"
+      }
+    ]
+  }
+}

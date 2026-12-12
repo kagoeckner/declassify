@@ -1,0 +1,35 @@
+# Local configuration, credentials, tooling and model artifacts.
+.env
+.env.*
+!.env.example
+.local/
+.venv/
+venv/
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+*.safetensors
+*.pt
+*.pth
+
+# Python/test caches and generated runtime state.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+data/runtime/*
+!data/runtime/.gitkeep
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+artifacts/
+
+# Generated presentation/browser profiles are outside this application package.
+.lo*/
+*profile*/

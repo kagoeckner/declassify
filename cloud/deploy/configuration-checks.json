@@ -1,0 +1,35 @@
+{
+  "release": "v5.8.1",
+  "binary_url": "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64",
+  "sha256": "cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359",
+  "checksum_url": "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64.sha256",
+  "verification": "Matched official release checksum over TLS; no independent signature verification",
+  "daemon_used": false,
+  "checked_at_utc": "2026-12-06T22:28:46+00:00",
+  "command": "docker-compose --env-file deploy/environment.example -f deploy/compose.yaml config --quiet",
+  "configuration_validated": true,
+  "services_started": false,
+  "docker_daemon_used": false,
+  "tls_handshake_tested": false,
+  "images_downloaded": false,
+  "checked_https_origin": "https://localhost:8443",
+  "checked_published_https_port": 8443,
+  "static_deployment_tests": {
+    "command": ".venv/bin/python -m pytest -q tests/test_deployment.py",
+    "passed": 29
+  },
+  "configuration_hashes": {
+    "deploy/compose.yaml": "64260748be3aeb8704f860417728a42a24577bbe5eedece9f37d58427ed81545",
+    "deploy/Dockerfile.app": "df8b2b6c90e0e4340f659f937c9222392c91b771016d473371306da46c797889",
+    "deploy/nginx.conf.template": "c6c1ed44da759ec28c54918246bc3f226df8dc022839b8b3549f1033963c6fc9",
+    "deploy/render_proxy_config.py": "0e4d60efd66b87ddfc472f3341d23de87d1e0c64b43f18ef188e030184bf08f3"
+  },
+  "not_executed": [
+    "Docker image build/start",
+    "Actual nonroot cached-model wrapper startup",
+    "AWS deployment/private-port/IMDS/egress checks",
+    "Live DB restart/backup/restore with Compose"
+  ],
+  "root_final_configuration_recheck": true,
+  "configuration_parse_used_placeholder_app_image_id": true
+}

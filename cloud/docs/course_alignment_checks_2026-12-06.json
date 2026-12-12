@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "reviewed_application_commit": "847ec23",
+  "application_commits_at_start": 17,
+  "scope": "All available weekly written class notes and supplied lecture text, with primary transcript checks described explicitly",
+  "weeks_available": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "week_3_material_available": false,
+  "lecture_decks": 13,
+  "lecture_pdf_pages": 662,
+  "resources": [
+    {
+      "path": "week_1/sparknotes_summary.txt",
+      "review_mode": "full_text",
+      "sha256": "9c6d8bdce6b15019b85a696cd2307e6347b4aa2d1e713819fe307a3a1bfeb318",
+      "bytes": 5118
+    },
+    {
+      "path": "week_1/READ_ME.txt",
+      "review_mode": "full_text",
+      "sha256": "c66bfa9eb526c50d589d1294edab73f12aab5e5aed534bf69d7930dd5898c645",
+      "bytes": 2048
+    },
+    {
+      "path": "week_1/transcription_support/README.txt",
+      "review_mode": "full_text",
+      "sha256": "eccc0906428a309e82910ec89a984ada7817b443e2b24fb47233d43bf8ff04fe",
+      "bytes": 3053
+    },
+    {
+      "path": "week_2/sparknotes_summary.txt",
+      "review_mode": "full_text",
+      "sha256": "edf5d68114f6712775c8e70b745721f7d5c7402f3a3d63fbdaa42a4aab1c0ca4",
+      "bytes": 11725
+    },
+    {
+      "path": "week_2/READ_ME.txt",
+      "review_mode": "full_text",
+      "sha256": "a7b35ea50217a4239015513621eb775c20856e6c25ecccf81c4c13e72f042e4a",
+      "bytes": 916
+    },
+    {
+      "path": "week_2/transcription_support/README.txt",
+      "review_mode": "full_text",
+      "sha256": "28adf79de96841416fb65c0147d937684d89263f936406eb04cc5bc282df954d",
+      "bytes": 303
+    },
+    {
+      "path": "week_4/sparknotes_summary.txt",
+      "review_mode": "full_text",
+      "sha256": "12b145cba555e2de3cd73d13ee8f62653623e462c13b8b21ca64892a78a80724",
+      "bytes": 25042
+    },
+    {
+      "path": "week_4/READ_ME.txt",
+      "review_mode": "full_text",
+      "sha256": "88c039f69f7138e299b0135a22540fb030f11d96e265c900cdac1f29098b58fb",
+      "bytes": 905
+    },
+    {
+      "path": "week_4/transcription_support/README.txt",
+      "review_mode": "full_text",
+      "sha256": "6ab5a30f8aa4824a0332dd5065207679c3017483bcce9a93da31b222c8e33ba0",
+      "bytes": 217
+    },
+    {
+      "path": "week_5/sparknotes_summary.txt",
+      "review_mode": "full_text",
+      "sha256": "3691e03d213a15849fc9861e80b8b17a7c53c8b4b13aed97964e770213128b47",
+      "bytes": 18708
+    },
+    {
+      "path": "week_5/READ_ME.txt",
+      "review_mode": "full_text",
+      "sha256": "b3d1557acc461728d4f06dc8c6671e83286422fb65f265a091835211925322f6",
+      "bytes": 841
+    },
+    {
+      "path": "week_5/transcription_support/README.txt",
+      "review_mode": "full_text",
+      "sha256": "6ab5a30f8aa4824a0332dd5065207679c3017483bcce9a93da31b222c8e33ba0",
+      "bytes": 217
+    },
+    {
+      "path": "week_6/sparknotes_summary.txt",
+      "review_mode": "full_text",
+      "sha256": "f9abbe0400d32dc1782e64f62187dbb34f76de9a32a086d6bdac23134b4fe01e",
+      "bytes": 16079
+    },
+    {
+      "path": "week_6/READ_ME.txt",
+      "review_mode": "full_text",
+      "sha256": "e1d82d065e55bd9c5dc10cdc521964871d3ddbe651a4c9cf9766ca959c4053b2",
+      "bytes": 1058
+    },
+    {
+      "path": "week_6/transcription_support/README.txt",
+      "review_mode": "full_text",
+      "sha256": "493372d3ff2d19517e307d09e93fa9a5765f26b1a23007b5588478b6b7c464f0",
+      "bytes": 2905
+    },
+    {
+      "path": "week_7/sparknotes_summary.txt",
+      "review_mode": "full_text",
+      "sha256": "fb482e92109c76bd6d9b62b5f59ba89775b8e384ff7d5b5a1199444fb1eb01c5",
+      "bytes": 15585
+    },
+    {
+      "path": "week_7/READ_ME.txt",
+      "review_mode": "full_text",
+      "sha256": "a0f6798ca9781b44cc8a28ed5a84f75f36a41bb65ce401992e45bd5a728216ee",
+      "bytes": 819
+    },
+    {
+      "path": "week_7/transcription_support/README.txt",
+      "review_mode": "full_text",
+      "sha256": "03e4a32133320dfade82675489678a9640d8b33ed0961a3d8b7ff60f06eb0834",
+      "bytes": 1944
+    },
+    {
+      "path": "week_8/sparknotes_summary.txt",
+      "review_mode": "full_text",
+      "sha256": "456a76367e1dd9170493025d84e9cd4d801e2f3b123bebb971c32ea7ccad2f78",
+      "bytes": 18197
+    },
+    {
+      "path": "week_8/READ_ME.txt",
+      "review_mode": "full_text",
+      "sha256": "1f6aed48d0b26f9760f684b4fac00b52e40a05d9bad9feae0811e28a44664745",
+      "bytes": 867
+    },
+    {
+      "path": "week_8/transcription_support/README.txt",
+      "review_mode": "full_text",
+      "sha256": "db78df7ba79c61c05e35a34d7a328e8a637b3136f8035d165870a931b8f163d1",
+      "bytes": 2677
+    },
+    {
+      "path": "week_9/sparknotes_summary.txt",
+      "review_mode": "full_text",
+      "sha256": "55ff7b89974c98efa1b141db251df27b65b163e5e7005023114fcd8319e3ccec",
+      "bytes": 12583
+    },
+    {
+      "path": "week_9/READ_ME.txt",
+      "review_mode": "full_text",
+      "sha256": "95eb550bcfa52b4fed26e2de85a06946c0b947a136b06d164adf7dc6c5ffa2c2",
+      "bytes": 1146
+    },
+    {
+      "path": "week_9/transcription_support/README.txt",
+      "review_mode": "full_text",
+      "sha256": "04e88f4e093108b9cb57f0a434c777db2fa373990b033a934228468775765662",
+      "bytes": 1700
+    },
+    {
+      "path": "week_10/sparknotes_summary.txt",
+      "review_mode": "full_text",
+      "sha256": "aeaebb586b56bcd422d70beae9fadef00a146fa21f7f5271f095a90f31ad4045",
+      "bytes": 23592
+    },
+    {
+      "path": "week_10/READ_ME.txt",
+      "review_mode": "full_text",
+      "sha256": "514ca7cb4853376ea06ef9a2f7165f92c49e7d5aac317c33e819b9701f95df43",
+      "bytes": 3705
+    },
+    {
+      "path": "week_10/transcription_support/README.txt",
+      "review_mode": "full_text",
+      "sha256": "172c84bfd7267d88b73a9b09a4e4ec5d07e00ec3136f52970e55d4a8c440f38c",
+      "bytes": 6417
+    },
+    {
+      "path": "week_11/sparknotes_summary.txt",
+      "review_mode": "full_text",
+      "sha256": "892d4f50da761e8dc94e12f590689d059c64317318673097da788e2f5518f901",
+      "bytes": 27140
+    },
+    {
+      "path": "week_11/READ_ME.txt",
+      "review_mode": "full_text",
+      "sha256": "5fb6d9a777a899d203d4039563de841d88a9742d3e7405a3c140f66e9f74cd05",
+      "bytes": 2621
+    },
+    {
+      "path": "week_11/transcription_support/README.txt",
+      "review_mode": "full_text",
+      "sha256": "44b209d244d98857ea71be18c2fe69dd01923e16d593097742d2fcbc15c38009",
+      "bytes": 7046
+    },
+    {
+      "path": "week_12/sparknotes_summary.txt",
+      "review_mode": "full_text",
+      "sha256": "63598d88db0c1783c7ea3de918f95fe64e9574dec10e27a80ef92722086cf4d9",
+      "bytes": 38197
+    },
+    {
+      "path": "week_12/READ_ME.txt",
+      "review_mode": "full_text",
+      "sha256": "7c4071ad7b3d62b8f6a07812275610bb3a916a55cdc4e7a98973d98280805fb4",
+      "bytes": 3400
+    },
+    {
+      "path": "week_12/transcription_support/README.txt",
+      "review_mode": "full_text",
+      "sha256": "ec121112bc9597092e1f2f7d211047a68c777e211a188cf759cc445e9f69520e",
+      "bytes": 3262
+    },
+    {
+      "path": "week_13/sparknotes_summary.txt",
+      "review_mode": "full_text",
+      "sha256": "5790a9d433446b0ca4a12fc2e42b9785c1ccc935531d97689131d811be58f327",
+      "bytes": 30922
+    },
+    {
+      "path": "week_13/READ_ME.txt",
+      "review_mode": "full_text",
+      "sha256": "81280210c240bfe0482503d6571ec0f3266a726f94c934d8861a26c09fdb3369",
+      "bytes": 3894
+    },
+    {
+      "path": "week_13/transcription_support/README.txt",
+      "review_mode": "full_text",
+      "sha256": "b5432524c1344309a69f42bd960d6cdb2c783e70167ff0c2fef757b4326d41f2",
+      "bytes": 5189
+    },
+    {
+      "path": "week_1/class_notes.txt",
+      "review_mode": "full_text",
+      "sha256": "f52794af3567c33af9de81e0f9a8ede719ce3a3166229598afffdb38f29e6c0b",
+      "bytes": 23005
+    },
+    {
+      "path": "week_10/ml_slide_supplement.txt",
+      "review_mode": "full_text",
+      "sha256": "9a6db0297d5a7a24655fc51227ae5689b17a8ad6caedc6bfb13bd543f8b9030c",
+      "bytes": 9999
+    },
+    {
+      "path": "week_10/review_questions.txt",
+      "review_mode": "full_text",
+      "sha256": "e8e834254f22720130562b0f5c2b1f43c4ab32a5a68e8a8434f28e71f6cd47b9",
+      "bytes": 13110
+    },
+    {
+      "path": "STUDY_GUIDE_INDEX.txt",
+      "review_mode": "full_text",
+      "sha256": "0f87c62fd2e2a49ae085b223e2537ec8409947dd564fa85303b64474e9bf21fb",
+      "bytes": 2714
+    },
+    {
+      "path": "week_10/transcripts/untitled.readable.txt",
+      "review_mode": "full_readable_transcript",
+      "sha256": "ccef31787bf102171e602cf24ef35c3cb70ef6e2fd23fe631f0ab4d959a18555",
+      "bytes": 95675,
+      "limit": "Editorial uncertainty annotations are not instructor speech"
+    },
+    {
+      "path": "week_11/transcripts/class_111326.readable.txt",
+      "review_mode": "full_readable_transcript",
+      "sha256": "1af14e585fa41ce50f18ba6fa8509d21ca2db892143e10de1a0c0237a2edfdf6",
+      "bytes": 83042,
+      "limit": "Editorial uncertainty annotations are not instructor speech"
+    },
+    {
+      "path": "week_12/transcripts/class_112026.readable.txt",
+      "review_mode": "full_readable_transcript",
+      "sha256": "ddd9b0050f0030b7026da4ebe7c2134c1e067e9a6abb00472ff338bfcdc8d78c",
+      "bytes": 39632,
+      "limit": "Editorial uncertainty annotations are not instructor speech"
+    },
+    {
+      "path": "week_13/transcripts/class_120426.readable.txt",
+      "review_mode": "full_readable_transcript",
+      "sha256": "c4abeae18e6d4790ef7029dfd6bb7b0e379b06b8308c51296f077cbb6fa48c5d",
+      "bytes": 85759,
+      "limit": "Editorial uncertainty annotations are not instructor speech"
+    },
+    {
+      "path": "week_1/transcripts/class_recording_09042026_1.timestamped.txt",
+      "review_mode": "selected_primary_passages",
+      "sha256": "0c33d627a328577ddb10b32dfff692702e4c0c676cb1b5aeddac6148d3e274c2",
+      "bytes": 54774,
+      "scope": "Cited requirement/design passages; not every transcript line"
+    },
+    {
+      "path": "week_1/transcripts/class_recording_09042026_3.timestamped.txt",
+      "review_mode": "selected_primary_passages",
+      "sha256": "9cc3e18f0ca1bed5d3bd984452d6281d4ae8d83fa072de357634d8f1bc5dfac4",
+      "bytes": 73984,
+      "scope": "Cited requirement/design passages; not every transcript line"
+    },
+    {
+      "path": "week_2/transcripts/class_09112026_3.timestamped.txt",
+      "review_mode": "selected_primary_passages",
+      "sha256": "36fb90d8c6a1cdeb1531a6a96bc994819ff74f065d6853771c2aacf83c1228c2",
+      "bytes": 58333,
+      "scope": "Cited requirement/design passages; not every transcript line"
+    },
+    {
+      "path": "week_4/transcripts/class_092526.timestamped.txt",
+      "review_mode": "selected_primary_passages",
+      "sha256": "223df2369a748e87b8e1db0c8b7db3bf6a782573865b4c5464954911a4b1acb9",
+      "bytes": 79966,
+      "scope": "Cited requirement/design passages; not every transcript line"
+    },
+    {
+      "path": "week_5/transcripts/class_100226.timestamped.txt",
+      "review_mode": "selected_primary_passages",
+      "sha256": "ff28db748468710c2afd39c55958a47f30204e0abf4e4f5c5928f38099b164dd",
+      "bytes": 55754,
+      "scope": "Cited requirement/design passages; not every transcript line"
+    },
+    {
+      "path": "week_6/transcripts/class_100926.timestamped.txt",
+      "review_mode": "selected_primary_passages",
+      "sha256": "c01fe33b3107eaed87ae251cb057086b9a0a55eb5f9dd006320bd32af81d1e36",
+      "bytes": 93345,
+      "scope": "Cited requirement/design passages; not every transcript line"
+    },
+    {
+      "path": "week_7/transcripts/class_101626.timestamped.txt",
+      "review_mode": "selected_primary_passages",
+      "sha256": "4cf055622f51deaff484d06a68a23a7d010e78d26fd438c4b9ccde17ec99173f",
+      "bytes": 62708,
+      "scope": "Cited requirement/design passages; not every transcript line"
+    },
+    {
+      "path": "week_8/transcripts/class_102326.timestamped.txt",
+      "review_mode": "selected_primary_passages",
+      "sha256": "2929661bb8a2768222ee3a22d350c0c8a451af538007b0bd9875e973186c3e0c",
+      "bytes": 77521,
+      "scope": "Cited requirement/design passages; not every transcript line"
+    },
+    {
+      "path": "week_9/transcripts/class_103026.timestamped.txt",
+      "review_mode": "selected_primary_passages",
+      "sha256": "ebaf67df383355993729fd3c62533ae44d6ca954139470220312e3edeb8658df",
+      "bytes": 36157,
+      "scope": "Cited requirement/design passages; not every transcript line"
+    },
+    {
+      "path": "week_13/transcripts/class_120426.timestamped.txt",
+      "review_mode": "selected_primary_passages",
+      "sha256": "5ea0ff94682633c7670bd3805ee48ad9ae16b79ef9c96e909f1fc4d67a7260a8",
+      "bytes": 125072,
+      "scope": "Cited requirement/design passages; not every transcript line"
+    },
+    {
+      "path": "week_1/sysadmin.pdf",
+      "review_mode": "full_text_layer_plus_selected_visual_crosschecks",
+      "sha256": "9f9d14e7640687ae9b4a35a60623bbbb87ba71e36ac38a1ad05d9bc05095fbd1",
+      "bytes": 835555,
+      "pages": 48
+    },
+    {
+      "path": "week_2/da510-lecture-02.pdf",
+      "review_mode": "full_text_layer_plus_selected_visual_crosschecks",
+      "sha256": "d0231ade69e8d549ea3db9b1094966b3c32b4757ef254cec78147877e5520ca3",
+      "bytes": 2717765,
+      "pages": 48
+    },
+    {
+      "path": "week_4/da510-lecture-04.pdf",
+      "review_mode": "full_text_layer_plus_selected_visual_crosschecks",
+      "sha256": "de0f53ad0e025f33a548669c8940cbe063a257e54ffe4969e796db01da0f3d54",
+      "bytes": 670751,
+      "pages": 47
+    },
+    {
+      "path": "week_4/container-orchestration.pdf",
+      "review_mode": "full_text_layer_plus_selected_visual_crosschecks",
+      "sha256": "fa2efd0d2cf7dcbab3549136e94d95b772444392e5e819eeba3d6ddb2587407e",
+      "bytes": 235836,
+      "pages": 41
+    },
+    {
+      "path": "week_5/csc510-lecture-05.pdf",
+      "review_mode": "full_text_layer_plus_selected_visual_crosschecks",
+      "sha256": "0c1c54fd59fff11c77189fe601b2fe930a5e6a3bdd64ee480cac95c88ea68c82",
+      "bytes": 422647,
+      "pages": 49
+    },
+    {
+      "path": "week_6/storage.pdf",
+      "review_mode": "full_text_layer_plus_selected_visual_crosschecks",
+      "sha256": "3f4f2f695532de670dcfd1f32ceccb9189b22e67bfd9b04d8a9ecc01a2eb04d9",
+      "bytes": 1599778,
+      "pages": 46
+    },
+    {
+      "path": "week_6/cloud-networking.pdf",
+      "review_mode": "full_text_layer_plus_selected_visual_crosschecks",
+      "sha256": "bb6eef6e53c9873a17301cc2150ab6fee2d995d60b5811f0ccde0336c067199a",
+      "bytes": 265428,
+      "pages": 27
+    },
+    {
+      "path": "week_6/design-patterns.pdf",
+      "review_mode": "full_text_layer_plus_selected_visual_crosschecks",
+      "sha256": "f02412de32f969e5240b1e21af31965724a82a6f2ca0a2999a5c2aa6b5de5695",
+      "bytes": 2156794,
+      "pages": 49
+    },
+    {
+      "path": "week_8/da510-lecture-08.pdf",
+      "review_mode": "full_text_layer_plus_selected_visual_crosschecks",
+      "sha256": "08ebf007a064b2531e74d936bd1fcc3497fc2ce3246c171455b5a85e01658541",
+      "bytes": 1005940,
+      "pages": 67
+    },
+    {
+      "path": "week_10/cloud-automation.pdf",
+      "review_mode": "full_text_layer_plus_selected_visual_crosschecks",
+      "sha256": "58796b974e78558c6cb0f41ffeb7524d378a6a7af700cc8bf7c2b02ae212073d",
+      "bytes": 4183326,
+      "pages": 48
+    },
+    {
+      "path": "week_10/cloud-ml.pdf",
+      "review_mode": "full_text_layer_plus_selected_visual_crosschecks",
+      "sha256": "de7f4a806c00bde9c8775983c4f2fb1f9532b34c495ab71f12de30fca6960252",
+      "bytes": 3520677,
+      "pages": 69
+    },
+    {
+      "path": "week_12/da510-lecture-12.pdf",
+      "review_mode": "full_text_layer_plus_selected_visual_crosschecks",
+      "sha256": "f0fbfd3a6894a70c49797b6684220acdd5a4ff7b2218fdc9912ab85f9f3e870b",
+      "bytes": 1257736,
+      "pages": 42
+    },
+    {
+      "path": "week_13/da510-lecture-14.pdf",
+      "review_mode": "full_text_layer_plus_selected_visual_crosschecks",
+      "sha256": "4f19c2d1ee3a29009aecc20eaca6e923d8cc894a157256ddd2aaa7f4c1b43524",
+      "bytes": 2379090,
+      "pages": 81
+    },
+    {
+      "path": "DA510_syllabus.pdf",
+      "review_mode": "full_text_layer",
+      "sha256": "0041749a0fb18576eceda5face922d6915d4ba1ffeb5f9e3380c77dc17b85cc0",
+      "bytes": 434442,
+      "pages": 7
+    },
+    {
+      "path": "cloud-syllabus.pdf",
+      "review_mode": "full_text_layer",
+      "sha256": "9ce609958d478c46f76148f19d224e88207bed74dd4109c6f47d6e7ec0e0d358",
+      "bytes": 633031,
+      "pages": 18
+    },
+    {
+      "path": "assignment_1/assignment-1.pdf",
+      "review_mode": "full_text_layer",
+      "sha256": "014a8f1cf78b7aa7decf9842e7562d6121c3c2ef7a4123ad70b86c45d58f9eec",
+      "bytes": 119492,
+      "pages": 4
+    },
+    {
+      "path": "assignment_2/assignment-2.pdf",
+      "review_mode": "full_text_layer",
+      "sha256": "ea4bbc3f0dd79687a63741cb6eb2ddd43560bad0876c0c505ee2cdb8a728f082",
+      "bytes": 104918,
+      "pages": 4
+    },
+    {
+      "path": "assignment_3/da510-assignment-3.pdf",
+      "review_mode": "full_text_layer",
+      "sha256": "8153bcbb2be2be8482e6401eb6000c331f7f592172133d545de8450198783e8c",
+      "bytes": 490415,
+      "pages": 9
+    },
+    {
+      "path": "final_project/final-fall-26.pdf",
+      "review_mode": "full_text_layer",
+      "sha256": "17f2fbeb69e6ffda13101bed0d0c62e8f0f8384b8473afcde72fc0ee1786f740",
+      "bytes": 189502,
+      "pages": 4
+    }
+  ],
+  "selected_visual_pages_one_based": {
+    "week_2/da510-lecture-02.pdf": [
+      29,
+      30,
+      40,
+      41,
+      42,
+      43
+    ],
+    "week_4/da510-lecture-04.pdf": [
+      6,
+      7,
+      12
+    ],
+    "week_6/storage.pdf": [
+      27,
+      31
+    ],
+    "week_6/design-patterns.pdf": [
+      48,
+      49
+    ],
+    "week_8/da510-lecture-08.pdf": [
+      10,
+      11,
+      14
+    ]
+  },
+  "additional_existing_visual_notes": [
+    "week_12/transcription_support/lecture_slides.image_notes.txt"
+  ],
+  "limits": [
+    "No fresh audio playback/retranscription",
+    "Earlier transcripts checked at selected passages; not read line by line",
+    "Not every slide image independently inspected",
+    "No later/live Brightspace announcements checked",
+    "No missing Week3 or truncated recording material inferred",
+    "Supplemental YouTube videos not watched; third-party study links are not instructor requirements"
+  ],
+  "authority": {
+    "binding_final": "final_project/final-fall-26.pdf",
+    "due_eastern": "2026-12-15 23:59:00 America/New_York",
+    "specific_later_clarifications": "week_13/transcripts/class_120426.timestamped.txt",
+    "earlier_previews_not_current": [
+      "Week11 5-10-minute video preview",
+      "Week12 December14/inference-or-MCP preview",
+      "Syllabus initial December16 exam reference"
+    ]
+  },
+  "current_evidence": {
+    "local_security_suite": {
+      "passed": 428,
+      "subtests_passed": 12,
+      "source": "docs/security_hardening_checks.json",
+      "rerun_in_this_review": false
+    },
+    "private_model_evaluation": {
+      "requests": 10,
+      "factual_passed": 4,
+      "factual_failed": 2,
+      "guidance_invalid_response": 4,
+      "accepted_guidance_answers": 0,
+      "source": "docs/model_evaluation_2026-12-06.json",
+      "does_not_prove_authenticated_aws_workflow": true
+    },
+    "github_remote_configured": false,
+    "aws_web_app_deployed_and_verified": false,
+    "video_recorded": false
+  },
+  "open_delivery_gates": [
+    "Deploy actual AWS web/database/private-vLLM stack",
+    "Run complete regular-user/admin/restart/ownership/revocation acceptance sequence",
+    "Show useful model output from a selectable bundled record through authenticated app",
+    "Trace one successful actual app-to-vLLM request and contextual measurement",
+    "Publish preserved Git history and verify RichardKelley access",
+    "Record accessible five-minute video and submit links by deadline"
+  ],
+  "accepted_choices": {
+    "qwen": "Suitable alternative small model explicitly permitted in Week13; retained at user request",
+    "sqlite": "Explicitly allowed in Week13",
+    "single_host": "Defensible written-component interpretation, not expressly approved by instructor",
+    "https_domain": "TLS/domain purchase explicitly waived for class; HTTPS prepared as security enhancement",
+    "uv": "Lecture strongly preferred uv; project uses documented pip/hash-lock equivalent, no final mandate",
+    "mfa_resource_abuse": "Not required by final and excluded by user"
+  },
+  "documentation_corrections": [
+    "README acknowledges existing deployment configuration/runbook",
+    "README uses a currently selectable bundled training-record walkthrough",
+    "README distinguishes health/readiness from recovery and observability from hosted monitoring",
+    "Fresh-host model preparation documented with exact selected pins; no commands executed",
+    "Whole-course map and exact required/supplemental checks added"
+  ],
+  "document_validation": {
+    "proposal_record_id": "DOD-SYN-2001-014",
+    "proposal_excerpt_matches_bundled_pdf": true,
+    "proposal_input_budget_valid": true,
+    "fresh_host_shell_syntax": "passed bash -n",
+    "fresh_host_python_syntax": "passed compile only",
+    "fresh_host_download_or_start_executed": false
+  },
+  "aws_eligibility_public_reference": {
+    "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html",
+    "checked_date": "2026-12-06",
+    "m7i_flex_large_listed": true,
+    "gp3_listed": true,
+    "account_credits_ami_billing_rechecked": false
+  },
+  "actions_in_this_review": {
+    "application_code_changed": false,
+    "documentation_changed": true,
+    "cloud_queried_or_started": false,
+    "model_called_or_downloaded": false,
+    "published_or_messaged_others": false
+  }
+}

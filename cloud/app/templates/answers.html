@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Saved answers · declassify{% endblock %}
+{% block content %}
+<div class="page-heading split-heading">
+  <div>
+    <div class="eyebrow">Your private AI notes</div>
+    <h1>Saved answers</h1>
+    <p>These are optional AI answers about record excerpts. Save an answer after checking it against its source. They are separate from submitted case recommendations, which you can find in <a href="/?view=history#review-queue">Submitted recommendations</a>.</p>
+  </div>
+  <a class="button secondary" href="/?view=pending#review-queue">Return to pending cases</a>
+</div>
+{% set answer_query = queue_filters|urlencode %}
+<section class="panel answer-library-section" id="saved-answer-list" aria-labelledby="saved-answer-title">
+  <div class="panel-header"><div><h2 id="saved-answer-title">Saved answers · {{ answers|length }}</h2><p>Notes you explicitly chose to save after reviewing the source.</p></div><a href="#answer-drafts">Find unreviewed drafts ↓</a></div>
+  {% if answers %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Question</th><th>Record</th><th>Saved</th></tr></thead>
+      <tbody>
+      {% for answer in answers %}
+        <tr>
+          <td><a href="/answers/{{ answer.id }}{% if answer_query %}?{{ answer_query }}{% endif %}" data-answer-state="saved">{{ answer.question }}</a></td>
+          <td>{{ answer.document_id }}</td>
+          <td>{{ answer.saved_at|utc_timestamp }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state"><p>No saved answers yet.</p><p>If you have already generated an answer, find it in Drafts awaiting review below. Otherwise, open an assigned record and choose the optional <strong>Ask a question</strong> aid when it is available.</p></div>
+  {% endif %}
+</section>
+<section class="panel answer-library-section" id="answer-drafts" aria-labelledby="answer-drafts-title">
+  <div class="panel-header"><div><h2 id="answer-drafts-title">Drafts awaiting review · {{ drafts|length }}</h2><p>Stored AI answers you have not chosen to save. Open a draft, check its source, then save it or revise the question.</p></div></div>
+  {% if drafts %}<div class="table-wrap"><table>
+    <thead><tr><th>Question</th><th>Record</th><th>Generated</th></tr></thead>
+    <tbody>{% for answer in drafts %}<tr><td><a href="/answers/{{ answer.id }}{% if answer_query %}?{{ answer_query }}{% endif %}" data-answer-state="draft">{{ answer.question }}</a></td><td>{{ answer.document_id }}</td><td>{{ answer.created_at|utc_timestamp }}</td></tr>{% endfor %}</tbody>
+  </table></div>{% else %}<div class="empty-state"><p>No unreviewed answer drafts.</p><p>Completed answers appear here automatically before you choose Save. A failed or unavailable question request does not produce an answer draft.</p></div>{% endif %}
+</section>
+{% endblock %}

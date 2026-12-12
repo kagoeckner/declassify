@@ -1,0 +1,84 @@
+{
+  "checks": [
+    {
+      "task": "Final accessible question field names",
+      "result": "pass; required label stays with its caption, help/counters excluded from name and referenced as descriptions"
+    },
+    {
+      "task": "Final390/720 label layout, field role names, jumps/focus and overflow",
+      "result": "pass"
+    },
+    {
+      "task": "All Ask guidance reader links resolve to authenticated readable content",
+      "links": 10,
+      "unique_pdf_publications": 3,
+      "native_browser_visual_check": "guide workflow and one PDF reader; all other cited pages verified from actual authenticated PDF bytes/text",
+      "result": "pass"
+    },
+    {
+      "task": "Final busy field freeze/restore and captured mode after label polish",
+      "result": "pass; intercepted delivery only"
+    }
+  ],
+  "readers": [
+    {
+      "reader": "/guidance/read/DOD-SYNTHETIC-ANALYST-GUIDE-1.0#decisions",
+      "result": "authenticated200; rendered guide and cited anchor exist"
+    },
+    {
+      "reader": "/guidance/read/DOD-SYNTHETIC-ANALYST-GUIDE-1.0#redaction",
+      "result": "authenticated200; rendered guide and cited anchor exist"
+    },
+    {
+      "reader": "/guidance/read/DOD-SYNTHETIC-ANALYST-GUIDE-1.0#workflow",
+      "result": "authenticated200; rendered guide and cited anchor exist"
+    },
+    {
+      "reader": "/guidance/read/DOD-SYNTHETIC-ANALYST-GUIDE-1.0#equities",
+      "result": "authenticated200; rendered guide and cited anchor exist"
+    },
+    {
+      "reader": "/guidance/read/DODM-5200.01-V1-CH3?page=51",
+      "pdf": "/guidance/files/dodm_5200_01_volume_1_change_3.pdf",
+      "pdf_page": 51,
+      "extracted_characters": 3372,
+      "result": "authenticated200, PDFbytesparse and requestedpage readable"
+    },
+    {
+      "reader": "/guidance/read/DODM-5200.01-V1-CH3?page=52",
+      "pdf": "/guidance/files/dodm_5200_01_volume_1_change_3.pdf",
+      "pdf_page": 52,
+      "extracted_characters": 3309,
+      "result": "authenticated200, PDFbytesparse and requestedpage readable"
+    },
+    {
+      "reader": "/guidance/read/DODM-5200.01-V1-CH3?page=49",
+      "pdf": "/guidance/files/dodm_5200_01_volume_1_change_3.pdf",
+      "pdf_page": 49,
+      "extracted_characters": 2841,
+      "result": "authenticated200, PDFbytesparse and requestedpage readable"
+    },
+    {
+      "reader": "/guidance/read/DODI-5200.01-CH2?page=3",
+      "pdf": "/guidance/files/dodi_5200_01_change_2.pdf",
+      "pdf_page": 3,
+      "extracted_characters": 1996,
+      "result": "authenticated200, PDFbytesparse and requestedpage readable"
+    },
+    {
+      "reader": "/guidance/read/DODI-5200.01-CH2?page=2",
+      "pdf": "/guidance/files/dodi_5200_01_change_2.pdf",
+      "pdf_page": 2,
+      "extracted_characters": 2528,
+      "result": "authenticated200, PDFbytesparse and requestedpage readable"
+    },
+    {
+      "reader": "/guidance/read/DODM-5230.30-CH3?page=7",
+      "pdf": "/guidance/files/dodm_5230_30_change_3.pdf",
+      "pdf_page": 7,
+      "extracted_characters": 2405,
+      "result": "authenticated200, PDFbytesparse and requestedpage readable"
+    }
+  ],
+  "credentials_included": false
+}

@@ -1,0 +1,770 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-27",
+  "origin": "Existing declassification_review_portal, Ethics in AI DA504 final project",
+  "origin_relative_to_cloud_final": "../../ethics_in_ai_504/final_project/declassification_review_portal",
+  "copy_strategy": "Explicit allowlist; no source Git history or runtime state copied",
+  "files": [
+    {
+      "path": "app/__init__.py",
+      "sha256": "5651881b74ca8e13d20d5d7562f4e31e8efb875bc0a2b0b7058df4e24b4e3310",
+      "bytes": 102
+    },
+    {
+      "path": "app/db.py",
+      "sha256": "3ed6301489da39ae519ef0268d3611100c25ca7dccbec6742a23eb28105226b4",
+      "bytes": 40023
+    },
+    {
+      "path": "app/main.py",
+      "sha256": "3cfff3bf67e411c22a66da50722be067b09eb74f1fa73a94f9be6f454b5a9826",
+      "bytes": 41878
+    },
+    {
+      "path": "app/policy.py",
+      "sha256": "bd62fc7b37dc92eeb7bf8f657e1089bd2fdfdc31eea9b030daea4d659c1fcc8d",
+      "bytes": 64631
+    },
+    {
+      "path": "app/security.py",
+      "sha256": "67cc37e49a37cd3fae71318b47ce2f52e24be5cdcae7f3027679790d8c1b75c1",
+      "bytes": 1752
+    },
+    {
+      "path": "app/settings.py",
+      "sha256": "1d8643e22ab73ed2c451aed073bfa519ce1f50f72fee7bfcf1f343be045f63cf",
+      "bytes": 1430
+    },
+    {
+      "path": "app/static/app.css",
+      "sha256": "b2cebdd684e2d882a26e2d1aad33fc796f43158ffd9cbecc410723cec89d6931",
+      "bytes": 25412
+    },
+    {
+      "path": "app/static/declassify-mark.svg",
+      "sha256": "1ad8b4526f24de2912653fcd49df22d8ece1790c7eca03734eb3858413cfab38",
+      "bytes": 856
+    },
+    {
+      "path": "app/static/queue.js",
+      "sha256": "9d6f774e5cd96e3856f9be1105931daff015f6dba37aa7f1a8d33f9765bcc193",
+      "bytes": 1657
+    },
+    {
+      "path": "app/static/review.js",
+      "sha256": "b6d8a3719afb48d05ae41d5dd0c1b3e85b47731723bb3cd70f343425edf75d23",
+      "bytes": 4977
+    },
+    {
+      "path": "app/templates/audit.html",
+      "sha256": "9b6244fb9d6ea3a289cc15c8c3920703b5cccebb4c778cb54ec2033cb717939b",
+      "bytes": 1365
+    },
+    {
+      "path": "app/templates/base.html",
+      "sha256": "20d2adb8ceafe375f6b48f751af8885c4c7ec5a4b3367cb648d6e1a2a153f56e",
+      "bytes": 1723
+    },
+    {
+      "path": "app/templates/guidance.html",
+      "sha256": "ec8b48971b47d3e27076de2daa726b564a20b9dcfffabff66672aaa09036134f",
+      "bytes": 702
+    },
+    {
+      "path": "app/templates/login.html",
+      "sha256": "89cc38f2e2915b600d09e1d17b2cafa0a0eb539ab5a602bb27a351edc3a14826",
+      "bytes": 2029
+    },
+    {
+      "path": "app/templates/queue.html",
+      "sha256": "9b074cb3ac4537500d1a383bda820ae3cdb5cd55851b4b12dd0aae1e794c77f7",
+      "bytes": 5897
+    },
+    {
+      "path": "app/templates/review.html",
+      "sha256": "bb7acb3bc341cb75942b9b2992088d202dd90c0b5a9929d4215fb849daa51867",
+      "bytes": 12306
+    },
+    {
+      "path": "app/templates/upload.html",
+      "sha256": "49fdd3912ee822becc3dbc17a11ed2b936111890c69f3a24bab446b006495ec7",
+      "bytes": 7100
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "6b90780452b6ebc01d9574239711cd4f7186e0a01bcdf1ac295ea0b1edfeeb64",
+      "bytes": 582
+    },
+    {
+      "path": "tests/test_app.py",
+      "sha256": "81cb1177526fc6d1b23f7134179dcbb3a5d617640f61066074e3079350b4b149",
+      "bytes": 14931
+    },
+    {
+      "path": "tests/test_db.py",
+      "sha256": "b19ff80d9bdbf55ad994818a85b3308e93ef65c43cc0f20f792c20a92729a021",
+      "bytes": 5616
+    },
+    {
+      "path": "tests/test_policy.py",
+      "sha256": "1d7aa37b4840f82cd14d59bf808bee2c836f7339bfdf2fda36a616ed57c55973",
+      "bytes": 22255
+    },
+    {
+      "path": "tests/test_security.py",
+      "sha256": "a037acbe03e7072de1e0a38e4ceb24b065859e4c138f4b4c4ac6efde0805d152",
+      "bytes": 728
+    },
+    {
+      "path": "data/guidance/guidance_manifest.json",
+      "sha256": "fc2f8a8a6be26cb1d7674deeadd711fe2de32a0813766d92a6ca3bf09fa12e33",
+      "bytes": 5390
+    },
+    {
+      "path": "data/guidance/policy_rules.json",
+      "sha256": "f670d672a5d032c221dcc9d93312fa636da557727de3de5ece1265cfbe2bc5a2",
+      "bytes": 5318
+    },
+    {
+      "path": "data/guidance/referral_authorizations.json",
+      "sha256": "65c4957668b4ad2288f13398c1a1b7ff61cc6ae3ca1385ff3c06a8e779fb06f8",
+      "bytes": 7724
+    },
+    {
+      "path": "data/guidance/source/dod_synthetic_declassification_analyst_desk_guide.html",
+      "sha256": "e82f895fa4cabb446cd29c58a6127a737bd6ab5c47061692bd6f9f7160baf8db",
+      "bytes": 10510
+    },
+    {
+      "path": "data/guidance/source/dodi_5200_01_change_2.pdf",
+      "sha256": "206eaef84331885b2f9700ed86f5579da80c3119ab4a5c6707e8ed349b2f35e6",
+      "bytes": 211267
+    },
+    {
+      "path": "data/guidance/source/dodi_5200_01_change_2_demonstration_reader.html",
+      "sha256": "281766aaa6379dbc3566b2ca3eb9c0e3b0a2e9052850866f4101c8178e610323",
+      "bytes": 2397
+    },
+    {
+      "path": "data/guidance/source/dodm_5200_01_volume_1_change_3.pdf",
+      "sha256": "d2db068ed16c7c610125ff9d2ca0bd8dbbc6a5497a4d69aa8b33887e4c52983c",
+      "bytes": 472478
+    },
+    {
+      "path": "data/guidance/source/dodm_5200_01_volume_1_change_3_demonstration_reader.html",
+      "sha256": "86291076caed34a15ae453cf321d733e85f814e25319c325bc8fb18369678bab",
+      "bytes": 2395
+    },
+    {
+      "path": "data/guidance/source/dodm_5200_01_volume_2_change_4.pdf",
+      "sha256": "05c4e7d5074704194259bc81f54bb9e78dbcd28f522617bea8ec7378cdb1bbc4",
+      "bytes": 1689776
+    },
+    {
+      "path": "data/guidance/source/dodm_5200_01_volume_2_change_4_demonstration_reader.html",
+      "sha256": "ac9428c0565c22f6dda99d059b8287990466c09199f37c82f90fdc568208c1c5",
+      "bytes": 2351
+    },
+    {
+      "path": "data/guidance/source/dodm_5200_01_volume_3_change_3.pdf",
+      "sha256": "816b5320f018e603a0d45134f0ad6863bc5d728de10598c94aa5fa6fad98f8dc",
+      "bytes": 644106
+    },
+    {
+      "path": "data/guidance/source/dodm_5200_01_volume_3_change_3_demonstration_reader.html",
+      "sha256": "881b578dce724358d2654627b4cf77ff124ef91bc04dd6942f59e1c3aa7da9f4",
+      "bytes": 2359
+    },
+    {
+      "path": "data/guidance/source/dodm_5200_45.pdf",
+      "sha256": "e1633d03b9a9220bfcb6c405761f8acdfa3e8a76c614e68aadb0d4fd0d80a509",
+      "bytes": 1023544
+    },
+    {
+      "path": "data/guidance/source/dodm_5200_45_demonstration_reader.html",
+      "sha256": "5a925d9697cbc0b42b1f3290af4014cf315851fdb721a3b7a0f4ed4f8dd055ee",
+      "bytes": 2346
+    },
+    {
+      "path": "data/guidance/source/dodm_5230_30_change_3.pdf",
+      "sha256": "da801e0ff977c23ac63c3a503dd1b5d991538c38969cf57203350c311f41d195",
+      "bytes": 177947
+    },
+    {
+      "path": "data/guidance/source/dodm_5230_30_change_3_demonstration_reader.html",
+      "sha256": "14acc94b8c70a50776373745145c5a3dcebe8b5e00e87d0bafd4728c5526a6f4",
+      "bytes": 2317
+    },
+    {
+      "path": "data/demo_documents/eligible_diplomatic_logistics_1995.json",
+      "sha256": "dedf8e17e9c74a55ecca800c9130f5e6842830ffacc16e9d35f9c69a3a0572f1",
+      "bytes": 1262
+    },
+    {
+      "path": "data/demo_documents/joint_ts_sci_equities_1999.json",
+      "sha256": "7aeeee5918826e9a4f05037ca5b41501026f4db19bb511f75d85e6293729b82f",
+      "bytes": 1375
+    },
+    {
+      "path": "data/demo_documents/pdfs/README.md",
+      "sha256": "add3c94d8ed7e67694d4c29203014fe1d056358e13c6bb2b41687ebc60e93566",
+      "bytes": 1204
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_amber_mask_20011018_080.pdf",
+      "sha256": "8306361446799a927ddd5ddea02963ccb2cdc77f93cd1af750322bc732d16d5c",
+      "bytes": 77461
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_amber_register_20010218_014.pdf",
+      "sha256": "759fbab75a6a9b02d2a434c393d59f5d6220a6b60938e9cefd0d6514a3409f1c",
+      "bytes": 75718
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_anchor_watch_20010930_075.pdf",
+      "sha256": "5bdb136dbeb6ddb1d22735fa9bf61caeb7c769a7dd6ead2f9de5ceb7051d9778",
+      "bytes": 75622
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_ashen_shield_20010521_039.pdf",
+      "sha256": "dad228dde84c727c17d49f496df40b3d67067f60f677af0f67e3b7884041f680",
+      "bytes": 77729
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_azure_lance_20010719_055.pdf",
+      "sha256": "4a1570d2cb94b9576c1b1d26d23b40e50251506f6f54aa540f014bb34cb82c4a",
+      "bytes": 77866
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_black_kestrel_20010817_063.pdf",
+      "sha256": "75fdc339637691f25a1b913b9ddc95ffd2eace55b0a043cbca36ce3a7a84e1dc",
+      "bytes": 77434
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_black_orchard_20010615_046.pdf",
+      "sha256": "612b5741029dc62c0005396771907fc579ce750ea498af3fe54781cce48505ae",
+      "bytes": 77801
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_blue_cabinet_20010301_017.pdf",
+      "sha256": "6b7d53a3583fb5f247e3769b78cb9e091f7631eebab835f765e22eb4353f2638",
+      "bytes": 73289
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_bronze_horizon_20010528_041.pdf",
+      "sha256": "4492ec0266a7284c0352374646d29df696434a277b3c87c2c90aa28f120ea9ac",
+      "bytes": 78143
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_capital_archive_20010330_025.pdf",
+      "sha256": "0435b424638dbb93f655ab7953a2fcbe9a05b40462d94fab1cf54f8e3421dc5c",
+      "bytes": 72940
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_cedar_call_20010904_068.pdf",
+      "sha256": "35d78d9dbf1ec7b60fe0f6f5a3f05976e996d140a96f32d5efe8615d7ce52f4e",
+      "bytes": 75062
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_cedar_ledger_20010119_006.pdf",
+      "sha256": "eb8d8a727c90777bd2238d003ea22e1481f95c7edabf556ec01ec7288bea0544",
+      "bytes": 75493
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_chair_count_20011220_097.pdf",
+      "sha256": "c8ce92697409ba6d7a05f558b2fe89d96163be4dbdf87cef0ea4b16bf1163832",
+      "bytes": 73452
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_cipher_bastion_20010923_073.pdf",
+      "sha256": "ebd7ce90a6f83a1c2828aa64cc8116f529fab6f29cb408b38108818cef34f403",
+      "bytes": 76520
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_civic_folder_20010305_018.pdf",
+      "sha256": "66ca09c1c0eec0c3dc886df428b9cd7af9683f03b7ede32adad153fa755a426a",
+      "bytes": 76060
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_clear_ledger_20010225_016.pdf",
+      "sha256": "14a6ef49a3fd9f6cfeb961e23ee4813aecc4d410f3e9b2c5682646dd8cd1c910",
+      "bytes": 76717
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_clearance_roster_20011209_094.pdf",
+      "sha256": "090b3674e97b0aafe03d3af3aac5d85d65e3c1aa6cebf212458ea8170ebb9e84",
+      "bytes": 71459
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_clinic_ledger_20011202_092.pdf",
+      "sha256": "44b251ba3bd2afdc3029fa53fde58c7544fb33290740ffeae7274d264133646d",
+      "bytes": 71511
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_cobalt_crown_20011007_077.pdf",
+      "sha256": "f83d3b189101052ad188d2893efb09e84348ff0ad6754212a1e2d144a0929856",
+      "bytes": 77408
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_cobalt_file_20010203_010.pdf",
+      "sha256": "8e1b22788bd3e4600782f5a4480e1ac6f16e3ef9ad1b84d64c7dc7d2a2f4067a",
+      "bytes": 74803
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_copper_binder_20010323_023.pdf",
+      "sha256": "a25589d1594ae38ab49f4bfdc4f48ab46479c87bdedf06bfd71e0b0d2430206d",
+      "bytes": 76618
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_copper_spear_20010612_045.pdf",
+      "sha256": "27fe6e5fc906eedea5739b83ad3f87199c576325bd64f7e1ea8c6241c335105f",
+      "bytes": 76149
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_copper_storm_20010711_053.pdf",
+      "sha256": "d12548c5a651c0c86b1c2b7703d01ed90c2594061c0a220dee6ab3ab99e5a7cf",
+      "bytes": 75488
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_crimson_atlas_20010421_031.pdf",
+      "sha256": "0ee698cebdbb14198accbcf55b7ffa3b0a4e2273e7d993aa42d7472eef3a9b53",
+      "bytes": 77078
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_crimson_shore_20010704_051.pdf",
+      "sha256": "f0b1647d31e7fe9771f900ee49b3fe4305ff13b00b30a490d5c9bb6c1275750d",
+      "bytes": 76021
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_deep_current_20010517_038.pdf",
+      "sha256": "4adbedef4e792e07c1e473b1bcc30ac7e33f7dfb2e3282a4d1bcd43d2ae41aac",
+      "bytes": 77858
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_desert_ledger_20010524_040.pdf",
+      "sha256": "8f05e51711320294f4a75912f351f964fd651e10fd98b3028f77efa53dddaca2",
+      "bytes": 76630
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_ember_coast_20010726_057.pdf",
+      "sha256": "45c5167102241e8f8073df38d28262f90d3a9ee13166f4265ac5f5a710ba27f9",
+      "bytes": 75698
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_ember_key_20010502_034.pdf",
+      "sha256": "f3597b47aff0572abdea7cc1a1019bfcee709173f9b68c14ae43b781fc9cd482",
+      "bytes": 77450
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_falcon_ledger_20010901_067.pdf",
+      "sha256": "e981b6347a4c6017a77d549c69874dfa31c3a844f941547f751cf1ce0e59d2fa",
+      "bytes": 76014
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_family_contact_20011205_093.pdf",
+      "sha256": "d3f5c70876f671ac255014b3d1144d7b0984fd08c515b2c8dc61455b6e04c4dc",
+      "bytes": 71865
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_federal_quill_20010312_020.pdf",
+      "sha256": "a37029bc4bfb90468343166c8a324a2f09785635f16c30bad9778704aac2b2b8",
+      "bytes": 76424
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_field_table_20011121_089.pdf",
+      "sha256": "1ae2f44537ab68a8e417ab997c7c41bfa34ca1d6cf3ca5796ef0d87d26af7e62",
+      "bytes": 74662
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_fuel_vein_20011117_088.pdf",
+      "sha256": "fc3b81d0110fad6e6712408a87f74abd3b1e75a19180ccbad426c03936ce7ed1",
+      "bytes": 77784
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_glass_sentinel_20010915_071.pdf",
+      "sha256": "4131fd70b434804fcc03c32dd4a1e2582f2709ddd39a880ce2ea4eca6d323b88",
+      "bytes": 75043
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_golden_rampart_20010821_064.pdf",
+      "sha256": "66693d6b8da906391ce45bbdde7226eb77359a3b1220284022c564e4275fb8fd",
+      "bytes": 75752
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_granite_balance_20010425_032.pdf",
+      "sha256": "3a3edc5a5c6fd720b67a28a9a8e426a4ba022ec00610576438dd3c46ed1d1eba",
+      "bytes": 77691
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_granite_echo_20010730_058.pdf",
+      "sha256": "f6892e7ffc0413cfbce8010c73b543d74afd70f6e2b2b117886a89456c391ec1",
+      "bytes": 76697
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_granite_reserve_20011102_084.pdf",
+      "sha256": "8f18b065070c2d3fe1b4834089003da0354c0a56f7aacdc2f563b243de2b9ec7",
+      "bytes": 77300
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_granite_shelf_20010214_013.pdf",
+      "sha256": "b3df7a4727a6bb769ae32761025c3876de6b70b55a0eb7aab0023fb1f4f1f541",
+      "bytes": 72655
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_gray_bastion_20010623_048.pdf",
+      "sha256": "3e8d1e28ec175c4c2fcd3ec8dd863927761a16d0ea445c397c74790a4a32f415",
+      "bytes": 77805
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_harbor_crown_20010908_069.pdf",
+      "sha256": "83b1b60506cb044de842940ed1af64031e5f72c87e81a84fda64f67cd75dea16",
+      "bytes": 76558
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_harbor_lantern_20010123_007.pdf",
+      "sha256": "0319d3d198573632da46c5e255c55a2231fa3c485f12fdd240a787d0708a0f63",
+      "bytes": 77390
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_high_lantern_20011015_079.pdf",
+      "sha256": "23570519526d49278fe9474551f35afe8ea48dd45ebadbf406a7af5a6ce21ace",
+      "bytes": 77689
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_iron_ledger_20010510_036.pdf",
+      "sha256": "0e76f067a6fbd5a7d950657efc68bb63e92ef7042a01ef9046e514a701f579e0",
+      "bytes": 77414
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_iron_passage_20010708_052.pdf",
+      "sha256": "4a66384b667a4b64cb786aafdfa73a296ef8d5649f03082b3962c8e4c48d2e14",
+      "bytes": 75991
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_iron_veil_20010410_028.pdf",
+      "sha256": "19ba97e5d4dde95dd6a4f6d9f002049ce18c6ed46fa7072c2fedef5d6a5e9347",
+      "bytes": 76536
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_ivory_thread_20011004_076.pdf",
+      "sha256": "1d67edbfcea3a4b813e0cbe8d41266ec49bc4212dd31774781f49717852c9d95",
+      "bytes": 78776
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_joint_equity_review_20010116_005.pdf",
+      "sha256": "3b249efe2861528ce7f345c7c02687b0914bc509cf57a43041dd9165d408f097",
+      "bytes": 77189
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_logistics_closeout_20010101_001.pdf",
+      "sha256": "ec85af426197ab858c21438ef873992dfac439f43331c49230e21ce43f8371dd",
+      "bytes": 75438
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_mail_route_20011224_098.pdf",
+      "sha256": "140d63c96f2a75f9d91ca1509becfa1c8cb77874dd4da5868eda085316af5486",
+      "bytes": 74119
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_maple_desk_20010207_011.pdf",
+      "sha256": "5ff533fe69b1223db7dd5bce084901c769a3f9eb76ab0f9ae6f278b0f29e5166",
+      "bytes": 77729
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_mercy_line_20010919_072.pdf",
+      "sha256": "b14fabb2c39198c3be898736de292f92f56d1437c8117a511d33dd5039535fb4",
+      "bytes": 73414
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_minutes_oak_20011227_099.pdf",
+      "sha256": "33ff120d56628a9b740d22265661668c96700f13cef1701318c7fba0ac9934df",
+      "bytes": 73262
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_motor_ledger_20011106_085.pdf",
+      "sha256": "59054da80d31d6e7c17f8ecc24e557b23adff1ec5f8ed0b1c1d0cbe0f3f628c5",
+      "bytes": 77211
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_night_ferry_20010802_059.pdf",
+      "sha256": "9d8f9e1292416a8e56d8c7b4dd3ed4b4f4b5d8f301f19eec46507691f510c808",
+      "bytes": 76441
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_night_signal_20010407_027.pdf",
+      "sha256": "3c9d332ee5da2bf26365d86e6d2b00c53cdf072c7da3c79162c72d4f8677212d",
+      "bytes": 75545
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_north_bridge_20010130_009.pdf",
+      "sha256": "8bf61d653ec599bd620df1761ef6560bd3b2810b1f8a66a120fb96b2aa4baa4e",
+      "bytes": 73894
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_northern_forge_20010828_066.pdf",
+      "sha256": "e92569c8166e3e48c76c9d890b984bae71c53437da805badab1166120c2de04d",
+      "bytes": 76301
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_northern_glass_20010513_037.pdf",
+      "sha256": "c76a89c2693f97e05a33c59b6b9a6decb27cfd2deda34cb9acb98352d3882d53",
+      "bytes": 76889
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_obsidian_crown_20011022_081.pdf",
+      "sha256": "faa145e37121dab40d70e261306acffb7e9b43f2323fe681919488f503ad924d",
+      "bytes": 77777
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_ocean_lift_20011110_086.pdf",
+      "sha256": "7a0e72b98eb8503d87a9c36037dc36090890944df1770bb4f3b0c7dc2e9cd1f7",
+      "bytes": 76416
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_office_birch_20011216_096.pdf",
+      "sha256": "6c910c27e6066b3c3d77e8c2777e7e404b784d0f08877226b00698968ad4c8d1",
+      "bytes": 73847
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_open_shelf_20010319_022.pdf",
+      "sha256": "025b01ebeeb5028b8c8b8bd96a0a761c57d567901ad33849f76e67cdd92c4dd9",
+      "bytes": 74447
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_ordnance_clock_20010926_074.pdf",
+      "sha256": "5f41e5b7aad3512ab0fab0ecb1f24ac79987d95097c85b67bf3a6f7f4399dd6e",
+      "bytes": 75105
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_pale_thunder_20010810_061.pdf",
+      "sha256": "ea6b057a1a864958563a5492feef648197ac2fc92656af037d5a008e728a8355",
+      "bytes": 76569
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_parking_slate_20011231_100.pdf",
+      "sha256": "d255412d53a52e06afcaff5c2abc76ae2ba1722e6ad63b01a29241e5d94a6088",
+      "bytes": 73939
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_pine_annex_20010221_015.pdf",
+      "sha256": "9dc3066bfef7cea6cc15e1fc2520ac2e3ae3e30f65ec0ee45dff301897b925dd",
+      "bytes": 77148
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_polar_watch_20010429_033.pdf",
+      "sha256": "f4ddcd1badbd2d54230d3f4c04cb77578d7f4a73dc1e55757d56a071284bf386",
+      "bytes": 77147
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_privacy_roster_20010105_002.pdf",
+      "sha256": "6fa296f7f279c832405a119715597c722f08ec9ebdac31482c8fabd210656b19",
+      "bytes": 74080
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_quiet_anvil_20010824_065.pdf",
+      "sha256": "d2d172608144d7a152a728b59f3ff43c89e12e4b8ab2d69a52c5122836c5145e",
+      "bytes": 76490
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_quiet_harbor_20010210_012.pdf",
+      "sha256": "d0acaa23e2c44ad619d6dd73061f6a6fe2f8d13cd6889c3735455d351bb3d551",
+      "bytes": 77558
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_quiet_liaison_20010414_029.pdf",
+      "sha256": "15a57f46c5112785df28fa42b2813e297273527080ecd6d6485a65663950d4a2",
+      "bytes": 75624
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_quiet_vector_20010601_042.pdf",
+      "sha256": "47fa354373650b27618435a1c0077873d19fde648704c272728d2708677ee208",
+      "bytes": 77843
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_rd_control_gate_20010112_004.pdf",
+      "sha256": "9662ad3aae233c6e4503b800479f05355906274fa0aa69a02d0ab26c2f453f5d",
+      "bytes": 79092
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_recovery_list_20011213_095.pdf",
+      "sha256": "a7776d4f2892733d5907cbbaef0469fdc04c5c035e61d3fe36695ac6c7ae567c",
+      "bytes": 72691
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_red_mesa_20010806_060.pdf",
+      "sha256": "1c047a1fef5fadce558e8f7f47480ea34f61d2b4f372cd98ea5103ba3bc09444",
+      "bytes": 76222
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_red_quarry_20010626_049.pdf",
+      "sha256": "27a5e35f92d05b10b9587fdec4ac474a389132d56eea6b6eca79a1c58df53a05",
+      "bytes": 77755
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_resolute_crown_20010604_043.pdf",
+      "sha256": "1bdf99d43eaf7e30ac6e14d8f2806dcdcc8b44f2de2ddb19a2660d1c7e35b4b0",
+      "bytes": 77481
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_river_shade_20011029_083.pdf",
+      "sha256": "7a8e0403e020dc85d159549efc7ea636a8ea97bd451c200c160eb48720ebd650",
+      "bytes": 77389
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_roster_pine_20011128_091.pdf",
+      "sha256": "305f289ebdfea9e09537778a5eb0d4cf88b674abdd3260a1006a5ff72e9cbffd",
+      "bytes": 71570
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_royal_family_coordination_20010108_003.pdf",
+      "sha256": "377131b10f88ef0cca32235f547c2fb1ecd7bd507d38aeed6007a678cd38058a",
+      "bytes": 76432
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_runway_stock_20011124_090.pdf",
+      "sha256": "6cc40aa6e3acf697d1786752378e645ff00e19c35ddffc98fd6771c0cc46a4ef",
+      "bytes": 77810
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_sapphire_net_20010608_044.pdf",
+      "sha256": "e05689fcb1523bf0b07859c594a1b2cddbedb89353cda796208b8ffe9f83eaa9",
+      "bytes": 78496
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_sentinel_node_20010418_030.pdf",
+      "sha256": "4df9ed3a2a53bf830b2e22555dc686381098b9075c08eafbe7999dd32556ed20",
+      "bytes": 75751
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_sentinel_reach_20010630_050.pdf",
+      "sha256": "1f1bd4a6d72cf3e7e311c9861e563b45c814b581bbc3f872f828b8a26dbf2d26",
+      "bytes": 76639
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_silent_dune_20010715_054.pdf",
+      "sha256": "e755306024c6bb7b9f3f1d78a4e3855cf8cb3c32366697391a1dcae69153a228",
+      "bytes": 75335
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_silent_meridian_20010506_035.pdf",
+      "sha256": "d7a68a0d4676617f500ea34cb4019b46e28466d15a64754ed8c169269e65629b",
+      "bytes": 76591
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_silver_archive_20010127_008.pdf",
+      "sha256": "8ea4da816655b6d38e690b4236de90fff532c4edc181ab426faa890fe504b7ce",
+      "bytes": 77464
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_silver_ford_20010813_062.pdf",
+      "sha256": "f8e51a8aedcb30d5e1c924e486fe94219dff580929b2f478422fded61f6cc31d",
+      "bytes": 76101
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_silver_static_20011026_082.pdf",
+      "sha256": "0d42e7c8da9c535d4b13a8b2af73041150b7932217d3337e881f9160158e089c",
+      "bytes": 78374
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_sky_bridge_20010912_070.pdf",
+      "sha256": "b3ebbb33480341d698b9bdbe30cd3ebe5763a2ecac2f634f27dbb02f1889bbf6",
+      "bytes": 76329
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_spare_key_20011113_087.pdf",
+      "sha256": "47c5f21d51a9a2d8636990dcf52c333974c3788c2cdf8f125ca4cb97bb2d8d6f",
+      "bytes": 76321
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_stone_receipt_20010316_021.pdf",
+      "sha256": "4a28a7bffaad33c6ec3fe8371c6691ec5e94a9bb5031b73c0e241dbe6e37da33",
+      "bytes": 72107
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_timber_wolf_20010722_056.pdf",
+      "sha256": "ef72147e7070dcc6142f50db30405410c41a4a6b35895950420e49d860a4126a",
+      "bytes": 75990
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_union_ledger_20010327_024.pdf",
+      "sha256": "4d3d291e6a4524d32beae91c76f493f7530471cccc315cd24d53e7a99df2c7ae",
+      "bytes": 76197
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_watchtower_access_20010403_026.pdf",
+      "sha256": "3ad52c5b4f976c0b152cadd3da24fac4f2fbf169a04e22c2269a25d0bee4e6c6",
+      "bytes": 76419
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_west_index_20010308_019.pdf",
+      "sha256": "44bb34db9cc2b50fe12122182da01a5eb6646707bcb622de73963cc1b7a0a619",
+      "bytes": 77677
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_winter_arc_20011011_078.pdf",
+      "sha256": "e8f551b8f6395963b7db806d541d1f5fd46c63cc9420f2bff76740e33456d594",
+      "bytes": 77720
+    },
+    {
+      "path": "data/demo_documents/pdfs/dod_winter_compass_20010619_047.pdf",
+      "sha256": "cdcbf078bc542d2d44ddb0dfdbc91761f04e29577908518ab87b00b276354425",
+      "bytes": 78573
+    },
+    {
+      "path": "data/demo_documents/pdfs/manifest.json",
+      "sha256": "b2f1727cc9212770b2f12c233a7a85134d8621af5435060bd5cfda48adeacc44",
+      "bytes": 29194
+    },
+    {
+      "path": "data/demo_documents/pdfs/upload_profiles.json",
+      "sha256": "7ce9d15a3c7a981ba367cab3676d172f25ef68d4c73369c4d0774397daa4da0a",
+      "bytes": 117300
+    },
+    {
+      "path": "data/demo_documents/privacy_redaction_1990.json",
+      "sha256": "28f8ba7853914f5c21d02e3921aceb6b610c39671fe9f3d085952d609070417c",
+      "bytes": 1449
+    },
+    {
+      "path": "data/demo_documents/restricted_data_gate_1988.json",
+      "sha256": "97dbfeb4f288edd81bb01dd57b166fb7242c2514e9f4de7849bc288ac9ab9d92",
+      "bytes": 1281
+    },
+    {
+      "path": "data/demo_documents/royal_family_exception_1972.json",
+      "sha256": "17fe74102a4e2e06ec0c52b222cf7e9d69cd5bd3a453611f19266fa9505ddaf9",
+      "bytes": 1199
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "2647a5052b2168f2ebdf4e28bad5a2046290db1c25e8b88a866d4857ff309d64",
+      "bytes": 103
+    },
+    {
+      "path": "scripts/run_demo.sh",
+      "sha256": "aca93b8d9695eb9bc04d3d8d076c805293dea95a3c29c35c1af5dbdcc1ef01da",
+      "bytes": 400
+    },
+    {
+      "path": "scripts/build_demo_pdfs.py",
+      "sha256": "2c880a7336b6ae2fdd7f26f1960e10e979aba13f84451dee55663103fb369baa",
+      "bytes": 106322
+    },
+    {
+      "path": "scripts/download_guidance.py",
+      "sha256": "90bc4ca3d820fd632f0e803f36436fc9db73b461c1322fc6725b461461132bd6",
+      "bytes": 9417
+    }
+  ],
+  "excluded": [
+    "source runtime database and generated runtime state",
+    "virtual environment and caches",
+    "Git history",
+    "legacy beta project and all unrelated education directories",
+    "presentations and office/browser profiles",
+    "screenshots and static publication site",
+    "old dependency audit/SBOM/full environment lock",
+    "source build and evaluation journals"
+  ],
+  "application_source_modified": false
+}

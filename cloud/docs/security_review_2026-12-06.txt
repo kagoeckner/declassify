@@ -1,0 +1,272 @@
+DECLASSIFY SECURITY REVIEW -- DECEMBER 6, 2026
+Reviewed application checkpoint: 830c0b4
+Later implementation: docs/security_hardening_2026-12-06.txt records fixes and
+explicitly deferred controls. Findings below retain the reviewed checkpoint's state.
+Scope: application source, tests, model/runtime helpers, retained AWS evidence,
+local file modes, isolated synthetic probes, and public primary-source guidance.
+
+ASSESSMENT
+
+The prototype demonstrates useful security controls. It does not yet demonstrate
+a secure operational platform for a U.S. intelligence organization. Its supported
+data boundary remains public/synthetic training material. The full application
+has not been deployed and assessed on AWS. Classified information, CUI and real
+operational records must stay outside this student environment.
+
+This is a code/design review with focused checks, not penetration-test coverage,
+an authorization to operate, an independent agency assessment or a certification.
+No cloud resources were started, model calls made, real credential/DB contents
+read, or application controls changed during this review. File modes were read.
+The latest retained cloud observation is the verified December 6, 20:06:54 UTC
+shutdown from the earlier approved evaluation, not a fresh state query here.
+
+THE LLM AND THE CHINESE-MODEL DECISION
+
+The selected model is Qwen/Qwen2.5-0.5B-Instruct, by Alibaba Cloud. It is an
+instruction-tuned, open-weight, causal transformer text-generation model with
+approximately 490 million parameters, licensed under Apache 2.0. It is a small
+dense model, not an autonomous agent. The reviewed revision is:
+  7ae557604adf67be50417f59c2c2f167def9a775
+The prototype runs it locally on the AWS CPU host through vLLM 0.34.0+cpu,
+float32, with a 1,024-token serving context. Its OpenAI-compatible protocol does
+not mean it calls OpenAI or Alibaba's hosted inference service. No project
+fine-tuning is implemented. Model identity is documented in the vendor's
+[pinned model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/README.md).
+Alibaba describes its Chinese founding and Qwen business in its
+[company overview](https://www.alibabagroup.com/en-US/about-alibaba).
+
+Recommendation: keep Qwen classified in the project documentation as a temporary
+synthetic-data feasibility dependency. For the intended operational U.S.
+intelligence design, select an agency-approved model and supplier; I would not
+carry Qwen forward as the default without explicit agency supply-chain and
+counterintelligence acceptance. A reviewed U.S.-developed candidate is a sensible
+direction for this scenario, subject to licensing, deployment approval, testing
+and capacity checks. U.S. origin alone does not establish security.
+
+This is a risk recommendation, not a finding that Qwen is malicious or that a
+blanket legal ban applies to this exact model. No evidence of a backdoor was
+identified; this review cannot establish absence of backdoors. Applicable agency
+restrictions and procurement rules need their own current determination.
+
+Questions an agency would investigate include developer/maintainer control,
+training-data provenance and visibility, poisoning or triggered behavior,
+politically or operationally sensitive behavioral bias, dependency compromise,
+artifact substitution, and the security of future updates. Local hosting reduces
+prompt disclosure to a provider; it does not resolve those questions. The joint
+[NSA/CISA/FBI deployment guidance](https://www.cyber.gov.au/publication/deploying-ai-systems-securely)
+calls for assessment of external AI supply chains and inspection of imported
+models in a secure development environment before enterprise deployment.
+
+There is also direct capability evidence against operational use of the current
+configuration: the December 6 run attempted ten requests. Four factual answers
+passed, two missing-information questions failed, and all four guidance requests
+ended with invalid_response; no guidance answer was accepted. The exact failure
+causes were not retained. One answer invented a conference room. Guidance quality is
+unaccepted. The observed problem is not evidence that nationality caused it.
+Changing the vendor would require new qualification, not reuse of this result.
+See docs/model_evaluation_2026-12-06.json and guidance_features_checks.json.
+
+CONTROLS ALREADY PRESENT
+
+- Library-managed Argon2id passwords; random server-side session tokens stored as
+  hashes; CSRF checks, HttpOnly/SameSite=Strict cookies, and logout/account-deletion
+  revocation. Production settings reject insecure cookies. Cloud mode disables
+  demo-account seeding and rejects databases marked as demo-seeded.
+- Server-side admin restrictions and owned answer Save/Retrieve checks, including
+  revocation during model generation. Another user or admin cannot read someone
+  else's generated answer merely by guessing its ID.
+- Escaped model/user text and restrictive CSP, framing, caching and referrer
+  headers. SQL values are parameterized in the reviewed access paths.
+- Cloud uploads disabled; submitted excerpts must match the bundled record;
+  selected guidance comes from server-controlled verified passages.
+- Fixed private model destination, no environment proxies/redirects, API key,
+  bounded input/output/response sizes, and a single admitted generation per process.
+  Model outputs cannot execute tools or change policy, permissions or decisions.
+- Cached model/image pins, safetensors download allowlist, no repository Python
+  model downloads, no enabled trust-remote-code flag. Historical model container:
+  internal Docker network, offline libraries, telemetry disabled, read-only model/
+  helper/key mounts, dropped capabilities and no-new-privileges.
+- Retained AWS evidence includes encrypted EBS, IMDSv2, no instance IAM role and
+  narrowly allowed SSH. The evaluation runner checked its scope and shutdown.
+
+These reduce risk. Application controls do not establish host-wide egress control,
+clearance-based access, approved cryptography or trustworthy model reasoning.
+
+PRIORITIZED FINDINGS
+
+Priority definitions: P0 is a prerequisite for any sensitive operational use;
+P1 should be addressed before claiming a hardened remotely accessible demo;
+P2 is further defense, recovery or operational assurance. These are contextual
+priorities, not CVSS scores. Findings remain open; this review did not patch them.
+
+F01 -- P0: No demonstrated agency authorization or classification boundary
+  This commercial student environment and incomplete app deployment provide no
+  agency authorization. Organizational roles do not represent clearance, SCI
+  compartments, dissemination restrictions or need to know. Eligible record pages
+  and the queue are shared among authenticated users (main.py:534,573; db.py:1111).
+  An isolated handler check confirmed a second analyst could read a case assigned
+  to another analyst. Assignment is not an enforced access restriction here.
+  Required: authorized classification-specific environment, organizational identity
+  and device trust, per-record authorization on every list/read/search/generation/
+  export route, and negative tests across permitted and forbidden compartments.
+  [ICD 503](https://archive.dni.gov/files/documents/ICD/ICD-503.pdf), sections D.1-3,
+  requires risk management, Zero Trust and assessed authorization decisions.
+  [EO 13526](https://www.archives.gov/isoo/policy-documents/cnsi-eo.html), sections
+  4.1 and 2.1, addresses access eligibility/need to know and derivative markings.
+
+F02 -- P1: Password-only login without abuse controls
+  main.py:387-440 has no login throttle, MFA, lockout/backoff or comparable
+  compensating control. Nonexistent users skip hash verification (396-400),
+  exposing a timing distinction despite uniform failure text. Sessions default to
+  eight hours; no inactivity timeout or privileged-action reauthentication exists.
+  Required: rate limits that resist distributed abuse without easy account lockout,
+  constant-work unknown-user handling, organizational SSO and phishing-resistant
+  MFA for operational users, shorter privilege-sensitive sessions and alerting.
+  Existing password hashing and revocation should be retained.
+
+F03 -- P1: Database confidentiality depends on ambient filesystem permissions
+  db.py:49-64 creates directories/database without enforcing private modes.
+  Observed local modes: runtime directory 0775; cloud.db, its WAL and SHM 0644.
+  /home/kyle is 0750, so this is not proof that arbitrary unrelated users can read
+  the DB. Group members with directory traversal, or a more open deployment path,
+  can inherit excessive access. A process running as the same OS user can read it.
+  Required: dedicated service identity, restrictive creation/umask and directory/
+  DB/sidecar modes, validated ownership and mounts, encrypted persistent storage,
+  separately controlled keys/backups and tested recovery. EBS encryption does not
+  protect plaintext from a compromised running application or authorized OS reader.
+
+F04 -- P0 for real records: Content retention and spillage controls are incomplete
+  generation_attempts/generated_answers retain full prompts, excerpts, questions,
+  context and outputs (db.py:149 onward). Failed/cancelled requests retain prompts;
+  deleting an account intentionally preserves history (db.py:481). Minimal audit
+  details do not mean the platform does not retain content. The freeform question
+  can itself contain sensitive text despite exact-excerpt checks/disabled uploads.
+  Required: authorized intake/handling rules, labels and permissions carried through
+  drafts, answers, exports, caches/logs and backups, explicit retention/legal-hold
+  rules, and an incident/spillage response. Keyword filters cannot certify that
+  arbitrary text is unclassified. Backup restoration must not revive revoked
+  sessions/deleted credentials or silently roll back security-relevant decisions.
+
+F05 -- P1: Audit evidence is neither independently immutable nor always accurate
+  db.py:215-306 chains unkeyed hashes inside the same writable SQLite database.
+  A temporary three-event probe deleted the final event; verification still
+  returned valid with two events. A DB writer can also rewrite/recompute history.
+  This does not grant an ordinary web user DB-write access; it limits detection
+  after privileged compromise. There is no external trusted checkpoint/log sink.
+  Separately, main.py:586-588 permits revealing recommendations before assessment,
+  while db.py:1253 always records recommendation_was_hidden=True. That audit field
+  cannot prove blind/independent review.
+  Required: accurate reveal tracking, externally anchored or append-only audit,
+  separate administrative control, signed/trusted checkpoints and security alerts.
+
+F06 -- P1: In-flight policy writes do not revalidate revoked access atomically
+  main.py:647-681 authenticates before separate assessment/decision writes;
+  db.py:1229-1322 trusts that earlier user object rather than rechecking its active
+  account/session in the transaction. An isolated synthetic handler probe deleted
+  the account immediately before save: the handler returned 303 and stored the
+  decision even though the account/session were revoked. Model-answer persistence
+  has stronger checks already. Separate assessment/decision commits can also leave
+  partial state on a later failure.
+  Required: one authorized transaction for the policy transition, with current
+  account, session, role, record-access and state checks at commit time.
+
+F07 -- P1 evidence validation; P0 before producing actual release artifacts
+  main.py:663 accepts a redaction assessment when finding_ids is merely nonempty;
+  the handler does not validate every ID against available findings. A synthetic
+  probe stored a redaction candidate with zero spans and a nonexistent finding ID.
+  db.py:1445-1506 exports the complete original document and annotation metadata;
+  an admin-only export retained a marked synthetic sensitive span. This export is
+  intentionally a training decision record, not a sanitized release product.
+  Required: valid evidence references, an approved human release workflow distinct
+  from account administration, and a separately generated sanitized artifact.
+  Verify removal from underlying text, metadata, hidden layers and attachments;
+  preview masking alone is insufficient. Preserve agency equities/specialist gates.
+
+F08 -- P0 for operational AI: Model trust and reasoning are unqualified
+  The model decision and actual failures are described above. Exact source quote
+  membership (inference.py:452 onward) does not establish sound applicability.
+  Prompt instructions are not an access-control mechanism. No model tools are
+  exposed, which limits actions, but deceptive text can still mislead an analyst.
+  evaluation.py:99 uses phrase matching: an isolated scorer check accepted the
+  negated statement 'Jordan did not prepare an agenda.' for the agenda case.
+  Required: approved supplier/artifacts, representative human-adjudicated factual,
+  abstention, adversarial, redaction and policy tests with explicit rejection
+  thresholds; requalify changes. Ten synthetic cases do not establish mission
+  accuracy, absence of backdoors or resistance to prompt injection.
+
+F09 -- P1: TLS and complete deployment isolation are not demonstrated
+  settings.py:53-57 checks a cookie flag, not actual HTTPS transport. The synthetic
+  classroom cloud profile permits HTTP. The app/proxy Compose deployment, TLS
+  termination and certificate lifecycle are still pending (deploy/model_proof/
+  README.txt:54). The private CPU model proof does not test the entire web stack.
+  Required: HTTPS and secure cookies for remote use, validated hosts/proxy trust,
+  appropriate service authentication/network policy, blocked direct app/model/DB
+  access, and external reachability/egress tests. Approved cryptographic modules,
+  algorithms and key management depend on the target agency/system baseline.
+  vLLM's own [security guide](https://docs.vllm.ai/en/latest/usage/security/)
+  cautions that its API key does not protect every route; verify the exact pinned
+  version's enabled routes and expose only intended service paths.
+
+F10 -- P1/P2: Supply-chain, host, availability and recovery assurance are missing
+  Cached starts use immutable pins, but a fresh historical bootstrap resolves a
+  mutable image tag/current model HEAD (start.sh:10,28; bootstrap.py:20). Runtime
+  checks do not authenticate cached weights with a trusted per-file hash inventory.
+  Dependencies are version-pinned, without artifact hashes, signed build evidence,
+  an SBOM or a completed vulnerability/malware scan. No clean-CVE claim is made.
+  Required: reviewed fixed artifacts, trusted signatures/manifests, controlled
+  promotion/updates, dependency/container scans, patch ownership and rollback.
+  [NIST SP 800-218A](https://csrc.nist.gov/pubs/sp/800/218/a/final) provides an AI
+  secure-development profile to apply with the SSDF.
+
+  The model container runs UID 0 with a writable root filesystem despite dropped
+  capabilities (start.sh:86-100); explicit PID/FD limits and hardened runtime
+  profiles are not demonstrated. Host-level egress/hardening/patch posture and
+  container metadata denial are unverified. IMDSv2 is stronger than IMDSv1 but
+  does not mean the metadata endpoint is disabled.
+  Public /healthz rehashes the entire growing audit ledger (main.py:353-355), while
+  unthrottled failures add rows. This can amplify CPU/IO availability pressure.
+  There are no per-user generation/storage quotas or strict wall-clock model-call
+  cancellation. A 6 GiB model startup peak on an 8 GiB host leaves tight headroom
+  for the full stack and concurrent password hashing; combined load is untested.
+  Required: non-root/read-only runtime where feasible, bounded resources, cheap
+  health probes, quotas, denial-of-service testing and adequate measured headroom.
+  The retained root volume's DeleteOnTermination setting was true. No deployed DB
+  backup/restore/runbook proves termination recovery. IAM's tag/type/region limits
+  also do not enforce an aggregate one-host/storage budget; runner scope is tighter.
+
+WHAT TO SHOW IN THE FINAL PROJECT
+
+Before a remotely accessible demonstration, prioritize F02/F03/F05/F06/F07 and
+the concrete HTTPS/private-service deployment in F09. Show actual negative tests,
+source evidence, private endpoints, revoked access and persistent restart behavior.
+For F07, validate finding IDs and preserve the explicit unsanitized-export warning;
+a genuine sanitization pipeline is needed if producing actual release artifacts.
+Keep the public/synthetic boundary visible and the AI advisory. Describe model
+provenance and failed evaluation plainly rather than using a secure-platform label
+as evidence. A model replacement is a separately qualified change, not a security
+checkbox. No new model/hardware selection or cloud operation was performed here.
+
+An operational intelligence version additionally needs the responsible agency's
+authorization and approved environment/model, identity and compartment controls,
+classification-aware information flow, privileged-access governance, protected
+audit/monitoring, vulnerability management, incident response and recovery evidence.
+These are proposed operating requirements, not capabilities implemented by this
+mockup. Public guidance cannot reveal every agency's internal requirements.
+
+CHECKS ACTUALLY RUN DURING THIS REVIEW
+
+Existing security, password-library, account HTTP, answer HTTP and inference suites:
+  timeout 90s .venv/bin/python -m pytest -q -p no:cacheprovider \
+    tests/test_security.py tests/test_password_library.py \
+    tests/test_accounts_http.py tests/test_answers_http.py tests/test_inference.py
+  Result: 164 passed in 18.72 seconds; temporary databases and explicit model
+  doubles. No real model calls. Earlier full implementation suite: 332 tests and
+  12 subtests, documented separately; this review did not rerun all 332.
+
+Additional isolated temporary-DB/direct-handler/scorer checks confirmed the audit
+suffix-deletion weakness, in-flight revoked policy write, nonexistent redaction
+finding acceptance, full-source decision export, shared record access and phrase
+scoring limitation described above. File modes were inspected without opening
+the real runtime database. Repository/JSON/whitespace checks accompany this report.
+No full network penetration test, dependency/container vulnerability scan, model
+malware/backdoor test, classified-data test or agency authorization is claimed.

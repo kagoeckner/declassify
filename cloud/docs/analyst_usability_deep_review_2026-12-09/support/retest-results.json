@@ -1,0 +1,135 @@
+{
+  "scope": "Fresh analyst optional-question/saved-note after checks",
+  "checks": [
+    {
+      "check": "S01/S02 optional purpose, unavailable model and preserved list context",
+      "result": "pass",
+      "model_available": false
+    },
+    {
+      "check": "S03 selected source transfer, counters and conditional single-passage guidance",
+      "result": "pass",
+      "copied_chars": 140,
+      "focused_question": true
+    },
+    {
+      "check": "S04 canceling navigation and source/form jumps preserve question",
+      "result": "pass",
+      "leave_confirmation": true
+    },
+    {
+      "check": "S05 live budget matches server validation for ASCII/Unicode and guidance",
+      "result": "pass",
+      "cases": [
+        {
+          "mode": "factual",
+          "excerpt_chars": 120,
+          "client_valid": true,
+          "server_status": 503
+        },
+        {
+          "mode": "factual",
+          "excerpt_chars": 500,
+          "client_valid": true,
+          "server_status": 503
+        },
+        {
+          "mode": "factual",
+          "excerpt_chars": 700,
+          "client_valid": false,
+          "server_status": 400
+        },
+        {
+          "mode": "factual",
+          "excerpt_chars": 120,
+          "client_valid": true,
+          "server_status": 503
+        },
+        {
+          "mode": "guidance",
+          "excerpt_chars": 120,
+          "client_valid": true,
+          "server_status": 503
+        },
+        {
+          "mode": "guidance",
+          "excerpt_chars": 500,
+          "client_valid": false,
+          "server_status": 400
+        },
+        {
+          "mode": "guidance",
+          "excerpt_chars": 700,
+          "client_valid": false,
+          "server_status": 400
+        },
+        {
+          "mode": "guidance",
+          "excerpt_chars": 120,
+          "client_valid": true,
+          "server_status": 503
+        }
+      ],
+      "model_calls": "none; unconfigured adapter returns503 only after valid preparation"
+    },
+    {
+      "check": "S06 owned draft discovery, safe revision and explicit Save lifecycle",
+      "result": "pass",
+      "fixture": "UI-STORAGE-FIXTURE-NO-LLM",
+      "draft_moved_only_after_save": true,
+      "revision_url_has_only_id_and_safe_filters": true
+    },
+    {
+      "check": "Mobile/reflow 390 form/source task and keyboard focus",
+      "result": "pass",
+      "geometry": {
+        "width": 390,
+        "body": 390,
+        "document": 390,
+        "formTop": 593.0625,
+        "sourceTop": 1899.390625
+      }
+    },
+    {
+      "check": "Mobile/reflow 720 form/source task and keyboard focus",
+      "result": "pass",
+      "geometry": {
+        "width": 720,
+        "body": 720,
+        "document": 720,
+        "formTop": 402.125,
+        "sourceTop": 1486.78125
+      }
+    },
+    {
+      "check": "In-flight editing loss fixed; busy guidance payload retained; repeated Generate blocked",
+      "result": "pass",
+      "request_interception": true,
+      "post_count": 1,
+      "inputs_frozen": true,
+      "fields_restored_after_error": true
+    },
+    {
+      "check": "Expired session retains preparation and same-user new-tab retry refreshes CSRF",
+      "result": "pass",
+      "post_before_signin": false,
+      "same_user_retry": true,
+      "csrf_refreshed": true,
+      "request_interception": true
+    },
+    {
+      "check": "Changed signed-in identity cannot submit the original analyst preparation",
+      "result": "pass",
+      "post_sent": false,
+      "fields_retained": true
+    },
+    {
+      "check": "Actual reassignment revokes saved/draft/revise access, restoring ownership restores owned notes",
+      "result": "pass",
+      "real_isolated_admin_assignment": true
+    }
+  ],
+  "page_errors": [],
+  "models": "Actual endpoint unconfigured; UI delivery tests explicitly intercepted; storage samples visibly UI-STORAGE-FIXTURE-NO-LLM",
+  "credentials_included": false
+}

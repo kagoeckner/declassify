@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Ask a question · {{ document.id }} · declassify{% endblock %}
+{% block content %}
+{% set errors = form_errors|default({}) %}
+<div class="page-heading">
+  <a class="back-link" href="{{ record_url }}">← Back to record</a>
+  <div class="eyebrow">Optional AI reading aid · Record {{ document.id }}</div>
+  <h1>Ask a question about an excerpt</h1>
+  <p>Use this optional aid to find one fact in a short passage. Check the answer against the source before saving it as a private note. It does not submit a case recommendation or decide what can be released.</p>
+</div>
+{% if error %}
+<section class="alert error" id="ask-error-summary" role="alert" tabindex="-1">
+  <h2>The question could not be completed</h2><p>{{ error }}</p>
+  {% if errors %}<ul>{% for field, message in errors.items() %}<li><a href="#{{ {'excerpt':'ask-excerpt','question':'ask-question','guidance_id':'ask-guidance','mode':'ask-mode','budget':'ask-excerpt'}.get(field,'ask-excerpt') }}">{{ message }}</a></li>{% endfor %}</ul>{% endif %}
+  <p>Your excerpt and question are still in the form.</p>
+</section>
+{% endif %}
+{% if not model_available %}<div class="alert" id="ask-model-status" role="status"><strong>Question answering is currently unavailable.</strong> You can continue reviewing the record; an AI answer is not required for your recommendation. <a href="{{ record_url }}">Return to the record</a>.</div>{% endif %}
+<div class="two-column-form ask-layout">
+  <section class="panel ask-question-panel" aria-labelledby="ask-form-title">
+    <h2 id="ask-form-title" tabindex="-1">Prepare a focused question</h2>
+    <p>Select a short passage in the source and choose <strong>Use selected text</strong>, or copy it exactly into the excerpt field. Form entries stay on this page until you submit; they are not automatically saved.</p>
+    <p><a href="#ask-source-title">Read or select source text ↓</a></p>
+    <form method="post" action="/documents/{{ document.id }}/ask" class="stacked-form" id="ask-form" data-model-available="{{ 'true' if model_available else 'false' }}" data-owner-id="{{ user.id }}" data-session-url="/documents/{{ document.id }}/review-session">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% for key, value in queue_filters.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+      <label for="ask-mode"><span id="ask-mode-label">Question type</span>
+        <select id="ask-mode" name="mode" aria-labelledby="ask-mode-label" aria-describedby="ask-mode-help">
+          <option value="factual" {% if mode|default('factual') == 'factual' %}selected{% endif %}>Find a fact in the record</option>
+          <option value="guidance" {% if mode|default('factual') == 'guidance' %}selected{% endif %}>Compare with guidance (experimental)</option>
+        </select>
+        <small id="ask-mode-help">Ask for one detail supported by the excerpt. If it is missing, the model should say it cannot determine the answer.</small>
+      </label>
+      <p class="ask-comparison-notice" id="ask-comparison-notice"{% if mode != 'guidance' %} hidden{% endif %}>Guidance comparisons are experimental: the latest trial returned no usable guidance answers. A possible rule match needs your independent judgment; it does not establish that the rule applies.</p>
+      <label for="ask-excerpt"><span id="ask-excerpt-label">Exact excerpt <span class="required-label">(required)</span></span>
+        <textarea id="ask-excerpt" name="excerpt" rows="6" maxlength="{{ max_excerpt_chars }}" required aria-labelledby="ask-excerpt-label" aria-describedby="ask-excerpt-help ask-excerpt-count ask-excerpt-error ask-capacity-status"{% if errors.get('excerpt') %} aria-invalid="true"{% endif %}>{{ excerpt }}</textarea>
+        <small id="ask-excerpt-help">Use one short passage exactly as it appears in the record. The excerpt and question must fit together; you may need fewer than {{ max_excerpt_chars }} characters.</small>
+        <small id="ask-excerpt-count">{{ excerpt|length }} / {{ max_excerpt_chars }} characters</small>
+      </label>
+      <p class="form-field-error ask-input-error" id="ask-excerpt-error"{% if not errors.get('excerpt') %} hidden{% endif %}>{{ errors.get('excerpt','') }}</p>
+      <label for="ask-guidance" id="ask-guidance-field"><span id="ask-guidance-label">Guidance passage <span class="required-label">(required for a comparison)</span></span>
+        <select id="ask-guidance" name="guidance_id" aria-labelledby="ask-guidance-label" aria-describedby="ask-guidance-help ask-guidance-error"{% if mode == 'guidance' %} required{% endif %}>
+          <option value="">Choose one verified passage</option>
+          {% for passage in guidance_passages|default([]) %}<option value="{{ passage.id }}" {% if guidance_id|default('') == passage.id %}selected{% endif %}>{{ passage.title }} · {{ passage.section }}</option>{% endfor %}
+        </select>
+        <small id="ask-guidance-help">Used only for a guidance comparison. Read the selected passage below; it also uses part of the combined source allowance.</small>
+      </label>
+      <p class="form-field-error ask-input-error" id="ask-guidance-error"{% if not errors.get('guidance_id') %} hidden{% endif %}>{{ errors.get('guidance_id','') }}</p>
+      <label for="ask-question"><span id="ask-question-label">Your question <span class="required-label">(required)</span></span>
+        <input id="ask-question" name="question" value="{{ question }}" maxlength="{{ max_question_chars }}" required aria-labelledby="ask-question-label" aria-describedby="ask-question-help ask-question-count ask-question-error ask-capacity-status" placeholder="What was the office asked to prepare?">
+        <small id="ask-question-help">Ask for one fact. Avoid asking the model to decide whether to declassify the record.</small>
+        <small id="ask-question-count">{{ question|length }} / {{ max_question_chars }} characters</small>
+      </label>
+      <p class="form-field-error ask-input-error" id="ask-question-error"{% if not errors.get('question') %} hidden{% endif %}>{{ errors.get('question','') }}</p>
+      <div class="ask-input-feedback" aria-labelledby="ask-capacity-title">
+        <h3 id="ask-capacity-title">Before generating</h3>
+        <p id="ask-capacity-status"{% if errors.get('budget') %} class="form-field-error"{% endif %}>{{ errors.get('budget','Choose an exact excerpt and enter one focused question.') }}</p>
+        <p id="ask-form-status" role="status" aria-live="polite">{% if not model_available %}Question answering is unavailable. You can return to your review without an AI answer.{% else %}Complete the required fields to enable generation.{% endif %}</p>
+      </div>
+      <button class="button primary full" id="ask-generate" type="submit" aria-describedby="ask-form-status" {% if not model_available %}disabled{% endif %}>Generate answer</button>
+    </form>
+    <p class="muted">After generation, review the draft and choose <strong>Save answer</strong> to add it to your saved notes. You can also find unreviewed drafts in <a href="/answers#answer-drafts">Saved answers → Drafts awaiting review</a>.</p>
+    <details class="guidance-passages" id="ask-passages" {% if mode|default('factual') == 'guidance' %}open{% endif %}>
+      <summary>Read available guidance passages</summary>
+      {% for passage in guidance_passages|default([]) %}
+      <article class="guidance-passage" id="guidance-{{ passage.id }}">
+        <div class="eyebrow">{{ 'Synthetic training aid' if passage.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Reference publication' }}</div>
+        <h3>{{ passage.title }}</h3>
+        <p>{{ passage.section }}{% if passage.document_page %} · Printed page {{ passage.document_page }}{% elif passage.page %} · {{ passage.page }}{% endif %}</p>
+        <blockquote class="supporting-quote">{{ passage.text }}</blockquote>
+        <small>{{ passage.version_label }}</small>
+        {% if passage.source_sha256 %}<small>Source hash <code title="{{ passage.source_sha256 }}">{{ passage.source_sha256[:16] }}…</code></small>{% endif %}
+        <div class="source-actions">
+          {% set passage_reader = passage.app_reader_url|default(passage.reader_url, true) %}
+          {% if passage_reader %}<a href="{{ passage_reader|reader_page_url(passage.pdf_page|default(none)) }}" target="_blank" rel="noopener">{{ 'Analyst Guide' if passage.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Read publication' }}{% if passage.pdf_page %} · PDF page {{ passage.pdf_page }}{% endif %} ↗</a>{% endif %}
+          {% if passage.pdf_url %}<a href="{{ passage.pdf_url }}" download>Download original PDF</a>{% endif %}
+        </div>
+      </article>
+      {% else %}<p>No verified passage is available. Choose a factual question instead.</p>{% endfor %}
+    </details>
+  </section>
+  <section class="panel ask-source-panel" aria-labelledby="ask-source-title">
+    <div class="eyebrow">Source record</div>
+    <h2 id="ask-source-title" tabindex="-1">{{ document.title }}</h2>
+    <p id="ask-source-help">Select the smallest passage that answers your question. Selection alone does not fill or submit the form.</p>
+    <div class="source-actions ask-source-tools"><button class="button secondary small" data-use-ask-selection type="button" hidden>Use selected text</button></div>
+    <pre class="document-text ask-source-text" id="ask-source-text" tabindex="0" aria-label="Source record text; select an excerpt" aria-describedby="ask-source-help">{{ document.body }}</pre>
+    <div class="source-actions ask-source-tools"><button class="button secondary small" data-use-ask-selection type="button" hidden>Use selected text</button></div>
+    <p id="ask-selection-status" role="status" aria-live="polite"></p>
+    <a href="#ask-form-title">Return to question form ↑</a>
+    <noscript><p>Copy a short passage exactly into the excerpt field. Enable JavaScript to transfer a selection directly and see preparation feedback before submitting.</p></noscript>
+  </section>
+</div>
+<script id="ask-source-data" type="application/json">{{ document.body|tojson }}</script>
+<script id="ask-preparation-data" type="application/json">{{ ask_preparation|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', path='/ask.js') }}" defer></script>{% endblock %}

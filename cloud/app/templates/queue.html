@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}Review queue · declassify{% endblock %}
+{% block content %}
+{% from "partials/primary_guide.html" import primary_guide_card with context %}
+{% set pending_total = pending_case_count|default(metrics.new or 0) %}
+{% set unassigned_total = claimable_count|default(claimable_documents|default([])|length) %}
+{% set active_view = active_view|default('pending') %}
+<div class="page-heading split-heading">
+  <div>
+    {% if user.role == 'admin' %}
+    <div class="eyebrow">Administrator workspace</div>
+    <h1>Manage case assignments and access</h1>
+    <p class="workspace-introduction">Keep the review workload moving: assign available cases, recover work retained by deleted accounts, and check recommendations waiting for the next authority. Open a record to inspect its history or change its analyst. Use Accounts to manage access and Audit to trace recorded actions.</p>
+    {% else %}
+    <div class="eyebrow">Analyst workspace</div>
+    <h1>Review records and explain your recommendation</h1>
+    <p class="workspace-introduction">Declassification review is harder when the record, applicable guidance, redaction notes and earlier decisions are scattered across separate files. You have to keep switching sources and piecing together the case history before you can explain your recommendation. declassify brings those materials into one workspace so you can focus on evaluating the record, document your reasoning and pass a supported recommendation to the next authority in the workflow.</p>
+    {% endif %}
+  </div>
+  {% if upload_enabled %}<a class="button primary" href="/upload">Ingest training record</a>{% endif %}
+</div>
+
+{% if navigation_message|default('') %}<p class="navigation-notice" role="status">{{ navigation_message }}</p>{% endif %}
+{% if submitted_confirmation|default(none) %}<section class="navigation-notice submission-confirmation" role="status" aria-labelledby="queue-submission-title"><h2 id="queue-submission-title">Recommendation recorded</h2><p><a href="{{ submitted_confirmation.url }}">{{ submitted_confirmation.id }} · {{ submitted_confirmation.title }}</a> — {{ submitted_confirmation.label }}.</p><p>{{ submitted_confirmation.routing }} Use the saved-case link to check the recorded recommendation.</p></section>{% endif %}
+{% if user.role == 'analyst' %}
+<div class="queue-next-case">
+  {% if pending_total > 0 %}
+  <form method="post" action="/queue/start">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% for key, value in queue_filters|default({})|items %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+    <button class="button primary" id="queue-open-next" type="submit">Start queue · {{ pending_total }} pending →</button>
+  </form>
+  <p>Open your oldest assigned case awaiting a recommendation, across all search filters. <a href="/?view=available#unassigned-cases">Find more available cases</a> to build your queue.</p>
+  {% else %}
+  <span class="case-nav-disabled" id="queue-open-next" role="button" aria-label="Start queue unavailable: no cases awaiting your recommendation" aria-disabled="true" tabindex="0" title="Choose Available cases and claim a case to build your queue, then choose Start queue."><span class="button primary disabled" aria-hidden="true">Start queue · 0 pending →</span></span>
+  <p>{% if unassigned_total > 0 %}<a href="/?view=available#unassigned-cases">Choose one or more available training cases</a> to build your queue, then choose <strong>Start queue</strong> when you are ready.{% else %}No cases are ready in your queue. An administrator can assign more work when it is available.{% endif %}</p>
+  {% endif %}
+</div>
+<nav class="analyst-workspace-tabs" aria-label="Your case worklists">
+  {% for tab in analyst_view_links|default([]) %}<a href="{{ tab.url }}"{% if active_view == tab.value %} aria-current="page"{% endif %}>{{ tab.label }} <span>{{ tab.count }}</span></a>{% endfor %}
+</nav>
+{% endif %}
+
+{% if user.role == 'admin' %}
+<nav class="admin-workspace-actions" aria-label="Administrator tasks">
+  <a class="button primary" href="/admin/users">Manage accounts and retained assignments</a>
+  <a class="button secondary" href="/?assignee=unassigned#review-queue">Assign unassigned cases</a>
+  <a class="button secondary" href="/audit">Review audit activity</a>
+</nav>
+<section class="metric-grid queue-summary admin-summary" aria-label="All current-cohort case counts">
+  <div class="metric accent"><span>Unassigned cases</span><strong>{{ admin_counts.unassigned }}</strong><small>Available for assignment</small></div>
+  <div class="metric"><span>Assigned · awaiting recommendation</span><strong>{{ admin_counts.assigned_pending }}</strong><small>Includes work retained by deleted accounts</small></div>
+  <div class="metric"><span>Awaiting next authority</span><strong>{{ admin_counts.awaiting_authority }}</strong><small>Routed recommendations awaiting review</small></div>
+</section>
+<p class="admin-guide-reference">Training reference: <a href="{{ analyst_guide_url }}#workflow">Synthetic Analyst Desk Guide</a> · <a href="/guidance">Supporting policy guidance</a>. These guides support the exercise; they do not authorize public release.</p>
+{% else %}
+<section class="panel primary-guide-feature" id="primary-analyst-guide" aria-labelledby="primary-guide-title">
+  <div class="primary-guide-copy"><div class="eyebrow">Main guide for this training exercise</div><h2 id="primary-guide-title">Historical Declassification Analyst Desk Guide</h2><p>Consult this mock manual for the review workflow, recommendation options and redaction checklist. It is a synthetic training aid, not official declassification authority.</p></div>
+  <div class="primary-guide-actions"><a class="button primary" href="{{ analyst_guide_url }}#workflow">Open the Analyst Guide →</a><a class="guide-reference-link" href="/guidance#supporting-publications">Supporting policy publications</a></div>
+</section>
+
+<details class="analyst-workspace-help"><summary>How to review a case and explain your recommendation</summary>
+
+<section class="panel analyst-overview" aria-labelledby="analyst-overview-title">
+  <div>
+    <h2 id="analyst-overview-title">How to review a case</h2>
+    <ol class="analyst-steps">
+      <li><strong>{% if user.role == 'analyst' %}Build and start your queue.{% else %}Open a case.{% endif %}</strong> {% if user.role == 'analyst' %}Use <strong>Preview case</strong> to inspect an unassigned record before selecting it. <strong>Claim case</strong> adds it to your queue and keeps you on this page. Choose <strong>Start queue</strong> when you are ready to open your oldest assignment awaiting a recommendation, or choose <strong>Start working now</strong> from a preview to open that specific case.{% else %}Open a record from the queue. Administrators can assign cases from the record page.{% endif %} Confirm its date, originator, markings and completeness before reviewing the text.</li>
+      <li><strong>Check the record against the guidance.</strong> Read the relevant passages and form your own assessment. Verify system suggestions and any AI answer against the record and the applicable guidance. Follow the source links in case findings to check what supports them.</li>
+      <li><strong>Submit a supported recommendation.</strong> Recommend declassification with or without redactions, retain classification, request specialist review, or identify insufficient information. Explain the decisive facts and guidance in your rationale, and justify each candidate redaction. Submission routes your recommendation and opens the next queued record.</li>
+    </ol>
+    <p class="analyst-overview-note">Your submission goes forward for review. Candidate blackouts are annotations; final declassification and public release require the appropriate authority.</p>
+  </div>
+  <aside class="analyst-guidance" aria-labelledby="analyst-guidance-title">
+    <div class="eyebrow">A supported recommendation</div>
+    <h2 id="analyst-guidance-title">Make your reasoning easy to follow</h2>
+    <p>Identify the decisive facts, cite the guidance you consulted and explain how it supports your recommendation. Record unresolved questions for the next authority in the workflow.</p>
+    <p>Use the <a href="{{ analyst_guide_url|default('/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html', true) }}#quality">Analyst Guide quality checklist</a> before submitting. Use <a href="/guidance#supporting-publications">Policy Guidance</a> to read supporting publications and confirm their version and applicability.</p>
+  </aside>
+</section>
+
+{% set reviews_started = (metrics.total or 0) - (metrics.new or 0) %}
+<section class="metric-grid queue-summary" aria-label="Queue metrics">
+  <div class="metric accent"><span>Training target</span><strong>{{ daily_quota.cleared }} / {{ daily_quota.target }}</strong><small>Recommendations recorded today · UTC day</small></div>
+  <div class="metric"><span>Cases with recorded activity</span><strong>{{ reviews_started }}</strong><small>{{ 'Across your assigned case history' if user.role == 'analyst' else 'Across visible cases' }}</small></div>
+  <div class="metric"><span>Recorded recommendations today</span><strong>{{ daily_quota.cleared }}</strong><small>UTC day · does not represent authorized releases</small></div>
+</section>
+</details>
+{% endif %}
+
+{% set reviewed_total = disposition_metrics.values()|sum %}
+<details class="admin-disposition-details"><summary>View disposition totals {{ 'across the current cohort' if user.role == 'admin' else 'for your assigned case history' }}</summary>
+<section class="panel disposition-dashboard" aria-labelledby="disposition-dashboard-title">
+  <div class="dashboard-heading"><div><div class="eyebrow">Queue progress</div><h2 id="disposition-dashboard-title">Analyst disposition dashboard</h2></div><span><strong>{{ (metrics.total or 0) - reviewed_total }}</strong> documents to go</span></div>
+  <div class="disposition-totals">
+    <div><strong>{{ disposition_metrics.declassify_without_redactions or 0 }}</strong><span>Declassify without redactions</span></div>
+    <div><strong>{{ disposition_metrics.declassify_with_redactions or 0 }}</strong><span>Declassify with redactions</span></div>
+    <div><strong>{{ disposition_metrics.retain_classification or 0 }}</strong><span>Retain classification</span></div>
+    <div><strong>{{ disposition_metrics.specialist_review or 0 }}</strong><span>Specialist review</span></div>
+    <div><strong>{{ disposition_metrics.human_review or 0 }}</strong><span>Insufficient information</span></div>
+    <div class="remaining"><strong>{{ (metrics.total or 0) - reviewed_total }}</strong><span>Unreviewed</span></div>
+  </div>
+</section>
+</details>
+
+{% if user.role != 'analyst' or active_view != 'available' %}
+<section class="panel" id="review-queue" aria-labelledby="review-queue-title">
+  {% if queue_message|default('') %}<p class="navigation-notice queue-confirmation" role="status">{{ queue_message }}</p>{% endif %}
+  <div class="panel-header queue-panel-header"><div><h2 id="review-queue-title">{{ 'Case management' if user.role == 'admin' else ('Case history' if active_view == 'history' else 'Your review queue') }}</h2>{% if user.role == 'analyst' %}<p class="worklist-description">{{ 'Recorded and routed cases. Open a case to check its saved recommendation and review chain.' if active_view == 'history' else 'Assigned cases awaiting your recommendation. Completed initial reviews appear in Case history.' }}</p>{% endif %}<div class="record-counts"><span><strong>{{ metrics.total or 0 }}</strong> Total documents</span><span><strong>{{ metrics.new or 0 }}</strong> Unreviewed</span><small>{{ 'Across your assigned cases' if user.role == 'analyst' else 'Across the current cohort' }} · before filters</small></div></div></div>
+  <form class="filter-bar queue-filter-bar" method="get" action="/#review-queue">
+    {% if user.role == 'analyst' %}<input type="hidden" name="view" value="{{ active_view }}">{% endif %}
+    <label class="search-field"><span class="sr-only">Search records</span><input name="q" value="{{ query }}" maxlength="200" placeholder="Search title, ID, or agency"></label>
+    {% if user.role != 'analyst' or active_view == 'history' %}<label><span class="sr-only">Filter by status</span>
+      <select name="status">
+        <option value="">All statuses</option>
+        {% for value, label in [('new','New'),('in_review','In analyst review'),('awaiting_reviewer','Awaiting reviewer'),('awaiting_supervisor','Awaiting supervisor'),('awaiting_specialist','Awaiting specialist'),('awaiting_equity_review','Awaiting external agency'),('reviewer_action_recorded','Reviewer action recorded'),('completed','Completed')] %}
+        <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>{% endif %}
+    {% if user.role in ['supervisor', 'admin'] %}
+    <label class="assignment-filter" for="queue-assignee">Assignment
+      <select name="assignee" id="queue-assignee">
+        <option value="">All assignments</option>
+        {% for option in assignment_options|default([]) %}<option value="{{ option.value }}"{% if selected_assignee|default('') == option.value %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    <button class="button secondary" type="submit">Apply</button>
+    {% if query or selected_status or selected_assignee|default('') %}<a class="button secondary" href="{{ '/?view=' ~ active_view ~ '#review-queue' if user.role == 'analyst' else '/#review-queue' }}">Clear filters</a>{% endif %}
+  </form>
+  <p class="queue-result-scope" role="status"><strong>{{ filtered_result_count|default(documents|length) }}</strong> matching records{% if selected_assignee|default('') %} · {{ selected_assignee_label }}{% endif %}{% if selected_status %} · {{ selected_status|workflow_status_label }}{% endif %}{% if query %} · Search: “{{ query }}”{% endif %}.</p>
+  <p class="queue-table-help" id="queue-table-help">Scroll this table sideways to see source, marking and status. Keyboard users can focus the results region and use the arrow keys.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-describedby="queue-table-help" aria-label="{{ 'Case history' if active_view == 'history' else 'Review queue' }} results">
+    <table>
+      <thead><tr><th aria-sort="none"><button class="sort-button" data-sort="record" type="button">Record <span aria-hidden="true">↕</span></button></th><th>Summary</th><th aria-sort="none"><button class="sort-button" data-sort="source" type="button">Source <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" data-sort="date" type="button">Record date <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" data-sort="marking" type="button">Marking <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" data-sort="status" type="button">Status <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" data-sort="assigned" type="button">Assigned <span aria-hidden="true">↕</span></button></th></tr></thead>
+      <tbody>
+      {% for document in documents %}
+        <tr data-record="{{ document.title }} {{ document.id }}" data-source="{{ document.originating_agency or 'Unknown' }}" data-date="{{ document.document_date or '' }}" data-marking="{{ document.classification }}" data-status="{{ document.status }}" data-assigned="{{ document.assigned_name or 'Unassigned' }}">
+          <td><a class="record-link" href="{{ document.review_url|default('/documents/' ~ document.id) }}"><span class="priority-dot {{ 'high' if document.status in ['awaiting_specialist','awaiting_equity_review'] else 'normal' }}" aria-hidden="true"></span><strong>{{ document.title }}</strong><small>{{ document.id }}</small></a></td>
+          <td class="summary-cell">{{ document.summary }}</td>
+          <td>{{ document.originating_agency or 'Unknown' }}<small>{{ document.equity_agencies|agency_names or 'No equities supplied' }}</small></td>
+          <td>{{ document.document_date or 'Missing' }}<small>Review due {{ document.review_due_date }}</small></td>
+          <td><span class="tag">{{ document.classification }}</span></td>
+          <td><span class="status {{ document.status }}">{{ document.status|workflow_status_label }}</span></td>
+          <td>{{ document.assigned_name or 'Unassigned' }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="empty-state">{% if user.role == 'analyst' and active_view == 'pending' and not query and not selected_status %}No assigned cases are awaiting your recommendation. {% if unassigned_total > 0 %}<a href="/?view=available#unassigned-cases">Choose available training cases</a> to add more work to your queue.{% else %}No unassigned cases are available right now.{% endif %}{% elif user.role == 'analyst' and active_view == 'history' and not query and not selected_status %}You have no recorded case history yet. Submitted recommendations and routed cases will appear here.{% else %}No records match this view. Clear the filters or choose another worklist.{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% if user.role == 'analyst' and active_view == 'available' %}
+<section class="panel" id="unassigned-cases" aria-labelledby="unassigned-cases-title">
+  {% if queue_message|default('') %}<p class="navigation-notice queue-confirmation" role="status">{{ queue_message }}</p>{% endif %}
+  <div class="panel-header"><div><h2 id="unassigned-cases-title">Unassigned training cases</h2><p class="worklist-description">Preview a record before choosing it. Claiming adds it to your queue without opening it.</p></div>{% if pending_total > 0 %}<form method="post" action="/queue/start"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% for key, value in queue_filters|default({})|items %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}<button class="button primary" type="submit">Start reviewing now →</button></form>{% endif %}</div>
+  <form class="filter-bar queue-filter-bar" method="get" action="/#unassigned-cases"><input type="hidden" name="view" value="available"><label class="search-field"><span class="sr-only">Search available cases</span><input name="q" value="{{ query }}" maxlength="200" placeholder="Search available title, ID, or agency"></label><button class="button secondary" type="submit">Search available cases</button>{% if query %}<a class="button secondary" href="/?view=available#unassigned-cases">Clear search</a>{% endif %}</form>
+  <p class="queue-result-scope" role="status"><strong>{{ claimable_documents|default([])|length }}</strong> matching available cases · {{ unassigned_total }} available before search.</p>
+  <p class="queue-claim-help" id="queue-claim-help"><strong>Preview case</strong> does not reserve a record. <strong>Claim case</strong> keeps you in this list and removes the case from other analysts' available list. When ready, choose <strong>Start reviewing now</strong> to open your oldest pending assignment across all search filters, or <strong>Start working now</strong> inside a preview to open that particular case.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Available case results"><table>
+    <thead><tr><th>Record</th><th>Date</th><th>Actions</th></tr></thead>
+    <tbody>{% for document in claimable_documents|default([]) %}
+      <tr><td><strong>{{ document.title }}</strong><small>{{ document.id }}</small></td><td>{{ document.document_date or 'Missing' }}</td><td>
+        <div class="case-selection-actions">
+        <a class="button secondary small case-preview-link" href="{{ document.preview_url }}" aria-label="Preview {{ document.title }}" aria-describedby="queue-claim-help">Preview case</a>
+        <form method="post" action="/documents/{{ document.id }}/claim">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="q" value="{{ query }}">
+          <input type="hidden" name="status" value="{{ selected_status or '' }}">
+          <input type="hidden" name="intent" value="queue">
+          <input type="hidden" name="view" value="available">
+          <button class="button secondary small" type="submit" aria-label="Claim {{ document.title }} and add it to your review queue" aria-describedby="queue-claim-help">Claim case</button>
+        </form>
+        </div>
+      </td></tr>
+    {% else %}<tr><td colspan="3">{% if query %}No unassigned cases match this search. <a href="/?view=available#unassigned-cases">Clear search</a> to see available cases.{% else %}No unassigned cases are available.{% endif %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', path='/queue.js') }}" defer></script>{% endblock %}

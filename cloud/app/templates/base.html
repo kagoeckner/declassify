@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/app.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  {% if user %}
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="declassify queue">
+      <img class="brand-mark" src="{{ url_for('static', path='/declassify-mark.svg') }}" alt="">
+      <span><strong>declassify</strong><small>Records review workspace</small></span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="/"{% if request.url.path == '/' %} aria-current="page"{% endif %}>{{ 'Case management' if user.role == 'admin' else 'Review queue' }}</a>
+      <a{% if user.role != 'admin' %} class="analyst-guide-nav"{% endif %} href="{{ analyst_guide_url|default('/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html', true) }}"{% if request.url.path == analyst_guide_url|default('/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html', true) %} aria-current="page"{% endif %}>Analyst Guide</a>
+      <a href="/answers"{% if request.url.path == '/answers' %} aria-current="page"{% endif %}>Saved answers</a>
+      {% if upload_enabled %}<a href="/upload">Ingest</a>{% endif %}
+      <a href="/guidance"{% if request.url.path == '/guidance' %} aria-current="page"{% endif %}>Policy Guidance</a>
+      {% if user.role in ['supervisor', 'admin'] %}<a href="/audit"{% if request.url.path == '/audit' %} aria-current="page"{% endif %}>Audit</a>{% endif %}
+      {% if user.role == 'admin' %}<a href="/admin/users"{% if request.url.path == '/admin/users' %} aria-current="page"{% endif %}>Accounts</a>{% endif %}
+    </nav>
+    <div class="header-tools">
+      <div class="user-menu">
+        <span><strong>{{ user.display_name }}</strong><small>{{ user.role|title }}</small></span>
+        <form action="/logout" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="button ghost small" type="submit">Sign out</button>
+        </form>
+      </div>
+    </div>
+  </header>
+  {% endif %}
+  <main class="page {% block page_class %}{% endblock %}" id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <span>declassify v{{ version }}</span>
+    <span>Public/synthetic/declassified inputs only · No external AI services</span>
+    <span>Not final declassification or public-release authority</span>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

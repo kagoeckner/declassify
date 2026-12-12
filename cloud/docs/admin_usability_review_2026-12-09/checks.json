@@ -1,0 +1,442 @@
+{
+  "package": "Administrator usability review evidence, 2026-12-09",
+  "generated_at_utc": "2026-12-10T03:24:36+00:00",
+  "code_checkpoint": "25b1d5ec923a9dc34a3cb9bc30271260f494c840",
+  "baseline_checkpoint": "c40d603",
+  "evidence_scope": "Fresh Chromium review of disposable local fixtures on 8013/8014; public/synthetic data only; no AWS or model operations.",
+  "selection": {
+    "screenshots": 32,
+    "structured_reports": 4,
+    "visual_text_summaries": 1,
+    "distinct_issues": 12,
+    "functional_issue_ids": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08",
+      "F09",
+      "F10",
+      "F12"
+    ],
+    "additional_visual_issue_id": "V02",
+    "visual_overlap_notes": {
+      "V01": "F01",
+      "V03": "F04",
+      "V04": "F06"
+    },
+    "path_base": "package root",
+    "original_screenshot_references_not_selected": 10
+  },
+  "verification": {
+    "full_suite": {
+      "passed": 657,
+      "subtests_passed": 12,
+      "skipped": 1,
+      "skip_reason": "optional TLS configuration check",
+      "warnings": 1,
+      "warning_reason": "existing Starlette TestClient deprecation",
+      "duration_seconds": 192.67,
+      "code_timing": "Before the final one-line redundant assignment-error wording cleanup."
+    },
+    "focused_backend": {
+      "passed": 122,
+      "duration_seconds": 50.51,
+      "new_admin_workflow_cases": 19
+    },
+    "post_cleanup_assignment_errors": {
+      "passed": 5,
+      "deselected": 14,
+      "duration_seconds": 2.14,
+      "code_timing": "After final redundant-message cleanup, at final code checkpoint."
+    },
+    "browser_retest": "All 11 functional findings and four overlapping/additional visual findings retested; all three final natural Tab checks confirm creation fields precede roster.",
+    "authoritative_final409_screenshot": "functional/after-06-stale-target-friendly.png"
+  },
+  "privacy_scan": {
+    "private_fixture_password_and_cookie_sources": 2,
+    "secret_values_printed": false,
+    "recursive_byte_scan": "passed",
+    "ocr_screenshots_scanned": 32,
+    "ocr_secret_matches": 0,
+    "private_values_redacted_from_structured_sources": 0,
+    "excluded": "Scripts, exports, browser auth state, cookies, fixture credential files, databases, bytecode, and after-retest-failure.png.",
+    "note": "Synthetic account labels, local fixture origins, synthetic case content and public application metadata are intentionally retained."
+  },
+  "files": [
+    {
+      "path": "functional/01-admin-first-screen.png",
+      "size_bytes": 237341,
+      "sha256": "f7497917604f4a313a711c966d26e2f869566e0c4eab96bdf534119185509ba8",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/01-admin-first-screen.png",
+        "source_sha256": "f7497917604f4a313a711c966d26e2f869566e0c4eab96bdf534119185509ba8",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/02-filter-returns-to-top.png",
+      "size_bytes": 237341,
+      "sha256": "f7497917604f4a313a711c966d26e2f869566e0c4eab96bdf534119185509ba8",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/02-filter-returns-to-top.png",
+        "source_sha256": "f7497917604f4a313a711c966d26e2f869566e0c4eab96bdf534119185509ba8",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/03-filtered-counts.png",
+      "size_bytes": 268694,
+      "sha256": "0c98dc4f5c5fb702dac8da52266e861d43687124a2ad49ebc2306797aff35353",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/03-filtered-counts.png",
+        "source_sha256": "0c98dc4f5c5fb702dac8da52266e861d43687124a2ad49ebc2306797aff35353",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/04-unassigned-default-owner.png",
+      "size_bytes": 177063,
+      "sha256": "c5623cc3a83ee1fefb5872377a251c3b455c2acda7d7bb5ff21297f927e3a8d0",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/04-unassigned-default-owner.png",
+        "source_sha256": "c5623cc3a83ee1fefb5872377a251c3b455c2acda7d7bb5ff21297f927e3a8d0",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/05-inactive-owner-default.png",
+      "size_bytes": 173511,
+      "sha256": "d437adb5cb22711f7b1652cff44bda031b8db91c36be10875b7251af2a07b094",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/05-inactive-owner-default.png",
+        "source_sha256": "d437adb5cb22711f7b1652cff44bda031b8db91c36be10875b7251af2a07b094",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/06-deleted-target-assignment-error.png",
+      "size_bytes": 12137,
+      "sha256": "1561c761a2d794b485e4dcbb9456b2c79e3c4d6c66cfe108a5b2ad0b8646e4c8",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/06-deleted-target-assignment-error.png",
+        "source_sha256": "1561c761a2d794b485e4dcbb9456b2c79e3c4d6c66cfe108a5b2ad0b8646e4c8",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/07-assignment-no-feedback.png",
+      "size_bytes": 177617,
+      "sha256": "f69fb7ac7e6d17c402bbc2262db73bbf3da30640624ea38216063605a1e7b206",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/07-assignment-no-feedback.png",
+        "source_sha256": "f69fb7ac7e6d17c402bbc2262db73bbf3da30640624ea38216063605a1e7b206",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/08-return-loses-filter.png",
+      "size_bytes": 237341,
+      "sha256": "f7497917604f4a313a711c966d26e2f869566e0c4eab96bdf534119185509ba8",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/08-return-loses-filter.png",
+        "source_sha256": "f7497917604f4a313a711c966d26e2f869566e0c4eab96bdf534119185509ba8",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/09-missing-supervisor-filter.png",
+      "size_bytes": 130560,
+      "sha256": "ca749cff9d7679550ecf306bba729ae502e4a613f6b6da1babb06a8e5efd3420",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/09-missing-supervisor-filter.png",
+        "source_sha256": "ca749cff9d7679550ecf306bba729ae502e4a613f6b6da1babb06a8e5efd3420",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/10-visible-event-search-misses.png",
+      "size_bytes": 115266,
+      "sha256": "f2f95f1cf77b1583af2828b78baf0dbdcf8f00d8f50aa0ccb8c778670d0b3a13",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/10-visible-event-search-misses.png",
+        "source_sha256": "f2f95f1cf77b1583af2828b78baf0dbdcf8f00d8f50aa0ccb8c778670d0b3a13",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/11-optional-whitespace-name.png",
+      "size_bytes": 210209,
+      "sha256": "28f31c64db25f2a2687ae11456b5c4b18f4b7e5a42b2650165d7f813cb2d4edb",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/11-optional-whitespace-name.png",
+        "source_sha256": "28f31c64db25f2a2687ae11456b5c4b18f4b7e5a42b2650165d7f813cb2d4edb",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/14-priority-title-sort.png",
+      "size_bytes": 171670,
+      "sha256": "237dcfbbbd3bc14122b31d6b44375d3430a0866ab18c293703dd73867b14b82c",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/14-priority-title-sort.png",
+        "source_sha256": "237dcfbbbd3bc14122b31d6b44375d3430a0866ab18c293703dd73867b14b82c",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/after-01-admin-first-screen.png",
+      "size_bytes": 159452,
+      "sha256": "b4dc442f03a53f863f4c960d1a22963540242b188c5e2ed6ab9047745fbc37ac",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/after-01-admin-first-screen.png",
+        "source_sha256": "b4dc442f03a53f863f4c960d1a22963540242b188c5e2ed6ab9047745fbc37ac",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/after-02-filtered-results.png",
+      "size_bytes": 177032,
+      "sha256": "ac37e62793105db6b61c46c3ea02a85b783cee9b76b3234804c3726605c0da31",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/after-02-filtered-results.png",
+        "source_sha256": "ac37e62793105db6b61c46c3ea02a85b783cee9b76b3234804c3726605c0da31",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/after-04-unassigned-neutral.png",
+      "size_bytes": 173243,
+      "sha256": "415ff76cb6bff330efe399c80f3c9f9285f5ad844c10d00525b806a02d4ef04e",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/after-04-unassigned-neutral.png",
+        "source_sha256": "415ff76cb6bff330efe399c80f3c9f9285f5ad844c10d00525b806a02d4ef04e",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/after-05-inactive-owner.png",
+      "size_bytes": 176356,
+      "sha256": "f8a30cd0735a6b226654ff4b95909db11e94ffb1d064eecd52845d1c111f6cb2",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/after-05-inactive-owner.png",
+        "source_sha256": "f8a30cd0735a6b226654ff4b95909db11e94ffb1d064eecd52845d1c111f6cb2",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/after-06-stale-target-friendly.png",
+      "size_bytes": 176901,
+      "sha256": "d67ff5c25162aab5e84d5dbf98dc8e1083b3d62385c9bedc1f65371da34c3453",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/after-06-stale-target-friendly.png",
+        "source_sha256": "d67ff5c25162aab5e84d5dbf98dc8e1083b3d62385c9bedc1f65371da34c3453",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/after-07-assignment-confirmation.png",
+      "size_bytes": 170112,
+      "sha256": "a85c7179234e35be9f744ea3ff5372cb9dbd6c371a9efbe47914e5be6163d91b",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/after-07-assignment-confirmation.png",
+        "source_sha256": "a85c7179234e35be9f744ea3ff5372cb9dbd6c371a9efbe47914e5be6163d91b",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/after-08-context-error-preserved.png",
+      "size_bytes": 165885,
+      "sha256": "0e77c2651f43edd7a51401bb6c12fa6590b00eb13fb57f50c923aead6b930244",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/after-08-context-error-preserved.png",
+        "source_sha256": "0e77c2651f43edd7a51401bb6c12fa6590b00eb13fb57f50c923aead6b930244",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/after-09-supervisor-filter.png",
+      "size_bytes": 149266,
+      "sha256": "c81751376c7b3588c4ea45073aa2a170f78c7d43a21a3001438b67ca27a97f49",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/after-09-supervisor-filter.png",
+        "source_sha256": "c81751376c7b3588c4ea45073aa2a170f78c7d43a21a3001438b67ca27a97f49",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/after-10-visible-event-search.png",
+      "size_bytes": 131210,
+      "sha256": "30a8984b89a36c55979218ab64022e658312f5fe4c1f750265e7df6e8becadfa",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/after-10-visible-event-search.png",
+        "source_sha256": "30a8984b89a36c55979218ab64022e658312f5fe4c1f750265e7df6e8becadfa",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/after-11-optional-name.png",
+      "size_bytes": 216379,
+      "sha256": "88eb98035f75ad708a780c7b55011134dc11b2d85b5dc88639beb50a4db29ddf",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/after-11-optional-name.png",
+        "source_sha256": "88eb98035f75ad708a780c7b55011134dc11b2d85b5dc88639beb50a4db29ddf",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/after-12-record-sort.png",
+      "size_bytes": 183166,
+      "sha256": "f5bea60c8165b706ce66582f7a92dc610e8c4f0f793a345735c64c1694447972",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/after-12-record-sort.png",
+        "source_sha256": "f5bea60c8165b706ce66582f7a92dc610e8c4f0f793a345735c64c1694447972",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "functional/baseline-findings.json",
+      "size_bytes": 16468,
+      "sha256": "998616b323e0dc0fdcfe55ed5e7a9cc70a9c79687b95269f900c62aaa16fde06",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/baseline-findings.json",
+        "source_sha256": "adb12428882a6cb84bbf458469fe2660251be0dcb9ad1e4ebd80c03198783f50",
+        "transformation": "sanitized JSON; screenshot references rewritten; observations limited to selected images"
+      }
+    },
+    {
+      "path": "functional/finding-retest-summary.json",
+      "size_bytes": 24223,
+      "sha256": "5be09b79196ff48cce497083071a0794bae9254e9cd2630a1306b03262e40995",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/finding-retest-summary.json",
+        "source_sha256": "a6faee23d388f2af57eab4be0580f06429ddaf16032a65b02fe706c8b4e38de6",
+        "transformation": "sanitized JSON; screenshot references rewritten; observations limited to selected images"
+      }
+    },
+    {
+      "path": "functional/retest-results.json",
+      "size_bytes": 7571,
+      "sha256": "b5e8c5f025041462246c40b424527bfb86d9b0b871f1b0fbd290309cc898c31e",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/functional/retest-results.json",
+        "source_sha256": "3389ef6db75b98f6bc6f5ac07c2bbc37ec167a568b06787684499f8276f48d72",
+        "transformation": "sanitized JSON; screenshot references rewritten; observations limited to selected images"
+      }
+    },
+    {
+      "path": "visual/after-desktop-accounts-first-viewport.png",
+      "size_bytes": 215038,
+      "sha256": "36a441f833ba69892e8dc851c41aea4d0f8cf23735c7753fdc14629daa26c84c",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/visual/after-desktop-accounts-first-viewport.png",
+        "source_sha256": "36a441f833ba69892e8dc851c41aea4d0f8cf23735c7753fdc14629daa26c84c",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "visual/after-mobile-accounts-first-viewport.png",
+      "size_bytes": 56327,
+      "sha256": "512289beb77e03ceda178d763cb6afa8d4a92fcbe14b6b41a54797d1a954de83",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/visual/after-mobile-accounts-first-viewport.png",
+        "source_sha256": "512289beb77e03ceda178d763cb6afa8d4a92fcbe14b6b41a54797d1a954de83",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "visual/after-mobile-home-first-viewport.png",
+      "size_bytes": 76120,
+      "sha256": "f8577bf64bd588c77a04837c4900e02da21d0c875902b0c2da2c42b2f3218317",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/visual/after-mobile-home-first-viewport.png",
+        "source_sha256": "f8577bf64bd588c77a04837c4900e02da21d0c875902b0c2da2c42b2f3218317",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "visual/after-mobile-keyboard-roster.png",
+      "size_bytes": 57504,
+      "sha256": "57f386380b7b8e92aab297c1e9c49337f6d10c38bf2f3e69b313ce07c9106dd8",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/visual/after-mobile-keyboard-roster.png",
+        "source_sha256": "57f386380b7b8e92aab297c1e9c49337f6d10c38bf2f3e69b313ce07c9106dd8",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "visual/after-reflow720-accounts-first-viewport.png",
+      "size_bytes": 51551,
+      "sha256": "89e64b754d7a4c565ea18e546db87cb458e55a41059908af688a98ef3cd9da85",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/visual/after-reflow720-accounts-first-viewport.png",
+        "source_sha256": "89e64b754d7a4c565ea18e546db87cb458e55a41059908af688a98ef3cd9da85",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "visual/after-reflow720-keyboard-roster.png",
+      "size_bytes": 60855,
+      "sha256": "05154cc813c9fb04a04cd83aea7aa7f37a6dea608d549cb5b3bd612dd4045b2d",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/visual/after-reflow720-keyboard-roster.png",
+        "source_sha256": "05154cc813c9fb04a04cd83aea7aa7f37a6dea608d549cb5b3bd612dd4045b2d",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "visual/findings.json",
+      "size_bytes": 27737,
+      "sha256": "9219b036885d48df60ded4e7d177ed4a2ec056846e18f01119218f037883b5b9",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/visual/findings.json",
+        "source_sha256": "cece10ccce99dcf218f73ed8b7aebd99a753f2b66a1138d8fca4ee60b1b6bde4",
+        "transformation": "sanitized JSON; screenshot references rewritten; observations limited to selected images"
+      }
+    },
+    {
+      "path": "visual/mobile-accounts-create-controls.png",
+      "size_bytes": 52949,
+      "sha256": "2111d3b7a37deb823a41cc8959ccbb42eb3c874716f512ea0f8099b99d1d5951",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/visual/mobile-accounts-create-controls.png",
+        "source_sha256": "2111d3b7a37deb823a41cc8959ccbb42eb3c874716f512ea0f8099b99d1d5951",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "visual/mobile-accounts-first-viewport.png",
+      "size_bytes": 61378,
+      "sha256": "4d8f028f0db589456c42ab7a21749e469343a06ae088ad27e1159740de564e46",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/visual/mobile-accounts-first-viewport.png",
+        "source_sha256": "4d8f028f0db589456c42ab7a21749e469343a06ae088ad27e1159740de564e46",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "visual/mobile-home-first-viewport.png",
+      "size_bytes": 94150,
+      "sha256": "6390b5122f273f8c19103a76786dc1ab991c2b12ba6170d5b4d31047724d62d1",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/visual/mobile-home-first-viewport.png",
+        "source_sha256": "6390b5122f273f8c19103a76786dc1ab991c2b12ba6170d5b4d31047724d62d1",
+        "transformation": "unchanged PNG copy"
+      }
+    },
+    {
+      "path": "visual/visual-review.txt",
+      "size_bytes": 2402,
+      "sha256": "42b758b9a97af38de1e2317a0a12a7a9663da5df47f2545c7246df70cdae14ad",
+      "provenance": {
+        "source": "/tmp/declassify-admin-review2/visual/visual-review.txt",
+        "source_sha256": "48e6e02851bfec58bdeda090ad3352ce25d539ce3df39de089a8e53d923d9d86",
+        "transformation": "sanitized text summary with package selection note"
+      }
+    }
+  ],
+  "manifest_note": "checks.json excludes its own hash; it records hashes of all other packaged files."
+}

@@ -1,0 +1,970 @@
+{
+  "scope": "Fresh final analyst visual/keyboard/queue task retest on isolated8014",
+  "checks": [
+    {
+      "name": "Distinct pending view, early actions, visible main guide and no page overflow at all four widths",
+      "result": "pass"
+    },
+    {
+      "name": "Skip link is first Tab, focuses main, next Tab reaches Start queue",
+      "result": "pass"
+    },
+    {
+      "name": "Available search, claim stays in list with confirmation, nearby Start action opens pending work",
+      "result": "pass"
+    },
+    {
+      "name": "Case history separate from pending work; readonly recommendation visible without duplicate inline suggestions",
+      "result": "pass"
+    },
+    {
+      "name": "Source arrows do not navigate cases and sampled keyboard controls remain visible",
+      "result": "pass"
+    },
+    {
+      "name": "Long source fits laptop viewport and scrolls with keyboard at desktop/mobile/reflow widths",
+      "result": "pass"
+    },
+    {
+      "name": "Ask form-first layout and unavailable-model path remain readable",
+      "result": "pass"
+    }
+  ],
+  "observations": [
+    {
+      "name": "desktop-home",
+      "screenshot": "visual/after-desktop-home.png",
+      "url": "http://127.0.0.1:8014/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "bodyWidth": 1440,
+      "scrollY": 0,
+      "headerBottom": 76,
+      "headings": [
+        {
+          "text": "Review records and explain your recommendation",
+          "top": 134
+        },
+        {
+          "text": "Historical Declassification Analyst Desk Guide",
+          "top": 478
+        },
+        {
+          "text": "How to review a case",
+          "top": 659
+        },
+        {
+          "text": "Make your reasoning easy to follow",
+          "top": 682
+        },
+        {
+          "text": "Analyst disposition dashboard",
+          "top": 731
+        },
+        {
+          "text": "Your review queue",
+          "top": 720
+        }
+      ],
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "top": 0
+      },
+      "source": null
+    },
+    {
+      "name": "laptop-home",
+      "screenshot": "[not retained: visual/after-laptop-home.png]",
+      "url": "http://127.0.0.1:8014/",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "width": 1366,
+      "bodyWidth": 1366,
+      "scrollY": 0,
+      "headerBottom": 76,
+      "headings": [
+        {
+          "text": "Review records and explain your recommendation",
+          "top": 134
+        },
+        {
+          "text": "Historical Declassification Analyst Desk Guide",
+          "top": 476
+        },
+        {
+          "text": "How to review a case",
+          "top": 657
+        },
+        {
+          "text": "Make your reasoning easy to follow",
+          "top": 680
+        },
+        {
+          "text": "Analyst disposition dashboard",
+          "top": 729
+        },
+        {
+          "text": "Your review queue",
+          "top": 718
+        }
+      ],
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "top": 0
+      },
+      "source": null
+    },
+    {
+      "name": "mobile-home",
+      "screenshot": "visual/after-mobile-home.png",
+      "url": "http://127.0.0.1:8014/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "bodyWidth": 390,
+      "scrollY": 0,
+      "headerBottom": 158.703125,
+      "headings": [
+        {
+          "text": "Review records and explain your recommendation",
+          "top": 202
+        },
+        {
+          "text": "Historical Declassification Analyst Desk Guide",
+          "top": 895
+        },
+        {
+          "text": "How to review a case",
+          "top": 1262
+        },
+        {
+          "text": "Make your reasoning easy to follow",
+          "top": 2039
+        },
+        {
+          "text": "Analyst disposition dashboard",
+          "top": 1362
+        },
+        {
+          "text": "Your review queue",
+          "top": 1351
+        }
+      ],
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "top": 0
+      },
+      "source": null
+    },
+    {
+      "name": "reflow720-home",
+      "screenshot": "[not retained: visual/after-reflow720-home.png]",
+      "url": "http://127.0.0.1:8014/",
+      "viewport": {
+        "width": 720,
+        "height": 500
+      },
+      "width": 720,
+      "bodyWidth": 720,
+      "scrollY": 0,
+      "headerBottom": 115.984375,
+      "headings": [
+        {
+          "text": "Review records and explain your recommendation",
+          "top": 160
+        },
+        {
+          "text": "Historical Declassification Analyst Desk Guide",
+          "top": 542
+        },
+        {
+          "text": "How to review a case",
+          "top": 824
+        },
+        {
+          "text": "Make your reasoning easy to follow",
+          "top": 1268
+        },
+        {
+          "text": "Analyst disposition dashboard",
+          "top": 902
+        },
+        {
+          "text": "Your review queue",
+          "top": 891
+        }
+      ],
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "top": 0
+      },
+      "source": null
+    },
+    {
+      "name": "keyboard-skip-to-work",
+      "screenshot": "visual/after-keyboard-skip-to-work.png",
+      "url": "http://127.0.0.1:8014/#main-content",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "width": 1366,
+      "bodyWidth": 1366,
+      "scrollY": 0,
+      "headerBottom": 76,
+      "headings": [
+        {
+          "text": "Review records and explain your recommendation",
+          "top": 134
+        },
+        {
+          "text": "Historical Declassification Analyst Desk Guide",
+          "top": 476
+        },
+        {
+          "text": "How to review a case",
+          "top": 657
+        },
+        {
+          "text": "Make your reasoning easy to follow",
+          "top": 680
+        },
+        {
+          "text": "Analyst disposition dashboard",
+          "top": 729
+        },
+        {
+          "text": "Your review queue",
+          "top": 718
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "id": "queue-open-next",
+        "top": 310.40625
+      },
+      "source": null
+    },
+    {
+      "name": "available-one-result",
+      "screenshot": "[not retained: visual/after-available-one-result.png]",
+      "url": "http://127.0.0.1:8014/?view=available&q=DOD-SYN-2001-019#unassigned-cases",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "width": 1366,
+      "bodyWidth": 1366,
+      "scrollY": 436,
+      "headerBottom": 76,
+      "headings": [
+        {
+          "text": "Review records and explain your recommendation",
+          "top": 134
+        },
+        {
+          "text": "Historical Declassification Analyst Desk Guide",
+          "top": 476
+        },
+        {
+          "text": "How to review a case",
+          "top": 657
+        },
+        {
+          "text": "Make your reasoning easy to follow",
+          "top": 680
+        },
+        {
+          "text": "Analyst disposition dashboard",
+          "top": 729
+        },
+        {
+          "text": "Unassigned training cases",
+          "top": 718
+        }
+      ],
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "top": -436
+      },
+      "source": null
+    },
+    {
+      "name": "claim-builds-current-list",
+      "screenshot": "[not retained: visual/after-claim-builds-current-list.png]",
+      "url": "http://127.0.0.1:8014/?queue=added&case=DOD-SYN-2001-019&q=DOD-SYN-2001-019&view=available#unassigned-cases",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "width": 1366,
+      "bodyWidth": 1366,
+      "scrollY": 468,
+      "headerBottom": 76,
+      "headings": [
+        {
+          "text": "Review records and explain your recommendation",
+          "top": 134
+        },
+        {
+          "text": "Historical Declassification Analyst Desk Guide",
+          "top": 476
+        },
+        {
+          "text": "How to review a case",
+          "top": 657
+        },
+        {
+          "text": "Make your reasoning easy to follow",
+          "top": 680
+        },
+        {
+          "text": "Analyst disposition dashboard",
+          "top": 729
+        },
+        {
+          "text": "Unassigned training cases",
+          "top": 770
+        }
+      ],
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "top": -468
+      },
+      "source": null
+    },
+    {
+      "name": "readonly-recorded-state",
+      "screenshot": "visual/after-readonly-recorded-state.png",
+      "url": "http://127.0.0.1:8014/documents/DOD-SYN-2001-001?view=history",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "width": 1366,
+      "bodyWidth": 1366,
+      "scrollY": 0,
+      "headerBottom": 76,
+      "headings": [
+        {
+          "text": "DoD BLUE HARBOR logistics closeout memorandum",
+          "top": 167
+        },
+        {
+          "text": "Extracted content",
+          "top": 554
+        },
+        {
+          "text": "Declassify without redactions",
+          "top": 571
+        },
+        {
+          "text": "Review chain",
+          "top": 772
+        },
+        {
+          "text": "Analyst Guide \u2197",
+          "top": 1298
+        },
+        {
+          "text": "Recent audit events",
+          "top": 1308
+        }
+      ],
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "top": 0
+      },
+      "source": {
+        "x": 55.625,
+        "y": 653.625,
+        "width": 742.4375,
+        "height": 460.796875,
+        "top": 653.625,
+        "right": 798.0625,
+        "bottom": 1114.421875,
+        "left": 55.625
+      }
+    },
+    {
+      "name": "keyboard-reading-region",
+      "screenshot": "visual/after-keyboard-reading-region.png",
+      "url": "http://127.0.0.1:8014/documents/DOD-SYN-2001-001",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "width": 1366,
+      "bodyWidth": 1366,
+      "scrollY": 801,
+      "headerBottom": 76,
+      "headings": [
+        {
+          "text": "DoD BLUE HARBOR logistics closeout memorandum",
+          "top": 167
+        },
+        {
+          "text": "Extracted content",
+          "top": 903
+        },
+        {
+          "text": "Declassify without redactions",
+          "top": 571
+        },
+        {
+          "text": "Review chain",
+          "top": 772
+        },
+        {
+          "text": "Analyst Guide \u2197",
+          "top": 1298
+        },
+        {
+          "text": "Recent audit events",
+          "top": 1524
+        }
+      ],
+      "active": {
+        "tag": "PRE",
+        "id": "document-text",
+        "top": 201.953125
+      },
+      "source": {
+        "x": 55.625,
+        "y": 201.953125,
+        "width": 742.4375,
+        "height": 460.796875,
+        "top": 201.953125,
+        "right": 798.0625,
+        "bottom": 662.75,
+        "left": 55.625
+      },
+      "tabOrder": [
+        {
+          "index": 1,
+          "tag": "A",
+          "id": "",
+          "text": "Skip to main content",
+          "top": 8,
+          "bottom": 59.578125,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": true
+        },
+        {
+          "index": 2,
+          "tag": "A",
+          "id": "",
+          "text": "declassifyRecords review workspace",
+          "top": 12.5,
+          "bottom": 58.5,
+          "headerBottom": 76,
+          "insideHeader": true,
+          "skip": false
+        },
+        {
+          "index": 3,
+          "tag": "A",
+          "id": "",
+          "text": "Review queue",
+          "top": 15.03125,
+          "bottom": 55.953125,
+          "headerBottom": 76,
+          "insideHeader": true,
+          "skip": false
+        },
+        {
+          "index": 4,
+          "tag": "A",
+          "id": "",
+          "text": "Analyst Guide",
+          "top": 15.03125,
+          "bottom": 55.953125,
+          "headerBottom": 76,
+          "insideHeader": true,
+          "skip": false
+        },
+        {
+          "index": 5,
+          "tag": "A",
+          "id": "",
+          "text": "Saved answers",
+          "top": 15.03125,
+          "bottom": 55.953125,
+          "headerBottom": 76,
+          "insideHeader": true,
+          "skip": false
+        },
+        {
+          "index": 6,
+          "tag": "A",
+          "id": "",
+          "text": "Policy Guidance",
+          "top": 15.03125,
+          "bottom": 55.953125,
+          "headerBottom": 76,
+          "insideHeader": true,
+          "skip": false
+        },
+        {
+          "index": 7,
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Sign out",
+          "top": 20.484375,
+          "bottom": 50.484375,
+          "headerBottom": 76,
+          "insideHeader": true,
+          "skip": false
+        },
+        {
+          "index": 8,
+          "tag": "A",
+          "id": "",
+          "text": "\u2190 Review queue",
+          "top": 114.1875,
+          "bottom": 134.53125,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 9,
+          "tag": "A",
+          "id": "review-guide-link",
+          "text": "Analyst Guide \u2197",
+          "top": 163.546875,
+          "bottom": 201.546875,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 10,
+          "tag": "BUTTON",
+          "id": "reveal-recommendation",
+          "text": "Show suggestions",
+          "top": 163.546875,
+          "bottom": 201.546875,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 11,
+          "tag": "A",
+          "id": "review-ask-link",
+          "text": "Ask about this record \u2197",
+          "top": 163.546875,
+          "bottom": 201.546875,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 12,
+          "tag": "SPAN",
+          "id": "review-previous",
+          "text": "\u2190 PreviousThis is the first record in your assigned case history.",
+          "top": 213.546875,
+          "bottom": 251.546875,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 13,
+          "tag": "A",
+          "id": "review-next",
+          "text": "Next \u2192",
+          "top": 213.546875,
+          "bottom": 251.546875,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 14,
+          "tag": "A",
+          "id": "",
+          "text": "Jump to record text",
+          "top": 327.921875,
+          "bottom": 348.5,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 15,
+          "tag": "A",
+          "id": "",
+          "text": "Jump to submitted recommendation",
+          "top": 327.921875,
+          "bottom": 348.5,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 16,
+          "tag": "A",
+          "id": "",
+          "text": "Review checklist and guidance",
+          "top": 327.921875,
+          "bottom": 348.5,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 17,
+          "tag": "PRE",
+          "id": "document-text",
+          "text": "CUI\nSYNTHETIC DEMONSTRATION DOCUMENT\nDEPARTMENT OF DEFENSE\nOFFICE",
+          "top": 307.625,
+          "bottom": 768.421875,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 18,
+          "tag": "SUMMARY",
+          "id": "",
+          "text": "Analyst Guide and review checklist",
+          "top": 399.375,
+          "bottom": 448.03125,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 19,
+          "tag": "A",
+          "id": "",
+          "text": "Analyst Guide \u2197",
+          "top": 496.1875,
+          "bottom": 520.1875,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 20,
+          "tag": "A",
+          "id": "",
+          "text": "Recommendations",
+          "top": 596.984375,
+          "bottom": 615.8125,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 21,
+          "tag": "A",
+          "id": "",
+          "text": "Redactions",
+          "top": 596.984375,
+          "bottom": 615.8125,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 22,
+          "tag": "A",
+          "id": "",
+          "text": "Quality check",
+          "top": 596.984375,
+          "bottom": 615.8125,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 23,
+          "tag": "BODY",
+          "id": "",
+          "text": "Skip to main content\n  \n  \n    \n      \n      declassifyRecords re",
+          "top": -801,
+          "bottom": 1034.5625,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": false
+        },
+        {
+          "index": 24,
+          "tag": "A",
+          "id": "",
+          "text": "Skip to main content",
+          "top": 8,
+          "bottom": 59.578125,
+          "headerBottom": 76,
+          "insideHeader": false,
+          "skip": true
+        },
+        {
+          "index": 25,
+          "tag": "A",
+          "id": "",
+          "text": "declassifyRecords review workspace",
+          "top": 12.5,
+          "bottom": 58.5,
+          "headerBottom": 76,
+          "insideHeader": true,
+          "skip": false
+        }
+      ]
+    },
+    {
+      "name": "desktop-long-source",
+      "screenshot": "[not retained: visual/after-desktop-long-source.png]",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "width": 1440,
+      "bodyWidth": 1440,
+      "scrollY": 237,
+      "headerBottom": 76,
+      "headings": [
+        {
+          "text": "Synthetic multi-page review and selection exercise",
+          "top": 167
+        },
+        {
+          "text": "Extracted content",
+          "top": 538
+        },
+        {
+          "text": "Recommend a disposition",
+          "top": 555
+        },
+        {
+          "text": "Analyst Guide \u2197",
+          "top": 1779
+        },
+        {
+          "text": "Recent audit events",
+          "top": 1789
+        }
+      ],
+      "active": {
+        "tag": "PRE",
+        "id": "document-text",
+        "top": 400.40625
+      },
+      "source": {
+        "x": 58.59375,
+        "y": 400.40625,
+        "width": 783.28125,
+        "height": 600,
+        "top": 400.40625,
+        "right": 841.875,
+        "bottom": 1000.40625,
+        "left": 58.59375
+      }
+    },
+    {
+      "name": "laptop-long-source",
+      "screenshot": "visual/after-laptop-long-source.png",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "width": 1366,
+      "bodyWidth": 1366,
+      "scrollY": 346,
+      "headerBottom": 76,
+      "headings": [
+        {
+          "text": "Synthetic multi-page review and selection exercise",
+          "top": 167
+        },
+        {
+          "text": "Extracted content",
+          "top": 554
+        },
+        {
+          "text": "Recommend a disposition",
+          "top": 571
+        },
+        {
+          "text": "Analyst Guide \u2197",
+          "top": 1833
+        },
+        {
+          "text": "Recent audit events",
+          "top": 1844
+        }
+      ],
+      "active": {
+        "tag": "PRE",
+        "id": "document-text",
+        "top": 307.625
+      },
+      "source": {
+        "x": 55.625,
+        "y": 307.625,
+        "width": 742.4375,
+        "height": 460.796875,
+        "top": 307.625,
+        "right": 798.0625,
+        "bottom": 768.421875,
+        "left": 55.625
+      }
+    },
+    {
+      "name": "mobile-long-source",
+      "screenshot": "[not retained: visual/after-mobile-long-source.png]",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "bodyWidth": 390,
+      "scrollY": 1012,
+      "headerBottom": 158.703125,
+      "headings": [
+        {
+          "text": "Synthetic multi-page review and selection exercise",
+          "top": 235
+        },
+        {
+          "text": "Extracted content",
+          "top": 1061
+        },
+        {
+          "text": "Recommend a disposition",
+          "top": 1730
+        },
+        {
+          "text": "Analyst Guide \u2197",
+          "top": 3101
+        },
+        {
+          "text": "Recent audit events",
+          "top": 3111
+        }
+      ],
+      "active": {
+        "tag": "PRE",
+        "id": "document-text",
+        "top": 202.125
+      },
+      "source": {
+        "x": 13.796875,
+        "y": 202.125,
+        "width": 362.40625,
+        "height": 438.875,
+        "top": 202.125,
+        "right": 376.203125,
+        "bottom": 641,
+        "left": 13.796875
+      }
+    },
+    {
+      "name": "reflow720-long-source",
+      "screenshot": "[not retained: visual/after-reflow720-long-source.png]",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD",
+      "viewport": {
+        "width": 720,
+        "height": 500
+      },
+      "width": 720,
+      "bodyWidth": 720,
+      "scrollY": 779,
+      "headerBottom": 115.984375,
+      "headings": [
+        {
+          "text": "Synthetic multi-page review and selection exercise",
+          "top": 193
+        },
+        {
+          "text": "Extracted content",
+          "top": 782
+        },
+        {
+          "text": "Recommend a disposition",
+          "top": 1236
+        },
+        {
+          "text": "Analyst Guide \u2197",
+          "top": 2397
+        },
+        {
+          "text": "Recent audit events",
+          "top": 2407
+        }
+      ],
+      "active": {
+        "tag": "PRE",
+        "id": "document-text",
+        "top": 120.296875
+      },
+      "source": {
+        "x": 13.796875,
+        "y": 120.296875,
+        "width": 692.40625,
+        "height": 260,
+        "top": 120.296875,
+        "right": 706.203125,
+        "bottom": 380.296875,
+        "left": 13.796875
+      }
+    },
+    {
+      "name": "reflow720-ask-form-first",
+      "screenshot": "[not retained: visual/after-reflow720-ask-form-first.png]",
+      "url": "http://127.0.0.1:8014/documents/QA-LONG-RECORD/ask",
+      "viewport": {
+        "width": 720,
+        "height": 500
+      },
+      "width": 720,
+      "bodyWidth": 720,
+      "scrollY": 0,
+      "headerBottom": 115.984375,
+      "headings": [
+        {
+          "text": "Ask a question about an excerpt",
+          "top": 193
+        },
+        {
+          "text": "Prepare a focused question",
+          "top": 402
+        },
+        {
+          "text": "Synthetic multi-page review and selection exercise",
+          "top": 1487
+        }
+      ],
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "top": 0
+      },
+      "source": null
+    }
+  ],
+  "javascript_errors": [],
+  "credentials_included": false
+}
