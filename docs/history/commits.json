@@ -1,5 +1,5 @@
 {
-  "snapshot_at_utc": "2026-12-12T19:12:29.362269+00:00",
+  "snapshot_at_utc": "2026-12-12T19:23:39.695642+00:00",
   "commits": [
     {
       "sha": "4371eaddaa8d3b4cca547c8523e023c6c3181e87",
@@ -38991,6 +38991,106 @@
       "summary_basis": "curated against the actual first-parent diff",
       "nonpublic_path_count_omitted": 0,
       "commit_url": "https://github.com/kagoeckner/declassify/commit/19bb7452793ed43d0ed10ebe53e46d70a3e56f0c",
+      "diff_basis": "first-parent tree comparison"
+    },
+    {
+      "sha": "9edd9420194408509f6d17c675eb1b2ffb4f7cdd",
+      "committed_at_original": "2026-12-12T14:13:55-05:00",
+      "committed_at_new_york": "2026-12-12T14:13:55-05:00",
+      "subject": "Record README and professor review organization in project history",
+      "display_subject": "Record README and professor review organization in project history",
+      "parents": [
+        "19bb7452793ed43d0ed10ebe53e46d70a3e56f0c"
+      ],
+      "repositories_seen_in": [
+        "declassify"
+      ],
+      "primary_repository": "declassify",
+      "reflog_only_in": [],
+      "only_retained_by_reflogs": false,
+      "canonical_main_reachable": true,
+      "canonical_origin_main_tracking_reachable": true,
+      "repository_main_reachable": true,
+      "repository_origin_main_tracking_reachable": true,
+      "summary_bullets": [
+        "Extended the readable history with the README, education handoff, and professor-review organization commits and their evidenced pushes.",
+        "Updated functional summaries, deduplicated metadata, and the verified organization-push window while keeping subsequent maintenance outside the recorded cutoff."
+      ],
+      "changed_files": [
+        {
+          "path": "PROJECT_HISTORY.txt",
+          "added_lines": 111,
+          "deleted_lines": 5
+        },
+        {
+          "path": "docs/history/commits.json",
+          "added_lines": 293,
+          "deleted_lines": 1
+        },
+        {
+          "path": "docs/history/provenance.json",
+          "added_lines": 24,
+          "deleted_lines": 15
+        },
+        {
+          "path": "docs/history/pushes.json",
+          "added_lines": 150,
+          "deleted_lines": 1
+        }
+      ],
+      "summary_basis": "curated against the actual first-parent diff",
+      "nonpublic_path_count_omitted": 0,
+      "commit_url": "https://github.com/kagoeckner/declassify/commit/9edd9420194408509f6d17c675eb1b2ffb4f7cdd",
+      "diff_basis": "first-parent tree comparison"
+    },
+    {
+      "sha": "e9de569d5910b7109876ab5d95a6ffe84fd05834",
+      "committed_at_original": "2026-12-12T14:20:21-05:00",
+      "committed_at_new_york": "2026-12-12T14:20:21-05:00",
+      "subject": "Link organized professor review and record current video preparation",
+      "display_subject": "Link organized professor review and record current video preparation",
+      "parents": [
+        "3e0ddad1e528101c97490f46cc3302fd81e2fe4a"
+      ],
+      "repositories_seen_in": [
+        "education"
+      ],
+      "primary_repository": "education",
+      "reflog_only_in": [],
+      "only_retained_by_reflogs": false,
+      "canonical_main_reachable": false,
+      "canonical_origin_main_tracking_reachable": false,
+      "repository_main_reachable": true,
+      "repository_origin_main_tracking_reachable": true,
+      "summary_bullets": [
+        "Linked START_HERE, the implementation/test map, and grouped application/deployment evidence from the education final-project overview.",
+        "Advanced the canonical declassify submodule to 9edd9420 and recorded the organized review path, documentation checks, and local narration/recording-plan handoff with the finished video still outstanding."
+      ],
+      "changed_files": [
+        {
+          "path": "ms_ai_cua/cloud_computing_510/final_project/DEVELOPMENT_NOTES.txt",
+          "added_lines": 43,
+          "deleted_lines": 0
+        },
+        {
+          "path": "ms_ai_cua/cloud_computing_510/final_project/README.md",
+          "added_lines": 3,
+          "deleted_lines": 0
+        },
+        {
+          "path": "ms_ai_cua/cloud_computing_510/final_project/declassify",
+          "added_lines": 1,
+          "deleted_lines": 1
+        },
+        {
+          "path": "ms_ai_cua/cloud_computing_510/final_project/session_1/NEXT_SESSION.txt",
+          "added_lines": 43,
+          "deleted_lines": 0
+        }
+      ],
+      "summary_basis": "curated against the actual first-parent diff",
+      "nonpublic_path_count_omitted": 0,
+      "commit_url": "https://github.com/kagoeckner/education/commit/e9de569d5910b7109876ab5d95a6ffe84fd05834",
       "diff_basis": "first-parent tree comparison"
     }
   ]

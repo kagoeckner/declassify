@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "snapshot_at_utc": "2026-12-12T19:12:29.362269+00:00",
+  "snapshot_at_utc": "2026-12-12T19:23:39.695642+00:00",
   "display_timezone": "America/New_York",
-  "unique_commits": 108,
-  "canonical_commits": 58,
-  "additional_commits": 50,
-  "verified_push_records": 25,
+  "unique_commits": 110,
+  "canonical_commits": 59,
+  "additional_commits": 51,
+  "verified_push_records": 27,
   "sources": [
     {
       "repository_id": "declassify",
       "role": "canonical project",
       "repository_url": "https://github.com/kagoeckner/declassify",
-      "head": "19bb7452793ed43d0ed10ebe53e46d70a3e56f0c",
-      "selected_commits": 58,
-      "ref_reachable_selected": 58,
+      "head": "9edd9420194408509f6d17c675eb1b2ffb4f7cdd",
+      "selected_commits": 59,
+      "ref_reachable_selected": 59,
       "reflog_only_selected": 0,
-      "shared_with_canonical": 58,
+      "shared_with_canonical": 59,
       "additional_to_canonical": 0,
-      "main_reachable_selected": 58,
+      "main_reachable_selected": 59,
       "local_only_selected": 0,
       "branch_names": [
         "main"
@@ -27,13 +27,13 @@
       "repository_id": "education",
       "role": "project-scoped education history",
       "repository_url": "https://github.com/kagoeckner/education",
-      "head": "3e0ddad1e528101c97490f46cc3302fd81e2fe4a",
-      "selected_commits": 47,
-      "ref_reachable_selected": 47,
+      "head": "e9de569d5910b7109876ab5d95a6ffe84fd05834",
+      "selected_commits": 48,
+      "ref_reachable_selected": 48,
       "reflog_only_selected": 0,
       "shared_with_canonical": 0,
-      "additional_to_canonical": 47,
-      "main_reachable_selected": 38,
+      "additional_to_canonical": 48,
+      "main_reachable_selected": 39,
       "local_only_selected": 9,
       "branch_names": [
         "backup/pre-large-file-cleanup-2026-08-14",
@@ -294,6 +294,24 @@
       "before": "c40632b0ba04504566c94585b9ce4998697fde5d",
       "push_started_at_utc": "2026-12-12T19:11:30.726173+00:00",
       "push_finished_at_utc": "2026-12-12T19:11:32.390578+00:00",
+      "remote_head_verified": true
+    },
+    {
+      "source_label": "organization history publication J",
+      "repository": "declassify",
+      "head": "9edd9420194408509f6d17c675eb1b2ffb4f7cdd",
+      "before": "19bb7452793ed43d0ed10ebe53e46d70a3e56f0c",
+      "push_started_at_utc": "2026-12-12T19:13:58.622709+00:00",
+      "push_finished_at_utc": "2026-12-12T19:14:00.448435+00:00",
+      "remote_head_verified": true
+    },
+    {
+      "source_label": "professor review and handoff link publication K",
+      "repository": "education",
+      "head": "e9de569d5910b7109876ab5d95a6ffe84fd05834",
+      "before": "3e0ddad1e528101c97490f46cc3302fd81e2fe4a",
+      "push_started_at_utc": "2026-12-12T19:20:24.744610+00:00",
+      "push_finished_at_utc": "2026-12-12T19:20:26.197579+00:00",
       "remote_head_verified": true
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "snapshot_at_utc": "2026-12-12T19:12:29.362269+00:00",
+  "snapshot_at_utc": "2026-12-12T19:23:39.695642+00:00",
   "pushes": [
     {
       "repository": "document_release_tool",
@@ -820,6 +820,80 @@
         "Added a prominent START_HERE review path plus repository, cloud-evidence, December12-results, and implementation/test indexes so a professor can find requirements, code, reproduction steps, materials, and genuine history.",
         "Grouped current evidence and earlier trials by their dated scope, linked source features to focused tests, and clarified that navigation changes do not rerun deployment or validation.",
         "Updated the requirements, curation, and customer/domain notes to the current deliverable status: narration and recording plan prepared locally, with recording, assembly, accessible final video, and course-platform submission still outstanding."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "declassify",
+      "ref": "refs/heads/main",
+      "head": "9edd9420194408509f6d17c675eb1b2ffb4f7cdd",
+      "before": "19bb7452793ed43d0ed10ebe53e46d70a3e56f0c",
+      "related_project_commit_ids": [
+        "9edd9420194408509f6d17c675eb1b2ffb4f7cdd"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-12T14:14:00-05:00",
+          "source_repository": "declassify",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        },
+        {
+          "kind": "verified_successful_push_receipt",
+          "recorded_at": "2026-12-12T19:14:00.448435+00:00",
+          "source_label": "organization history publication J",
+          "push_started_at_utc": "2026-12-12T19:13:58.622709+00:00",
+          "push_finished_at_utc": "2026-12-12T19:14:00.448435+00:00",
+          "remote_head_verified": true,
+          "ref_basis": "explicit receipt ref",
+          "time_basis": "operator-recorded successful push completion; exact server event instant unavailable"
+        }
+      ],
+      "display_time_new_york": "2026-12-12T14:14:00.448435-05:00",
+      "display_time_basis": "operator-recorded successful push completion; exact server event instant unavailable",
+      "server_event_time_known": false,
+      "commit_association_basis": "verified successful push before/head interval; only project-scoped commits are identified here",
+      "summary_bullets": [
+        "Extended the readable history with the README, education handoff, and professor-review organization commits and their evidenced pushes.",
+        "Updated functional summaries, deduplicated metadata, and the verified organization-push window while keeping subsequent maintenance outside the recorded cutoff."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "education",
+      "ref": "refs/heads/main",
+      "head": "e9de569d5910b7109876ab5d95a6ffe84fd05834",
+      "before": "3e0ddad1e528101c97490f46cc3302fd81e2fe4a",
+      "related_project_commit_ids": [
+        "e9de569d5910b7109876ab5d95a6ffe84fd05834"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-12T14:20:26-05:00",
+          "source_repository": "education",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        },
+        {
+          "kind": "verified_successful_push_receipt",
+          "recorded_at": "2026-12-12T19:20:26.197579+00:00",
+          "source_label": "professor review and handoff link publication K",
+          "push_started_at_utc": "2026-12-12T19:20:24.744610+00:00",
+          "push_finished_at_utc": "2026-12-12T19:20:26.197579+00:00",
+          "remote_head_verified": true,
+          "ref_basis": "explicit receipt ref",
+          "time_basis": "operator-recorded successful push completion; exact server event instant unavailable"
+        }
+      ],
+      "display_time_new_york": "2026-12-12T14:20:26.197579-05:00",
+      "display_time_basis": "operator-recorded successful push completion; exact server event instant unavailable",
+      "server_event_time_known": false,
+      "commit_association_basis": "verified successful push before/head interval; only project-scoped commits are identified here",
+      "summary_bullets": [
+        "Linked START_HERE, the implementation/test map, and grouped application/deployment evidence from the education final-project overview.",
+        "Advanced the canonical declassify submodule to 9edd9420 and recorded the organized review path, documentation checks, and local narration/recording-plan handoff with the finished video still outstanding."
       ],
       "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
     }
