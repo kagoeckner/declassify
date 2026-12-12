@@ -56,7 +56,15 @@ code { color: #41566a; font: .77rem/1.4 ui-monospace, SFMono-Regular, Menlo, Con
 .project-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
 .project-actions .button.primary { color: var(--navy); background: var(--gold); border-color: var(--gold); }
 .project-actions .button.secondary { color: white; background: transparent; border-color: #8fa8bd; }
-.project-boundary { padding: 1rem 1.15rem; color: #334d61; background: #edf4fa; border: 1px solid #b9d2e5; border-left: 5px solid var(--blue); font-size: .84rem; }
+.project-iterations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.7rem; margin-top: 2rem; }
+.project-iteration { display: flex; flex-direction: column; padding-top: 1.35rem; border-top: 1px solid #58708e; }
+.project-iteration h2 { color: white; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.3; }
+.project-iteration h2 span { white-space: nowrap; color: #bcd8ed; }
+.project-iteration > p:not(.eyebrow) { color: #dce8f0; font-size: 1rem; line-height: 1.65; }
+.project-iteration .project-actions { margin-top: auto; align-items: stretch; }
+.project-iteration .button { line-height: 1.35; }
+.project-history-link { margin: -.8rem 0 1.5rem; font-size: .88rem; }
+.button:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
 .split-heading, .review-heading, .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .heading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
 .document-action-stack { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-start; gap: .65rem; }
@@ -257,6 +265,7 @@ td small { color: var(--muted); }
   .site-header { gap: .6rem; padding: .6rem .8rem; }
   .site-header nav { overflow-x: auto; }
   .project-hero { padding: 1.4rem 1.1rem; }
+  .project-iterations { grid-template-columns: 1fr; gap: 1.6rem; }
   .project-actions .button { width: 100%; }
   .publication-actions { align-items: flex-start; flex-direction: column; }
   .metric-grid, .metric-grid.queue-summary, .content-grid { grid-template-columns: 1fr; }

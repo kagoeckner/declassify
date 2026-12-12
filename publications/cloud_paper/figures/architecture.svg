@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="250.2" height="278" preserveAspectRatio="xMinYMin meet" viewBox="0 0 250 278" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="250.2" height="278"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-278)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="5" y="3" width="240.2" height="217" rx="6" ry="6" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="12" y="207" style="font-family: Noto Sans, sans-serif; font-weight: bold; font-size: 9.2px;fill: rgb(3%,19%,33%); stroke:none;" transform="translate(0,414) scale(1,-1)">AWS EC2 — one host</text>
+			<rect x="60" y="239" width="130" height="33" rx="4" ry="4" style="stroke: rgb(73%,78%,82%); stroke-linecap: butt; stroke-width: 0.65; fill: rgb(92%,95%,96%); fill-rule: evenodd;"/>
+			<text x="105.9422" y="258.0" style="font-family: Noto Sans, sans-serif; font-weight: bold; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,516) scale(1,-1)">Browser</text>
+			<text x="94.26740000000001" y="246.8" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,493) scale(1,-1)">signed-in user</text>
+			<rect x="63" y="164" width="124" height="35" rx="4" ry="4" style="stroke: rgb(73%,78%,82%); stroke-linecap: butt; stroke-width: 0.65; fill: rgb(92%,95%,96%); fill-rule: evenodd;"/>
+			<text x="109.3324" y="184.0" style="font-family: Noto Sans, sans-serif; font-weight: bold; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,368) scale(1,-1)">NGINX</text>
+			<text x="97.6806" y="172.8" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,345) scale(1,-1)">HTTPS proxy</text>
+			<path d="M 125,238 L 125,201 Z" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="125 201, 127.1748 205.5022, 122.8252 205.5022" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,19%,33%); fill-rule: evenodd;"/>
+			<text x="134" y="224" style="font-family: Noto Sans, sans-serif; font-size: 9px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,448) scale(1,-1)">HTTPS 443</text>
+			<rect x="57" y="102" width="136" height="41" rx="4" ry="4" style="stroke: rgb(73%,78%,82%); stroke-linecap: butt; stroke-width: 0.65; fill: rgb(92%,95%,96%); fill-rule: evenodd;"/>
+			<text x="107.56139999999999" y="125.0" style="font-family: Noto Sans, sans-serif; font-weight: bold; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,250) scale(1,-1)">FastAPI</text>
+			<text x="70.37960000000001" y="113.8" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,227) scale(1,-1)">identity + owner + source</text>
+			<path d="M 125,163 L 125,145 Z" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="125 145, 127.1748 149.5022, 122.8252 149.5022" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,19%,33%); fill-rule: evenodd;"/>
+			<text x="135" y="150" style="font-family: Noto Sans, sans-serif; font-size: 9px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,300) scale(1,-1)">private</text>
+			<rect x="10" y="20" width="110" height="48" rx="4" ry="4" style="stroke: rgb(73%,78%,82%); stroke-linecap: butt; stroke-width: 0.65; fill: rgb(92%,95%,96%); fill-rule: evenodd;"/>
+			<text x="35.215" y="52.1" style="font-family: Noto Sans, sans-serif; font-weight: bold; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,104) scale(1,-1)">vLLM / Qwen</text>
+			<text x="28.370200000000004" y="40.900000000000006" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,81) scale(1,-1)">private inference</text>
+			<text x="44.833600000000004" y="29.700000000000006" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,59) scale(1,-1)">6 GiB cap</text>
+			<rect x="133" y="20" width="107" height="48" rx="4" ry="4" style="stroke: rgb(73%,78%,82%); stroke-linecap: butt; stroke-width: 0.65; fill: rgb(92%,95%,96%); fill-rule: evenodd;"/>
+			<text x="171.5868" y="52.1" style="font-family: Noto Sans, sans-serif; font-weight: bold; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,104) scale(1,-1)">SQLite</text>
+			<text x="154.369" y="40.900000000000006" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,81) scale(1,-1)">app-owned file</text>
+			<text x="155.5558" y="29.700000000000006" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,59) scale(1,-1)">persistent EBS</text>
+			<path d="M 91,101 L 65,70 Z" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="65 70, 69.55953 72.052, 66.22686 74.84715" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,19%,33%); fill-rule: evenodd;"/>
+			<path d="M 159,101 L 186,70 Z" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="186 70, 184.683 74.82344, 181.403 71.96667" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,19%,33%); fill-rule: evenodd;"/>
+			<text x="12" y="81" style="font-family: Noto Sans, sans-serif; font-size: 9px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,162) scale(1,-1)">private API</text>
+			<text x="184" y="81" style="font-family: Noto Sans, sans-serif; font-size: 9px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,162) scale(1,-1)">database</text>
+		</g>
+	</g>
+</svg>

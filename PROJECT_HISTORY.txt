@@ -1,0 +1,981 @@
+DECLASSIFY — PROJECT COMMIT AND PUSH HISTORY
+============================================================
+Snapshot: 2026-12-12T13:16:26.753408-05:00 (America/New_York)
+Canonical captured HEAD: 6fde8c5caf72f5527926473d549cb5e3bc8ea28b
+99 unique relevant commits; 52 in the canonical repository; 16 evidenced push records.
+
+READING THIS LOG
+------------------------------------------------------------
+Every commit entry has its full SHA, actual Git commit date, change title
+and one to three concrete change bullets checked against its diff.
+Titles use neutral wording where needed; exact original Git subjects
+remain in docs/history/commits.json. Times are displayed in New York; original
+timestamp offsets and exact changed-file metadata are retained in
+docs/history/commits.json.
+Shared SHAs appear once. A local branch entry is not proof of publication.
+Commit dates and push evidence are separate. Changes after this cutoff,
+including the commit that records this log, appear in Git and the next refresh.
+
+SOURCE COVERAGE
+------------------------------------------------------------
+declassify: 52 selected; 52 shared with canonical; 0 outside that repository main.
+education: 44 selected; 0 shared with canonical; 9 outside that repository main.
+document_release_tool: 2 selected; 0 shared with canonical; 0 outside that repository main.
+The canonical history includes all 39 ref-reachable original cloud-application commits; shared SHAs are counted once.
+Additional original cloud records retained only by reflogs: 1; no publication is inferred.
+
+1. CANONICAL PROJECT TIMELINE
+============================================================
+2026-08-13T13:48:39-04:00  9594c3374f4246c80b131176f5af3c328ad6f2f6
+Change: Publish declassify course project
+Repository: declassify
+  - Published the public course-project website with project materials, a guidance library and a
+    browser-based review demonstration.
+  - Added fictional source PDFs and a local review workflow with preliminary assessments, deliberate advice
+    reveal, reasoned blackout annotations and review history.
+
+2026-08-13T14:03:00-04:00  c33967e5bfb42a9578bd28a35cf8ee951111247e
+Change: Simplify top navigation
+Repository: declassify
+  - Removed the paper and presentation links from the header navigation while retaining their project-page
+    access.
+
+2026-08-13T14:05:24-04:00  3421942252692f9f98606330a972418bfc6e1efd
+Change: Keep only guidance in header navigation
+Repository: declassify
+  - Reduced the header navigation to Policy Guidance and changed the brand from a home link to a static
+    label.
+
+2026-08-13T14:07:53-04:00  74520a9873f229b188d2008cf3f88f35cb6fec8c
+Change: Remove repetitive submission cards
+Repository: declassify
+  - Removed duplicate paper, presentation and demonstration cards from the project home, leaving the main
+    action buttons and demonstration boundary.
+
+2026-08-13T14:11:03-04:00  14f58748d112ef2cc5433fb0d29f63ffc2527f8d
+Change: Prioritize demo and link logo home
+Repository: declassify
+  - Made Try the demo the primary project-page action and restored the logo as a link back to the project
+    home.
+
+2026-12-02T20:35:53-05:00  350fb1b9b65fd7ad86c51e632d77663ac70bec2b
+Change: Establish sanitized portal baseline for cloud final
+Repository: declassify
+  - Established the cloud-project baseline from the existing FastAPI/Jinja portal, including SQLite records,
+    login/session controls, policy checks and the fictional review workflow.
+  - Documented the proposed private-model deployment, reused-source attribution and requirement gaps, while
+    excluding existing credentials and runtime state.
+
+2026-12-06T13:02:44-05:00  739d15689fe46ab4e0c702d7e46cb2c1625bfa50
+Change: Implement prompted admin setup and revocable user accounts
+Repository: declassify
+  - Added one-time administrator bootstrap with hidden password prompts and refusal to initialize over an
+    existing administrator or known demo-account database.
+  - Added administrator-only regular-account creation and deactivation; deactivation revokes sessions while
+    preserving attributed work.
+
+2026-12-06T14:00:38-05:00  93d6a64cd985e486c5fb8f014a49a293e4ea2787
+Change: Persist owned answer drafts and enforce session revocation
+Repository: declassify
+  - Persisted generated drafts with their source, question, prompt, model revision and timing, with
+    owner-scoped lookup and saved-answer lists.
+  - Made Save idempotent and rechecked the originating session before storing or exposing work, including
+    after logout or account revocation.
+
+2026-12-06T14:00:38-05:00  9784e01d0329a698935ef32e0199ea97f7198235
+Change: Add bounded private Qwen question adapter
+Repository: declassify
+  - Added the fixed private Qwen factual-question adapter with bounded source/question input, context/output
+    budgets and a single in-flight generation slot.
+  - Validated endpoint configuration, response size/model identity and elapsed limits, returning controlled
+    busy, unavailable, timeout and invalid-response failures.
+
+2026-12-06T14:00:59-05:00  323ff974522fb094152570ecc7f559bb0f49d6df
+Change: Add question review and owned answer saving
+Repository: declassify
+  - Added authenticated Ask, draft-review, Save and Saved answers pages for factual questions about exact
+    source excerpts.
+  - Connected private inference to server-stored answer IDs so users can retrieve their own work without
+    accepting browser-supplied model output or another user's answer.
+
+2026-12-06T14:25:46-05:00  5216baedc9bd6cc5e8e1018305ff31f27251e85e
+Change: Document Friday alignment and bundle standalone model evidence
+Repository: declassify
+  - Mapped Friday's course clarifications to the account, database, protocol, request-history and deployment
+    requirements.
+  - Bundled the standalone model bootstrap/probe helpers and sanitized historical trial evidence,
+    distinguishing model-only proof from an application deployment.
+
+2026-12-06T14:25:46-05:00  5ec954c6c1f7ed93aa61205b853155ba074ae548
+Change: Align password hashing and request history with class requirements
+Repository: declassify
+  - Switched new password storage to the password library's Argon2 API and upgraded legacy hashes only after
+    successful authentication.
+  - Journaled model attempts before generation and recorded completion or failure even when no answer is
+    saved; late results still require an active originating session.
+
+2026-12-06T15:00:51-05:00  a5fb8d546d437e63da70c1242f500b17e521fdeb
+Change: Add grounded guidance comparisons and fixed model evaluation
+Repository: declassify
+  - Added experimental comparisons between a record excerpt and a selected guidance passage, with structured
+    support and exact-quote validation.
+  - Added a fixed synthetic factual/guidance evaluation runner that separates service failures from scored
+    outputs and leaves human review required.
+
+2026-12-06T15:00:52-05:00  0f2210681d361000bce99c112ab5cd9e25e73376
+Change: Show guidance evidence and persist owned comparison snapshots
+Repository: declassify
+  - Displayed searchable guidance provenance, policy evidence and outstanding review checks alongside the
+    record.
+  - Allowed guidance-comparison questions and preserved the selected guidance/context snapshot with the
+    owner's generation history.
+
+2026-12-06T15:00:52-05:00  4ebe1a1542986f1a418520072c349435e239d9fa
+Change: Verify guidance provenance and correct source citations
+Repository: declassify
+  - Verified local guidance snapshots against recorded hashes and checked quoted passages against extracted
+    source text before offering them as evidence.
+  - Corrected policy citations and attached source/version metadata to supported findings, omitting
+    unverifiable passages.
+
+2026-12-06T15:13:15-05:00  830c0b4853754542b823433833da595f9ca6c5fb
+Change: Record real model evaluation and experimental guidance limits
+Repository: declassify
+  - Recorded the real-model trial's factual errors and unusable guidance responses, retaining the evaluation
+    limits rather than treating execution as acceptance.
+  - Labeled guidance comparison experimental in the question form and warned users to check factual drafts
+    against the excerpt.
+
+2026-12-06T15:28:05-05:00  39e9151ff0bd08f202b0d6ea1760f6ce819e2d35
+Change: Review platform security and intelligence model supply-chain risks
+Repository: declassify
+  - Documented platform threats, missing operational controls and model supply-chain risks, including
+    provenance, poisoning, prompt injection and update concerns.
+  - Separated implemented prototype controls from the additional validation and authorization required for
+    sensitive-data use.
+
+2026-12-06T17:09:07-05:00  a3fef47ae734672d9a2b02e5e022ad48561c3d00
+Change: Enforce case assignment and atomic authorized policy transitions
+Repository: declassify
+  - Added transactional case claims and administrator assignments, enforcing active actors and current case
+    access for recommendations and generated work.
+  - Made assessment, decision and downstream policy transitions recheck authorization and expected state
+    inside the database transaction, with recorded support exposure.
+
+2026-12-06T17:12:11-05:00  bec2047e9eb8ee7150647ce87b771dd01e72d100
+Change: Protect local storage and reconcile authorization during restore
+Repository: declassify
+  - Required private storage directories and regular database files, rejecting unsafe traversal, permissions
+    and symlink-based paths.
+  - Added consistent SQLite backups and external audit checkpoints; restore verifies integrity and
+    reconciles current identities/revocations so old snapshots cannot revive access.
+
+2026-12-06T17:26:02-05:00  2d239e87468db9e714e2887dfe2ce1e38ec6cbe3
+Change: Prepare hardened HTTPS deployment and verify artifact integrity
+Repository: declassify
+  - Added pinned-image Compose deployment with a public TLS proxy, private application/model networks,
+    nonroot users and read-only container roots.
+  - Added protected model-key file loading, HTTPS-origin validation and startup checks for pinned
+    model/cache artifacts.
+  - Added hash-locked runtime installation, artifact verification and an operator deployment/recovery
+    runbook.
+
+2026-12-06T17:27:22-05:00  dc789267c005661e88742e858735720eae868b73
+Change: Apply case permissions and verified HTTPS security workflows
+Repository: declassify
+  - Applied current case permissions to review, source, question, answer and export routes, returning
+    unavailable results for inaccessible records.
+  - Added claim/assignment controls and checked submitted evidence and redaction payloads before authorized
+    policy transitions.
+  - Extended HTTP and real-proxy regressions for HTTPS, session/role checks, origin/CSRF enforcement and
+    unauthorized case access.
+
+2026-12-06T17:32:50-05:00  847ec23bf41b4ee910d1654ed856059e32b19634
+Change: Record verified security hardening and deployment acceptance boundary
+Repository: declassify
+  - Recorded dependency installation, configuration and security-hardening checks with their actual scope
+    and remaining deployment-acceptance boundary.
+  - Updated operating documentation to retain the experimental model-quality limitation and distinguish
+    local checks from an AWS acceptance run.
+
+2026-12-06T17:56:38-05:00  556d5d7c528662a42ddbe635dbf31b6523ca49ef
+Change: Audit whole-course alignment and clarify final delivery requirements
+Repository: declassify
+  - Mapped the written final and whole-course concepts to implemented behavior, permitted class choices and
+    outstanding delivery evidence.
+  - Expanded the deployment runbook's pinned-model preparation, private-service reachability and
+    actual-restart verification instructions.
+
+2026-12-06T18:06:25-05:00  76f3c97903794bfd4042aaf487b72401a8c0a553
+Change: Add real HTTPS acceptance checks across application restart
+Repository: declassify
+  - Added a two-phase trusted-HTTPS acceptance harness for administrator-created accounts, regular-user
+    model generation, owned saving and retrieval across an externally performed app restart.
+  - Checked cross-owner denial, forbidden regular-user account creation and both open-session and
+    fresh-login denial after revocation.
+
+2026-12-06T18:15:47-05:00  28c14b7b7a4731532f29f91d52e3d0d459c48ac4
+Change: Provide a private executable cache for vLLM native kernels
+Repository: declassify
+  - Added a model-owned mode-0700 executable tmpfs for Triton kernel artifacts and pointed the Triton cache
+    to it.
+
+2026-12-06T18:18:40-05:00  bb412ed2a44b3dba0e2b7f2b17f9134cd37b3125
+Change: Route native temporary libraries through the executable model cache
+Repository: declassify
+  - Pointed TMPDIR to the private executable model cache so temporary native libraries can be loaded by
+    vLLM.
+
+2026-12-06T18:33:12-05:00  e048cc2d6f445d803d7726fc978d2a20957050aa
+Change: Record verified AWS workflow, private runtime and recovery evidence
+Repository: declassify
+  - Recorded actual AWS HTTPS/account/ownership checks, real Qwen successes and failures, and saved-result
+    retrieval after an application restart.
+  - Documented the private runtime boundary and consistent backup/new-copy restore evidence without
+    presenting them as high availability or general model acceptance.
+
+2026-12-09T19:50:27-05:00  3b555e99662e8ac6e4549e06c0a9ff82811f015b
+Change: Introduce the analyst workflow and link the mock desk guide
+Repository: declassify
+  - Introduced the analyst's source-review, supported-recommendation and routing steps on the queue page,
+    with a direct link to the mock desk guide.
+
+2026-12-09T20:04:54-05:00  bddb6511bbbe24de1aed39a1bb1be265c3c3aa45
+Change: Validate complete analyst submissions and preserve editable error state
+Repository: declassify
+  - Required a disposition and rationale, validated evidence selections and candidate-redaction reasons, and
+    rejected incomplete partial-declassification submissions.
+  - Redisplayed correctable submission errors with the analyst's editable choices and annotations intact
+    instead of discarding the form.
+
+2026-12-09T20:19:28-05:00  129aafc22de458539e8bd097e39b7eb147fc3e9b
+Change: Advance assigned work and safely claim the next available case
+Repository: declassify
+  - Opened pending assigned work first and atomically claimed one eligible available case only when the
+    analyst had no next assignment.
+  - Added next-case navigation and empty-queue explanations without reserving multiple cases through
+    repeated navigation requests.
+
+2026-12-09T20:20:37-05:00  572eb96fcd5fa8c065c049d2412fe85c2cdedd64
+Change: Describe the next workflow authority in the analyst overview
+Repository: declassify
+  - Reworded the analyst overview to describe passing a supported recommendation to the next authority in
+    the workflow.
+
+2026-12-09T20:21:27-05:00  60758acd6980bf8ce96e7f5ca1a1a7b606e332c5
+Change: Frame the analyst introduction around fragmented review work
+Repository: declassify
+  - Explained the problem of scattered source, guidance, annotations and earlier decisions, and the
+    workspace's role in bringing them together.
+
+2026-12-09T20:28:44-05:00  53a44009d1e1db08feb47804bac60041dcf20407
+Change: Present the verified mock desk guide in the shared site layout
+Repository: declassify
+  - Presented the verified mock desk guide inside the shared application layout, with a clear unavailable
+    state when its source cannot be verified.
+
+2026-12-09T20:45:10-05:00  6271f59bb6c5256caaa1e8e119375af622f1bfc9
+Change: Promote the analyst training guide and unify supporting publication readers
+Repository: declassify
+  - Promoted the Analyst Guide across review/question pages and separated it from the searchable supporting
+    publication catalogue.
+  - Added shared publication readers and page-aware citation links so verified references open with
+    consistent navigation and source context.
+
+2026-12-09T20:53:41-05:00  c42759bef6eea7b2b45633c3a423d21a3b47a72b
+Change: Build the review queue before opening a claimed case
+Repository: declassify
+  - Kept analysts on the queue when claiming cases so they can prepare several assignments before beginning
+    review.
+  - Added Start queue to open existing pending work without automatically claiming another unassigned case.
+
+2026-12-09T21:05:17-05:00  ae0c710d2dadc809100779c8fd26329255537cf3
+Change: Add selected-text blackouts and a running candidate redaction panel
+Repository: declassify
+  - Added source-text selection and a reason dialog for candidate blackouts, with an editable running list
+    and precise source offsets.
+  - Rendered saved candidate annotations separately from the original text and explained that visible
+    blackouts do not sanitize the source PDF.
+
+2026-12-09T21:30:19-05:00  8924c1064b79cba06d8bd117365eacaf12a5ded8
+Change: Fix workflow and usability defects found in browser review
+Repository: declassify
+  - Warned before leaving unsent reviews and rejected a no-redaction disposition that still contains
+    candidate blackouts.
+  - Added recoverable expired-login and missing-page views while preserving denial statuses and JSON API
+    behavior.
+  - Improved retained-assignment recovery, claimable-case search and audit filtering/pagination, with
+    consistent dates and workload labels.
+
+2026-12-09T21:35:26-05:00  57de35fe4c5abd9ff5d5213859ef003b3a28f313
+Change: Document agent usability review and before-and-after evidence
+Repository: declassify
+  - Documented reproduced administrator/analyst usability defects, fixes and before/after retests across
+    desktop and narrow layouts.
+  - Separated draft-storage/access checks from real-model quality evidence and recorded the limitations of
+    the browser review.
+
+2026-12-09T21:44:25-05:00  9f02715fe2852ee1bf48322be6310b87ce6e112a
+Change: Preview available cases before claiming or starting review
+Repository: declassify
+  - Added audited read-only previews of currently unassigned eligible cases without reserving them or
+    granting another analyst's case access.
+  - Offered Claim and add to queue or Start working now from the preview, preserving the originating
+    search/status context.
+
+2026-12-09T21:59:42-05:00  c40d603584f39b862d0846469f738a34a0ee6e9a
+Change: Open review suggestions in a dialog while preserving the draft
+Repository: declassify
+  - Moved deliberate suggestion reveal into an asynchronously loaded dialog so the current recommendation
+    draft stays on the page.
+  - Shared the advisory rationale/evidence rendering and added loading, session-error and focus recovery for
+    the dialog.
+
+2026-12-09T22:20:35-05:00  25b1d5ec923a9dc34a3cb9bc30271260f494c840
+Change: Make administrator assignments and navigation clear and recoverable
+Repository: declassify
+  - Gave administrators an assignment-focused overview with matching-result counts, clear workload scope and
+    recovery links for inactive owners.
+  - Added neutral analyst selection, explicit assignment confirmation and inline recovery when a selected
+    account becomes unavailable.
+  - Carried validated queue filters through record navigation, assignment and return links.
+
+2026-12-09T22:25:36-05:00  3468aa3ae6a1679468cc73f0ae3025e9aceadc5c
+Change: Document fresh administrator usability findings and verified fixes
+Repository: declassify
+  - Recorded fresh administrator journeys covering case discovery, assignment, account creation/revocation
+    and retained-work recovery.
+  - Documented the fixes and desktop/mobile retests for misleading ownership defaults, filter context,
+    workload counts and account-page navigation.
+
+2026-12-09T22:58:40-05:00  fac53cbea3181c4c9299c17c3a0cfd7543c1b29c
+Change: Make analyst review workflows usable and resilient to interruptions
+Repository: declassify
+  - Separated pending, available and history worklists and preserved their context through preview, claim,
+    review and question/answer pages.
+  - Added session/case preflight, recoverable submission failures and saved-result receipts so interruption
+    or a lost response does not silently discard work or invite duplicate submission.
+  - Made generated drafts recoverable with current owner/case checks, and improved question budgeting,
+    busy-state controls and keyboard/touch annotation workflows.
+
+2026-12-09T23:01:51-05:00  738d5d335015095afeb548b74eafff0de3bf60fc
+Change: Document deep analyst usability findings and verified fixes
+Repository: declassify
+  - Documented end-to-end analyst journeys and controlled claim, assignment, session-expiry and
+    response-loss failures with verified fixes.
+  - Recorded desktop/mobile, keyboard and draft-recovery results while retaining the limits of
+    disposable-state browser tests.
+
+2026-12-10T20:31:49-05:00  768186bd1e2e3e79259db54961b37a83301340ff
+Change: Connect project demo button to the AWS analyst and administrator sign-in
+Repository: declassify
+  - Connected Try the demo to the AWS sign-in page and explained that assigned analyst/administrator
+    accounts are used during demonstration windows.
+
+2026-12-11T17:03:32-05:00  4512e83ee8a8103a0ee8cbf6b8b9363fdfaa2b2f
+Change: Fix demo navigation after the AWS host received a new address
+Repository: declassify
+  - Updated the demonstration link after the AWS host received a new address and refreshed the browser's
+    application-script cache key.
+
+2026-12-12T09:27:05-05:00  ea5465fec4287fb022483ed5c9279ad192e42da0
+Change: Update Try the demo to the current HTTPS login
+Repository: declassify
+  - Pointed Try the demo to the current HTTPS login and refreshed the script version so returning visitors
+    receive the new destination.
+
+2026-12-12T10:01:28-05:00  1fc11dc73ab886460590337832784eab723a02cd
+Change: Clarify the cloud prototype and archive the earlier browser exercise
+Repository: declassify
+  - Distinguished the current cloud workspace from the earlier ethics paper/presentation and replaced old
+    browser queue/case routes with an archive notice.
+  - Loaded public guidance on demand and provided a recovery link to workspace guidance when references
+    cannot be retrieved.
+
+2026-12-12T11:36:38-05:00  31d5d8524fa16a66b479507ccb5fd8c9e44a3008
+Change: Remove inactive browser workflow code and load public references separately
+Repository: declassify
+  - Removed inactive client-only account, confidence, assessment and audit logic from the public frontend.
+  - Loaded only seven public references from a small separate dataset and guarded delayed guidance responses
+    from overwriting newer navigation.
+
+2026-12-12T12:17:10-05:00  f2a8a4b7e3f6bc0922e41c486f59ea3e78746fc1
+Change: Integrate the cloud application and preserve its development history
+Repository: declassify
+  - Integrated the original cloud application under cloud/ while preserving its existing development commits
+    through the history merge.
+  - Kept the earlier public website at the repository root and imported the cloud baseline's application,
+    deployment tools, tests and documentation.
+
+2026-12-12T12:32:37-05:00  47d4ee7eaa7b3e140e59ee29e6a6de981b54c9c1
+Change: Bring the reviewed cloud application and evidence into the integrated project
+Repository: declassify
+  - Brought in the reviewed owner-scoped chat workflow, automatically saved conversations and distinct
+    source-bound initial suggestions, alongside the active fictional S/TS corpus.
+  - Added request/login resource gates and the conditional model-dependency boundary checker, retaining
+    known advisories and broader model-quality limits.
+  - Packaged curated deployment/regression evidence and historical operator helpers while excluding
+    credentials, runtime databases and recording material.
+
+2026-12-12T12:32:37-05:00  6fde8c5caf72f5527926473d549cb5e3bc8ea28b
+Change: Document the ethics and cloud iterations and canonical repository layout
+Repository: declassify
+  - Documented the canonical cloud/ application, earlier root website and preserved ethics/cloud histories
+    in the repository entry points.
+  - Added setup, account/restart verification, architecture and measured operating limits, with ignore rules
+    for generated cloud state.
+
+2. ADDITIONAL EDUCATION, EARLIER BETA AND LOCAL TIMELINE
+============================================================
+2025-05-29T15:38:11-04:00  4371eaddaa8d3b4cca547c8523e023c6c3181e87
+Change: first commit
+Repository: document_release_tool
+  - Initialized the earlier document-release beta repository with a README placeholder.
+
+2025-06-04T09:17:14-04:00  8be9a44ead5e8c28f57727d1b88ffe2512210d82
+Change: Weds morning
+Repository: document_release_tool
+  - Added notebook stages for listing PDFs, extracting text and dates, producing summaries, classifying
+    examples, and recording explanations or proposed redactions.
+  - Added example document outputs, browser mockups for the analyst/public portals, and a shell wrapper for
+    the prototype pipeline.
+
+2026-06-17T08:05:49-04:00  e65440bcb24c5607327915af9da96a63384fd931
+Change: class prep
+Repository: education
+Scope: local backup/snapshot branch; not on this repository main.
+  - Captured the initial analyst-review and document-workflow mockups, project branding, and a browser
+    presentation for the ethics proposal.
+  - Documented how to preview the static beta with a local HTTP server.
+
+2026-06-18T17:59:55-04:00  3780dbdba2846520d522fa27d0d0959de13beff2
+Change: final project meeting
+Repository: education
+Scope: local backup/snapshot branch; not on this repository main.
+  - Reorganized the ethics proposal into a proposal folder and recorded the project discussion, summary, and
+    work plan.
+  - Updated the analyst-review and workflow diagrams used to explain the proposed portal.
+
+2026-07-26T13:09:25-04:00  0137046af6b1d018c3a3b2e700c69ce3181e845a
+Change: second essay
+Repository: education
+Scope: local backup/snapshot branch; not on this repository main.
+  - Added the first server-backed review portal with a document queue, policy findings, analyst decisions,
+    routing, and audit records.
+  - Bundled synthetic examples, public-reference guidance, security/threat-model documentation, tests, and
+    the pilot pitch deck.
+
+2026-08-09T20:09:32-04:00  dab00ad1f65d984ec32f0cd0094c37221ffa51bb
+Change: finishing website
+Repository: education
+Scope: local backup/snapshot branch; not on this repository main.
+  - Renamed the portal to declassify and added the initial static public demonstration with 50 eligible
+    example PDFs.
+  - Changed analyst review to an initial independent recommendation followed by optional, audited
+    suggestions and explicit downstream routing.
+
+2026-08-10T19:49:31-04:00  81c50dbddc1caf8c34f3daed8cb6906df6d0f64f
+Change: slidehow being built out
+Repository: education
+Scope: local backup/snapshot branch; not on this repository main.
+  - Expanded the demonstration to 100 records in the active 2001 cohort and changed the eligibility
+    explanation to a calendar-year review deadline.
+  - Expanded queue/review support and bundled the technical presentation in the static site.
+
+2026-08-10T20:49:11-04:00  db767eba8aa507a226a5e278b9e58b972ae1813c
+Change: review essay 3 tomorrow
+Repository: education
+Scope: local backup/snapshot branch; not on this repository main.
+  - Revised the technical presentation to explain ranked recommendations, evidence, uncertainty, and
+    recorded exposure to suggestions.
+  - Updated the editable presentation, source outline, and exported PDF.
+
+2026-08-13T11:35:17-04:00  e3f3aaf0b3437c58a9ef89961d3fb9368031ed0a
+Change: hopefully done with ethics class today
+Repository: education
+Scope: local backup/snapshot branch; not on this repository main.
+  - Added the ethics-paper source, Word/PDF exports, and a script that builds the formatted Word document.
+  - Revised the pitch deck and technical presentation, including a 14-slide presentation with speaker notes.
+
+2026-08-13T13:16:55-04:00  16e515a1631867176036a6f4aef2cc88fe34be8e
+Change: about to put online
+Repository: education
+Scope: local backup/snapshot branch; not on this repository main.
+  - Expanded the technical presentation to 15 slides and rebuilt its PowerPoint/PDF exports.
+  - Refined the ethics-paper layout and document-generation formatting before publication.
+
+2026-08-13T14:29:52-04:00  b975a35086a5fe52f6415f68d1ae9b188362ddeb
+Change: Update AI 504 final project
+Repository: education
+Scope: local backup/snapshot branch; not on this repository main.
+  - Made the final ethics paper and technical presentation accessible through the project home and direct
+    PDF controls.
+  - Added a verified runtime-only Pages artifact so working documents and build material are excluded from
+    the deployed website; reduced the top navigation to Policy Guidance.
+
+2026-08-14T10:22:16-04:00  c1eee657d0c343c4e07bc69e48e794cc4e5bbbd6
+Change: Update coursework and final ethics project
+Repository: education
+  - Captured the completed ethics portal, 100-example static demonstration, final paper, and technical
+    presentation in the cleaned education main history.
+  - Registered the earlier document-release beta as a submodule while retaining the proposal and editable
+    publication sources.
+
+2026-10-07T11:45:45-04:00  f20c7e448ea075f494ce9827f609fa8bbbbfe26d
+Change: study guides
+Repository: education
+  - Removed a previously tracked proposal-discussion recording from the final-project tree.
+
+2026-11-27T21:02:44-05:00  59b05a45c4f70f212e11183f0ccf26a992b0a68a
+Change: cloud final project part 1 done
+Repository: education
+  - Created the cloud-project application baseline by extending the earlier synthetic-record review portal.
+  - Added the initial private-model deployment proof, host safety/preflight helpers, and a work plan for
+    sign-in, model notes, and persistent retrieval.
+
+2026-12-02T21:12:24-05:00  7867e591ac3bcfaa52f31bbffa305b874d42844b
+Change: Prove private CPU inference and record stopped trial
+Repository: education
+  - Added allowlisted small-model CPU trial support and verified that probes resolve only the labeled
+    private model container.
+  - Recorded the actual private-inference trial and its stopped-state handoff; kept the trial separate from
+    a completed authenticated application workflow.
+
+2026-12-04T17:44:16-05:00  483bb568fa9c8f0ee85ace23e9021031ea9a632c
+Change: Configure six existing project submodules
+Repository: education
+  - Registered the existing document-release beta repository as an education submodule in .gitmodules.
+
+2026-12-04T17:51:54-05:00  bfa6ea7f4edf9e48645e0d389ca2b5120041b6df
+Change: Document dated cloud final project development progress
+Repository: education
+  - Added dated cloud-project development notes reconstructed from the retained work plan and trial
+    evidence.
+  - Linked the dated progress record from the project work plan.
+
+2026-12-06T13:03:31-05:00  c1d4f5ba52786c09ff499c1fe4162b04587941db
+Change: Complete local cloud account milestone and record factual-question scope
+Repository: education
+  - Added prompted one-time administrator bootstrap and administrator-managed regular accounts with retained
+    history after access removal.
+  - Defined the initial model task as a focused factual question about an exact excerpt, rather than an
+    unrestricted document judgment.
+
+2026-12-06T14:01:24-05:00  a20dc60d398a6181c45a26404ff9a5f0c8b078d9
+Change: Record local factual-question workflow and account walkthrough
+Repository: education
+  - Implemented authenticated excerpt questions, private-model draft responses, explicit Save, and
+    owner-scoped retrieval.
+  - Added account/model walkthrough documentation and local tests while leaving the full AWS application
+    workflow as a separate acceptance step.
+
+2026-12-06T14:21:44-05:00  0f2cb5160900a76cfda19f573d384b093b1234de
+Change: continuing work
+Repository: education
+  - Hardened inference-attempt journaling so invalid model settings cannot enter unbounded metadata.
+  - Documented the single-host proxy/application/private-model layout and distinguished historical CPU proof
+    from current application integration.
+
+2026-12-06T14:27:11-05:00  d359a4440bf20cc52cbc1f6b5ed49d801bdeb5ac
+Change: Record Friday class alignment review and remaining acceptance gates
+Repository: education
+  - Mapped the Friday class comments to password-library use, complete request history, and optional TLS
+    requirements.
+  - Recorded the remaining live deployment, repository, and video acceptance gates instead of treating local
+    tests as live completion.
+
+2026-12-06T15:13:28-05:00  7a77fe1535b1cfc3141e13fb56774c2385374d8b
+Change: Complete guidance enhancements and record bounded Qwen evaluation
+Repository: education
+  - Added source-linked findings, actionable review checks, a searchable guidance catalogue, and
+    guidance-aware factual questions.
+  - Recorded the bounded real-Qwen evaluation, including the limitations that remained before an
+    authenticated AWS browser workflow.
+
+2026-12-06T15:28:31-05:00  26f7c9b3c3dc0b1a953ac6553d5edb08cb962c90
+Change: Record security findings and operational model recommendations
+Repository: education
+  - Recorded tested security controls, concrete unresolved weaknesses, and model supply-chain concerns.
+  - Kept the synthetic-data model trial separate from any future operational approval or model-selection
+    decision.
+
+2026-12-06T17:33:40-05:00  5d6d547a884cad8b33face93e56a677231dbf59b
+Change: Implement agreed security controls and verify local HTTPS workflows
+Repository: education
+  - Enforced case ownership before model questions and added storage, backup, deployment, and
+    audit-hardening support.
+  - Documented local HTTPS verification and consistent backups while preserving existing accounts and review
+    history.
+
+2026-12-06T17:57:00-05:00  82c8c805d238de94a06537808b1f6863bcde8181
+Change: Review all available cloud course notes against final project requirements
+Repository: education
+  - Mapped the available cloud-course notes and final specification to implemented features and remaining
+    acceptance work.
+  - Added a concrete source-checkable factual-question walkthrough and clarified that its live result had
+    not yet been observed.
+
+2026-12-06T18:33:52-05:00  c13f4251f604760a0c1b2d81754ae0b8b7891f19
+Change: Deploy Declassify on AWS and verify real model, access and recovery workflows
+Repository: education
+  - Recorded the deployed AWS account/model workflow, including a real answer saved and retrieved after an
+    application restart.
+  - Added a two-phase live acceptance harness for account creation, ownership, logout/revocation, and
+    post-restart retrieval without allowing the harness to restart services itself.
+
+2026-12-09T19:50:45-05:00  5a7b3a279e589ad81009017fb42abf59129f3747
+Change: Address analyst onboarding feedback and record local review checkpoint
+Repository: education
+  - Added a clearer analyst introduction and a short queue/review walkthrough on the workspace home page.
+  - Recorded the local feedback checkpoint while retaining existing local accounts and history.
+
+2026-12-09T20:05:21-05:00  5bda46fc329db7bce86a674d939c8be986f92406
+Change: Fix incomplete review submissions and verify preserved form feedback
+Repository: education
+  - Returned incomplete review submissions to the populated form with actionable feedback instead of losing
+    the analyst input.
+  - Restored suggestion-exposure state from server-side presentation history and added focused
+    submission-validation tests.
+
+2026-12-09T20:19:50-05:00  b00c43c8081eafa37d594c232fb7975c57c46597
+Change: Fix case navigation and verify assigned-first review progression
+Repository: education
+  - Added assigned-first case progression that advances only after an explicit POST with current database
+    authorization.
+  - Preserved queue context and tested next-case navigation and assignment handling.
+
+2026-12-09T20:20:44-05:00  17c264ec79b3a5025b609041c95c8763e92cb0e0
+Change: Clarify the next authority in the review workflow
+Repository: education
+  - Clarified that the analyst records a supported recommendation for the next authority in the workflow.
+
+2026-12-09T20:21:32-05:00  81720583d5164ed9a913e94a48ae41a945ca476c
+Change: Explain the analyst problem addressed by the workspace
+Repository: education
+  - Explained the workflow problem the workspace addresses: scattered source records, guidance, redaction
+    notes, and earlier decisions.
+
+2026-12-09T20:29:04-05:00  a600c8a938143b65c3bf7b174009104d7e4eaf7a
+Change: Match the mock desk guide to the app while preserving source guidance
+Repository: education
+  - Rendered the fixed synthetic desk guide inside the application layout while preserving its original
+    source bytes and citation hashes.
+  - Restricted trusted guide markup to the allowlisted source and added a consistent styled guide view.
+
+2026-12-09T20:39:17-05:00  a099975aef6da57d348821f07edd43fddfbdb48d
+Change: Site usability testing and guidance-reader improvements
+Repository: education
+  - Added consistent in-application readers for verified guidance and publication PDFs, with local
+    citation/page links.
+  - Made source-reader availability and provenance warnings explicit rather than trusting an unverifiable
+    archived HTML wrapper.
+
+2026-12-09T20:47:46-05:00  3f8584e76c33ea26561bfb3adf1377985a0818d5
+Change: Finalize primary guidance readers and verified PDF rendering
+Repository: education
+  - Made the Analyst Guide prominent across queue, library, and review views, with section shortcuts and a
+    clear training scope.
+  - Allowed the browser PDF viewer only for verified PDF responses while retaining the stricter HTML
+    content-security policy.
+
+2026-12-09T20:54:09-05:00  46a3cdcb647fd99343fdb7dca7e5e3ef574f665a
+Change: Keep claimed cases in the queue until review is started
+Repository: education
+  - Changed Claim case to reserve work without leaving the queue, and added Start queue for the oldest
+    pending assignment.
+  - Prevented prepared-queue startup from silently claiming an unassigned case as a fallback.
+
+2026-12-09T21:06:28-05:00  98040511c120479b1c5407cea55e3edaf1395475
+Change: Record selected candidate redactions beside the review document
+Repository: education
+  - Added selectable candidate blackouts with editable reasons, passage location, and removal controls
+    beside the source.
+  - Displayed saved redaction annotations read-only when a submitted case is reopened, without rewriting
+    older records.
+
+2026-12-09T21:36:04-05:00  4da1c5a930e773b4216c8b747c47e53f9b22d3a6
+Change: Complete usability review with verified fixes and issue log
+Repository: education
+  - Added queue search by title, identifier, or originating agency and rejected a no-redaction
+    recommendation that still contains candidate blackouts.
+  - Fixed and documented the broader account, queue, review, and feedback usability findings with focused
+    regression coverage.
+
+2026-12-09T21:45:14-05:00  121aea538868f5a99e15e315ebce115b84afbba9
+Change: Offer safe case previews with claim-for-later or start-now actions
+Repository: education
+  - Added an audited read-only preview of eligible unassigned cases without reserving work or revealing
+    suggestions.
+  - Separated Claim and add to queue from Start working now, while retaining assigned-case authorization for
+    review and model questions.
+
+2026-12-09T22:01:01-05:00  9c59955c874de0d66e170944557bac7cf31e6db1
+Change: Show suggestions in a draft-preserving case dialog
+Repository: education
+  - Moved suggestions into a closable case dialog that preserves the disposition, rationale, selected
+    findings, and candidate blackouts.
+  - Recorded suggestion exposure without navigating away from the analyst form.
+
+2026-12-09T22:19:07-05:00  9d3abbfd765f803f9bfb629d381daae20bfd4dde
+Change: Make administrator assignments and navigation clear and recoverable
+Repository: original cloud application (local history)
+Scope: retained local reflog only; absent from available branch/tag refs; no publication evidence.
+  - Added an administrator assignment overview, workload counts, neutral analyst selection, and recoverable
+    assignment errors with explicit current-owner feedback.
+  - Preserved validated search/status/assignee filters through queue, case navigation, assignment, and
+    review submission; improved account-page navigation and audit search.
+  - Retained this earlier version locally in the reflog; the later referenced version 25b1d5ec9 removes one
+    repeated assignment-error instruction.
+
+2026-12-09T22:25:52-05:00  afb4e5550f6df8002f344e6fdcd038afa6a686d9
+Change: Complete fresh admin usability review, fixes, and evidence
+Repository: education
+  - Preserved validated queue filters through case navigation and improved administrator account/workflow
+    feedback.
+  - Recorded administrator-focused usability findings, implemented fixes, and retained the supporting
+    regression evidence.
+
+2026-12-09T23:02:12-05:00  28faf7b34f9c5d54fc6acfd41e39dde63c01030a
+Change: Complete deep analyst usability review with fixes and evidence
+Repository: education
+  - Opened the optional factual-question aid separately so the analyst recommendation remains in place.
+  - Added exact-excerpt selection and preparation checks against the combined source allowance, alongside
+    queue/draft and error-recovery improvements.
+
+2026-12-10T22:21:17-05:00  fd168a018fc3b9870b55ced2f9e116a9992fcdd4
+Change: live testing and tweaks
+Repository: education
+  - Replaced the narrow question form with document chat, automatic source selection, and
+    application-reference responses from a persistent authenticated chat control.
+  - Added the refreshed fictional review collection and source-bound acceptance, corpus, and chat workflow
+    checks.
+
+2026-12-11T08:13:44-05:00  cc8adfa95dda5b73055b54cd5f7ef492bcf1b759
+Change: Overnight testing and conversation-persistence updates
+Repository: education
+  - Made chat conversations persist automatically and clarified that the current chat has no separate Save
+    step.
+  - Expanded deterministic Site help for queue, guidance, and conversation-history questions and added
+    lifecycle/reset/access coverage.
+
+2026-12-11T17:48:14-05:00  ad28dbabf104c783e7e09eb3d67999428b178349
+Change: cosmetic site changes
+Repository: education
+  - Updated the recorded temporary demo address after the stopped host resumed and verified the preserved
+    sign-in workflow.
+  - Corrected the static-site demo link while retaining the existing release, accounts, and scheduled stop
+    policy.
+
+2026-12-12T12:01:37-05:00  f6acf54c9de525c783099f6b64e581a84d9198a4
+Change: nearing cloud site completion
+Repository: education
+  - Captured the new 100-record fictional S/TS edition and its source-bound saved initial suggestions in the
+    education snapshot.
+  - Added request-body/login/security hardening, versioned guidance, model-boundary checks, and the
+    accompanying deployment/preservation evidence.
+
+2026-12-12T12:35:32-05:00  8da22c5244a349b908355df3d15577e587513478
+Change: Track declassify as the canonical cloud project submodule
+Repository: education
+  - Registered declassify as the canonical cloud-project submodule and replaced duplicated inline
+    application files with project links.
+  - Preserved the project overview, cloud instructions, and history entry points in the education
+    final-project folder.
+
+3. PUSH EVIDENCE
+============================================================
+GitHub PushEvent timestamps are server event times. Update-by-push reflogs
+are local bookkeeping after a successful push. Saved receipt modification
+times are observations only; they are not reconstructed server timestamps.
+
+2025-06-04T09:18:12-04:00  document_release_tool refs/heads/main
+Head: 8be9a44ead5e8c28f57727d1b88ffe2512210d82
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: head commit identified; complete push range unavailable.
+  - Added notebook stages for listing PDFs, extracting text and dates, producing summaries, classifying
+    examples, and recording explanations or proposed redactions.
+  - Added example document outputs, browser mockups for the analyst/public portals, and a shell wrapper for
+    the prototype pipeline.
+
+2026-08-14T10:24:49-04:00  education refs/heads/main
+Head: c1eee657d0c343c4e07bc69e48e794cc4e5bbbd6
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Captured the completed ethics portal, 100-example static demonstration, final paper, and technical
+    presentation in the cleaned education main history.
+  - Registered the earlier document-release beta as a submodule while retaining the proposal and editable
+    publication sources.
+
+2026-10-07T11:46:00-04:00  education refs/heads/main
+Head: f20c7e448ea075f494ce9827f609fa8bbbbfe26d
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Removed a previously tracked proposal-discussion recording from the final-project tree.
+
+2026-11-27T21:02:59-05:00  education refs/heads/main
+Head: 59b05a45c4f70f212e11183f0ccf26a992b0a68a
+Time basis: GitHub PushEvent created_at
+Evidence: github_push_event, local_update_by_push_reflog.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: GitHub before/head interval; only project-scoped commits are identified here.
+  - Created the cloud-project application baseline by extending the earlier synthetic-record review portal.
+  - Added the initial private-model deployment proof, host safety/preflight helpers, and a work plan for
+    sign-in, model notes, and persistent retrieval.
+
+2026-12-09T20:39:24-05:00  education refs/heads/main
+Head: a099975aef6da57d348821f07edd43fddfbdb48d
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog.
+Identified project commits: 19; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Captured the private CPU-inference proof and implemented prompted administrator setup, regular-account
+    revocation, factual excerpt questions, and owner-scoped answer saving/retrieval.
+  - Added case authorization, storage/backup and audit hardening, HTTPS checks, and actual AWS model/restart
+    acceptance evidence alongside course-alignment and model-quality limits.
+  - Improved analyst onboarding, assigned-first case navigation, populated validation-error feedback, and
+    verified in-application guidance readers; registered the earlier beta submodule.
+
+2026-12-10T20:31:51-05:00  declassify refs/heads/main
+Head: 768186bd1e2e3e79259db54961b37a83301340ff
+Time basis: GitHub PushEvent created_at
+Evidence: github_push_event.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: GitHub before/head interval; only project-scoped commits are identified here.
+  - Connected Try the demo to the AWS sign-in page and explained that assigned analyst/administrator
+    accounts are used during demonstration windows.
+
+2026-12-10T22:21:39-05:00  education refs/heads/main
+Head: fd168a018fc3b9870b55ced2f9e116a9992fcdd4
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog.
+Identified project commits: 9; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Added safe case previews, claim-for-later versus start-now actions, a prepared review queue, and source-
+    text candidate blackouts with saved reasons.
+  - Moved suggestions into a draft-preserving dialog and improved administrator/analyst navigation, filter
+    retention, input budgeting, and interruption recovery.
+  - Introduced document chat with automatic source selection and application-reference replies, refreshed
+    the fictional collection, and expanded source-bound acceptance and workflow tests.
+
+2026-12-11T08:13:56-05:00  education refs/heads/main
+Head: cc8adfa95dda5b73055b54cd5f7ef492bcf1b759
+Time basis: GitHub PushEvent created_at
+Evidence: github_push_event, local_update_by_push_reflog.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: GitHub before/head interval; only project-scoped commits are identified here.
+  - Made chat conversations persist automatically and clarified that the current chat has no separate Save
+    step.
+  - Expanded deterministic Site help for queue, guidance, and conversation-history questions and added
+    lifecycle/reset/access coverage.
+
+2026-12-11T17:03:35-05:00  declassify refs/heads/main
+Head: 4512e83ee8a8103a0ee8cbf6b8b9363fdfaa2b2f
+Time basis: GitHub PushEvent created_at
+Evidence: github_push_event.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: GitHub before/head interval; only project-scoped commits are identified here.
+  - Updated the demonstration link after the AWS host received a new address and refreshed the browser's
+    application-script cache key.
+
+2026-12-11T17:48:24-05:00  education refs/heads/main
+Head: ad28dbabf104c783e7e09eb3d67999428b178349
+Time basis: GitHub PushEvent created_at
+Evidence: github_push_event, local_update_by_push_reflog.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: GitHub before/head interval; only project-scoped commits are identified here.
+  - Updated the recorded temporary demo address after the stopped host resumed and verified the preserved
+    sign-in workflow.
+  - Corrected the static-site demo link while retaining the existing release, accounts, and scheduled stop
+    policy.
+
+2026-12-12T09:27:08.144258-05:00  declassify refs/heads/main
+Head: ea5465fec4287fb022483ed5c9279ad192e42da0
+Time basis: local receipt file modification time; exact server push instant unavailable
+Evidence: saved_successful_publication_receipt.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Pointed Try the demo to the current HTTPS login and refreshed the script version so returning visitors
+    receive the new destination.
+
+2026-12-12T10:01:31.277873-05:00  declassify refs/heads/main
+Head: 1fc11dc73ab886460590337832784eab723a02cd
+Time basis: local receipt file modification time; exact server push instant unavailable
+Evidence: saved_successful_publication_receipt.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Distinguished the current cloud workspace from the earlier ethics paper/presentation and replaced old
+    browser queue/case routes with an archive notice.
+  - Loaded public guidance on demand and provided a recovery link to workspace guidance when references
+    cannot be retrieved.
+
+2026-12-12T11:36:41.257303-05:00  declassify refs/heads/main
+Head: 31d5d8524fa16a66b479507ccb5fd8c9e44a3008
+Time basis: local receipt file modification time; exact server push instant unavailable
+Evidence: saved_successful_publication_receipt.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Removed inactive client-only account, confidence, assessment and audit logic from the public frontend.
+  - Loaded only seven public references from a small separate dataset and guarded delayed guidance responses
+    from overwriting newer navigation.
+
+2026-12-12T12:02:11-05:00  education refs/heads/main
+Head: f6acf54c9de525c783099f6b64e581a84d9198a4
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Captured the new 100-record fictional S/TS edition and its source-bound saved initial suggestions in the
+    education snapshot.
+  - Added request-body/login/security hardening, versioned guidance, model-boundary checks, and the
+    accompanying deployment/preservation evidence.
+
+2026-12-12T12:35:08-05:00  declassify refs/heads/main
+Head: 6fde8c5caf72f5527926473d549cb5e3bc8ea28b
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog, saved_successful_publication_receipt, successful_push_transport_journal.
+Identified project commits: 42; this is not a total transmitted-commit count.
+Range basis: successful transport before/head interval; only project-scoped commits are identified here.
+  - Imported all 39 original cloud-application development commits under cloud/ while keeping the 123
+    existing root-website files unchanged.
+  - Published the 674-file reviewed cloud payload: application and owner-scoped chat, fictional S/TS
+    examples, tests, deployment tools, historical operations source, and curated evidence; excluded
+    credentials, runtime databases, and recording material.
+  - Added root project guides for the canonical repository layout, setup, account/restart verification,
+    architecture, preserved history, and measured operating limits.
+
+2026-12-12T12:35:34-05:00  education refs/heads/main
+Head: 8da22c5244a349b908355df3d15577e587513478
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog, saved_successful_publication_receipt, successful_push_transport_journal.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: successful transport before/head interval; only project-scoped commits are identified here.
+  - Registered declassify as the canonical cloud-project submodule and replaced duplicated inline
+    application files with project links.
+  - Preserved the project overview, cloud instructions, and history entry points in the education final-
+    project folder.
+
+4. COVERAGE AND MAINTENANCE LIMITS
+============================================================
+  - Local commits reachable through available refs or retained reflogs are included; pruned or unavailable
+    objects cannot be reconstructed.
+  - Education changes are limited to the ethics/cloud final-project paths and project-specific submodule
+    mapping changes.
+  - Shared commit SHAs appear once, with repository cross-references. Backup-only records are retained and
+    labeled.
+  - Commit dates are never used as push dates. Local receipt timestamps are not exact server push
+    timestamps.
+  - GitHub events retain at most 300 events from 30 days and may lag 30 seconds to 6 hours; missing
+    older/new events do not prove no push occurred.
+  - This snapshot cannot contain the future commit that records or refreshes the snapshot; subsequent
+    publication is visible in Git and the next refresh.
+  - Private paths, raw recorded-material paths, credentials and contributor identity fields are omitted from
+    the generated provenance.
+
+Live repository history: https://github.com/kagoeckner/declassify/commits/main/
+GitHub event limits: https://docs.github.com/en/rest/activity/events

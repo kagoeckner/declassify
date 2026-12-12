@@ -2,7 +2,7 @@ const DATA_URL = "data/public_references.json?v=20261212-code1";
 
 const projectMaterials = {
   "ethics-paper": {
-    eyebrow: "AI 504 final project",
+    eyebrow: "AI 504 · Ethics in Artificial Intelligence",
     title: "Final ethics paper",
     description: "The final paper argues that an advisory LLM can ethically support declassification review when analysts retain control, explain their disposition recommendations and individual redactions, and leave a reviewable audit trail.",
     filename: "assets/publications/declassify-ethics-paper.pdf",
@@ -11,12 +11,34 @@ const projectMaterials = {
     ready: true,
   },
   "technical-presentation": {
-    eyebrow: "AI 504 final project",
+    eyebrow: "AI 504 · Ethics in Artificial Intelligence",
     title: "Final technical presentation",
     description: "The final presentation explains the public-interest case, the analyst workflow, the role and limits of the demonstration LLM, and the safeguards proposed for any production system.",
     filename: "assets/publications/declassify-technical-presentation.pdf",
     detail: "15-slide PDF",
     openLabel: "Open final presentation PDF",
+    ready: true,
+  },
+  "cloud-presentation": {
+    eyebrow: "CSC 510 · Fundamentals of Cloud Computing",
+    title: "Cloud computing presentation",
+    description: "A technical walkthrough of the AWS architecture, private model service, persistent storage, access controls, deployment and operating tradeoffs in the second iteration of declassify.",
+    filename: "assets/publications/declassify-cloud-computing-presentation.pdf",
+    editableFilename: "assets/publications/declassify-cloud-computing-presentation.pptx",
+    editableLabel: "Download PowerPoint",
+    detail: "16-slide PDF · editable PowerPoint",
+    openLabel: "Open cloud presentation PDF",
+    ready: true,
+  },
+  "cloud-paper": {
+    eyebrow: "CSC 510 · Fundamentals of Cloud Computing",
+    title: "Cloud computing paper",
+    description: "An IEEE-style technical paper explaining how declassify combines a web application, persistent owner-scoped work and private model inference on AWS, with measured results, design decisions and practical limits.",
+    filename: "assets/publications/declassify-cloud-computing-paper.pdf",
+    editableFilename: "assets/publications/declassify-cloud-computing-paper.docx",
+    editableLabel: "Download Word document",
+    detail: "8-page IEEE-style paper",
+    openLabel: "Open cloud paper PDF",
     ready: true,
   },
 };
@@ -51,19 +73,40 @@ function renderProjectHome() {
   activeNav("project");
   app.innerHTML = `
     <header class="project-hero">
-      <p class="eyebrow">Cloud Computing 510 prototype · Built on the AI 504 ethics project</p>
+      <p class="eyebrow">One project · Two course iterations</p>
       <h1>Accountable AI for declassification review</h1>
       <p>declassify helps an analyst examine example records, check supporting references and prepare a reasoned disposition recommendation. The AWS prototype provides account controls, private AI assistance and persistent review history.</p>
-      <p>Try the demo opens the current Cloud Computing 510 workspace. Use your assigned analyst or administrator account during a scheduled demonstration window. The paper and presentation below describe the earlier AI 504 ethics project.</p>
-      <div class="project-actions" aria-label="Final project materials">
+      <div class="project-actions" aria-label="Current application">
         <a class="button primary" href="https://44.200.67.246/login" rel="noreferrer">Try the demo</a>
-        <a class="button secondary" href="#/technical-presentation">View the ethics presentation</a>
-        <a class="button secondary" href="#/ethics-paper">Read the ethics paper</a>
+      </div>
+      <div class="project-iterations" aria-label="Project iterations and course materials">
+        <section class="project-iteration" aria-labelledby="ethics-iteration-title">
+          <p class="eyebrow">First iteration · Summer project</p>
+          <h2 id="ethics-iteration-title">Ethics in Artificial Intelligence <span>(AI 504)</span></h2>
+          <p>Built for the ethics course, the first iteration brought example records, guidance, advisory suggestions, analyst rationales and a reviewable audit trail into one workflow. It explored how AI support could preserve human judgment.</p>
+          <div class="project-actions" aria-label="Ethics project materials">
+            <a class="button secondary" href="#/technical-presentation">View the ethics presentation</a>
+            <a class="button secondary" href="#/ethics-paper">Read the ethics paper</a>
+          </div>
+        </section>
+        <section class="project-iteration" aria-labelledby="cloud-iteration-title">
+          <p class="eyebrow">Second iteration · Current version</p>
+          <h2 id="cloud-iteration-title">Fundamentals of Cloud Computing <span>(CSC 510)</span></h2>
+          <p>Built for the current cloud computing course, the second iteration moves that workflow to AWS. It adds password-based accounts, server-side access controls, persistent review history and a private vLLM service for checking facts against a selected source.</p>
+          <div class="project-actions" aria-label="Cloud computing project materials">
+            <a class="button secondary" href="#/cloud-presentation">View the cloud computing presentation</a>
+            <a class="button secondary" href="#/cloud-paper">Read the cloud computing paper</a>
+            <a class="button secondary" href="#/cloud-demo">Watch the cloud computing demo</a>
+          </div>
+        </section>
       </div>
     </header>
-    <aside class="project-boundary" aria-label="Demonstration boundary">
-      <strong>Example material only.</strong> The live workspace uses fictional records with simulated S or TS markings. Its desk guide is a training aid; supporting public policy publications are identified separately. Software roles do not establish clearance or agency authority. Recommendations require authorized review, and declassification does not authorize public release.
-    </aside>`;
+    <p class="project-history-link"><a href="PROJECT_HISTORY.txt" target="_blank" rel="noopener">Project development history — commits and verified pushes ↗</a></p>`;
+}
+
+function renderCloudDemo() {
+  activeNav("project");
+  app.innerHTML = `<header class="page-heading"><p class="eyebrow">CSC 510 · Fundamentals of Cloud Computing</p><h1>Cloud computing demo</h1><p>A video walkthrough of the current cloud application will be added here.</p></header><section class="panel publication-card"><span class="publication-status">Coming soon</span><h2>Video walkthrough</h2><p>The walkthrough will show the application in use, from sign-in and a model-assisted question to saved work and account controls.</p><a class="button secondary" href="#/project">Return to the project overview</a></section>`;
 }
 
 function renderArchivedExercise() {
@@ -94,8 +137,8 @@ function renderProjectMaterial(key) {
   if (!material) return renderNotFound();
   activeNav(key);
   const body = material.ready
-    ? `<div class="publication-actions"><span class="publication-status ready">Final · ${escapeHtml(material.detail)}</span><div><a class="button primary" href="${escapeHtml(material.filename)}" target="_blank" rel="noopener">${escapeHtml(material.openLabel)} ↗</a><a class="button secondary" href="${escapeHtml(material.filename)}" download>Download PDF</a></div></div><section class="panel publication-preview"><iframe class="pdf-preview" src="${escapeHtml(material.filename)}#view=FitH&toolbar=1" title="${escapeHtml(material.title)} PDF preview"></iframe><div class="pdf-preview-fallback">If the preview is unavailable, use the final-PDF controls above.</div></section>`
-    : `<section class="panel publication-card"><span class="publication-status">Forthcoming</span><h2>This project artifact is being finalized</h2><p>This stable page can be shared now. When the final PDF is ready, it will be published at:</p><code>${escapeHtml(material.filename)}</code><div class="warning-block"><strong>No broken download link:</strong> the PDF control will be enabled only after the final artifact is added and verified.</div><a class="button secondary" href="#/queue">Return to the review queue</a></section>`;
+    ? `<div class="publication-actions"><span class="publication-status ready">${escapeHtml(material.detail)}</span><div><a class="button primary" href="${escapeHtml(material.filename)}" target="_blank" rel="noopener">${escapeHtml(material.openLabel)} ↗</a><a class="button secondary" href="${escapeHtml(material.filename)}" download>Download PDF</a>${material.editableFilename ? `<a class="button secondary" href="${escapeHtml(material.editableFilename)}" download>${escapeHtml(material.editableLabel)}</a>` : ""}</div></div><section class="panel publication-preview"><iframe class="pdf-preview" src="${escapeHtml(material.filename)}#view=FitH&toolbar=1" title="${escapeHtml(material.title)} PDF preview"></iframe><div class="pdf-preview-fallback">If the preview is unavailable, use the PDF controls above.</div></section>`
+    : `<section class="panel publication-card"><span class="publication-status">Forthcoming</span><h2>This project artifact is being finalized</h2><p>This stable page can be shared now. When the final PDF is ready, it will be published at:</p><code>${escapeHtml(material.filename)}</code><a class="button secondary" href="#/project">Return to the project overview</a></section>`;
   app.innerHTML = `<header class="page-heading"><p class="eyebrow">${escapeHtml(material.eyebrow)}</p><h1>${escapeHtml(material.title)}</h1><p>${escapeHtml(material.description)}</p></header>${body}`;
 }
 
@@ -113,6 +156,9 @@ async function route() {
   else if (section === "guidance") await renderGuidance(generation);
   else if (section === "ethics-paper") renderProjectMaterial("ethics-paper");
   else if (section === "technical-presentation") renderProjectMaterial("technical-presentation");
+  else if (section === "cloud-presentation") renderProjectMaterial("cloud-presentation");
+  else if (section === "cloud-paper") renderProjectMaterial("cloud-paper");
+  else if (section === "cloud-demo") renderCloudDemo();
   else renderNotFound();
   if (generation === routeGeneration) window.scrollTo({ top: 0, behavior: "instant" });
 }

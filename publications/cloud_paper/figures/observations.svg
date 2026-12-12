@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="250.2" height="178" preserveAspectRatio="xMinYMin meet" viewBox="0 0 250 178" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="250.2" height="178"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-178)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="3" y="163" style="font-family: Noto Sans, sans-serif; font-weight: bold; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,326) scale(1,-1)">App-to-model full response (seconds)</text>
+			<path d="M 34,39 L 244.2,39 Z" style="stroke: rgb(73%,78%,82%); stroke-linecap: butt; stroke-width: 0.45;"/>
+			<text x="21.852" y="36.0" style="font-family: Noto Sans, sans-serif; font-size: 9px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,72) scale(1,-1)">0</text>
+			<path d="M 34,73.666667 L 244.2,73.666667 Z" style="stroke: rgb(73%,78%,82%); stroke-linecap: butt; stroke-width: 0.45;"/>
+			<text x="16.704" y="70.66666666666666" style="font-family: Noto Sans, sans-serif; font-size: 9px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,141) scale(1,-1)">10</text>
+			<path d="M 34,108.333333 L 244.2,108.333333 Z" style="stroke: rgb(73%,78%,82%); stroke-linecap: butt; stroke-width: 0.45;"/>
+			<text x="16.704" y="105.33333333333333" style="font-family: Noto Sans, sans-serif; font-size: 9px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,210) scale(1,-1)">20</text>
+			<path d="M 34,143 L 244.2,143 Z" style="stroke: rgb(73%,78%,82%); stroke-linecap: butt; stroke-width: 0.45;"/>
+			<text x="16.704" y="140.0" style="font-family: Noto Sans, sans-serif; font-size: 9px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,280) scale(1,-1)">30</text>
+			<path d="M 88,39 L 88,137.787966 Z" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<circle cx="88" cy="137.78796597626666" r="3.2" style="stroke: rgb(69%,12%,17%); stroke-linecap: butt; stroke-width: 1; fill: rgb(69%,12%,17%); fill-rule: evenodd;"/>
+			<text x="70.0508" y="146.78796597626666" style="font-family: Noto Sans, sans-serif; font-weight: bold; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,293) scale(1,-1)">28.497 s</text>
+			<text x="56.963499999999996" y="23" style="font-family: Noto Sans, sans-serif; font-size: 9px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,46) scale(1,-1)">Earlier request</text>
+			<path d="M 190,39 L 190,54.156219 Z" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<circle cx="190" cy="54.156218556266666" r="3.2" style="stroke: rgb(69%,12%,17%); stroke-linecap: butt; stroke-width: 1; fill: rgb(69%,12%,17%); fill-rule: evenodd;"/>
+			<text x="174.682" y="63.156218556266666" style="font-family: Noto Sans, sans-serif; font-weight: bold; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,126) scale(1,-1)">4.372 s</text>
+			<text x="161.6635" y="23" style="font-family: Noto Sans, sans-serif; font-size: 9px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,46) scale(1,-1)">Later request</text>
+			<text x="30.86099999999999" y="5" style="font-family: Noto Sans, sans-serif; font-size: 9px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,10) scale(1,-1)">Two observations; no fitted trend or average</text>
+		</g>
+	</g>
+</svg>

@@ -1,5 +1,9 @@
 # Project history and repository integration
 
+For the chronological commit log and verified push/remote-publication records,
+see [`PROJECT_HISTORY.txt`](PROJECT_HISTORY.txt). The log identifies its evidence
+and snapshot cutoffs; commit dates are not treated as push timestamps.
+
 `declassify` began as the Ethics in AI 504 summer project. The existing public
 website remains at the repository root. The Cloud Computing 510 iteration is now
 maintained in [`cloud/`](cloud/).

@@ -24,6 +24,7 @@ and its original source manifest.
 | [`index.html`](index.html), [`assets/`](assets/) and [`data/`](data/) | Existing public project website and its static assets. |
 | [`cloud/`](cloud/) | Cloud application source, tests, dependency locks, deployment configuration and curated evidence. |
 | [`HISTORY.md`](HISTORY.md) | Preserved website/cloud development histories and the repository integration. |
+| [`PROJECT_HISTORY.txt`](PROJECT_HISTORY.txt) | Chronological project commits, change summaries and verified push/remote-publication records. |
 | [`cloud/README.md`](cloud/README.md) | Full application setup, model/settings instructions, account workflow, verification and shutdown. |
 | [`cloud/SECURITY.md`](cloud/SECURITY.md) | Security boundaries, implemented controls and remaining limits. |
 | [`cloud/operations/early_trials/`](cloud/operations/early_trials/) | Preserved early AWS/model-trial helper source, with its original path assumptions and a historical-use notice. |
@@ -34,6 +35,14 @@ serves the static website; it does not run the application, database or model.
 Cloud accounts are supplied privately by the operator, with no public signup or
 published credentials. Recordings and private QA captures remain local and are
 not published here.
+
+The current cloud course materials are the
+[technical paper](assets/publications/declassify-cloud-computing-paper.pdf),
+[presentation PDF](assets/publications/declassify-cloud-computing-presentation.pdf)
+and [editable PowerPoint](assets/publications/declassify-cloud-computing-presentation.pptx).
+Their reproducible sources are under [`publications/`](publications/).
+The landing page provides separate links for the earlier ethics materials and a
+placeholder for a future cloud video walkthrough.
 
 ## Architecture and cloud contribution
 

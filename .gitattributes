@@ -1,0 +1,4 @@
+# Treat publication artifacts as binary files rather than source text.
+*.pdf binary
+*.pptx binary
+*.docx binary

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="250.2" height="197" preserveAspectRatio="xMinYMin meet" viewBox="0 0 250 197" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="250.2" height="197"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-197)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="4" y="161" width="242.2" height="31" rx="4" ry="4" style="stroke: rgb(73%,78%,82%); stroke-linecap: butt; stroke-width: 0.65; fill: rgb(92%,95%,96%); fill-rule: evenodd;"/>
+			<text x="63.50599999999999" y="173.4" style="font-family: Noto Sans, sans-serif; font-weight: bold; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,346) scale(1,-1)">Shared host: 2 vCPU / 8 GiB</text>
+			<rect x="4" y="51" width="116" height="88" rx="4" ry="4" style="stroke: rgb(73%,78%,82%); stroke-linecap: butt; stroke-width: 0.65; fill: rgb(92%,95%,96%); fill-rule: evenodd;"/>
+			<text x="39.7774" y="108.7" style="font-family: Noto Sans, sans-serif; font-weight: bold; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,217) scale(1,-1)">Inference</text>
+			<text x="50.339" y="97.5" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,195) scale(1,-1)">1 slot</text>
+			<text x="41.833600000000004" y="86.3" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,172) scale(1,-1)">6 GiB cap</text>
+			<text x="24.974600000000002" y="75.1" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,150) scale(1,-1)">Excess: HTTP 429</text>
+			<rect x="130" y="51" width="116" height="88" rx="4" ry="4" style="stroke: rgb(73%,78%,82%); stroke-linecap: butt; stroke-width: 0.65; fill: rgb(92%,95%,96%); fill-rule: evenodd;"/>
+			<text x="161.7432" y="108.7" style="font-family: Noto Sans, sans-serif; font-weight: bold; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,217) scale(1,-1)">Credentials</text>
+			<text x="174.1356" y="97.5" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,195) scale(1,-1)">2 slots</text>
+			<text x="161.7708" y="86.3" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,172) scale(1,-1)">64 MiB each</text>
+			<text x="156.6694" y="75.1" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,150) scale(1,-1)">about 128 MiB</text>
+			<path d="M 90,160 L 62,141 Z" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="62 141, 66.94666 141.7284, 64.50432 145.3276" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,19%,33%); fill-rule: evenodd;"/>
+			<path d="M 164,160 L 188,141 Z" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="188 141, 185.82 145.4997, 183.1201 142.0894" style="stroke: rgb(3%,19%,33%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,19%,33%); fill-rule: evenodd;"/>
+			<text x="63.4278" y="27" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,54) scale(1,-1)">Separate process-local gates</text>
+			<text x="49.1356" y="10" style="font-family: Noto Sans, sans-serif; font-size: 9.2px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,20) scale(1,-1)">One worker; shared host resources</text>
+		</g>
+	</g>
+</svg>

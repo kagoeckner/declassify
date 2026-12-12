@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "snapshot_at_utc": "2026-12-12T18:16:26.753408+00:00",
+  "display_timezone": "America/New_York",
+  "unique_commits": 99,
+  "canonical_commits": 52,
+  "additional_commits": 47,
+  "verified_push_records": 16,
+  "sources": [
+    {
+      "repository_id": "declassify",
+      "role": "canonical project",
+      "repository_url": "https://github.com/kagoeckner/declassify",
+      "head": "6fde8c5caf72f5527926473d549cb5e3bc8ea28b",
+      "selected_commits": 52,
+      "ref_reachable_selected": 52,
+      "reflog_only_selected": 0,
+      "shared_with_canonical": 52,
+      "additional_to_canonical": 0,
+      "main_reachable_selected": 52,
+      "local_only_selected": 0,
+      "branch_names": [
+        "main"
+      ]
+    },
+    {
+      "repository_id": "education",
+      "role": "project-scoped education history",
+      "repository_url": "https://github.com/kagoeckner/education",
+      "head": "8da22c5244a349b908355df3d15577e587513478",
+      "selected_commits": 44,
+      "ref_reachable_selected": 44,
+      "reflog_only_selected": 0,
+      "shared_with_canonical": 0,
+      "additional_to_canonical": 44,
+      "main_reachable_selected": 35,
+      "local_only_selected": 9,
+      "branch_names": [
+        "backup/pre-large-file-cleanup-2026-08-14",
+        "main"
+      ]
+    },
+    {
+      "repository_id": "document_release_tool",
+      "role": "earlier beta repository",
+      "repository_url": "https://github.com/kagoeckner/document_release_tool",
+      "head": "8be9a44ead5e8c28f57727d1b88ffe2512210d82",
+      "selected_commits": 2,
+      "ref_reachable_selected": 2,
+      "reflog_only_selected": 0,
+      "shared_with_canonical": 0,
+      "additional_to_canonical": 2,
+      "main_reachable_selected": 2,
+      "local_only_selected": 0,
+      "branch_names": [
+        "main"
+      ]
+    },
+    {
+      "repository_id": "legacy_cloud",
+      "role": "preserved local cloud repository",
+      "repository_url": null,
+      "head": "738d5d335015095afeb548b74eafff0de3bf60fc",
+      "selected_commits": 40,
+      "ref_reachable_selected": 39,
+      "reflog_only_selected": 1,
+      "shared_with_canonical": 39,
+      "additional_to_canonical": 1,
+      "main_reachable_selected": 39,
+      "local_only_selected": 1,
+      "branch_names": [
+        "main"
+      ]
+    },
+    {
+      "repository_id": "integration_checkout",
+      "role": "local integration cross-check",
+      "repository_url": null,
+      "head": "6fde8c5caf72f5527926473d549cb5e3bc8ea28b",
+      "selected_commits": 52,
+      "ref_reachable_selected": 52,
+      "reflog_only_selected": 0,
+      "shared_with_canonical": 52,
+      "additional_to_canonical": 0,
+      "main_reachable_selected": 52,
+      "local_only_selected": 0,
+      "branch_names": [
+        "main"
+      ]
+    },
+    {
+      "repository_id": "verification_checkout",
+      "role": "local verification cross-check",
+      "repository_url": null,
+      "head": "6fde8c5caf72f5527926473d549cb5e3bc8ea28b",
+      "selected_commits": 52,
+      "ref_reachable_selected": 52,
+      "reflog_only_selected": 0,
+      "shared_with_canonical": 52,
+      "additional_to_canonical": 0,
+      "main_reachable_selected": 52,
+      "local_only_selected": 0,
+      "branch_names": [
+        "main"
+      ]
+    }
+  ],
+  "coverage_limits": [
+    "Local commits reachable through available refs or retained reflogs are included; pruned or unavailable objects cannot be reconstructed.",
+    "Education changes are limited to the ethics/cloud final-project paths and project-specific submodule mapping changes.",
+    "Shared commit SHAs appear once, with repository cross-references. Backup-only records are retained and labeled.",
+    "Commit dates are never used as push dates. Local receipt timestamps are not exact server push timestamps.",
+    "GitHub events retain at most 300 events from 30 days and may lag 30 seconds to 6 hours; missing older/new events do not prove no push occurred.",
+    "This snapshot cannot contain the future commit that records or refreshes the snapshot; subsequent publication is visible in Git and the next refresh.",
+    "Private paths, raw recorded-material paths, credentials and contributor identity fields are omitted from the generated provenance."
+  ],
+  "github_events_documentation": "https://docs.github.com/en/rest/activity/events",
+  "github_event_observations": [
+    {
+      "repository": "declassify",
+      "url": "https://api.github.com/repos/kagoeckner/declassify/events?per_page=100",
+      "retrieved_at_utc": "2026-12-12T17:47:46.162250+00:00",
+      "authenticated_read": true,
+      "success": true
+    },
+    {
+      "repository": "education",
+      "url": "https://api.github.com/repos/kagoeckner/education/events?per_page=100",
+      "retrieved_at_utc": "2026-12-12T17:47:46.177415+00:00",
+      "authenticated_read": true,
+      "success": true
+    },
+    {
+      "repository": "document_release_tool",
+      "url": "https://api.github.com/repos/kagoeckner/document_release_tool/events?per_page=100",
+      "retrieved_at_utc": "2026-12-12T17:47:46.119675+00:00",
+      "authenticated_read": true,
+      "success": true
+    }
+  ],
+  "remote_branch_observations": [
+    {
+      "repository": "declassify",
+      "success": true,
+      "retrieved_at_utc": "2026-12-12T17:52:47.005441+00:00",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "6fde8c5caf72f5527926473d549cb5e3bc8ea28b"
+        }
+      ]
+    },
+    {
+      "repository": "education",
+      "success": true,
+      "retrieved_at_utc": "2026-12-12T17:52:46.988186+00:00",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "8da22c5244a349b908355df3d15577e587513478"
+        }
+      ]
+    },
+    {
+      "repository": "document_release_tool",
+      "success": true,
+      "retrieved_at_utc": "2026-12-12T17:52:47.024159+00:00",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "8be9a44ead5e8c28f57727d1b88ffe2512210d82"
+        }
+      ]
+    }
+  ],
+  "remote_head_and_tag_observations": [
+    {
+      "repository_id": "declassify",
+      "retrieved_at_utc": "2026-12-12T17:59:59.087235+00:00",
+      "repository_metadata": {
+        "success": true,
+        "default_branch": "main"
+      },
+      "heads": {
+        "success": true,
+        "refs": [
+          {
+            "ref": "refs/heads/main",
+            "sha": "6fde8c5caf72f5527926473d549cb5e3bc8ea28b"
+          }
+        ]
+      },
+      "tags": {
+        "success": true,
+        "refs": []
+      }
+    },
+    {
+      "repository_id": "education",
+      "retrieved_at_utc": "2026-12-12T18:00:00.304284+00:00",
+      "repository_metadata": {
+        "success": true,
+        "default_branch": "main"
+      },
+      "heads": {
+        "success": true,
+        "refs": [
+          {
+            "ref": "refs/heads/main",
+            "sha": "8da22c5244a349b908355df3d15577e587513478"
+          }
+        ]
+      },
+      "tags": {
+        "success": true,
+        "refs": []
+      }
+    },
+    {
+      "repository_id": "document_release_tool",
+      "retrieved_at_utc": "2026-12-12T18:00:01.547487+00:00",
+      "repository_metadata": {
+        "success": true,
+        "default_branch": "main"
+      },
+      "heads": {
+        "success": true,
+        "refs": [
+          {
+            "ref": "refs/heads/main",
+            "sha": "8be9a44ead5e8c28f57727d1b88ffe2512210d82"
+          }
+        ]
+      },
+      "tags": {
+        "success": true,
+        "refs": []
+      }
+    }
+  ],
+  "receipt_observations": [
+    {
+      "source_label": "chatgpt-site-2026-12-12 publication verification",
+      "repository": "declassify",
+      "head": "ea5465fec4287fb022483ed5c9279ad192e42da0",
+      "receipt_observed_at_utc": "2026-12-12T14:27:08.144258+00:00"
+    },
+    {
+      "source_label": "multi-perspective-review-2026-12-12 publication verification",
+      "repository": "declassify",
+      "head": "1fc11dc73ab886460590337832784eab723a02cd",
+      "receipt_observed_at_utc": "2026-12-12T15:01:31.277873+00:00"
+    },
+    {
+      "source_label": "publish-cloud-code-only-2026-12-12 publication verification",
+      "repository": "declassify",
+      "head": "31d5d8524fa16a66b479507ccb5fd8c9e44a3008",
+      "receipt_observed_at_utc": "2026-12-12T16:36:41.257303+00:00"
+    },
+    {
+      "source_label": "repository-integration-2026-12-12 publication verification",
+      "repository": "declassify",
+      "head": "6fde8c5caf72f5527926473d549cb5e3bc8ea28b",
+      "receipt_observed_at_utc": "2026-12-12T17:35:08.359996+00:00"
+    },
+    {
+      "source_label": "repository-integration-2026-12-12 publication verification",
+      "repository": "education",
+      "head": "8da22c5244a349b908355df3d15577e587513478",
+      "receipt_observed_at_utc": "2026-12-12T17:35:34.858657+00:00"
+    }
+  ]
+}

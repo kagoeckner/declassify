@@ -1,0 +1,550 @@
+{
+  "snapshot_at_utc": "2026-12-12T18:16:26.753408+00:00",
+  "pushes": [
+    {
+      "repository": "document_release_tool",
+      "ref": "refs/heads/main",
+      "head": "8be9a44ead5e8c28f57727d1b88ffe2512210d82",
+      "before": null,
+      "related_project_commit_ids": [
+        "8be9a44ead5e8c28f57727d1b88ffe2512210d82"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2025-06-04T09:18:12-04:00",
+          "source_repository": "document_release_tool",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        }
+      ],
+      "display_time_new_york": "2025-06-04T09:18:12-04:00",
+      "display_time_basis": "local remote-tracking update after a successful push; not a server clock",
+      "server_event_time_known": false,
+      "commit_association_basis": "head commit identified; complete push range unavailable",
+      "summary_bullets": [
+        "Added notebook stages for listing PDFs, extracting text and dates, producing summaries, classifying examples, and recording explanations or proposed redactions.",
+        "Added example document outputs, browser mockups for the analyst/public portals, and a shell wrapper for the prototype pipeline."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "education",
+      "ref": "refs/heads/main",
+      "head": "c1eee657d0c343c4e07bc69e48e794cc4e5bbbd6",
+      "before": "f1f01c7027a55bfd69700efa406d6141e6575805",
+      "related_project_commit_ids": [
+        "c1eee657d0c343c4e07bc69e48e794cc4e5bbbd6"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-08-14T09:24:49-05:00",
+          "source_repository": "education",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        }
+      ],
+      "display_time_new_york": "2026-08-14T10:24:49-04:00",
+      "display_time_basis": "local remote-tracking update after a successful push; not a server clock",
+      "server_event_time_known": false,
+      "commit_association_basis": "observed local tracking/base interval; prior remote head and complete transmitted range not independently established",
+      "summary_bullets": [
+        "Captured the completed ethics portal, 100-example static demonstration, final paper, and technical presentation in the cleaned education main history.",
+        "Registered the earlier document-release beta as a submodule while retaining the proposal and editable publication sources."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "education",
+      "ref": "refs/heads/main",
+      "head": "f20c7e448ea075f494ce9827f609fa8bbbbfe26d",
+      "before": "8ad5c57d575be258155b23c09cd86b15c4fe7ed3",
+      "related_project_commit_ids": [
+        "f20c7e448ea075f494ce9827f609fa8bbbbfe26d"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-10-07T08:46:00-07:00",
+          "source_repository": "education",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        }
+      ],
+      "display_time_new_york": "2026-10-07T11:46:00-04:00",
+      "display_time_basis": "local remote-tracking update after a successful push; not a server clock",
+      "server_event_time_known": false,
+      "commit_association_basis": "observed local tracking/base interval; prior remote head and complete transmitted range not independently established",
+      "summary_bullets": [
+        "Removed a previously tracked proposal-discussion recording from the final-project tree."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "education",
+      "ref": "refs/heads/main",
+      "head": "59b05a45c4f70f212e11183f0ccf26a992b0a68a",
+      "before": "9f6dba9d5ed38d8bcac2a10aeec7e0ea52840db3",
+      "related_project_commit_ids": [
+        "59b05a45c4f70f212e11183f0ccf26a992b0a68a"
+      ],
+      "evidence": [
+        {
+          "kind": "github_push_event",
+          "recorded_at": "2026-11-28T02:02:59Z",
+          "event_id": "28675782904",
+          "source_url": "https://api.github.com/repos/kagoeckner/education/events?per_page=100",
+          "retrieved_at_utc": "2026-12-12T17:47:46.177415+00:00",
+          "time_basis": "GitHub PushEvent created_at"
+        },
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-11-27T21:02:58-05:00",
+          "source_repository": "education",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        }
+      ],
+      "display_time_new_york": "2026-11-27T21:02:59-05:00",
+      "display_time_basis": "GitHub PushEvent created_at",
+      "server_event_time_known": true,
+      "commit_association_basis": "GitHub before/head interval; only project-scoped commits are identified here",
+      "summary_bullets": [
+        "Created the cloud-project application baseline by extending the earlier synthetic-record review portal.",
+        "Added the initial private-model deployment proof, host safety/preflight helpers, and a work plan for sign-in, model notes, and persistent retrieval."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "education",
+      "ref": "refs/heads/main",
+      "head": "a099975aef6da57d348821f07edd43fddfbdb48d",
+      "before": "59b05a45c4f70f212e11183f0ccf26a992b0a68a",
+      "related_project_commit_ids": [
+        "0f2cb5160900a76cfda19f573d384b093b1234de",
+        "17c264ec79b3a5025b609041c95c8763e92cb0e0",
+        "26f7c9b3c3dc0b1a953ac6553d5edb08cb962c90",
+        "483bb568fa9c8f0ee85ace23e9021031ea9a632c",
+        "5a7b3a279e589ad81009017fb42abf59129f3747",
+        "5bda46fc329db7bce86a674d939c8be986f92406",
+        "5d6d547a884cad8b33face93e56a677231dbf59b",
+        "7867e591ac3bcfaa52f31bbffa305b874d42844b",
+        "7a77fe1535b1cfc3141e13fb56774c2385374d8b",
+        "81720583d5164ed9a913e94a48ae41a945ca476c",
+        "82c8c805d238de94a06537808b1f6863bcde8181",
+        "a099975aef6da57d348821f07edd43fddfbdb48d",
+        "a20dc60d398a6181c45a26404ff9a5f0c8b078d9",
+        "a600c8a938143b65c3bf7b174009104d7e4eaf7a",
+        "b00c43c8081eafa37d594c232fb7975c57c46597",
+        "bfa6ea7f4edf9e48645e0d389ca2b5120041b6df",
+        "c13f4251f604760a0c1b2d81754ae0b8b7891f19",
+        "c1d4f5ba52786c09ff499c1fe4162b04587941db",
+        "d359a4440bf20cc52cbc1f6b5ed49d801bdeb5ac"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-09T20:39:24-05:00",
+          "source_repository": "education",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        }
+      ],
+      "display_time_new_york": "2026-12-09T20:39:24-05:00",
+      "display_time_basis": "local remote-tracking update after a successful push; not a server clock",
+      "server_event_time_known": false,
+      "commit_association_basis": "observed local tracking/base interval; prior remote head and complete transmitted range not independently established",
+      "summary_bullets": [
+        "Captured the private CPU-inference proof and implemented prompted administrator setup, regular-account revocation, factual excerpt questions, and owner-scoped answer saving/retrieval.",
+        "Added case authorization, storage/backup and audit hardening, HTTPS checks, and actual AWS model/restart acceptance evidence alongside course-alignment and model-quality limits.",
+        "Improved analyst onboarding, assigned-first case navigation, populated validation-error feedback, and verified in-application guidance readers; registered the earlier beta submodule."
+      ],
+      "summary_basis": "curated aggregate of identified interval commits; not a claim of a complete server push inventory"
+    },
+    {
+      "repository": "declassify",
+      "ref": "refs/heads/main",
+      "head": "768186bd1e2e3e79259db54961b37a83301340ff",
+      "before": "14f58748d112ef2cc5433fb0d29f63ffc2527f8d",
+      "related_project_commit_ids": [
+        "768186bd1e2e3e79259db54961b37a83301340ff"
+      ],
+      "evidence": [
+        {
+          "kind": "github_push_event",
+          "recorded_at": "2026-12-11T01:31:51Z",
+          "event_id": "29786744266",
+          "source_url": "https://api.github.com/repos/kagoeckner/declassify/events?per_page=100",
+          "retrieved_at_utc": "2026-12-12T17:47:46.162250+00:00",
+          "time_basis": "GitHub PushEvent created_at"
+        }
+      ],
+      "display_time_new_york": "2026-12-10T20:31:51-05:00",
+      "display_time_basis": "GitHub PushEvent created_at",
+      "server_event_time_known": true,
+      "commit_association_basis": "GitHub before/head interval; only project-scoped commits are identified here",
+      "summary_bullets": [
+        "Connected Try the demo to the AWS sign-in page and explained that assigned analyst/administrator accounts are used during demonstration windows."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "education",
+      "ref": "refs/heads/main",
+      "head": "fd168a018fc3b9870b55ced2f9e116a9992fcdd4",
+      "before": "a099975aef6da57d348821f07edd43fddfbdb48d",
+      "related_project_commit_ids": [
+        "121aea538868f5a99e15e315ebce115b84afbba9",
+        "28faf7b34f9c5d54fc6acfd41e39dde63c01030a",
+        "3f8584e76c33ea26561bfb3adf1377985a0818d5",
+        "46a3cdcb647fd99343fdb7dca7e5e3ef574f665a",
+        "4da1c5a930e773b4216c8b747c47e53f9b22d3a6",
+        "98040511c120479b1c5407cea55e3edaf1395475",
+        "9c59955c874de0d66e170944557bac7cf31e6db1",
+        "afb4e5550f6df8002f344e6fdcd038afa6a686d9",
+        "fd168a018fc3b9870b55ced2f9e116a9992fcdd4"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-10T22:21:39-05:00",
+          "source_repository": "education",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        }
+      ],
+      "display_time_new_york": "2026-12-10T22:21:39-05:00",
+      "display_time_basis": "local remote-tracking update after a successful push; not a server clock",
+      "server_event_time_known": false,
+      "commit_association_basis": "observed local tracking/base interval; prior remote head and complete transmitted range not independently established",
+      "summary_bullets": [
+        "Added safe case previews, claim-for-later versus start-now actions, a prepared review queue, and source-text candidate blackouts with saved reasons.",
+        "Moved suggestions into a draft-preserving dialog and improved administrator/analyst navigation, filter retention, input budgeting, and interruption recovery.",
+        "Introduced document chat with automatic source selection and application-reference replies, refreshed the fictional collection, and expanded source-bound acceptance and workflow tests."
+      ],
+      "summary_basis": "curated aggregate of identified interval commits; not a claim of a complete server push inventory"
+    },
+    {
+      "repository": "education",
+      "ref": "refs/heads/main",
+      "head": "cc8adfa95dda5b73055b54cd5f7ef492bcf1b759",
+      "before": "fd168a018fc3b9870b55ced2f9e116a9992fcdd4",
+      "related_project_commit_ids": [
+        "cc8adfa95dda5b73055b54cd5f7ef492bcf1b759"
+      ],
+      "evidence": [
+        {
+          "kind": "github_push_event",
+          "recorded_at": "2026-12-11T13:13:56Z",
+          "event_id": "29848014045",
+          "source_url": "https://api.github.com/repos/kagoeckner/education/events?per_page=100",
+          "retrieved_at_utc": "2026-12-12T17:47:46.177415+00:00",
+          "time_basis": "GitHub PushEvent created_at"
+        },
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-11T08:13:56-05:00",
+          "source_repository": "education",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        }
+      ],
+      "display_time_new_york": "2026-12-11T08:13:56-05:00",
+      "display_time_basis": "GitHub PushEvent created_at",
+      "server_event_time_known": true,
+      "commit_association_basis": "GitHub before/head interval; only project-scoped commits are identified here",
+      "summary_bullets": [
+        "Made chat conversations persist automatically and clarified that the current chat has no separate Save step.",
+        "Expanded deterministic Site help for queue, guidance, and conversation-history questions and added lifecycle/reset/access coverage."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "declassify",
+      "ref": "refs/heads/main",
+      "head": "4512e83ee8a8103a0ee8cbf6b8b9363fdfaa2b2f",
+      "before": "768186bd1e2e3e79259db54961b37a83301340ff",
+      "related_project_commit_ids": [
+        "4512e83ee8a8103a0ee8cbf6b8b9363fdfaa2b2f"
+      ],
+      "evidence": [
+        {
+          "kind": "github_push_event",
+          "recorded_at": "2026-12-11T22:03:35Z",
+          "event_id": "29896287058",
+          "source_url": "https://api.github.com/repos/kagoeckner/declassify/events?per_page=100",
+          "retrieved_at_utc": "2026-12-12T17:47:46.162250+00:00",
+          "time_basis": "GitHub PushEvent created_at"
+        }
+      ],
+      "display_time_new_york": "2026-12-11T17:03:35-05:00",
+      "display_time_basis": "GitHub PushEvent created_at",
+      "server_event_time_known": true,
+      "commit_association_basis": "GitHub before/head interval; only project-scoped commits are identified here",
+      "summary_bullets": [
+        "Updated the demonstration link after the AWS host received a new address and refreshed the browser's application-script cache key."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "education",
+      "ref": "refs/heads/main",
+      "head": "ad28dbabf104c783e7e09eb3d67999428b178349",
+      "before": "cc8adfa95dda5b73055b54cd5f7ef492bcf1b759",
+      "related_project_commit_ids": [
+        "ad28dbabf104c783e7e09eb3d67999428b178349"
+      ],
+      "evidence": [
+        {
+          "kind": "github_push_event",
+          "recorded_at": "2026-12-11T22:48:24Z",
+          "event_id": "29899670179",
+          "source_url": "https://api.github.com/repos/kagoeckner/education/events?per_page=100",
+          "retrieved_at_utc": "2026-12-12T17:47:46.177415+00:00",
+          "time_basis": "GitHub PushEvent created_at"
+        },
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-11T17:48:24-05:00",
+          "source_repository": "education",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        }
+      ],
+      "display_time_new_york": "2026-12-11T17:48:24-05:00",
+      "display_time_basis": "GitHub PushEvent created_at",
+      "server_event_time_known": true,
+      "commit_association_basis": "GitHub before/head interval; only project-scoped commits are identified here",
+      "summary_bullets": [
+        "Updated the recorded temporary demo address after the stopped host resumed and verified the preserved sign-in workflow.",
+        "Corrected the static-site demo link while retaining the existing release, accounts, and scheduled stop policy."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "declassify",
+      "ref": "refs/heads/main",
+      "head": "ea5465fec4287fb022483ed5c9279ad192e42da0",
+      "before": "4512e83ee8a8103a0ee8cbf6b8b9363fdfaa2b2f",
+      "related_project_commit_ids": [
+        "ea5465fec4287fb022483ed5c9279ad192e42da0"
+      ],
+      "evidence": [
+        {
+          "kind": "saved_successful_publication_receipt",
+          "recorded_at": "2026-12-12T14:27:08.144258+00:00",
+          "source_label": "chatgpt-site-2026-12-12 publication verification",
+          "time_basis": "local receipt file modification time; exact server push instant unavailable"
+        }
+      ],
+      "display_time_new_york": "2026-12-12T09:27:08.144258-05:00",
+      "display_time_basis": "local receipt file modification time; exact server push instant unavailable",
+      "server_event_time_known": false,
+      "commit_association_basis": "observed local tracking/base interval; prior remote head and complete transmitted range not independently established",
+      "summary_bullets": [
+        "Pointed Try the demo to the current HTTPS login and refreshed the script version so returning visitors receive the new destination."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "declassify",
+      "ref": "refs/heads/main",
+      "head": "1fc11dc73ab886460590337832784eab723a02cd",
+      "before": "ea5465fec4287fb022483ed5c9279ad192e42da0",
+      "related_project_commit_ids": [
+        "1fc11dc73ab886460590337832784eab723a02cd"
+      ],
+      "evidence": [
+        {
+          "kind": "saved_successful_publication_receipt",
+          "recorded_at": "2026-12-12T15:01:31.277873+00:00",
+          "source_label": "multi-perspective-review-2026-12-12 publication verification",
+          "time_basis": "local receipt file modification time; exact server push instant unavailable"
+        }
+      ],
+      "display_time_new_york": "2026-12-12T10:01:31.277873-05:00",
+      "display_time_basis": "local receipt file modification time; exact server push instant unavailable",
+      "server_event_time_known": false,
+      "commit_association_basis": "observed local tracking/base interval; prior remote head and complete transmitted range not independently established",
+      "summary_bullets": [
+        "Distinguished the current cloud workspace from the earlier ethics paper/presentation and replaced old browser queue/case routes with an archive notice.",
+        "Loaded public guidance on demand and provided a recovery link to workspace guidance when references cannot be retrieved."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "declassify",
+      "ref": "refs/heads/main",
+      "head": "31d5d8524fa16a66b479507ccb5fd8c9e44a3008",
+      "before": "1fc11dc73ab886460590337832784eab723a02cd",
+      "related_project_commit_ids": [
+        "31d5d8524fa16a66b479507ccb5fd8c9e44a3008"
+      ],
+      "evidence": [
+        {
+          "kind": "saved_successful_publication_receipt",
+          "recorded_at": "2026-12-12T16:36:41.257303+00:00",
+          "source_label": "publish-cloud-code-only-2026-12-12 publication verification",
+          "time_basis": "local receipt file modification time; exact server push instant unavailable"
+        }
+      ],
+      "display_time_new_york": "2026-12-12T11:36:41.257303-05:00",
+      "display_time_basis": "local receipt file modification time; exact server push instant unavailable",
+      "server_event_time_known": false,
+      "commit_association_basis": "observed local tracking/base interval; prior remote head and complete transmitted range not independently established",
+      "summary_bullets": [
+        "Removed inactive client-only account, confidence, assessment and audit logic from the public frontend.",
+        "Loaded only seven public references from a small separate dataset and guarded delayed guidance responses from overwriting newer navigation."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "education",
+      "ref": "refs/heads/main",
+      "head": "f6acf54c9de525c783099f6b64e581a84d9198a4",
+      "before": "ad28dbabf104c783e7e09eb3d67999428b178349",
+      "related_project_commit_ids": [
+        "f6acf54c9de525c783099f6b64e581a84d9198a4"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-12T12:02:11-05:00",
+          "source_repository": "education",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        }
+      ],
+      "display_time_new_york": "2026-12-12T12:02:11-05:00",
+      "display_time_basis": "local remote-tracking update after a successful push; not a server clock",
+      "server_event_time_known": false,
+      "commit_association_basis": "observed local tracking/base interval; prior remote head and complete transmitted range not independently established",
+      "summary_bullets": [
+        "Captured the new 100-record fictional S/TS edition and its source-bound saved initial suggestions in the education snapshot.",
+        "Added request-body/login/security hardening, versioned guidance, model-boundary checks, and the accompanying deployment/preservation evidence."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "declassify",
+      "ref": "refs/heads/main",
+      "head": "6fde8c5caf72f5527926473d549cb5e3bc8ea28b",
+      "before": "31d5d8524fa16a66b479507ccb5fd8c9e44a3008",
+      "related_project_commit_ids": [
+        "0f2210681d361000bce99c112ab5cd9e25e73376",
+        "129aafc22de458539e8bd097e39b7eb147fc3e9b",
+        "25b1d5ec923a9dc34a3cb9bc30271260f494c840",
+        "28c14b7b7a4731532f29f91d52e3d0d459c48ac4",
+        "2d239e87468db9e714e2887dfe2ce1e38ec6cbe3",
+        "323ff974522fb094152570ecc7f559bb0f49d6df",
+        "3468aa3ae6a1679468cc73f0ae3025e9aceadc5c",
+        "350fb1b9b65fd7ad86c51e632d77663ac70bec2b",
+        "39e9151ff0bd08f202b0d6ea1760f6ce819e2d35",
+        "3b555e99662e8ac6e4549e06c0a9ff82811f015b",
+        "47d4ee7eaa7b3e140e59ee29e6a6de981b54c9c1",
+        "4ebe1a1542986f1a418520072c349435e239d9fa",
+        "5216baedc9bd6cc5e8e1018305ff31f27251e85e",
+        "53a44009d1e1db08feb47804bac60041dcf20407",
+        "556d5d7c528662a42ddbe635dbf31b6523ca49ef",
+        "572eb96fcd5fa8c065c049d2412fe85c2cdedd64",
+        "57de35fe4c5abd9ff5d5213859ef003b3a28f313",
+        "5ec954c6c1f7ed93aa61205b853155ba074ae548",
+        "60758acd6980bf8ce96e7f5ca1a1a7b606e332c5",
+        "6271f59bb6c5256caaa1e8e119375af622f1bfc9",
+        "6fde8c5caf72f5527926473d549cb5e3bc8ea28b",
+        "738d5d335015095afeb548b74eafff0de3bf60fc",
+        "739d15689fe46ab4e0c702d7e46cb2c1625bfa50",
+        "76f3c97903794bfd4042aaf487b72401a8c0a553",
+        "830c0b4853754542b823433833da595f9ca6c5fb",
+        "847ec23bf41b4ee910d1654ed856059e32b19634",
+        "8924c1064b79cba06d8bd117365eacaf12a5ded8",
+        "93d6a64cd985e486c5fb8f014a49a293e4ea2787",
+        "9784e01d0329a698935ef32e0199ea97f7198235",
+        "9f02715fe2852ee1bf48322be6310b87ce6e112a",
+        "a3fef47ae734672d9a2b02e5e022ad48561c3d00",
+        "a5fb8d546d437e63da70c1242f500b17e521fdeb",
+        "ae0c710d2dadc809100779c8fd26329255537cf3",
+        "bb412ed2a44b3dba0e2b7f2b17f9134cd37b3125",
+        "bddb6511bbbe24de1aed39a1bb1be265c3c3aa45",
+        "bec2047e9eb8ee7150647ce87b771dd01e72d100",
+        "c40d603584f39b862d0846469f738a34a0ee6e9a",
+        "c42759bef6eea7b2b45633c3a423d21a3b47a72b",
+        "dc789267c005661e88742e858735720eae868b73",
+        "e048cc2d6f445d803d7726fc978d2a20957050aa",
+        "f2a8a4b7e3f6bc0922e41c486f59ea3e78746fc1",
+        "fac53cbea3181c4c9299c17c3a0cfd7543c1b29c"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-12T12:35:08-05:00",
+          "source_repository": "integration_checkout",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        },
+        {
+          "kind": "saved_successful_publication_receipt",
+          "recorded_at": "2026-12-12T17:35:08.359996+00:00",
+          "source_label": "repository-integration-2026-12-12 publication verification",
+          "time_basis": "local receipt file modification time; exact server push instant unavailable"
+        },
+        {
+          "kind": "successful_push_transport_journal",
+          "recorded_at": "2026-12-12T17:35:08.359040+00:00",
+          "source_label": "project integration push",
+          "time_basis": "successful Git transport before/head update; local journal modification time, not a server clock"
+        }
+      ],
+      "display_time_new_york": "2026-12-12T12:35:08-05:00",
+      "display_time_basis": "local remote-tracking update after a successful push; not a server clock",
+      "server_event_time_known": false,
+      "commit_association_basis": "successful transport before/head interval; only project-scoped commits are identified here",
+      "summary_bullets": [
+        "Imported all 39 original cloud-application development commits under cloud/ while keeping the 123 existing root-website files unchanged.",
+        "Published the 674-file reviewed cloud payload: application and owner-scoped chat, fictional S/TS examples, tests, deployment tools, historical operations source, and curated evidence; excluded credentials, runtime databases, and recording material.",
+        "Added root project guides for the canonical repository layout, setup, account/restart verification, architecture, preserved history, and measured operating limits."
+      ],
+      "summary_basis": "curated aggregate of identified interval commits; not a claim of a complete server push inventory"
+    },
+    {
+      "repository": "education",
+      "ref": "refs/heads/main",
+      "head": "8da22c5244a349b908355df3d15577e587513478",
+      "before": "f6acf54c9de525c783099f6b64e581a84d9198a4",
+      "related_project_commit_ids": [
+        "8da22c5244a349b908355df3d15577e587513478"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-12T12:35:34-05:00",
+          "source_repository": "education",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        },
+        {
+          "kind": "saved_successful_publication_receipt",
+          "recorded_at": "2026-12-12T17:35:34.858657+00:00",
+          "source_label": "repository-integration-2026-12-12 publication verification",
+          "time_basis": "local receipt file modification time; exact server push instant unavailable"
+        },
+        {
+          "kind": "successful_push_transport_journal",
+          "recorded_at": "2026-12-12T17:35:34.857318+00:00",
+          "source_label": "education submodule registration push",
+          "time_basis": "successful Git transport before/head update; local journal modification time, not a server clock"
+        }
+      ],
+      "display_time_new_york": "2026-12-12T12:35:34-05:00",
+      "display_time_basis": "local remote-tracking update after a successful push; not a server clock",
+      "server_event_time_known": false,
+      "commit_association_basis": "successful transport before/head interval; only project-scoped commits are identified here",
+      "summary_bullets": [
+        "Registered declassify as the canonical cloud-project submodule and replaced duplicated inline application files with project links.",
+        "Preserved the project overview, cloud instructions, and history entry points in the education final-project folder."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    }
+  ]
+}

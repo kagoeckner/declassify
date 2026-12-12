@@ -1,0 +1,222 @@
+{
+  "title": "declassify: A Cloud Workspace for Source-Based Review",
+  "author": "Kyle Goeckner-Wald",
+  "course": "CSC 510 \u2014 Fundamentals of Cloud Computing | Technical presentation",
+  "slide_count": 16,
+  "format": "16:9; native editable text/shapes/connectors; no raster images or video",
+  "font": "Noto Sans",
+  "slides": [
+    {
+      "number": 1,
+      "title": "Cover",
+      "sources": [
+        "S1",
+        "S11"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Start with a fact the reviewer can check",
+      "sources": [
+        "S1",
+        "S4",
+        "S10"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "From an ethics prototype to a cloud application",
+      "sources": [
+        "S1",
+        "S11"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "One host, three containers, persistent state",
+      "sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "A factual answer crosses controlled boundaries",
+      "sources": [
+        "S1",
+        "S3",
+        "S9"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Four kinds of assistance; four different claims",
+      "sources": [
+        "S1",
+        "S3",
+        "S10"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Authorization lives on the server",
+      "sources": [
+        "S1",
+        "S9"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Persistence was checked through an actual restart",
+      "sources": [
+        "S4",
+        "S6"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Reproducibility needs source, artifacts and state",
+      "sources": [
+        "S1",
+        "S2",
+        "S7"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Finite capacity needs explicit admission",
+      "sources": [
+        "S1",
+        "S2",
+        "S3",
+        "S9"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Two correct answers do not establish model quality",
+      "sources": [
+        "S1",
+        "S3",
+        "S4",
+        "S8"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Bound expensive work before it reaches a handler",
+      "sources": [
+        "S6",
+        "S9"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Dependency review is conditional containment",
+      "sources": [
+        "S7"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Verification has separate scopes",
+      "sources": [
+        "S4",
+        "S5",
+        "S6",
+        "S11"
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Keep authority, evidence and acceptance distinct",
+      "sources": [
+        "S1",
+        "S7",
+        "S8",
+        "S12"
+      ]
+    },
+    {
+      "number": 16,
+      "title": "References and reproducible source",
+      "sources": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12"
+      ]
+    }
+  ],
+  "sources": {
+    "S1": {
+      "label": "Cloud README / implemented workflow",
+      "path": "cloud/README.md",
+      "url": "https://github.com/kagoeckner/declassify/blob/6fde8c5caf72f5527926473d549cb5e3bc8ea28b/cloud/README.md"
+    },
+    "S2": {
+      "label": "Compose, image pins and deployment runbook",
+      "path": "cloud/deploy/compose.yaml",
+      "url": "https://github.com/kagoeckner/declassify/blob/6fde8c5caf72f5527926473d549cb5e3bc8ea28b/cloud/deploy/compose.yaml"
+    },
+    "S3": {
+      "label": "Inference adapter and bounded model request",
+      "path": "cloud/app/inference.py",
+      "url": "https://github.com/kagoeckner/declassify/blob/6fde8c5caf72f5527926473d549cb5e3bc8ea28b/cloud/app/inference.py"
+    },
+    "S4": {
+      "label": "Dated deployment and restart preservation",
+      "path": "cloud/docs/multi_perspective_review_2026-12-12/validation_summary.md",
+      "url": "https://github.com/kagoeckner/declassify/blob/6fde8c5caf72f5527926473d549cb5e3bc8ea28b/cloud/docs/multi_perspective_review_2026-12-12/validation_summary.md"
+    },
+    "S5": {
+      "label": "Curated relocation: 1,344 tests + 12 subtests",
+      "path": "cloud/docs/integration_validation_2026-12-12.json",
+      "url": "https://github.com/kagoeckner/declassify/blob/6fde8c5caf72f5527926473d549cb5e3bc8ea28b/cloud/docs/integration_validation_2026-12-12.json"
+    },
+    "S6": {
+      "label": "14 bounded live security assertions",
+      "path": "cloud/docs/multi_perspective_review_2026-12-12/live_security_final.json",
+      "url": "https://github.com/kagoeckner/declassify/blob/6fde8c5caf72f5527926473d549cb5e3bc8ea28b/cloud/docs/multi_perspective_review_2026-12-12/live_security_final.json"
+    },
+    "S7": {
+      "label": "Dependency triage and residual advisory scope",
+      "path": "cloud/docs/multi_perspective_review_2026-12-12/model_advisory_triage.md",
+      "url": "https://github.com/kagoeckner/declassify/blob/6fde8c5caf72f5527926473d549cb5e3bc8ea28b/cloud/docs/multi_perspective_review_2026-12-12/model_advisory_triage.md"
+    },
+    "S8": {
+      "label": "Earlier real-model evaluation / unaccepted quality",
+      "path": "cloud/docs/aws_update_2026-12-10/model_execution.json",
+      "url": "https://github.com/kagoeckner/declassify/blob/6fde8c5caf72f5527926473d549cb5e3bc8ea28b/cloud/docs/aws_update_2026-12-10/model_execution.json"
+    },
+    "S9": {
+      "label": "Backend controls and capacity limits",
+      "path": "cloud/docs/multi_perspective_review_2026-12-12/backend_security_review.md",
+      "url": "https://github.com/kagoeckner/declassify/blob/6fde8c5caf72f5527926473d549cb5e3bc8ea28b/cloud/docs/multi_perspective_review_2026-12-12/backend_security_review.md"
+    },
+    "S10": {
+      "label": "Active fictional corpus and saved suggestions",
+      "path": "cloud/docs/document_reviews_2026-12-12/EXAMPLES.md",
+      "url": "https://github.com/kagoeckner/declassify/blob/6fde8c5caf72f5527926473d549cb5e3bc8ea28b/cloud/docs/document_reviews_2026-12-12/EXAMPLES.md"
+    },
+    "S11": {
+      "label": "Project history and source integration",
+      "path": "HISTORY.md",
+      "url": "https://github.com/kagoeckner/declassify/blob/6fde8c5caf72f5527926473d549cb5e3bc8ea28b/HISTORY.md"
+    },
+    "S12": {
+      "label": "Public authority catalogue / applicability limits",
+      "path": "cloud/docs/ic_corpus_authority_review_2026-12-12.md",
+      "url": "https://github.com/kagoeckner/declassify/blob/6fde8c5caf72f5527926473d549cb5e3bc8ea28b/cloud/docs/ic_corpus_authority_review_2026-12-12.md"
+    }
+  }
+}
