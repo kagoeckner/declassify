@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "snapshot_at_utc": "2026-12-12T18:16:26.753408+00:00",
+  "snapshot_at_utc": "2026-12-12T18:22:13.380883+00:00",
   "display_timezone": "America/New_York",
-  "unique_commits": 99,
-  "canonical_commits": 52,
+  "unique_commits": 100,
+  "canonical_commits": 53,
   "additional_commits": 47,
-  "verified_push_records": 16,
+  "verified_push_records": 17,
   "sources": [
     {
       "repository_id": "declassify",
       "role": "canonical project",
       "repository_url": "https://github.com/kagoeckner/declassify",
-      "head": "6fde8c5caf72f5527926473d549cb5e3bc8ea28b",
-      "selected_commits": 52,
-      "ref_reachable_selected": 52,
+      "head": "6a57478476ebc56c4fa7013afdd7b86f72efac5e",
+      "selected_commits": 53,
+      "ref_reachable_selected": 53,
       "reflog_only_selected": 0,
-      "shared_with_canonical": 52,
+      "shared_with_canonical": 53,
       "additional_to_canonical": 0,
-      "main_reachable_selected": 52,
+      "main_reachable_selected": 53,
       "local_only_selected": 0,
       "branch_names": [
         "main"
@@ -268,6 +268,15 @@
       "repository": "education",
       "head": "8da22c5244a349b908355df3d15577e587513478",
       "receipt_observed_at_utc": "2026-12-12T17:35:34.858657+00:00"
+    },
+    {
+      "source_label": "course materials and history publication A",
+      "repository": "declassify",
+      "head": "6a57478476ebc56c4fa7013afdd7b86f72efac5e",
+      "before": "6fde8c5caf72f5527926473d549cb5e3bc8ea28b",
+      "push_started_at_utc": "2026-12-12T18:20:11.038504+00:00",
+      "push_finished_at_utc": "2026-12-12T18:20:12.975392+00:00",
+      "remote_head_verified": true
     }
   ]
 }

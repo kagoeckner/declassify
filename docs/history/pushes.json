@@ -1,5 +1,5 @@
 {
-  "snapshot_at_utc": "2026-12-12T18:16:26.753408+00:00",
+  "snapshot_at_utc": "2026-12-12T18:22:13.380883+00:00",
   "pushes": [
     {
       "repository": "document_release_tool",
@@ -543,6 +543,43 @@
       "summary_bullets": [
         "Registered declassify as the canonical cloud-project submodule and replaced duplicated inline application files with project links.",
         "Preserved the project overview, cloud instructions, and history entry points in the education final-project folder."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "declassify",
+      "ref": "refs/heads/main",
+      "head": "6a57478476ebc56c4fa7013afdd7b86f72efac5e",
+      "before": "6fde8c5caf72f5527926473d549cb5e3bc8ea28b",
+      "related_project_commit_ids": [
+        "6a57478476ebc56c4fa7013afdd7b86f72efac5e"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-12T13:20:12-05:00",
+          "source_repository": "declassify",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        },
+        {
+          "kind": "verified_successful_push_receipt",
+          "recorded_at": "2026-12-12T18:20:12.975392+00:00",
+          "source_label": "course materials and history publication A",
+          "push_started_at_utc": "2026-12-12T18:20:11.038504+00:00",
+          "push_finished_at_utc": "2026-12-12T18:20:12.975392+00:00",
+          "remote_head_verified": true,
+          "time_basis": "operator-recorded successful push completion; exact server event instant unavailable"
+        }
+      ],
+      "display_time_new_york": "2026-12-12T13:20:12.975392-05:00",
+      "display_time_basis": "operator-recorded successful push completion; exact server event instant unavailable",
+      "server_event_time_known": false,
+      "commit_association_basis": "verified successful push before/head interval; only project-scoped commits are identified here",
+      "summary_bullets": [
+        "Separated the landing page into AI504 ethics and CSC510 cloud iterations, added cloud-material routes and a forthcoming video page, and removed the earlier repeated notice.",
+        "Published the eight-page IEEE-style cloud paper with four vector figures, editable Word and source files, plus the sixteen-slide editable PowerPoint/PDF presentation and publication QA records.",
+        "Added chronological genuine-commit and evidenced-push history with root/landing-page links, reproducible publication sources, and binary Git metadata for PDF, Word, and PowerPoint artifacts."
       ],
       "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
     }

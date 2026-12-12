@@ -1,5 +1,5 @@
 {
-  "snapshot_at_utc": "2026-12-12T18:16:26.753408+00:00",
+  "snapshot_at_utc": "2026-12-12T18:22:13.380883+00:00",
   "commits": [
     {
       "sha": "4371eaddaa8d3b4cca547c8523e023c6c3181e87",
@@ -38307,6 +38307,227 @@
       "summary_basis": "curated against the actual first-parent diff",
       "nonpublic_path_count_omitted": 115,
       "commit_url": "https://github.com/kagoeckner/education/commit/8da22c5244a349b908355df3d15577e587513478",
+      "diff_basis": "first-parent tree comparison"
+    },
+    {
+      "sha": "6a57478476ebc56c4fa7013afdd7b86f72efac5e",
+      "committed_at_original": "2026-12-12T13:19:35-05:00",
+      "committed_at_new_york": "2026-12-12T13:19:35-05:00",
+      "subject": "Publish cloud course paper and presentation with project history",
+      "display_subject": "Publish cloud course paper and presentation with project history",
+      "parents": [
+        "6fde8c5caf72f5527926473d549cb5e3bc8ea28b"
+      ],
+      "repositories_seen_in": [
+        "declassify"
+      ],
+      "primary_repository": "declassify",
+      "reflog_only_in": [],
+      "only_retained_by_reflogs": false,
+      "canonical_main_reachable": true,
+      "canonical_origin_main_tracking_reachable": true,
+      "repository_main_reachable": true,
+      "repository_origin_main_tracking_reachable": true,
+      "summary_bullets": [
+        "Separated the landing page into AI504 ethics and CSC510 cloud iterations, added cloud-material routes and a forthcoming video page, and removed the earlier repeated notice.",
+        "Published the eight-page IEEE-style cloud paper with four vector figures, editable Word and source files, plus the sixteen-slide editable PowerPoint/PDF presentation and publication QA records.",
+        "Added chronological genuine-commit and evidenced-push history with root/landing-page links, reproducible publication sources, and binary Git metadata for PDF, Word, and PowerPoint artifacts."
+      ],
+      "changed_files": [
+        {
+          "path": ".gitattributes",
+          "added_lines": 4,
+          "deleted_lines": 0
+        },
+        {
+          "path": ".gitignore",
+          "added_lines": 2,
+          "deleted_lines": 0
+        },
+        {
+          "path": "HISTORY.md",
+          "added_lines": 4,
+          "deleted_lines": 0
+        },
+        {
+          "path": "PROJECT_HISTORY.txt",
+          "added_lines": 981,
+          "deleted_lines": 0
+        },
+        {
+          "path": "README.md",
+          "added_lines": 9,
+          "deleted_lines": 0
+        },
+        {
+          "path": "assets/app.js",
+          "added_lines": 58,
+          "deleted_lines": 12
+        },
+        {
+          "path": "assets/publications/declassify-cloud-computing-paper.docx",
+          "added_lines": null,
+          "deleted_lines": null
+        },
+        {
+          "path": "assets/publications/declassify-cloud-computing-paper.pdf",
+          "added_lines": null,
+          "deleted_lines": null
+        },
+        {
+          "path": "assets/publications/declassify-cloud-computing-presentation.pdf",
+          "added_lines": null,
+          "deleted_lines": null
+        },
+        {
+          "path": "assets/publications/declassify-cloud-computing-presentation.pptx",
+          "added_lines": null,
+          "deleted_lines": null
+        },
+        {
+          "path": "assets/site.css",
+          "added_lines": 10,
+          "deleted_lines": 1
+        },
+        {
+          "path": "docs/history/README.md",
+          "added_lines": 16,
+          "deleted_lines": 0
+        },
+        {
+          "path": "docs/history/commits.json",
+          "added_lines": 38313,
+          "deleted_lines": 0
+        },
+        {
+          "path": "docs/history/provenance.json",
+          "added_lines": 273,
+          "deleted_lines": 0
+        },
+        {
+          "path": "docs/history/pushes.json",
+          "added_lines": 550,
+          "deleted_lines": 0
+        },
+        {
+          "path": "index.html",
+          "added_lines": 2,
+          "deleted_lines": 2
+        },
+        {
+          "path": "publications/README.md",
+          "added_lines": 10,
+          "deleted_lines": 0
+        },
+        {
+          "path": "publications/VALIDATION.md",
+          "added_lines": 48,
+          "deleted_lines": 0
+        },
+        {
+          "path": "publications/cloud_paper/README.md",
+          "added_lines": 51,
+          "deleted_lines": 0
+        },
+        {
+          "path": "publications/cloud_paper/build_cloud_paper.py",
+          "added_lines": 326,
+          "deleted_lines": 0
+        },
+        {
+          "path": "publications/cloud_paper/declassify_cloud_computing_paper.md",
+          "added_lines": 201,
+          "deleted_lines": 0
+        },
+        {
+          "path": "publications/cloud_paper/figures/admission.pdf",
+          "added_lines": null,
+          "deleted_lines": null
+        },
+        {
+          "path": "publications/cloud_paper/figures/admission.png",
+          "added_lines": null,
+          "deleted_lines": null
+        },
+        {
+          "path": "publications/cloud_paper/figures/admission.svg",
+          "added_lines": 33,
+          "deleted_lines": 0
+        },
+        {
+          "path": "publications/cloud_paper/figures/architecture.pdf",
+          "added_lines": null,
+          "deleted_lines": null
+        },
+        {
+          "path": "publications/cloud_paper/figures/architecture.png",
+          "added_lines": null,
+          "deleted_lines": null
+        },
+        {
+          "path": "publications/cloud_paper/figures/architecture.svg",
+          "added_lines": 46,
+          "deleted_lines": 0
+        },
+        {
+          "path": "publications/cloud_paper/figures/lifecycle.pdf",
+          "added_lines": null,
+          "deleted_lines": null
+        },
+        {
+          "path": "publications/cloud_paper/figures/lifecycle.png",
+          "added_lines": null,
+          "deleted_lines": null
+        },
+        {
+          "path": "publications/cloud_paper/figures/lifecycle.svg",
+          "added_lines": 38,
+          "deleted_lines": 0
+        },
+        {
+          "path": "publications/cloud_paper/figures/observations.pdf",
+          "added_lines": null,
+          "deleted_lines": null
+        },
+        {
+          "path": "publications/cloud_paper/figures/observations.png",
+          "added_lines": null,
+          "deleted_lines": null
+        },
+        {
+          "path": "publications/cloud_paper/figures/observations.svg",
+          "added_lines": 33,
+          "deleted_lines": 0
+        },
+        {
+          "path": "publications/cloud_paper/requirements.txt",
+          "added_lines": 3,
+          "deleted_lines": 0
+        },
+        {
+          "path": "publications/cloud_presentation/README.md",
+          "added_lines": 34,
+          "deleted_lines": 0
+        },
+        {
+          "path": "publications/cloud_presentation/build_presentation.py",
+          "added_lines": 526,
+          "deleted_lines": 0
+        },
+        {
+          "path": "publications/cloud_presentation/presentation_source.md",
+          "added_lines": 883,
+          "deleted_lines": 0
+        },
+        {
+          "path": "publications/cloud_presentation/slide_manifest.json",
+          "added_lines": 222,
+          "deleted_lines": 0
+        }
+      ],
+      "summary_basis": "curated against the actual first-parent diff",
+      "nonpublic_path_count_omitted": 0,
+      "commit_url": "https://github.com/kagoeckner/declassify/commit/6a57478476ebc56c4fa7013afdd7b86f72efac5e",
       "diff_basis": "first-parent tree comparison"
     }
   ]

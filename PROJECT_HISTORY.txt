@@ -1,8 +1,8 @@
 DECLASSIFY — PROJECT COMMIT AND PUSH HISTORY
 ============================================================
-Snapshot: 2026-12-12T13:16:26.753408-05:00 (America/New_York)
-Canonical captured HEAD: 6fde8c5caf72f5527926473d549cb5e3bc8ea28b
-99 unique relevant commits; 52 in the canonical repository; 16 evidenced push records.
+Snapshot: 2026-12-12T13:22:13.380883-05:00 (America/New_York)
+Canonical captured HEAD: 6a57478476ebc56c4fa7013afdd7b86f72efac5e
+100 unique relevant commits; 53 in the canonical repository; 17 evidenced push records.
 
 READING THIS LOG
 ------------------------------------------------------------
@@ -18,7 +18,7 @@ including the commit that records this log, appear in Git and the next refresh.
 
 SOURCE COVERAGE
 ------------------------------------------------------------
-declassify: 52 selected; 52 shared with canonical; 0 outside that repository main.
+declassify: 53 selected; 53 shared with canonical; 0 outside that repository main.
 education: 44 selected; 0 shared with canonical; 9 outside that repository main.
 document_release_tool: 2 selected; 0 shared with canonical; 0 outside that repository main.
 The canonical history includes all 39 ref-reachable original cloud-application commits; shared SHAs are counted once.
@@ -425,6 +425,16 @@ Repository: declassify
   - Added setup, account/restart verification, architecture and measured operating limits, with ignore rules
     for generated cloud state.
 
+2026-12-12T13:19:35-05:00  6a57478476ebc56c4fa7013afdd7b86f72efac5e
+Change: Publish cloud course paper and presentation with project history
+Repository: declassify
+  - Separated the landing page into AI504 ethics and CSC510 cloud iterations, added cloud-material routes
+    and a forthcoming video page, and removed the earlier repeated notice.
+  - Published the eight-page IEEE-style cloud paper with four vector figures, editable Word and source
+    files, plus the sixteen-slide editable PowerPoint/PDF presentation and publication QA records.
+  - Added chronological genuine-commit and evidenced-push history with root/landing-page links, reproducible
+    publication sources, and binary Git metadata for PDF, Word, and PowerPoint artifacts.
+
 2. ADDITIONAL EDUCATION, EARLIER BETA AND LOCAL TIMELINE
 ============================================================
 2025-05-29T15:38:11-04:00  4371eaddaa8d3b4cca547c8523e023c6c3181e87
@@ -785,8 +795,9 @@ Repository: education
 3. PUSH EVIDENCE
 ============================================================
 GitHub PushEvent timestamps are server event times. Update-by-push reflogs
-are local bookkeeping after a successful push. Saved receipt modification
-times are observations only; they are not reconstructed server timestamps.
+are local bookkeeping after a successful push. Verified operation receipts
+retain their recorded start/end window. Other saved receipt modification
+times are observations only; these are not reconstructed server timestamps.
 
 2025-06-04T09:18:12-04:00  document_release_tool refs/heads/main
 Head: 8be9a44ead5e8c28f57727d1b88ffe2512210d82
@@ -959,6 +970,20 @@ Range basis: successful transport before/head interval; only project-scoped comm
     application files with project links.
   - Preserved the project overview, cloud instructions, and history entry points in the education final-
     project folder.
+
+2026-12-12T13:20:12.975392-05:00  declassify refs/heads/main
+Head: 6a57478476ebc56c4fa7013afdd7b86f72efac5e
+Time basis: operator-recorded successful push completion; exact server event instant unavailable
+Evidence: local_update_by_push_reflog, verified_successful_push_receipt.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: verified successful push before/head interval; only project-scoped commits are identified here.
+Observed operation window: 2026-12-12T13:20:11.038504-05:00 to 2026-12-12T13:20:12.975392-05:00.
+  - Separated the landing page into AI504 ethics and CSC510 cloud iterations, added cloud-material routes
+    and a forthcoming video page, and removed the earlier repeated notice.
+  - Published the eight-page IEEE-style cloud paper with four vector figures, editable Word and source
+    files, plus the sixteen-slide editable PowerPoint/PDF presentation and publication QA records.
+  - Added chronological genuine-commit and evidenced-push history with root/landing-page links, reproducible
+    publication sources, and binary Git metadata for PDF, Word, and PowerPoint artifacts.
 
 4. COVERAGE AND MAINTENANCE LIMITS
 ============================================================
