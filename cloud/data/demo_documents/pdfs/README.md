@@ -47,8 +47,10 @@ information. Declassification and public access remain distinct questions.
 
 ## Authored suggestions and source binding
 
-`../../ai_disposition_reviews.json` contains all 100 completed authored reviews. The
-completion record is `../../../docs/documents_resume_2026-12-12.md`. Reviews must
+`../../ai_disposition_reviews.json` contains all 100 completed authored reviews.
+The [completion summary](../../../docs/documents_resume_2026-12-12.md) and
+[binding validation](../../../docs/document_reviews_2026-12-12/binding_validation.json)
+record the checked source/review package. Reviews must
 be actual ChatGPT-authored assessments of final source text, with source and
 canonical-input hashes, exact evidence, public references, specific rationale and
 follow-up checks. Local scripts bind and validate the writing rather than create
@@ -72,7 +74,8 @@ complete source paragraphs and final packet text. `--only 63` renders one case
 without replacing indexes. Source changes require refreshed indexes and a new
 actual model review. Once authored fragments exist, run
 `.venv/bin/python scripts/assemble_chatgpt_reviews.py` to validate/package them.
-The layout checker uses the operator's existing Conda Playwright installation.
+The layout checker requires Playwright and an installed Chromium executable;
+see the [optional tooling instructions](../../../README.md#optional-browser-and-pdf-tooling).
 
 `manifest.json` binds PDF hashes/sizes, `upload_profiles.json` stores active
 metadata, and `review_bundle_2026-12-12.json` retains exact extracted text and
@@ -88,7 +91,6 @@ edition. Existing source bodies, viewed advice, assignments, decisions, chats
 and audit history remain attached to the original edition when superseded
 records are archived. Historical model evaluations are not rewritten as new ones.
 
-Public-source design references are recorded in
-`../../../docs/ic_corpus_standards_2026-12-11.md` and
-`../../../docs/ic_corpus_authority_review_2026-12-12.md`; they provide no actual
+The current public-source design and authority catalogue is recorded in
+[`ic_corpus_authority_review_2026-12-12.md`](../../../docs/ic_corpus_authority_review_2026-12-12.md); its references provide no actual
 agency delegation, case-specific exemption approval, or release determination.

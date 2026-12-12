@@ -189,6 +189,24 @@ ROOT-OWNED PREPARATION ON THE AUTHORIZED HOST
   files. Its nginx -t health check runs as UID10003. A reload alone can retain the
   old bind-mounted inodes; no administrator privilege inside the proxy is needed.
 
+PINNED IMAGE PREPARATION ON A FRESH HOST
+  Compose uses pull_policy: never, and verify-image only inspects local images.
+  Before the app build, explicitly acquire the reviewed Python base and proxy
+  references recorded in deploy/image-pins.json:
+
+    sudo docker pull --platform linux/amd64 python@sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d
+    sudo docker pull --platform linux/amd64 nginx/nginx-unprivileged@sha256:f6f29b441b4413a6e053eb91757f5ed58667c082771b5064d30b9d2c35fd7b35
+    sudo python3 scripts/verify_artifacts.py verify-image --image python@sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d
+    sudo python3 scripts/verify_artifacts.py verify-image --image nginx/nginx-unprivileged@sha256:f6f29b441b4413a6e053eb91757f5ed58667c082771b5064d30b9d2c35fd7b35
+    sudo python3 scripts/verify_artifacts.py verify-image --image vllm/vllm-openai-cpu@sha256:b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4
+
+  The fresh-model preparation above acquires the model image. On an existing
+  initialized host, reuse verified cached images/model state; do not rerun model
+  preparation or replace a running service to repeat these instructions. Pulls
+  require registry/network access and disk capacity. They do not verify publisher
+  signatures or establish an advisory-free image. These added preparation
+  commands were checked against the pins and CLI syntax, not executed here.
+
 APP BUILD, CONFIGURATION AND INITIAL ADMIN
   After the reviewed pinned base image is present locally:
     sudo docker build --pull=false -f deploy/Dockerfile.app -t declassify-app:reviewed .

@@ -9,8 +9,9 @@ four follow-on sorties**. The user checks the displayed source passage and uses
 the checked fact in their own rationale. The conversation is saved automatically
 with its owner and source, ready to retrieve after signing in again.
 
-This is the **second iteration of declassify**, developed for Cloud Computing 510
-in Fall 2026. It extends the earlier **Ethics in AI 504 summer project**, whose
+This is the **second iteration of declassify**, developed for
+**CSC 510 — Fundamentals of Cloud Computing** in Fall 2026. It extends the earlier
+**AI 504 — Ethics in Artificial Intelligence** summer project, whose
 public website, paper, presentation and historical demonstration assets remain
 at the repository root. The cloud iteration adds the AWS application, persistent
 accounts and owned work, server-side access controls and private vLLM inference.
@@ -28,6 +29,17 @@ and its original source manifest.
 | [`cloud/README.md`](cloud/README.md) | Full application setup, model/settings instructions, account workflow, verification and shutdown. |
 | [`cloud/SECURITY.md`](cloud/SECURITY.md) | Security boundaries, implemented controls and remaining limits. |
 | [`cloud/operations/early_trials/`](cloud/operations/early_trials/) | Preserved early AWS/model-trial helper source, with its original path assumptions and a historical-use notice. |
+
+The [repository contents index](REPOSITORY_CONTENTS.md) maps the complete
+application, dependency locks, deployment configuration, instructions and relevant
+evidence to their exact paths. Dependencies are installed from the included
+requirements and pinned image/model references; virtual environments and model
+weights are provisioned separately.
+
+Actual credentials, database files and sidecars, private operator state, and local
+recordings/captions stay outside Git. Only placeholder configuration and curated
+evidence are published. The database schema and initialization code are included;
+the initialized database and its account/session/work records are not.
 
 Open the [public project entry](https://kagoeckner.github.io/declassify/#/project)
 for the existing website and the temporary AWS demonstration entry. GitHub Pages

@@ -1,0 +1,74 @@
+{
+  "reviewed_at_utc": "2026-12-12T18:35:53.536866+00:00",
+  "repository": "https://github.com/kagoeckner/declassify",
+  "audited_history_head": "a826d2faaf088c8c8e16d8184360977b0722f32e",
+  "scope": "Source/dependency/deployment completeness and publication exclusions; dated packaging review, not a new application deployment or regression run.",
+  "complete_application_package": {
+    "baseline_cloud_tracked_files": 674,
+    "source_dependency_deployment_test_data_files_compared_with_preserved_local_worktree": 621,
+    "missing_files": 0,
+    "different_content_or_modes_at_audited_baseline": 0,
+    "legacy_tracked_changes_accounted_for": 73,
+    "included_source_files_previously_untracked_in_legacy": 386,
+    "dockerfile_copy_inputs_resolved": 13,
+    "compose_services": 3,
+    "source_manifests_checked": 114,
+    "python_files_syntax_checked": 41,
+    "template_and_javascript_checks": 23,
+    "markdown_links_checked_at_baseline": 306,
+    "missing_markdown_links": 0,
+    "application_and_test_lock_distributions": 33,
+    "runtime_dependency_lock_distributions": 26
+  },
+  "publication_exclusion_review": {
+    "reachable_commits": 54,
+    "historical_blobs": 1151,
+    "historical_paths": 1412,
+    "tracked_files_at_baseline": 832,
+    "known_private_values_compared_only_in_memory": 16,
+    "actual_private_value_matches": 0,
+    "runtime_database_files_or_sqlite_payloads_found": 0,
+    "private_credential_files_found": 0,
+    "recording_audio_video_or_caption_files_found": 0,
+    "model_weight_files_found": 0,
+    "symlinks_found": 0,
+    "pdf_blobs_extracted": 414,
+    "office_archives_extracted": 2,
+    "distinct_images_ocr_checked": 127,
+    "extraction_failures": 0,
+    "fixture_classification": "Pattern findings were reviewed as deliberate test/browser-harness fixtures or explicitly marked historical replacement placeholders; no runtime credential payload was identified.",
+    "private_values_or_their_digests_published": false
+  },
+  "packaging_improvements": [
+    "Added a repository contents index and explicit dependency/deployment/evidence links.",
+    "Expanded ignore rules for private environment/key/credential files, database sidecars/backups, browser state and recordings.",
+    "Documented pinned Python/proxy image acquisition before fresh-host verification and Compose startup.",
+    "Added separately pinned optional Playwright/browser tooling and portable browser setup instructions.",
+    "Replaced one omitted historical design-profile reference with the included current public-authority catalogue."
+  ],
+  "ignore_rule_checks": {
+    "private_path_cases": 63,
+    "required_public_path_cases": 22,
+    "private_cases_not_ignored": 0,
+    "required_public_cases_accidentally_ignored": 0,
+    "existing_tracked_paths_accidentally_ignored": 0
+  },
+  "preservation": {
+    "local_credentials_databases_and_recordings_moved_or_deleted": false,
+    "application_runtime_model_or_accounts_changed": false,
+    "documentation_only_exception": "The corpus PDF README reference links were corrected; no source PDF, review payload or manifest changed.",
+    "application_code_tests_source_pdfs_review_payloads_runtime_locks_and_deploy_configuration_changed": false
+  },
+  "limits": [
+    "Checks cover the retained reachable Git history and reviewed packaging files; they are not a guarantee against encrypted or deliberately obfuscated unknown secrets.",
+    "Pinned-image preparation and optional-tool installation commands were checked as instructions, not executed against the live deployment.",
+    "Prior regression/deployment evidence retains its original dated scope."
+  ],
+  "documentation_final_checks": {
+    "markdown_files": 30,
+    "local_links_and_fragments": 403,
+    "missing_targets_or_heading_anchors": 0,
+    "pinned_image_preparation_commands_match_configuration": true,
+    "optional_browser_versions_match_recorded_tool_environment": true
+  }
+}

@@ -10,7 +10,7 @@ The cloud supplies a remotely reachable application, shared private inference an
 
 This `cloud/` directory is the second iteration of Kyle's earlier summer Ethics in AI 504 project. The canonical source is the existing [declassify repository](https://github.com/kagoeckner/declassify), with the cloud implementation under `cloud/` and its earlier public website at the repository root. The original 39 cloud-development commits are preserved in the project history alongside the earlier ethics work; the repository-root history notes identify the integration checkpoint. [Attribution](ATTRIBUTION.md) identifies the copied baseline and its frozen manifest.
 
-Run application commands from `cloud/`. The repository-root website and earlier ethics paper/presentation are separate from this FastAPI application. The published public-site code checkpoint is `31d5d8524fa16a66b479507ccb5fd8c9e44a3008`; it removes obsolete browser workflow code and loads seven public references separately. It does not publish recordings. No video is included or submitted through this tree. The user canceled video work and directed that existing materials remain local; that instruction remains in force.
+Run application commands from `cloud/`. The repository-root website provides separate materials for **AI 504 — Ethics in Artificial Intelligence** and **CSC 510 — Fundamentals of Cloud Computing**, including the [cloud paper and presentation](../publications/). The [repository contents index](../REPOSITORY_CONTENTS.md) locates the source, dependencies, deployment setup and evidence. The video link is a placeholder for a future walkthrough; local recordings and private operator materials are excluded.
 
 | Directory | Purpose |
 |---|---|
@@ -136,6 +136,36 @@ The [earlier real-model evaluation](docs/aws_update_2026-12-10/model_execution.j
 
 The source-bound model dependency preflight checked 196 distributions and 89 reviewed files. There were 37 matching advisory records, representing 36 issues after alias deduplication, in filelock, orjson and setuptools. Known vulnerable packages remain installed. Current nonstreaming chat and inspected failures use standard-library JSON; containment depends on the exact launch/plugins/hooks, private cache permissions, read-only mounts and network observations. It is not an OS/image vulnerability-free certification. [SECURITY.md](SECURITY.md) and [the triage](docs/multi_perspective_review_2026-12-12/model_advisory_triage.md) retain those limits.
 
+## Optional browser and PDF tooling
+
+The application/runtime locks cover the web service and automated unit/HTTP
+tests. Browser checks additionally need the separately pinned
+[`requirements-browser.txt`](requirements-browser.txt) and a matching Chromium
+installation. Set up an isolated local tool environment from `cloud/`:
+
+```sh
+python3 -m venv .local/browser-tools
+.local/browser-tools/bin/python -m pip install --require-hashes -r requirements-lock.txt
+.local/browser-tools/bin/python -m pip install -r requirements-browser.txt
+.local/browser-tools/bin/python -m playwright install chromium
+.local/browser-tools/bin/python -c 'from playwright.sync_api import sync_playwright; p = sync_playwright().start(); print(p.chromium.executable_path); p.stop()'
+```
+
+Supply that printed path to the browser helpers' `--chromium` option and keep
+their `--evidence-dir` under `.local/`. For example, the disposable chat fixture
+can be checked with `scripts/check_document_chat_browser.py`; use that tool
+environment's Python, `--chromium /PATH/PRINTED/ABOVE`, and
+`--evidence-dir .local/chat-browser-check`. This creates isolated fixture state,
+rather than using the shared runtime database. Browser operating-system libraries
+must also be installed on the review machine.
+
+The corpus PDF builder and its layout checker require a Chromium/Chrome
+executable; on another machine, install it as `chromium`, `google-chrome` or
+`chromium-browser` on the executable search path. Existing checked PDFs are
+included, so serving the application does not require regenerating them. The
+paper and slide builders have separate [publication dependencies](../publications/).
+None of these optional browser packages is added to the deployed runtime image.
+
 ## Shutdown and submission boundaries
 
 Stop containers, then stop the authorized EC2 instance to end compute use. Use the operator's verified identifier and existing credentials; do not terminate the host or delete state casually:
@@ -149,7 +179,7 @@ aws ec2 describe-instances --instance-ids "$DECLASSIFY_INSTANCE_ID" --query 'Res
 
 Confirm `stopped`; a scheduled timer is not that observation. Retained storage, snapshots or chargeable addresses can still incur costs.
 
-The written final is due December 15, 2026 at 11:59 p.m. Eastern. It requires an accessible repository/history and an accessible five-minute video as separate deliverables. The canonical public repository supplies the source/history; this README does not assert Brightspace submission or any video submission. The user has canceled video work and publication; no approval request or further video action is pending.
+The written final is due December 15, 2026 at 11:59 p.m. Eastern. It requires an accessible repository/history and an accessible five-minute video as separate deliverables. The canonical public repository supplies the source/history; this README does not assert Brightspace submission or any video submission. No video is included in this repository. The landing page reserves a link for the future walkthrough.
 
 ## AI-use disclosure and reuse
 
