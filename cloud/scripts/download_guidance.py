@@ -2,7 +2,7 @@
 """Download the public guidance pack and record content hashes.
 
 The official sources are public Department of Defense issuances. The bundle also includes
-one clearly labeled synthetic analyst desk guide for classroom demonstration.
+versioned, clearly labeled synthetic analyst desk guides for classroom demonstration.
 """
 
 from __future__ import annotations
@@ -70,11 +70,21 @@ SOURCES = [
         "role": "Mandatory Declassification Review intake, processing, denial, and appeal procedures",
     },
     {
+        "id": "IC-SYNTHETIC-ANALYST-GUIDE-1.1",
+        "title": "Historical Declassification Analyst Desk Guide — Synthetic Training Aid",
+        "url": None,
+        "filename": "ic_synthetic_declassification_analyst_desk_guide_2026-12-12.html",
+        "effective_date": "2026-12-12",
+        "role": "Current fictional IC-record exercise workflow; originating-agency scope, public references and no operational approval",
+        "local": True,
+        "synthetic": True,
+    },
+    {
         "id": "DOD-SYNTHETIC-ANALYST-GUIDE-1.0",
         "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
         "url": None,
         "filename": "dod_synthetic_declassification_analyst_desk_guide.html",
-        "effective_date": "2026-08-09",
+        "effective_date": "2026-12-10",
         "role": "Concrete analyst workflow, decision, routing, redaction, and quality-control training",
         "local": True,
         "synthetic": True,

@@ -1,0 +1,80 @@
+{
+  "application_restarted": true,
+  "app_container_before": "e4ab20d5bf610adfe6c3617f1180ac3e564c7f85c83b8127e8daf95d98b0c5ff",
+  "app_container_after": "f5c005d8cc78137f561acd576e223c6c0f24b4eca8c4a2e29df915237c5b4344",
+  "app_started_before": "2026-12-12T15:17:04.811330268Z",
+  "app_started_after": "2026-12-12T16:21:30.829908768Z",
+  "actual_nginx_configuration_test_passed": true,
+  "live_request_caps_loaded": true,
+  "independent_prior_audit_anchor": {
+    "matches": true,
+    "checkpoint_sequence": 1096,
+    "current_sequence": 1104,
+    "verified_through_sequence": 1096,
+    "later_events_not_independently_anchored": 8,
+    "chain_valid": true,
+    "scope": "Internal chain consistency plus an operator-designated external anchor; no claim of immutable storage or database-content integrity."
+  },
+  "release_id": "local-20261212-5fe6d87918f0b9ed",
+  "release_directory": "/srv/declassify/releases/local-20261212-5fe6d87918f0b9ed",
+  "app_image": "sha256:0e7906ab8fac25584b50f5c509fa4655f17e97bc7120a6d4a7aefa39ad1f92f4",
+  "archive_sha256": "6332b4b3ec92dc1cb53b026ffe54303addfef4ad2aa9c3ec85fd46276e3714e9",
+  "review_bundle_sha256": "dd079d43e54ffc18d3eb8ec21ce45ff8394297de61a34487a08fda8dc432efb7",
+  "origin": "https://44.200.67.246",
+  "build_seconds": 8.698,
+  "preservation": {
+    "schema_unchanged": true,
+    "all_persisted_rows_unchanged": true,
+    "tables_compared": 17,
+    "row_counts": {
+      "assessments": 4,
+      "audit_events": 1104,
+      "chat_threads": 9,
+      "chat_turns": 13,
+      "decisions": 4,
+      "documents": 300,
+      "generated_answers": 17,
+      "generation_attempts": 19,
+      "recommendation_tracking_baseline": 0,
+      "recommendation_views": 15,
+      "recommendations": 300,
+      "sessions": 1,
+      "sqlite_sequence": 9,
+      "supervisor_reviews": 0,
+      "users": 14,
+      "workspace_chat_threads": 3,
+      "workspace_chat_turns": 9
+    },
+    "credentials_sessions_assignments_work_chats_answers_and_history_preserved": true,
+    "scope": "Exact consistent pre/post database snapshots while public proxy was stopped; no database restore."
+  },
+  "model_dependency_boundary_review": {
+    "passed": true,
+    "status": "known_advisories_conditionally_contained",
+    "review_id": "model-advisory-containment-2026-12-12",
+    "installed_distributions": 196,
+    "reviewed_source_files": 89,
+    "matching_advisory_records": 37,
+    "chat_serialization": "explicit JSONResponse using standard-library JSON",
+    "private_directory_and_readonly_mount_checks_passed": true,
+    "host_scope_basis": "validated operator-supplied Docker and weight-manifest observations",
+    "known_vulnerable_packages_remain_installed": true,
+    "model_called": false,
+    "runtime_mutations": false,
+    "scope": "Configured nonstreaming chat only; not all endpoints, an OS/image scan or absence of vulnerabilities."
+  },
+  "live_review_validation": {
+    "available_reviews": 100,
+    "saved_recommendations_match_authored_reviews": true,
+    "levels": {
+      "SECRET": 86,
+      "TOP SECRET": 14
+    },
+    "audit_valid": true
+  },
+  "model_process_and_image_unchanged": true,
+  "pre_post_consistent_backups_and_audit_checkpoints_verified": true,
+  "database_restored": false,
+  "shutdown_deadline_utc": "2026-12-13T16:59:00+00:00",
+  "certificate": "notBefore=Dec 12 13:25:26 2026 GMT\nnotAfter=Dec 19 05:25:25 2026 GMT\nX509v3 Subject Alternative Name: critical\n    IP Address:44.200.67.246"
+}

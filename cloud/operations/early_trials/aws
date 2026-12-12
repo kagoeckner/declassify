@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+local_dir="$project_dir/.local"
+aws_bin="$local_dir/bin/aws"
+
+if [[ ! -x "$aws_bin" ]]; then
+    printf '%s\n' 'The project-local AWS CLI has not been installed.' >&2
+    exit 1
+fi
+
+umask 077
+mkdir -p "$local_dir/aws/login/cache"
+# Keep this project profile separate from credentials inherited by the shell.
+unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_SECURITY_TOKEN
+unset AWS_ROLE_ARN AWS_WEB_IDENTITY_TOKEN_FILE AWS_ROLE_SESSION_NAME
+unset AWS_CONTAINER_CREDENTIALS_FULL_URI AWS_CONTAINER_CREDENTIALS_RELATIVE_URI
+unset AWS_CONTAINER_AUTHORIZATION_TOKEN AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE
+export AWS_CONFIG_FILE="$local_dir/aws/config"
+export AWS_SHARED_CREDENTIALS_FILE="$local_dir/aws/credentials"
+export AWS_LOGIN_CACHE_DIRECTORY="$local_dir/aws/login/cache"
+export AWS_PROFILE=cloud-final
+export AWS_REGION=us-east-1
+export AWS_DEFAULT_REGION=us-east-1
+export AWS_EC2_METADATA_DISABLED=true
+export AWS_PAGER=''
+
+exec "$aws_bin" "$@"

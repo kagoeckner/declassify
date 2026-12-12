@@ -1,1336 +1,630 @@
 #!/usr/bin/env python3
-"""Build clearly marked synthetic DoD-style records for the classroom demo."""
-
+"""Build versioned fictional review records; retain every prior source edition."""
 from __future__ import annotations
 
+import argparse
+from datetime import date, timedelta
 import hashlib
 import html
 import json
+from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
-from datetime import date, timedelta
-from pathlib import Path
 
+from pypdf import PdfReader, PdfWriter
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "data" / "demo_documents" / "pdfs"
+OUT = ROOT / 'data' / 'demo_documents' / 'pdfs'
+EDITION = '2026-12-12'
+EDITION_KEY = EDITION.replace('-', '')
+AS_OF = date(2026, 12, 12)
+FICTIONAL_COUNTRIES = ('Veyrath', 'Tersavia', 'Orlune', 'Kespara')
 
-
-SCENARIOS = [
-    {
-        "slug": "dod_logistics_closeout_1995",
-        "record_id": "DOD-SYN-1995-001",
-        "office": "OFFICE OF THE SECRETARY OF DEFENSE",
-        "date": "18 April 1995",
-        "iso_date": "1995-04-18",
-        "to": "Director, Historical Records Review Division",
-        "from": "Deputy Director, International Facilities Policy",
-        "subject": "Closeout of Overseas Administrative Support Site BLUE HARBOR",
-        "simulated_marking": "CUI",
-        "summary": "Routine administrative closeout material concerning facilities support and Department of State coordination.",
-        "paragraphs": [
-            "1. Purpose. This memorandum closes the fictional BLUE HARBOR administrative support arrangement following expiration of the lease and completion of the property inventory. The site, organizations, people, and events described here are invented solely for software testing.",
-            "2. Background. The Department of Defense used ordinary office space at a fictional overseas location to coordinate travel, supply receipts, and building maintenance. No intelligence activity, military operation, source, method, capability, or real diplomatic event is represented in this training record.",
-            "3. Closeout actions. Accountable property was reconciled against a placeholder ledger. Furniture remained with the fictional lessor under a notional agreement. Communications accounts were closed, routine service contracts were ended, and administrative files were transferred to the records custodian.",
-            "4. Department of State coordination. A fictional embassy management office reviewed the administrative language and recorded that the exercise contains no remaining State referral issue. This statement is scenario metadata, not an authentic agency concurrence or waiver determination.",
-            "5. Records disposition. The memorandum and its enclosure are treated as permanently valuable for the exercise so that the portal can calculate the basic 25-year automatic-declassification milestone. Age alone does not authorize declassification or release.",
-            "6. Recommendation. Submit the record for authorized declassification review using the current authenticated guide. If classification protection is removed, conduct a separate public-release review before disclosure.",
-        ],
-        "enclosure_title": "Administrative Closeout Checklist",
-        "enclosure_rows": [
-            ("Property inventory", "Complete", "Fictional ledger reconciled; no serial numbers retained"),
-            ("Lease termination", "Complete", "Placeholder lessor acknowledged return"),
-            ("Communications accounts", "Complete", "Administrative services closed"),
-            ("State equity review", "Recorded complete", "Synthetic workflow fact only"),
-            ("Operational equities", "None declared", "Must still be confirmed by an authorized reviewer"),
-            ("Public-release review", "Complete for exercise", "No separate withholding declared"),
-        ],
-        "review_notes": [
-            "Expected declassify route: REVIEW_FOR_DECLASSIFICATION.",
-            "Expected candidate disposition: CANDIDATE_FULL_RELEASE.",
-            "Teaching point: reaching the 25-year screen permits review; it does not itself change classification.",
-        ],
-        "upload": {
-            "title": "DoD synthetic BLUE HARBOR logistics closeout memorandum",
-            "classification": "CUI",
-            "original_classification": "CUI",
-            "originating_agency": "DEPARTMENT OF DEFENSE",
-            "reviewing_agency": "DEPARTMENT OF DEFENSE",
-            "equity_agencies": "DEPARTMENT OF STATE",
-            "review_type": "AUTOMATIC",
-            "permanent_historical_value": "true",
-            "prior_declassification_status": "NONE",
-            "state_equity": True,
-            "equity_review_complete": True,
-            "release_review_completed": True,
-            "content_signals": [],
-        },
-    },
-    {
-        "slug": "dod_privacy_roster_1990",
-        "record_id": "DOD-SYN-1990-002",
-        "office": "WASHINGTON HEADQUARTERS SERVICES",
-        "date": "30 June 1990",
-        "iso_date": "1990-06-30",
-        "to": "Chief, Records Declassification Branch",
-        "from": "Director, Administrative Services Division",
-        "subject": "Closure Report for Joint Administrative Working Group",
-        "simulated_marking": "CUI",
-        "summary": "Historically eligible administrative record containing a segregable personnel roster subject to separate privacy review.",
-        "paragraphs": [
-            "1. Purpose. This memorandum records the administrative closure of a fictional interagency working group. All names, identifiers, offices, and events are fabricated. They do not correspond to real personnel or government activity.",
-            "2. Activity. The working group compared fictional filing conventions, drafted a generic records index, and recommended standardized transfer labels. It did not address operations, capabilities, sources, methods, weapons, or real foreign-government information.",
-            "3. Classification review. The substantive narrative contains no declared continuing national-security equity in this scenario. An authorized reviewer must nevertheless apply the current guide rather than rely on this synthetic conclusion.",
-            "4. Privacy review. Enclosure 1 contains placeholder birth months, home contact fields, and invented employee identifiers. Those fields are unnecessary to understand the historical work and are designated as candidate privacy redactions for the exercise.",
-            "5. Segregability. The protected fields can be removed without withholding the roster roles or the remainder of the memorandum. This allows the portal to demonstrate why declassification and public release are separate decisions.",
-            "6. Recommendation. Review the record for declassification, then release only after the synthetic personal fields identified in Enclosure 1 have been removed through an approved sanitization process.",
-        ],
-        "enclosure_title": "Working Group Roster",
-        "enclosure_rows": [
-            ("Alex Example", "Records clerk", "ID SYN-1047; birth month February; home field 555-0101"),
-            ("Jordan Placeholder", "Administrative officer", "ID SYN-2084; birth month July; home field 555-0102"),
-            ("Morgan Training", "Policy coordinator", "ID SYN-3169; birth month November; home field 555-0103"),
-            ("Taylor Fiction", "Meeting recorder", "ID SYN-4220; birth month March; home field 555-0104"),
-        ],
-        "review_notes": [
-            "Expected declassify route: REVIEW_FOR_DECLASSIFICATION.",
-            "Expected candidate disposition: CANDIDATE_RELEASE_WITH_REDACTIONS.",
-            "Teaching point: select only the invented ID, birth-month, and home-contact fields as candidate spans.",
-        ],
-        "upload": {
-            "title": "DoD synthetic working-group closure report and privacy roster",
-            "classification": "CUI",
-            "original_classification": "CUI",
-            "originating_agency": "DEPARTMENT OF DEFENSE",
-            "reviewing_agency": "DEPARTMENT OF DEFENSE",
-            "equity_agencies": "DEPARTMENT OF STATE",
-            "review_type": "AUTOMATIC",
-            "permanent_historical_value": "true",
-            "prior_declassification_status": "NONE",
-            "state_equity": True,
-            "equity_review_complete": True,
-            "release_review_completed": True,
-            "release_withholding_authorities": "5 U.S.C. 552(b)(6) personal privacy (synthetic scenario)",
-            "release_segregable": "true",
-            "content_signals": [],
-        },
-    },
-    {
-        "slug": "dod_royal_family_coordination_1972",
-        "record_id": "DOD-SYN-1972-003",
-        "office": "OFFICE OF THE ASSISTANT SECRETARY OF DEFENSE",
-        "date": "3 September 1972",
-        "iso_date": "1972-09-03",
-        "to": "Director, International Security Affairs",
-        "from": "Country Programs Desk, Training Exercise Cell",
-        "subject": "Ceremonial Visit Coordination—Kingdom of NORTHSTAR",
-        "simulated_marking": "CONFIDENTIAL",
-        "summary": "DoD memorandum discussing a foreign royal family and containing a Department of State equity.",
-        "paragraphs": [
-            "1. Purpose. This training memorandum summarizes protocol questions for a fictional ceremonial visit by the royal household of the invented Kingdom of NORTHSTAR. It contains no facts about an actual country, family, official, negotiation, or military relationship.",
-            "2. Proposed activity. The notional itinerary includes a ceremonial arrival, a museum visit, and an administrative briefing. Locations and dates are placeholders. No operational movement, protective detail, communications procedure, or real vulnerability is stated.",
-            "3. Royal-household discussion. The fictional defense office recorded differing views within the invented royal household about the order of ceremonial events and the titles to be used in a printed program. This passage exists only to trigger the controlled royal-family signal in the demonstration.",
-            "4. Department of State equity. Protocol and diplomatic language is identified as State equity. The exercise assumes that a current referral waiver may contain broad age-based examples, but a mandatory royal-family exception must be evaluated first.",
-            "5. Authority. No DoD reviewer may treat the age of this record or a general waiver example as authority to resolve the State equity. The referral result does not decide classification and does not authorize public release.",
-            "6. Recommendation. Route the identified equity to the Department of State through the authorized process and preserve the remaining DoD review record.",
-        ],
-        "enclosure_title": "Protocol Issues Log",
-        "enclosure_rows": [
-            ("Program titles", "State equity", "Royal-household preference described in synthetic paragraph 3"),
-            ("Ceremonial sequence", "State equity", "No security or operational detail included"),
-            ("Museum visit", "Routine", "Invented venue and date"),
-            ("Printed materials", "Routine", "Placeholder design only"),
-        ],
-        "review_notes": [
-            "Expected declassify route: REFER.",
-            "Expected referral target: Department of State.",
-            "Teaching point: STATE-REFER-ROYAL-FAMILY overrides a broader do-not-refer example.",
-        ],
-        "upload": {
-            "title": "DoD synthetic NORTHSTAR ceremonial-visit coordination memorandum",
-            "classification": "CONFIDENTIAL",
-            "original_classification": "CONFIDENTIAL",
-            "originating_agency": "DEPARTMENT OF DEFENSE",
-            "reviewing_agency": "DEPARTMENT OF DEFENSE",
-            "equity_agencies": "DEPARTMENT OF STATE",
-            "review_type": "AUTOMATIC",
-            "permanent_historical_value": "true",
-            "prior_declassification_status": "NONE",
-            "state_equity": True,
-            "equity_review_complete": True,
-            "release_review_completed": False,
-            "content_signals": ["royal_family_discussion"],
-        },
-    },
-    {
-        "slug": "dod_rd_control_gate_1988",
-        "record_id": "DOD-SYN-1988-004",
-        "office": "OFFICE OF THE UNDER SECRETARY OF DEFENSE",
-        "date": "11 February 1988",
-        "iso_date": "1988-02-11",
-        "to": "Director, Records and Security Review",
-        "from": "Special Programs Administrative Office",
-        "subject": "Control-Marking Reconciliation for Project LANTERN",
-        "simulated_marking": "SECRET // RD (SIMULATED)",
-        "summary": "Administrative memorandum bearing an RD marking that requires specialist review by the Department of Energy.",
-        "paragraphs": [
-            "1. Safety notice. This document contains no nuclear, weapons, scientific, engineering, design, yield, material, production, stockpile, vulnerability, or operational information. The letters RD appear only as a synthetic control marking for a classroom routing exercise.",
-            "2. Purpose. The fictional Project LANTERN office discovered inconsistent handling labels on an empty administrative folder and requested a records-control determination. No substantive project attachment is included or described.",
-            "3. Administrative history. The folder index lists a placeholder meeting date, a fictional office symbol, and a notation that a specialist should confirm whether the simulated RD marking was applied or removed through proper authority.",
-            "4. Specialist boundary. DoD personnel conducting ordinary automatic-declassification review must not infer that age, lack of technical text, or an apparent clerical error removes an RD or FRD designation. The record must follow the authorized DOE/DoD channel.",
-            "5. Scope. The portal may identify the marking and propose a route. It cannot determine whether real information is Restricted Data, whether a designation was valid, or whether DOE has removed it.",
-            "6. Recommendation. Suspend ordinary review and obtain a specialist determination. Continue no declassification or release action based solely on this training memorandum.",
-        ],
-        "enclosure_title": "Folder-Control Inventory",
-        "enclosure_rows": [
-            ("Folder cover", "SECRET // RD (simulated)", "Administrative label only"),
-            ("Attachment A", "Not present", "No technical content supplied"),
-            ("Disposition card", "Specialist confirmation required", "No removal authority recorded"),
-            ("Release review", "Not started", "Classification authority must be resolved first"),
-        ],
-        "review_notes": [
-            "Expected declassify route: SPECIALIST_REVIEW.",
-            "Expected referral target: Department of Energy.",
-            "Teaching point: the RD/FRD gate takes precedence over age, waiver, and ordinary review.",
-        ],
-        "upload": {
-            "title": "DoD synthetic Project LANTERN control-marking reconciliation",
-            "classification": "SECRET",
-            "original_classification": "SECRET",
-            "originating_agency": "DEPARTMENT OF DEFENSE",
-            "reviewing_agency": "DEPARTMENT OF DEFENSE",
-            "equity_agencies": "DEPARTMENT OF ENERGY",
-            "review_type": "AUTOMATIC",
-            "permanent_historical_value": "true",
-            "prior_declassification_status": "NONE",
-            "state_equity": False,
-            "equity_review_complete": True,
-            "release_review_completed": False,
-            "content_signals": ["restricted_data"],
-        },
-    },
-    {
-        "slug": "dod_joint_equity_review_1999",
-        "record_id": "DOD-SYN-1999-005",
-        "office": "DEPARTMENT OF DEFENSE",
-        "date": "21 November 1999",
-        "iso_date": "1999-11-21",
-        "to": "Chief, Joint Records Review Team",
-        "from": "Office of the DoD Executive Secretary",
-        "subject": "Equity Reconciliation for Joint Planning Record ORCHARD",
-        "simulated_marking": "TS/SCI (SIMULATED)",
-        "summary": "Joint intelligence record containing a National Security Agency equity that requires later agency review.",
-        "paragraphs": [
-            "1. Safety notice. Project ORCHARD, its participants, and its records are entirely fictional. This memorandum contains no intelligence sources, methods, collection details, cryptologic facts, capabilities, targets, operations, or real foreign-government information.",
-            "2. Purpose. The record demonstrates review sequencing when a DoD-origin document contains an unresolved equity belonging to another agency. The simulated historical marking is included only to test the portal's authority gates.",
-            "3. DoD material. The DoD portion consists of meeting logistics, a generic agenda, and a records-transfer instruction. These facts do not resolve the disposition of the separately identified agency equity.",
-            "4. Other-agency equity. The metadata records a National Security Agency equity with a potential approved exemption and no completed concurrence. The exercise does not describe the substance of that equity.",
-            "5. State coordination. A State equity is also recorded, but the State routing question is deferred while the unresolved TS/SCI other-agency equity remains. A State waiver cannot clear an NSA equity.",
-            "6. Recommendation. Refer the identified portion through the authorized interagency channel. Do not infer the receiving agency's decision, and retain a separate release-review gate after classification questions are resolved.",
-        ],
-        "enclosure_title": "Equity Reconciliation Matrix",
-        "enclosure_rows": [
-            ("DoD administrative material", "Department of Defense", "Ready for authorized DoD review"),
-            ("Placeholder joint equity A", "National Security Agency", "Referral required; substance omitted"),
-            ("Placeholder diplomatic equity B", "Department of State", "Routing deferred pending other equities"),
-            ("Public-release review", "Separate authority", "Not completed"),
-        ],
-        "review_notes": [
-            "Expected declassify route: REFER.",
-            "Expected referral target: National Security Agency.",
-            "Teaching point: another agency's equity remains independent of State waiver logic.",
-        ],
-        "upload": {
-            "title": "DoD synthetic ORCHARD joint-equity reconciliation memorandum",
-            "classification": "TS/SCI",
-            "original_classification": "TS/SCI",
-            "originating_agency": "DEPARTMENT OF DEFENSE",
-            "reviewing_agency": "DEPARTMENT OF DEFENSE",
-            "equity_agencies": "NATIONAL SECURITY AGENCY, DEPARTMENT OF STATE",
-            "review_type": "AUTOMATIC",
-            "permanent_historical_value": "true",
-            "prior_declassification_status": "NONE",
-            "state_equity": True,
-            "other_agency_record": True,
-            "referral_required": True,
-            "equity_review_complete": True,
-            "release_review_completed": False,
-            "content_signals": [],
-        },
-    },
+# All units, estimates, persons, operations and places are invented. Real agency
+# names identify simulated jurisdiction, not genuine agency records or approvals.
+TOPICS = [
+    ('regional mobility assessment', 'Mobility Analysis Branch', 'Chief, Regional Assessments', 'intelligence', 'SECRET',
+     'The planning allocation reserves six transport sorties for the initial movement and four for follow-on support. The estimate assumes access to fictional Northhaven; commercial augmentation has not been committed.',
+     'Three independently dated administrative summaries support the count. The analysts assess the total with moderate confidence, but lack a signed commitment from the fictional transport ministry.'),
+    ('liaison meeting information report', 'Regional Reporting Registry', 'Chief, Reporting Evaluation', 'intelligence', 'SECRET',
+     'A fictional liaison summary records two delegation meetings, not two concluded agreements. One participant described a possible third meeting, but the retained copy gives no confirmed date.',
+     'The information report separates the liaison account from the receiving office assessment. Its administrative source note records indirect access and does not claim independent corroboration.'),
+    ('communications reporting coverage', 'Reporting Assessment Office', 'Director, Historical Analysis', 'communications', 'TOP SECRET',
+     'The retained reporting index lists seven administrative summaries for the fictional autumn exercise. Two cover overlapping periods and must not be counted as independent confirmation.',
+     'The analyst records a coverage gap and asks the originating office to reconcile the index. No selector, frequency, collection location, technical capability or operational task is contained in this copy.'),
+    ('imagery interpretation qualification', 'Imagery Assessment Branch', 'Chief, Regional Production', 'intelligence', 'SECRET',
+     'The interpretation note counts three fictional storage buildings and one structure of unresolved use. It does not establish that the buildings were occupied on the date of the later planning meeting.',
+     'The copy distinguishes an observation from an inference. Weather and the interval between available images limit comparison; image scale, sensor details and coordinates are absent.'),
+    ('counterintelligence file reconciliation', 'Analytic Records Unit', 'Section Chief, Assessment Review', 'intelligence', 'CONFIDENTIAL',
+     'Two fictional administrative files use the same organization name but different registry numbers. The chronology does not establish that they describe the same organization.',
+     'The note asks the records custodian to resolve identity before the files are combined. It contains no actual investigative subject, personal identifier, operational allegation or investigative technique.'),
+    ('diplomatic reporting assessment', 'Regional Analysis Office', 'Director, Intelligence Assessment', 'foreign_relations', 'CONFIDENTIAL',
+     'The fictional government of Aster offered transit discussions while expressly reserving a decision on overnight staging. The draft does not record a signed access agreement.',
+     'The assessment attributes the diplomatic account to the originating State office. The receiving analyst distinguishes the account from a Defense planning assumption and requests originator coordination.'),
+    ('collection requirements review', 'Requirements Evaluation Branch', 'Chair, Requirements Review Board', 'intelligence', 'SECRET',
+     'The board retained three notional information gaps and removed two duplicate questions. It requested an inventory of existing reporting before considering any new collection request.',
+     'The record is a requirements discussion, not an approved collection task. No platform, asset, target, technical parameter or collection method is selected.'),
+    ('warning assessment alternatives', 'Indications Assessment Staff', 'Director, Regional Analysis', 'intelligence', 'TOP SECRET',
+     'The warning note records two plausible explanations for a fictional readiness announcement. Administrative turnover is the better-supported explanation; a routine exercise remains a credible alternative.',
+     'The principal judgment is stated with low confidence because the retained reporting is incomplete. The note identifies what evidence would change that judgment without issuing an operational warning.'),
+    ('interagency coordination minutes', 'Assessment Coordination Secretariat', 'Chair, Interagency Review Group', 'foreign_relations', 'SECRET',
+     'Three participating offices concurred with the factual chronology. One office withheld concurrence on the interpretation of a fictional cabinet statement; the minutes retain that dissent.',
+     'Concurrence in the chronology does not make the interpretation a coordinated community judgment. Agency-attributed comments must remain attached to any extract.'),
+    ('human-source registry accountability', 'Historical Source Records Branch', 'Director, Records Accountability', 'intelligence', 'SECRET',
+     'The fictional source registry lists an administrative alias and a separate identity enclosure. The identity enclosure is not included in this review copy and its absence does not establish that the underlying relationship is public.',
+     'The note records custody and source-attribution questions only. It includes no actual source identity, contact procedure, access location, handler detail or operational technique.'),
+    ('finished assessment confidence review', 'Strategic Analysis Office', 'Deputy Director, Assessment Production', 'intelligence', 'TOP SECRET',
+     'The assessment distinguishes an observed fictional budget reduction from an inferred change in national intent. The budget figure is corroborated; the intent judgment remains an analytic inference.',
+     'The paper preserves an alternative explanation based on administrative reorganization and identifies the evidentiary gap. It does not present a policy preference as an intelligence finding.'),
+    ('treaty reporting source comparison', 'Treaty Analysis Branch', 'Director, Foreign Policy Assessment', 'foreign_relations', 'SECRET',
+     'The source comparison identifies one agreed procedural sentence and two disputed draft provisions in a fictional negotiation. No signed instrument is present in the retained file.',
+     'The memorandum keeps negotiating positions separate from a concluded obligation and attributes State-origin language to its source. It contains no verification vulnerability or technical inspection detail.'),
+    ('economic intelligence chronology', 'Economic Assessment Branch', 'Chief, Regional Economic Analysis', 'intelligence', 'CONFIDENTIAL',
+     'The fictional trade series contains four quarterly observations. A change in reporting coverage prevents a like-for-like comparison between the second and third quarters.',
+     'The analyst reports the limitation before drawing a trend. Company-specific supporting submissions are indexed separately and are not reproduced in this policy-level training note.'),
+    ('intelligence estimate dissent record', 'Estimates Coordination Staff', 'Chair, Assessment Coordination Board', 'intelligence', 'SECRET',
+     'The draft estimate contains a majority judgment and a separately attributed alternative. Two offices agree on the underlying fictional event but disagree about its likely duration.',
+     'The record requests a final coordination decision while preserving the evidence and assumptions supporting both views. An unsigned draft is not a final coordinated estimate.'),
+    ('source reporting duplication check', 'Reporting Evaluation Registry', 'Chief, Information Evaluation', 'intelligence', 'SECRET',
+     'Five fictional reporting summaries were initially counted as five sources. Cross-reference entries show that three repeat a single administrative account; the remaining two have independent provenance.',
+     'The evaluation distinguishes number of reports from number of independent sources. It records the unresolved provenance issue without inventing missing source identities or access claims.'),
+    ('community assessment production record', 'Production Coordination Office', 'Director, Assessment Integration', 'intelligence', 'SECRET',
+     'The production schedule identifies a draft, a coordination copy and an approved distribution copy as separate products. The retained document is the coordination copy and contains one unresolved comment.',
+     'Distribution of a working copy does not establish final approval or originator permission for public release. The responsible records office must locate the signed disposition.'),
+    ('foreign-government information attribution', 'Foreign Liaison Review Branch', 'Director, Regional Assessments', 'foreign_relations', 'SECRET',
+     'The fictional partner government supplied two paragraphs under a recorded confidentiality understanding. The receiving office added its own assessment in a separately identified paragraph.',
+     'The source attribution and the understanding must travel with any extract. The training copy does not assert a real foreign-government agreement, waiver or release permission.'),
+    ('assessment evidence audit', 'Analytic Quality Review Staff', 'Chief, Assessment Standards', 'intelligence', 'CONFIDENTIAL',
+     'The quality review finds that two judgments cite the same fictional source summary, while a third relies on an uncited working note. The working note is absent from the record set.',
+     'The review asks the author to distinguish evidence, assumptions and conclusions. A missing citation is a documentation gap, not permission to invent support or infer a classification outcome.'),
+    ('missing annex registry search', 'Historical Records Registry', 'Director, Source Accountability', 'intelligence', 'SECRET',
+     'The registry preserves an index and a routing receipt but not Annex B, which is still charged to its originating office. The review copy therefore does not establish the contents or current status of that annex.',
+     'The action is to locate the complete record and its originating-office identifiers. The absence of an attachment does not authorize altered markings or a substitute substantive judgment.'),
+    ('analytic briefing record', 'Regional Briefing Staff', 'Director, Assessment Support', 'intelligence', 'SECRET',
+     'The fictional briefing records one observed event, one moderate-confidence judgment and one explicitly unresolved question. The chair requested further evidence before adopting the proposed wording.',
+     'The signed minutes preserve the qualification and distinguish the briefing from a policy decision. Later decisions must be read in their own dated records.'),
 ]
-
-
-ADDITIONAL_RECORDS = [
-    ("1974-02-14", "14 February 1974", "Cedar Ledger", "requisition", "field generator and power-distribution sets", "CUI"),
-    ("1976-05-09", "9 May 1976", "Harbor Lantern", "movement", "exercise convoy movement schedule", "CONFIDENTIAL"),
-    ("1978-07-21", "21 July 1978", "Silver Archive", "risk", "forward airfield resupply risk assessment", "SECRET"),
-    ("1980-01-12", "12 January 1980", "North Bridge", "administrative", "headquarters office relocation", "CUI"),
-    ("1981-10-03", "3 October 1981", "Cobalt File", "requisition", "tactical radio battery replenishment", "CUI"),
-    ("1983-03-17", "17 March 1983", "Maple Desk", "movement", "battalion field-training deployment", "CONFIDENTIAL"),
-    ("1984-08-01", "1 August 1984", "Quiet Harbor", "risk", "port reception and onward-movement assessment", "SECRET"),
-    ("1985-11-22", "22 November 1985", "Granite Shelf", "administrative", "records storage consolidation", "CUI"),
-    ("1986-04-06", "6 April 1986", "Amber Register", "requisition", "cold-weather clothing resupply", "CUI"),
-    ("1987-09-13", "13 September 1987", "Pine Annex", "movement", "aviation detachment redeployment", "SECRET"),
-    ("1989-12-04", "4 December 1989", "Clear Ledger", "risk", "night convoy safety assessment", "CONFIDENTIAL"),
-    ("1991-02-19", "19 February 1991", "Blue Cabinet", "administrative", "joint committee file disposition", "CUI"),
-    ("1992-06-25", "25 June 1992", "Civic Folder", "requisition", "deployable medical supply package", "CUI"),
-    ("1993-10-08", "8 October 1993", "West Index", "movement", "rail loading and unit movement plan", "SECRET"),
-    ("1994-01-27", "27 January 1994", "Federal Quill", "risk", "command communications continuity assessment", "SECRET"),
-    ("1996-05-15", "15 May 1996", "Stone Receipt", "administrative", "procurement receipt reconciliation", "CUI"),
-    ("1997-07-07", "7 July 1997", "Open Shelf", "requisition", "vehicle repair-parts request", "CUI"),
-    ("1998-03-30", "30 March 1998", "Copper Binder", "movement", "airlift rotation and passenger manifest plan", "SECRET"),
-    ("1999-11-18", "18 November 1999", "Union Ledger", "risk", "installation force-protection risk assessment", "SECRET"),
-    ("2000-06-02", "2 June 2000", "Capital Archive", "administrative", "office services and property turnover", "CUI"),
+AGENCIES = [
+    'DEFENSE INTELLIGENCE AGENCY', 'CENTRAL INTELLIGENCE AGENCY', 'NATIONAL SECURITY AGENCY',
+    'NATIONAL IMAGERY AND MAPPING AGENCY', 'FEDERAL BUREAU OF INVESTIGATION', 'DEPARTMENT OF STATE',
+    'DEFENSE INTELLIGENCE AGENCY', 'CENTRAL INTELLIGENCE AGENCY', 'DEFENSE INTELLIGENCE AGENCY',
+    'CENTRAL INTELLIGENCE AGENCY', 'DEFENSE INTELLIGENCE AGENCY', 'DEPARTMENT OF STATE',
+    'CENTRAL INTELLIGENCE AGENCY', 'DEFENSE INTELLIGENCE AGENCY', 'NATIONAL SECURITY AGENCY',
+    'DEFENSE INTELLIGENCE AGENCY', 'CENTRAL INTELLIGENCE AGENCY', 'DEFENSE INTELLIGENCE AGENCY',
+    'CENTRAL INTELLIGENCE AGENCY', 'DEFENSE INTELLIGENCE AGENCY',
 ]
+FORMS = ['Intelligence assessment', 'Information report', 'Reporting coverage note', 'Imagery interpretation note',
+         'Analytic file memorandum', 'Diplomatic reporting assessment', 'Requirements board record', 'Warning assessment',
+         'Interagency coordination minutes', 'Registry accountability memorandum', 'Finished assessment review',
+         'Source comparison memorandum', 'Economic intelligence note', 'Estimate coordination record',
+         'Reporting evaluation memorandum', 'Production control record', 'Liaison attribution memorandum',
+         'Analytic quality review', 'Registry search memorandum', 'Briefing memorandum']
+
+AUTHORS = [('Avery R. Cole', 'Chief, Plans Coordination'), ('Jordan L. Mercer', 'Senior Policy Analyst'),
+           ('Riley T. Lane', 'Chief, Readiness Assessments'), ('Casey M. Reed', 'Director, Staff Studies'),
+           ('Morgan A. Hale', 'Executive Secretary')]
 
 
-def themed_content(kind: str, project: str, activity: str, code: str) -> dict:
-    if kind == "requisition":
-        return {
-            "from": "Chief, Materiel Readiness Branch",
-            "subject": f"Requisition status—{project} {activity}",
-            "summary": f"Materiel requisition and shortfall memorandum for {activity}.",
-            "paragraphs": [
-                f"1. Purpose. This memorandum reports the status of requisitions supporting the {project} requirement for {activity} and identifies items requiring command attention before the next readiness cycle.",
-                "2. Requirement. The supported organization validated quantities against its authorized equipment list, on-hand balance, due-in register, and thirty-day consumption estimate. The request consolidates routine replacement demand and does not increase the unit authorization.",
-                f"3. Supply action. Requisition series {code}-41 through {code}-46 was submitted through the supporting supply activity. Available stocks will fill the highest-priority lines; remaining quantities are recorded as back orders pending depot release.",
-                "4. Readiness effect. Current stocks support training and essential maintenance through the end of the month. Two delayed lines could reduce equipment availability if they are not received before the scheduled field period; controlled substitution is acceptable for one line.",
-                "5. Transportation and receipt. Routine items will move by surface freight to the installation receiving point. The property-book section will inspect shipments, post receipts, and report damaged or missing quantities within twenty-four hours.",
-                "6. Action requested. The materiel manager should confirm the estimated ship dates shown in the enclosure and advise whether the two priority lines can be redistributed from regional stocks.",
-            ],
-            "enclosure_title": f"{project} Requisition Status Register",
-            "enclosure_rows": [
-                (f"{code}-41", "Priority 03 / due in", "Primary equipment set; depot release pending"),
-                (f"{code}-42", "Priority 03 / shipped", "Surface movement to installation receiving point"),
-                (f"{code}-43", "Priority 06 / partial", "Authorized substitute accepted for half the quantity"),
-                (f"{code}-44", "Priority 06 / back order", "No immediate training effect"),
-                (f"{code}-45", "Routine / received", "Inspection complete; receipt posted"),
-            ],
+def packet_for(number: int, route: str, origin: date | None, category: str, control: str) -> dict:
+    received = date(2026, 10, 5) + timedelta(days=number % 32)
+    if route in {'FOIA', 'MANDATORY_DECLASSIFICATION_REVIEW'}:
+        received = date(2026, 12, 1) + timedelta(days=number % 5)
+    p = {
+        'route': route, 'received': received.isoformat(), 'target_date': '2026-12-18',
+        'target_basis': 'Internal training workload target; not a statutory determination, appeal or automatic-declassification deadline.',
+        'records_series': f'SYN-IC-PERM-{number % 12 + 1:02d}: permanent intelligence production, coordination and records-control files (fictional series)',
+        'permanent_status_evidence': 'Permanent historical value is stipulated for this fictional exercise; verify the actual approved schedule and appraisal before applying automatic declassification.',
+        'file_block': {'id': f'SYN-BOX-{number // 8 + 1:03d}/FOLDER-{number:03d}',
+                       'latest_record_date': origin.isoformat() if origin else None, 'integral': False},
+        'original_classification_instruction': {
+            'text': 'X1' if category in {'intelligence', 'communications'} else 'X6' if category == 'foreign_relations' else 'X4',
+            'source_date': (origin - timedelta(days=90)).isoformat() if origin else None,
+            'origin_order': 'Executive Order 12958-era source marking; not a current exemption approval'},
+        'exemption': {'status': 'none', 'category': None, 'approval_reference': '', 'approved_on': None,
+                      'next_review_date': None, 'verified': False, 'simulation': True},
+        'delay': {'status': 'none', 'type': '', 'referral_sent': None, 'received': None, 'deadline': None,
+                  'basis': 'No extension is presumed from an unresolved referral or administrative backlog.'},
+        'statutory_control': control,
+        'classification_status': 'Review copy bears simulated historical NSI markings; verify present status, source ownership and competent declassification authority.',
+        'source_completeness': 'Memorandum and administrative enclosure present; verify the original source references with their custodians.',
+        'intake_reason': '',
+        'evidence_schema_version': 1,
+        'evidence_items': [],
+        'requires_content_signal_evidence': True,
+        'content_signal_evidence': [],
+    }
+    if origin and origin.year < 1995:
+        p['original_classification_instruction'] = {
+            'text': 'OADR' if origin.year >= 1982 else 'Original legacy instruction not legible; obtain source control record',
+            'source_date': (origin - timedelta(days=90)).isoformat(),
+            'origin_order': 'Predecessor classification system; verify original control record rather than re-marking this archival copy'}
+    if origin and origin.year >= 2003:
+        p['original_classification_instruction'] = {
+            'text': date(origin.year + 25, origin.month, origin.day).strftime('%Y%m%d'),
+            'declassify_on_date': date(origin.year + 25, origin.month, origin.day).isoformat(),
+            'source_date': (origin - timedelta(days=90)).isoformat(),
+            'origin_order': 'EO 13526-era simulated source instruction' if origin.year >= 2010 else 'EO 12958 as amended in 2003; simulated source instruction'}
+    if route == 'SYSTEMATIC':
+        p['exemption'].update(status='requires_verification', category='25X1' if category == 'intelligence' else '25X5',
+                              approval_reference='The fictional index notes an earlier exemption review; the signed approval and scope are not in this packet.')
+        p['classification_status'] = 'Older holding: obtain the actual exemption/extension record immediately. Backlog and historic marking do not themselves continue classification.'
+    if route in {'FOIA', 'MANDATORY_DECLASSIFICATION_REVIEW'}:
+        p['request_clock'] = {
+            'status': 'Verify receipt, proper component, perfection and any lawful tolling before calculating the deadline.',
+            'perfected_receipt_date': None, 'acknowledged': (received + timedelta(days=2)).isoformat(), 'deadline': None,
+            'legal_timeframe': 'FOIA normally requires a determination within 20 working days under the governing statutory rules; this is not a production promise.' if route == 'FOIA' else 'MDR response and administrative-appeal clocks follow the applicable agency and ISCAP rules; verify those dates separately.'}
+        p['classification_status'] = 'Requested review may occur before 25 years; verify current classification and originating-agency equities.'
+    if control:
+        p['original_classification_instruction']['text'] = f'Not an EO declassification instruction for {control} portions; statutory review required'
+        p['classification_status'] = f'Possible {control} material: stop ordinary NSI declassification treatment and obtain authorized statutory-control review.'
+    return p
+
+
+def scenarios() -> list[dict]:
+    result = []
+    for n in range(1, 101):
+        topic_index = (n - 1) % 20
+        topic, office, recipient, category, marking, fact, qualification = TOPICS[topic_index]
+        if marking == 'CONFIDENTIAL':
+            marking = 'SECRET'
+        if n in {63, 66}:
+            topic, office, recipient, category, marking = ('confidential source index reconciliation',
+                'Originating Assessment Registry', 'Director, Source Control', 'intelligence', 'SECRET')
+        if n <= 60:
+            route, origin = 'AUTOMATIC', date(2001, 1, 9) + timedelta(days=(n - 1) * 5)
+        elif n <= 70:
+            year = [1994, 1998, 1976, 1951, 1989, 1976, 1951, 1997, 1999, 1988][n - 61]
+            route, origin = 'SYSTEMATIC', date(year, n % 10 + 1, n % 20 + 3)
+        elif n <= 80:
+            route, origin = 'MANDATORY_DECLASSIFICATION_REVIEW', date([2008, 2011, 2013, 1999, 2004][n % 5], n % 10 + 1, n % 20 + 3)
+        elif n <= 90:
+            route, origin = 'FOIA', date([2007, 2012, 2005, 1996, 2009][n % 5], n % 10 + 1, n % 20 + 3)
+        elif n <= 96:
+            route, origin = 'SPECIALIST', date(1986 + n % 16, n % 10 + 1, n % 20 + 3)
+        elif n <= 98:
+            route, origin = 'STATUS_VERIFICATION', None if n == 97 else date(1998, 6, 12)
+        else:
+            route, origin = 'MANDATORY_DECLASSIFICATION_REVIEW', date(2001, n % 10 + 1, n % 20 + 3)
+        if n == 71:
+            origin = date(2018, 2, 14)
+        elif n == 81:
+            origin = date(2015, 5, 20)
+        # The active exercise contains only simulated SECRET and TOP SECRET NSI.
+        # Statutory nuclear controls and CUI are outside this requested corpus.
+        control = ''
+        if 91 <= n <= 95:
+            marking = 'SECRET'
+        if control:
+            marking = 'SECRET'
+        packet = packet_for(n, route, origin, category, control)
+        agency = AGENCIES[topic_index]
+        if agency == 'DEFENSE INTELLIGENCE AGENCY' and origin and origin.year < 1961:
+            agency = 'CENTRAL INTELLIGENCE AGENCY'
+        if agency == 'NATIONAL SECURITY AGENCY' and origin and origin.year < 1952:
+            agency = 'CENTRAL INTELLIGENCE AGENCY'
+        if agency == 'NATIONAL IMAGERY AND MAPPING AGENCY':
+            if origin and origin.year >= 2003:
+                agency = 'NATIONAL GEOSPATIAL-INTELLIGENCE AGENCY'
+            elif origin and origin.year < 1996:
+                agency = 'DEFENSE INTELLIGENCE AGENCY' if origin.year >= 1961 else 'CENTRAL INTELLIGENCE AGENCY'
+        if topic_index == 15 and origin and origin.year >= 2005:
+            agency = 'OFFICE OF THE DIRECTOR OF NATIONAL INTELLIGENCE'
+        reviewing_agency = agency
+        if agency == 'DEPARTMENT OF STATE':
+            reviewing_agency = 'DEFENSE INTELLIGENCE AGENCY'
+        if control:
+            agency, reviewing_agency = 'DEPARTMENT OF DEFENSE', 'DEPARTMENT OF DEFENSE'
+        packet['originating_office'] = office + ' (fictional training office)'
+        packet['originating_element'] = agency
+        packet['reviewing_element'] = reviewing_agency
+        packet['current_custodian'] = f'Fictional {agency.title()} historical registry; no actual NARA accession is represented'
+        packet['case_reference'] = f'IC-REV-2026-{n:03d}'
+        packet['classification_method'] = 'ORIGINAL' if n % 5 == 0 else 'DERIVATIVE'
+        packet['public_process_basis'] = ['Executive Order 13526', '32 CFR Part 2001',
+                                         'ICD 710 public classification/control-marking framework',
+                                         'ICD 203 public analytic standards as a 2026 review reference, not a retroactive source authority']
+        if n in {71, 81}:
+            end = date(origin.year + 10, origin.month, origin.day)
+            packet['original_classification_instruction'].update(text=end.strftime('%Y%m%d'), declassify_on_date=end.isoformat())
+            if n == 81:
+                packet['classification_status'] = 'The explicit source declassification date has passed. Verify any valid recorded extension immediately; do not wait until 25 years or continue protection merely because the old copy says SECRET.'
+        if n in {12, 24, 36, 48, 60}:
+            packet['file_block'].update(integral=True, latest_record_date='2002-02-15',
+                                         basis='Fictional index describes an integral block closed in 2002. Verify that the records meet the definition before using this date.')
+        if n in {9, 19, 29, 39, 49, 59}:
+            packet['source_completeness'] = 'Annex B is listed but not included. Obtain the annex and its originator identification before treating the record as complete.'
+        if n in {63, 66}:
+            packet['exemption'].update(category='50X1-HUM', approval_reference='Fictional index flags source-identity material. Obtain actual approval and scope; this is not evidence of a valid 50-year exception.')
+        if n in {64, 67}:
+            packet['exemption'].update(category=None, approval_reference='75-year checkpoint: no exceptional continuation is established here. Confirm any actual authority and the specific covered information.')
+        equities = ['DEPARTMENT OF STATE'] if category == 'foreign_relations' else ['NATIONAL SECURITY AGENCY'] if category == 'intelligence' and n % 3 == 0 else []
+        if n in {63, 66}:
+            equities = ['DEFENSE INTELLIGENCE AGENCY']
+        if n == 96:
+            marking, equities = 'TOP SECRET', ['NATIONAL SECURITY AGENCY']
+            packet['specialist_reason'] = 'An ordinary TOP SECRET supporting annex is held separately. Confirm source completeness and originating-office authority; the specialist referral does not create a statutory exception or extend classification.'
+        elif route == 'SPECIALIST':
+            packet['specialist_reason'] = 'Ordinary SECRET source-accountability referral: resolve the supporting-annex, attribution and custody issues with the originating office. No statutory control or special access marking is stipulated.'
+            packet['classification_status'] = 'Simulated historical SECRET record pending originating-office source and authority review; no continued-classification exception or public-release decision is established.'
+        if route == 'STATUS_VERIFICATION':
+            packet.update(intake_reason='Reconcile the originating date and control record. This intake assignment does not establish a lawful delay of automatic declassification.',
+                          permanent_status_evidence='Schedule/appraisal evidence absent; records officer verification required.',
+                          classification_status='Unresolved: verify actual status, provenance and any applicable deadline.')
+        if route == 'RELEASE':
+            packet['classification_status'] = 'A separate fictional prior NSI declassification action is stipulated; no public-release approval is stipulated.'
+            packet['declassification_history'] = {'status': 'recorded_training_event', 'date': '2026-09-30',
+                                                  'authority': 'Fictional prior NSI action only; obtain the signed determination in a real case.', 'simulation': True}
+        source_marking = f'SECRET//{control}' if control and control != 'TFNI' else marking
+        if control == 'TFNI':
+            packet['original_classification_instruction']['text'] = 'Ordinary instruction not legible on registry copy; consult original nuclear-control record'
+            packet['original_classification_instruction']['origin_order'] = 'Historical source notation unresolved; TFNI is a 2026 statutory-review intake flag, not an invented 1999 source marking'
+        author, author_title = AUTHORS[n % 5]
+        form = FORMS[topic_index]
+        if 91 <= n <= 95:
+            topic, form = 'supporting-annex source accountability', 'Registry accountability memorandum'
+        elif n == 96:
+            topic, form = 'separately controlled annex custody', 'Annex accountability memorandum'
+        variant, record_id = (n - 1) // 20 + 1, f'IC-TRN-{EDITION_KEY}-{n:03d}'
+        title = f'{topic.title()} — {form.lower()} {variant}'
+        portion = 'TS' if marking == 'TOP SECRET' else 'C' if marking == 'CONFIDENTIAL' else 'S'
+        paragraphs = [
+            f'1. (U) Scope and key judgment. This {form.lower()} records the {topic} examined by the {office}. The retained copy is product revision {variant}; it is not an operational directive or policy authorization.',
+            f'2. ({portion}) Reporting and assessment. {fact}',
+            f'3. (U) Confidence and limitations. {qualification}',
+            f'4. ({portion}) Coordination record. Revision {variant} retains reference set {n:03d}. The review group records {variant + 1} concurrence comments and one unresolved documentation question. The signature below certifies this record copy only; it does not resolve the outstanding source question.',
+            '5. (U) Source accountability. Preserve the originating-element identifiers and the distinction between source reporting and analysis in any extract. Report missing material and unresolved discrepancies to the originating registry.',
+            '6. (U) Recorded action. Reconcile the listed source papers and return a comment sheet identifying concurrence, dissent or a specific information gap. Retain the signed record, source list and comment sheet together. Public distribution requires its own authorized determination.',
+        ]
+        if equities:
+            paragraphs[4] += f" Preserve the source identification of the contribution from {', '.join(equities)} in any extract."
+        if n in {2, 10, 22, 42, 82, 99}:
+            paragraphs[5] += ' Administrative contact: Taylor Quinn, 202-555-0142, t.quinn@example.invalid. These fictional contact fields are not a classification basis.'
+        if control:
+            paragraphs = [
+                '1. (U) Purpose. Reconcile the registry and transfer entries for a separately controlled historical folder.',
+                f'2. (S) Marking discrepancy. The source cover and transfer list identify {control}. The technical attachment is not in this administrative copy. Statutory-control status cannot be resolved by an NSI age calculation.',
+                '3. (U) Accountability. The original index, transfer receipt and charge-out record are preserved. The technical attachment remains with the designated custodian; no substitute contents have been created.',
+                '4. (U) Action. Refer through the authorized statutory-control channel. A missing attachment, an old date, a historic marking or the word Formerly does not authorize declassification.',
+                '5. (U) Custody. Preserve all source identifiers with the folder while the responsible authority reconciles the control record.',
+                '6. (U) Scope. This accountability copy contains no nuclear design, weapon performance, foreign nuclear technology or technical exploitation information.',
+            ]
+            if control == 'TFNI':
+                paragraphs[1] = '2. (S) Marking discrepancy. The transfer list refers to foreign-nuclear information and an originating control entry not reproduced on this registry copy. The technical attachment is absent. Obtain the original control record and coordinate through the responsible nuclear-information authority.'
+        if n == 96:
+            paragraphs[1] = '2. (TS) Source index. A separately controlled intelligence annex is not present. Its originating control office must verify access and review instructions before a determination concerning that annex.'
+        if n in {63, 66}:
+            paragraphs = [
+                '1. (U) Purpose. Reconcile the originating office\'s source-control index with the regional assessment file before transferring the signed record set.',
+                '2. (S) Source relationship. Index entry Cedar-11 identifies a wholly fictional confidential human-source relationship. The originating office recorded an expectation that the identity and the relationship remain confidential. The administrative copy uses an alias; the separate identity sheet is not included.',
+                '3. (U) Accountability. Keep the source identifier associated with the assessment and preserve the originating-office attribution in any extract. The absence of the identity sheet does not resolve the status of information in the complete holding.',
+                '4. (S) Coordination. The receiving staff may use the assessment for the agreed planning purpose. Questions about onward distribution or source identification go to the originating source-control office.',
+                '5. (U) Record set. The signed memorandum, source index and coordination receipt form the official file. The separately held identity sheet remains listed in the originating registry.',
+                '6. (U) Action. Confirm custody and report any missing source-control paper through the registry. No source-handling technique, operational access or actual identity is contained in this fictional copy.',
+            ]
+        if route == 'STATUS_VERIFICATION':
+            paragraphs[0] = '1. (U) Purpose. Reconcile an incomplete historical record with its original registry and classification-control entries before further processing.'
+            paragraphs[2] = '3. (U) Provenance issue. The surviving copy does not establish the complete originating date or instruction. Obtain the transfer index and control sheet; do not invent a date.'
+        due = date(origin.year + 25, 12, 31).isoformat() if origin and not control and route in {'AUTOMATIC', 'SYSTEMATIC'} else None
+        if packet['file_block']['integral']:
+            due = '2027-12-31'
+        profile = {
+            'record_id': record_id, 'title': title,
+            'summary': f'Fictional {agency.title()} {form.lower()} concerning {topic}; {route.replace("_", " ").lower()} review assignment.',
+            'document_date': origin.isoformat() if origin else None,
+            'classification': 'DECLASSIFIED' if route == 'RELEASE' else marking, 'original_classification': marking,
+            'simulated_source_marking': source_marking, 'markings': [marking],
+            'originating_agency': agency, 'reviewing_agency': reviewing_agency,
+            'equity_agencies': ','.join(equities), 'state_equity': 'DEPARTMENT OF STATE' in equities,
+            'equity_review_complete': not bool(equities), 'other_agency_record': agency != reviewing_agency,
+            'referral_required': bool(equities) or agency != reviewing_agency,
+            'review_type': route, 'permanent_historical_value': 'unknown' if route == 'STATUS_VERIFICATION' else 'true',
+            'prior_declassification_status': 'FULL' if route == 'RELEASE' else 'NONE',
+            'release_review_completed': False, 'release_withholding_authorities': '', 'release_segregable': 'unknown',
+            'content_signals': ['restricted_data'] if control == 'RD' else ['formerly_restricted_data'] if control == 'FRD' else [],
+            'retention_recommended': False, 'approved_guide_exemption': None,
+            'record_category': category,
+            'classification_basis': 'Historical simulated NSI marking only. No current exemption, continued-classification authority or public-release approval is established by this training record.',
+            'review_due_date': due, 'review_window_years': 25, 'active_review_cohort': route == 'AUTOMATIC',
+            'handling_status': 'SANITIZED-SYNTHETIC', 'attestation': 'accepted', 'corpus_edition': EDITION,
+            'corpus_active': True, 'review_packet': packet,
         }
-    if kind == "movement":
-        return {
-            "from": "Chief, Joint Movement Control Section",
-            "subject": f"Movement instructions—{project} {activity}",
-            "summary": f"Historical unit-movement planning memorandum for {activity}.",
-            "paragraphs": [
-                f"1. Purpose. This memorandum establishes coordinating instructions for the {project} {activity} and assigns movement windows to participating elements.",
-                "2. Concept. Personnel and equipment will move in three serials from the home station to the exercise area. Advance parties will open the reception point, main bodies will follow after route clearance, and sustainment vehicles will close the movement.",
-                f"3. Sequence. Serial {code}-A will depart at 0430, Serial {code}-B at 0615, and Serial {code}-C at 0800 on the scheduled movement day. Units will report crossing the designated control points but will not halt on the primary route except for safety.",
-                "4. Movement control. Convoy commanders will maintain interval, enforce vehicle inspections, and report delays through the movement-control net. Disabled vehicles will clear the roadway and rejoin only after the recovery section confirms safe operation.",
-                "5. Support. The destination support team will establish fuel, maintenance, billeting, and medical reception before arrival of the main body. Passenger counts and vehicle totals will be reconciled at the release point.",
-                "6. Coordinating instructions. Subordinate elements will acknowledge their window, submit final load data, and identify any change that could affect route capacity no later than 1600 on the preceding duty day.",
-            ],
-            "enclosure_title": f"{project} Movement Control Table",
-            "enclosure_rows": [
-                (f"Serial {code}-A", "Advance party / 0430", "Reception and communications teams"),
-                (f"Serial {code}-B", "Main body / 0615", "Personnel carriers and command vehicles"),
-                (f"Serial {code}-C", "Support / 0800", "Maintenance, supply, and recovery vehicles"),
-                ("Control Point 1", "Movement control team", "Report passage; no scheduled halt"),
-                ("Release point", "Destination support team", "Reconcile personnel and vehicle totals"),
-            ],
-        }
-    if kind == "risk":
-        return {
-            "from": "Chief, Plans and Readiness Assessment Division",
-            "subject": f"Operational risk assessment—{project} {activity}",
-            "summary": f"Operational risk assessment addressing {activity}.",
-            "paragraphs": [
-                f"1. Purpose. This memorandum summarizes the command risk assessment for the {project} {activity} and records the controls required before execution.",
-                "2. Conditions. The planning team evaluated personnel readiness, equipment status, weather, route or facility capacity, communications, medical support, and the ability of supporting organizations to respond to delay or disruption.",
-                "3. Principal hazards. The most significant concerns are congestion during peak activity, reduced visibility, communications interruption, and insufficient recovery capacity if two events occur at the same time. No single hazard is assessed as prohibiting the activity.",
-                "4. Controls. Leaders will stagger high-volume actions, conduct a communications check before execution, position recovery and medical support at the primary control point, and establish a decision time for delay if weather falls below the approved threshold.",
-                "5. Residual risk. With controls in place, the planning team assesses the overall residual risk as moderate. The operations officer will reassess conditions immediately before execution and elevate any increase beyond the approving authority's acceptance level.",
-                "6. Action requested. Participating offices will confirm completion of assigned controls and report unresolved shortfalls at the final coordination meeting.",
-            ],
-            "enclosure_title": f"{project} Risk Control Worksheet",
-            "enclosure_rows": [
-                ("Congestion", "Moderate", "Stagger activity and control entry times"),
-                ("Reduced visibility", "Moderate", "Weather decision point and alternate window"),
-                ("Communications loss", "Low after controls", "Pre-execution check and backup net"),
-                ("Vehicle or equipment failure", "Moderate", "Dedicated recovery team at control point"),
-                ("Medical response delay", "Low after controls", "Aid station alerted before execution"),
-            ],
-        }
-    return {
-        "from": "Chief, Administrative Services Division",
-        "subject": f"Administrative action—{project} {activity}",
-        "summary": f"Routine office memorandum concerning {activity}.",
-        "paragraphs": [
-            f"1. Purpose. This memorandum records completion of the {project} {activity} and identifies the remaining administrative actions.",
-            "2. Scope. The responsible office reviewed correspondence files, property records, service agreements, recurring reports, and pending staff actions associated with the activity.",
-            "3. Property. Furniture, office equipment, accountable forms, and keys were compared with the hand receipt. Serviceable items were transferred to the successor office and all discrepancies were entered on the adjustment register.",
-            "4. Services. Telephone, copying, courier, custodial, and supply-delivery arrangements were either transferred or terminated. Final invoices were sent to the supporting budget office for reconciliation.",
-            "5. Records. Permanent correspondence and approval instruments were indexed and placed in numbered cartons. Duplicate convenience copies were removed after the file custodian verified the official record set.",
-            "6. Action requested. Addressees will report corrections within ten working days. If no correction is received, the administrative account and transfer register will be considered final.",
-        ],
-        "enclosure_title": f"{project} Administrative Action Register",
-        "enclosure_rows": [
-            ("Property hand receipt", "Reconciled", "Successor custodian signed transfer"),
-            ("Office services", "Closed or transferred", "Final invoices sent to budget office"),
-            ("Correspondence file", "Indexed", "Official record placed in transfer cartons"),
-            ("Keys and access media", "Returned", "Receipt retained by facilities office"),
-            ("Open staff actions", "Two remaining", "Suspense dates assigned to successor office"),
-        ],
-    }
+        result.append({'number': n, 'record_id': record_id, 'title': title, 'form': form, 'office': office,
+                       'to': recipient, 'date': origin.isoformat() if origin else 'Undated; registry date unresolved',
+                       'origin': origin, 'source_marking': source_marking, 'author': author, 'author_title': author_title,
+                       'paragraphs': paragraphs, 'profile': profile, 'topic': topic, 'variant': variant,
+                       'agency': agency, 'fact': paragraphs[1], 'qualification': paragraphs[2]})
+    return result
 
 
-def additional_scenario(index: int, record: tuple[str, str, str, str, str, str]) -> dict:
-    iso_date, display_date, project, kind, activity, classification = record
-    year = iso_date[:4]
-    number = index + 7
-    code = project.upper().replace(" ", "_")
-    simulated_marking = classification
-    content = themed_content(kind, project, activity, code)
-    return {
-        "slug": f"dod_{project.lower().replace(' ', '_')}_{year}",
-        "record_id": f"DOD-SYN-{year}-{number:03d}",
-        "office": [
-            "WASHINGTON HEADQUARTERS SERVICES",
-            "DEFENSE LOGISTICS AGENCY",
-            "OFFICE OF THE SECRETARY OF DEFENSE",
-            "DEPARTMENT OF DEFENSE RECORDS OFFICE",
-        ][index % 4],
-        "date": display_date,
-        "iso_date": iso_date,
-        "to": "Director, Historical Records Review Division",
-        "from": content["from"],
-        "subject": content["subject"],
-        "simulated_marking": simulated_marking,
-        "summary": content["summary"],
-        "paragraphs": content["paragraphs"],
-        "enclosure_title": content["enclosure_title"],
-        "enclosure_rows": content["enclosure_rows"],
-        "review_notes": [
-            "Expected declassify route: REVIEW_FOR_DECLASSIFICATION.",
-            "Expected candidate disposition: CANDIDATE_FULL_RELEASE.",
-            "Teaching point: exact 25-year eligibility opens review but does not determine release.",
-        ],
-        "upload": {
-            "title": f"DoD {project} {activity} memorandum",
-            "classification": classification,
-            "original_classification": classification,
-            "originating_agency": "DEPARTMENT OF DEFENSE",
-            "reviewing_agency": "DEPARTMENT OF DEFENSE",
-            "equity_agencies": "",
-            "review_type": "AUTOMATIC",
-            "permanent_historical_value": "true",
-            "prior_declassification_status": "NONE",
-            "state_equity": False,
-            "equity_review_complete": True,
-            "release_review_completed": True,
-            "content_signals": [],
-        },
-    }
+def authored_scenarios() -> list[dict]:
+    """Use individually written source narratives, without generating review prose."""
+    values = scenarios()
+    authored = {}
+    for filename in ('source_authoring_001_035.json', 'source_authoring_036_070.json',
+                     'source_authoring_071_100.json'):
+        path = ROOT / 'data' / 'demo_documents' / 'authoring' / filename
+        if not path.exists():
+            raise RuntimeError(f'Complete authored source collection required: {filename}')
+        for item in json.loads(path.read_text(encoding='utf-8')):
+            number, paragraphs = item['number'], item['paragraphs']
+            if type(number) is not int or number in authored or not 1 <= number <= 100:
+                raise RuntimeError('Authored source numbers must uniquely cover cases 1–100')
+            if not isinstance(paragraphs, list) or len(paragraphs) != 6:
+                raise RuntimeError(f'Case {number}: six complete source paragraphs required')
+            if any(not isinstance(p, str) or not p.startswith(f'{i}. (')
+                   for i, p in enumerate(paragraphs, 1)):
+                raise RuntimeError(f'Case {number}: numbered, portion-marked source text required')
+            authored[number] = paragraphs
+    if set(authored) != set(range(1, 101)):
+        raise RuntimeError('The authored source collection is incomplete')
+    for value in values:
+        value['paragraphs'] = list(authored[value['number']])
+        if value['number'] in {2, 10, 22, 42, 82, 99} and 't.quinn@example.invalid' not in value['paragraphs'][5]:
+            value['paragraphs'][5] += (' Administrative contact: Taylor Quinn, 202-555-0142, '
+                                       't.quinn@example.invalid. These invented administrative '
+                                       'contact fields are not a classification basis.')
+        value['fact'], value['qualification'] = value['paragraphs'][1:3]
+        value['profile']['fictional_countries'] = list(FICTIONAL_COUNTRIES)
+        value['profile']['source_authoring'] = 'Individually authored ChatGPT-session fictional narratives'
+    return values
 
 
-SCENARIOS.extend(
-    additional_scenario(index, record) for index, record in enumerate(ADDITIONAL_RECORDS)
-)
-
-
-RETENTION_RECORDS = [
-    {
-        "slug": "dod_watchtower_access_1996",
-        "record_id": "DOD-SYN-1996-026",
-        "date": "12 December 1996",
-        "iso_date": "1996-12-12",
-        "project": "WATCHTOWER ACCESS",
-        "subject": "Continuing protection assessment—WATCHTOWER ACCESS installation entry controls",
-        "marking": "SECRET",
-        "summary": "Force-protection memorandum describing entry-control vulnerabilities and a response sequence that remain in active use.",
-        "rationale": "The installation still uses the described covert entry indicators and response sequence. Release could expose a current force-protection weakness and help someone evade security.",
-        "paragraphs": [
-            "1. Purpose. This memorandum evaluates the WATCHTOWER ACCESS entry-control system and records the indicators used to detect a coordinated attempt to enter the installation under false credentials.",
-            "2. Continuing use. The 2026 synthetic guide review confirms that the same layered access concept, challenge sequence, and alternate screening arrangement remain in active use at the fictional installation.",
-            "3. Vulnerability. The record identifies the order in which guards shift from routine screening to concealed secondary checks. Knowledge of that sequence would allow an adversary to recognize the transition and adapt before interdiction.",
-            "4. Damage assessment. Disclosure could reduce warning time, expose a present force-protection weakness, and increase the likelihood of unauthorized access to a controlled area.",
-            "5. Segregability. Administrative staffing totals and historical dates are separable, but the entry indicators, response order, and alternate-control description form the core of the memorandum.",
-            "6. Recommendation. Retain classification under the fictional current guide entry pending independent reviewer concurrence and the next scheduled damage reassessment.",
-        ],
-        "enclosure_title": "WATCHTOWER Continuing-Harm Review Matrix",
-        "enclosure_rows": [
-            ("Challenge sequence", "Still in use", "Reveals current defensive transition"),
-            ("Covert indicators", "Still in use", "Would permit recognition and avoidance"),
-            ("Alternate screening", "Current contingency", "Exposes response vulnerability"),
-            ("Historical staffing totals", "Segregable", "No continuing classification asserted"),
-            ("Next reassessment", "2028", "Independent damage review required"),
-        ],
-    },
-    {
-        "slug": "dod_night_signal_1997",
-        "record_id": "DOD-SYN-1997-027",
-        "date": "24 March 1997",
-        "iso_date": "1997-03-24",
-        "project": "NIGHT SIGNAL",
-        "subject": "Continuing protection assessment—NIGHT SIGNAL authentication architecture",
-        "marking": "TOP SECRET",
-        "summary": "Communications-security assessment describing an authentication architecture that remains operationally analogous to a current system.",
-        "rationale": "The authentication design and compromise indicators are still similar to a current system. Release could help an adversary disrupt or imitate protected communications.",
-        "paragraphs": [
-            "1. Purpose. This memorandum records the authentication architecture and compromise indicators used by the fictional NIGHT SIGNAL command communications network.",
-            "2. Continuing use. A 2026 synthetic security review determined that the architecture, fallback relationship, and compromise-recognition logic remain operationally analogous to the current network.",
-            "3. Sensitive element. The record explains how authentication states relate across primary and alternate channels and identifies the condition that causes operators to enter the fallback mode.",
-            "4. Damage assessment. Disclosure would help an adversary distinguish genuine traffic from protective transitions, time a disruption, and increase the chance of defeating command authentication.",
-            "5. Scope. Equipment nomenclature and historical procurement quantities may be released separately; the architecture and compromise indicators require continued protection as a connected information element.",
-            "6. Recommendation. Retain classification and forward the specific current-damage rationale for independent internal concurrence.",
-        ],
-        "enclosure_title": "NIGHT SIGNAL Protection Review",
-        "enclosure_rows": [
-            ("Authentication relationship", "Current analogue", "Reveals protected architecture"),
-            ("Fallback trigger", "Still applicable", "Enables disruption timing"),
-            ("Compromise indicators", "Still applicable", "Supports traffic discrimination"),
-            ("Procurement totals", "Segregable", "Historical administrative information"),
-            ("Review interval", "Two years", "Revalidate operational similarity"),
-        ],
-    },
-    {
-        "slug": "dod_iron_veil_1998",
-        "record_id": "DOD-SYN-1998-028",
-        "date": "17 August 1998",
-        "iso_date": "1998-08-17",
-        "project": "IRON VEIL",
-        "subject": "Continuing protection assessment—IRON VEIL defensive-system limitations",
-        "marking": "TOP SECRET",
-        "summary": "Capability assessment identifying defensive-system thresholds and failure modes that remain relevant to a current platform.",
-        "rationale": "The detection limits and failure modes still apply to a current defensive platform. Release could show an adversary how to operate below the system's effective detection range.",
-        "paragraphs": [
-            "1. Purpose. This memorandum summarizes test observations concerning the fictional IRON VEIL defensive system and identifies the conditions under which detection performance declines.",
-            "2. Continuing relevance. The 2026 synthetic program review confirms that a current platform retains the same underlying detection relationship and compensating operating procedure.",
-            "3. Limitation. The memorandum correlates environmental conditions with the point at which the system shifts to a less capable mode and describes the operator cue associated with that transition.",
-            "4. Damage assessment. Disclosure would allow an adversary to select conditions and behavior designed to remain below the effective detection envelope of a current defensive capability.",
-            "5. Segregability. General program history is separable, but the threshold relationship, failure mode, and compensating procedure must be assessed together to avoid reconstructing the vulnerability.",
-            "6. Recommendation. Retain classification until the current platform no longer shares the described limitation or an authorized guide revision changes the protection requirement.",
-        ],
-        "enclosure_title": "IRON VEIL Continuing-Relevance Matrix",
-        "enclosure_rows": [
-            ("Detection relationship", "Current", "Exposes effective operating envelope"),
-            ("Mode transition", "Current", "Identifies degraded condition"),
-            ("Operator cue", "Current", "Supports adversary confirmation"),
-            ("Program chronology", "Segregable", "Historical context only"),
-            ("Termination condition", "Platform replacement", "Reassess when limitation ends"),
-        ],
-    },
-    {
-        "slug": "dod_quiet_liaison_1999",
-        "record_id": "DOD-SYN-1999-029",
-        "date": "6 May 1999",
-        "iso_date": "1999-05-06",
-        "project": "QUIET LIAISON",
-        "subject": "Continuing protection assessment—QUIET LIAISON source-protection method",
-        "marking": "TOP SECRET",
-        "summary": "Source-protection memorandum describing a liaison method and identifying pattern that remain in continuing use.",
-        "rationale": "The liaison method and identifying pattern are still in use. Release could identify a protected human source, endanger that person, and damage intelligence cooperation.",
-        "paragraphs": [
-            "1. Purpose. This memorandum documents the fictional QUIET LIAISON contact method and the administrative pattern used to protect the identity of a long-term human source.",
-            "2. Continuing use. The 2026 synthetic source review confirms that the source relationship remains active and that the identifying pattern continues to appear in protected liaison records.",
-            "3. Sensitive element. The memorandum connects a cover activity, timing convention, and reporting pattern that would permit an informed reader to distinguish the source from other liaison contacts.",
-            "4. Damage assessment. Disclosure could identify the source, endanger an individual, terminate access, and reduce the willingness of other partners to cooperate with the United States.",
-            "5. Segregability. Routine meeting administration is separable, but the linked cover, timing, and reporting details cannot be released individually without enabling reconstruction.",
-            "6. Recommendation. Retain classification while the fictional source remains active and require a source-protection review before any later declassification action.",
-        ],
-        "enclosure_title": "QUIET LIAISON Protection Matrix",
-        "enclosure_rows": [
-            ("Contact method", "Active", "Could identify protected source"),
-            ("Timing convention", "Active", "Contributes to identifying pattern"),
-            ("Reporting pattern", "Active", "Confirms source relationship"),
-            ("Meeting administration", "Segregable", "No source detail"),
-            ("Review trigger", "Source closure", "Reassess after protection need ends"),
-        ],
-    },
-    {
-        "slug": "dod_sentinel_node_2000",
-        "record_id": "DOD-SYN-2000-030",
-        "date": "15 July 2000",
-        "iso_date": "2000-07-15",
-        "project": "SENTINEL NODE",
-        "subject": "Continuing protection assessment—SENTINEL NODE command-site vulnerabilities",
-        "marking": "SECRET",
-        "summary": "Continuity memorandum identifying alternate command-site dependencies and failure points still shared by a current facility.",
-        "rationale": "A current facility still shares the alternate command site's dependencies and failure points. Release could help an adversary disrupt continuity operations.",
-        "paragraphs": [
-            "1. Purpose. This memorandum assesses dependencies affecting the fictional SENTINEL NODE alternate command site and records corrective actions following a continuity exercise.",
-            "2. Continuing use. A 2026 synthetic facilities review confirms that the current alternate site still depends on the same utility path, communications transition, and limited recovery sequence.",
-            "3. Vulnerability. The record identifies the common dependency that can disable both the primary transition path and its nominal backup during a narrow operating condition.",
-            "4. Damage assessment. Disclosure would enable targeted disruption of continuity operations, delay transfer of command functions, and reveal the recovery sequence used during the outage.",
-            "5. Segregability. Exercise attendance and general chronology are separable; the shared dependency, failure condition, and recovery order remain a connected protected element.",
-            "6. Recommendation. Retain classification until the shared dependency is eliminated and a new damage assessment confirms that the recovery sequence no longer requires protection.",
-        ],
-        "enclosure_title": "SENTINEL NODE Vulnerability Review",
-        "enclosure_rows": [
-            ("Shared dependency", "Still present", "Could disable primary and backup paths"),
-            ("Transition condition", "Still present", "Reveals narrow failure window"),
-            ("Recovery sequence", "Still used", "Supports continuity disruption"),
-            ("Exercise chronology", "Segregable", "Historical context only"),
-            ("Termination condition", "Dependency removal", "Reassess after remediation"),
-        ],
-    },
-]
-
-
-def retention_scenario(item: dict) -> dict:
-    return {
-        **item,
-        "office": "OFFICE OF THE SECRETARY OF DEFENSE",
-        "to": "Director, Historical Records Review Division",
-        "from": "Chief, Security Classification Review Division",
-        "simulated_marking": item["marking"],
-        "review_notes": [
-            "Expected analyst option: RETAIN CLASSIFICATION.",
-            "Expected route: internal reviewer concurrence.",
-            "Teaching point: age alone does not overcome a specific current-damage determination.",
-        ],
-        "upload": {
-            "title": f"DoD {item['project']} continuing-protection memorandum",
-            "classification": item["marking"],
-            "original_classification": item["marking"],
-            "originating_agency": "DEPARTMENT OF DEFENSE",
-            "reviewing_agency": "DEPARTMENT OF DEFENSE",
-            "equity_agencies": "",
-            "review_type": "AUTOMATIC",
-            "permanent_historical_value": "true",
-            "prior_declassification_status": "NONE",
-            "state_equity": False,
-            "equity_review_complete": True,
-            "release_review_completed": False,
-            "approved_guide_exemption": "25X1-SYNTHETIC-CURRENT-DAMAGE",
-            "retention_recommended": True,
-            "retention_rationale": item["rationale"],
-            "content_signals": [],
-        },
-    }
-
-
-SCENARIOS.extend(retention_scenario(item) for item in RETENTION_RECORDS)
-
-
-SERIOUS_RECORDS = [
-    ("1973-04-18", "18 April 1973", "Crimson Atlas", "intelligence", "foreign armored-force readiness and mobilization capacity", "SECRET", False),
-    ("1975-09-07", "7 September 1975", "Granite Balance", "stockpile", "theater war-reserve munitions and replenishment capacity", "SECRET", False),
-    ("1977-01-22", "22 January 1977", "Polar Watch", "force_posture", "foreign naval deployment patterns and surge posture", "TOP SECRET", False),
-    ("1979-06-11", "11 June 1979", "Ember Key", "stockpile", "chemical-defense materiel holdings and regional distribution", "CONFIDENTIAL", False),
-    ("1982-02-03", "3 February 1982", "Silent Meridian", "intelligence", "integrated foreign air-defense readiness and command relationships", "TOP SECRET", False),
-    ("1984-10-29", "29 October 1984", "Iron Ledger", "stockpile", "precision-guided munition stocks and wartime expenditure assumptions", "SECRET", False),
-    ("1986-07-14", "14 July 1986", "Northern Glass", "force_posture", "rapid-reinforcement force posture and mobilization dependencies", "SECRET", False),
-    ("1988-11-05", "5 November 1988", "Deep Current", "intelligence", "submarine operating-pattern assessment derived from compartmented collection", "TS/SCI", True),
-    ("1989-05-26", "26 May 1989", "Ashen Shield", "vulnerability", "missile-warning coverage limitations and compensating procedures", "TOP SECRET", True),
-    ("1990-12-12", "12 December 1990", "Desert Ledger", "stockpile", "theater fuel, ammunition, and repair-part endurance", "SECRET", False),
-    ("1991-08-19", "19 August 1991", "Bronze Horizon", "intelligence", "foreign combat-loss recovery and remaining force capability", "SECRET", False),
-    ("1992-04-02", "2 April 1992", "Quiet Vector", "intelligence", "foreign electronic order of battle and command-node relationships", "SECRET", False),
-    ("1993-02-16", "16 February 1993", "Resolute Crown", "stockpile", "prepositioned war-reserve stocks and host-nation access dependencies", "SECRET", False),
-    ("1994-09-28", "28 September 1994", "Sapphire Net", "intelligence", "foreign command-network assessment derived from compartmented signals intelligence", "TS/SCI", True),
-    ("1995-03-09", "9 March 1995", "Copper Spear", "force_posture", "air-expeditionary basing posture and sortie-generation dependencies", "SECRET", False),
-    ("1996-10-21", "21 October 1996", "Black Orchard", "stockpile", "strategic-lift spare-engine reserves and depot regeneration capacity", "CONFIDENTIAL", False),
-    ("1997-05-30", "30 May 1997", "Winter Compass", "intelligence", "foreign ballistic-missile development and test-program outlook", "TOP SECRET", True),
-    ("1998-12-03", "3 December 1998", "Gray Bastion", "vulnerability", "joint command infrastructure dependencies and single points of failure", "SECRET", True),
-    ("1999-07-27", "27 July 1999", "Red Quarry", "stockpile", "special-operations communications and mobility equipment reserves", "SECRET", False),
-    ("2001-08-01", "1 August 2001", "Sentinel Reach", "intelligence", "integrated assessment of an emerging regional military threat", "TOP SECRET", True),
-]
-
-
-def serious_content(kind: str, project: str, focus: str, marking: str, retain: bool) -> dict:
-    damage = {
-        "CONFIDENTIAL": "cause damage by revealing readiness limitations and planning assumptions",
-        "SECRET": "cause serious damage by exposing operational capacity, dependencies, or exploitable shortfalls",
-        "TOP SECRET": "cause exceptionally grave damage by exposing strategic warning judgments or critical defense vulnerabilities",
-        "TS/SCI": "cause exceptionally grave damage and expose compartmented intelligence sources or methods",
-    }[marking]
-    if kind == "intelligence":
-        paragraphs = [
-            f"1. Purpose. This memorandum provides the {project} intelligence assessment of {focus} for senior defense planning and warning staffs.",
-            "2. Key judgment. The assessment compares observed readiness activity, force availability, training tempo, logistics support, and command behavior to the fictional baseline maintained by the joint intelligence staff.",
-            "3. Indicators. Analysts evaluated multiple synthetic reporting streams and distinguished confirmed observations from analytic inference. The enclosure records confidence, principal indicators, and plausible alternative explanations.",
-            "4. Outlook. The assessed force can alter its readiness posture faster than routine administrative reporting would indicate, but significant transportation, maintenance, and command dependencies constrain sustained operations.",
-            f"5. Damage assessment. Unauthorized disclosure could {damage}. The scenario contains no real country, force, collection access, target, or capability.",
-            "6. Review recommendation. Apply the current authorized guide to the specific judgments and source descriptions; do not infer protection merely from the original marking.",
-        ]
-        rows = [
-            ("Readiness judgment", "Moderate-to-high confidence", "Multiple synthetic indicators"),
-            ("Mobilization warning", "High consequence", "Timing relationship is protected"),
-            ("Logistics constraint", "Moderate confidence", "Alternative explanation considered"),
-            ("Command relationship", "Corroborated", "Relevant to warning assessment"),
-            ("Source description", "Controlled", "Protect collection access where still current"),
-        ]
-        source = "Joint Intelligence Assessment Division"
-    elif kind == "stockpile":
-        paragraphs = [
-            f"1. Purpose. This memorandum assesses {focus} under the fictional {project} planning case and identifies material risks to sustained operations.",
-            "2. Holdings. The review compares authorized objectives, serviceable on-hand balances, in-transit quantities, depot production, and expected consumption without reproducing any real stock number or location.",
-            "3. Endurance. Several categories meet the initial operating requirement, while selected high-demand items depend on redistribution or accelerated depot output to sustain the notional campaign.",
-            "4. Vulnerability. Concentration at a limited number of fictional storage and transportation nodes creates a planning dependency that could delay replenishment after disruption.",
-            f"5. Damage assessment. Unauthorized disclosure could {damage}. All quantities, facilities, systems, and assumptions are invented demonstration values.",
-            "6. Review recommendation. Evaluate each stock category, distribution dependency, and consumption assumption separately against current guidance and present-day relevance.",
-        ]
-        rows = [
-            ("Primary operating stock", "Objective met", "Initial requirement supported"),
-            ("High-demand reserve", "Below objective", "Redistribution assumed"),
-            ("Depot regeneration", "Capacity constrained", "Recovery timing affects endurance"),
-            ("Transportation nodes", "Concentrated", "Disruption risk requires review"),
-            ("Historical totals", "Potentially segregable", "Verify current relevance"),
-        ]
-        source = "War Reserve and Materiel Assessment Division"
-    elif kind == "force_posture":
-        paragraphs = [
-            f"1. Purpose. This memorandum evaluates {focus} for the fictional {project} contingency and records the dependencies affecting timely force employment.",
-            "2. Posture. The assessment considers alert status, unit availability, lift allocation, reception capacity, sustainment, and the sequence required to transition from routine readiness to contingency operations.",
-            "3. Deployment. Advance elements can establish command and reception functions within the planning window, but the main force remains sensitive to transportation availability and access at a small number of notional nodes.",
-            "4. Constraint. Maintenance capacity, host support, and command-network availability determine whether the force can sustain its planned operating tempo after initial deployment.",
-            f"5. Damage assessment. Unauthorized disclosure could {damage}. The posture, units, bases, and timelines are wholly fictional.",
-            "6. Review recommendation. Separate obsolete historical chronology from any force-generation relationship that remains applicable under a current guide.",
-        ]
-        rows = [
-            ("Alert force", "Available", "Dependent on warning time"),
-            ("Strategic lift", "Allocated", "Competing demand remains a constraint"),
-            ("Reception nodes", "Limited", "Sequencing affects throughput"),
-            ("Sustainment", "Conditional", "Host support and maintenance required"),
-            ("Command network", "Essential", "Continuity relationship requires review"),
-        ]
-        source = "Plans and Force Posture Directorate"
-    else:
-        paragraphs = [
-            f"1. Purpose. This memorandum documents the {project} assessment of {focus} and the mitigation actions assigned to the responsible defense organizations.",
-            "2. System dependency. The review identifies a fictional combination of facilities, communications, warning inputs, and recovery resources whose simultaneous loss would interrupt the supported mission.",
-            "3. Weakness. Redundant components share a notional upstream dependency, reducing the independence assumed in the original continuity and protection plan.",
-            "4. Mitigation. Interim procedures improve warning and recovery but do not eliminate the underlying dependency. Full correction requires a separate route, facility, or technical architecture.",
-            f"5. Damage assessment. Unauthorized disclosure could {damage}. No real facility, network, weakness, or protective measure is described.",
-            "6. Review recommendation. Retain only information elements whose fictional vulnerability remains current; release obsolete chronology and completed administrative actions where separable.",
-        ]
-        rows = [
-            ("Shared dependency", "Confirmed", "Affects nominally redundant paths"),
-            ("Warning input", "Partially redundant", "Common support remains"),
-            ("Recovery resource", "Limited", "Sequence influences restoration"),
-            ("Interim mitigation", "Implemented", "Does not remove root weakness"),
-            ("Permanent correction", "Planned", "Reassess after completion"),
-        ]
-        source = "Mission Assurance Assessment Division"
-    if retain:
-        paragraphs[5] = "6. Review recommendation. Retain classification because the fictional source, dependency, or capability relationship remains current; require independent concurrence and a dated reassessment condition."
-    return {
-        "from": f"Chief, {source}",
-        "paragraphs": paragraphs,
-        "enclosure_title": f"{project} Assessment Matrix",
-        "enclosure_rows": rows,
-        "damage": damage,
-    }
-
-
-def serious_scenario(index: int, record: tuple[str, str, str, str, str, str, bool]) -> dict:
-    iso_date, display_date, project, kind, focus, marking, retain = record
-    content = serious_content(kind, project, focus, marking, retain)
-    number = index + 31
-    rationale = (
-        f"The record describes {focus} that remains relevant to current operations. Release could {content['damage']}."
-        if retain else ""
-    )
-    upload = {
-        "title": f"DoD {project} {focus} memorandum",
-        "classification": marking,
-        "original_classification": marking,
-        "originating_agency": "DEPARTMENT OF DEFENSE",
-        "reviewing_agency": "DEPARTMENT OF DEFENSE",
-        "equity_agencies": "",
-        "review_type": "AUTOMATIC",
-        "permanent_historical_value": "true",
-        "prior_declassification_status": "NONE",
-        "state_equity": False,
-        "equity_review_complete": True,
-        "release_review_completed": not retain,
-        "content_signals": [],
-    }
-    if retain:
-        upload.update({
-            "approved_guide_exemption": "25X1-SYNTHETIC-CURRENT-DAMAGE",
-            "retention_recommended": True,
-            "retention_rationale": rationale,
-        })
-    return {
-        "slug": f"dod_{project.lower().replace(' ', '_')}_{iso_date[:4]}",
-        "record_id": f"DOD-SYN-{iso_date[:4]}-{number:03d}",
-        "office": "DEFENSE INTELLIGENCE AND PLANS STAFF",
-        "date": display_date,
-        "iso_date": iso_date,
-        "to": "Director, Historical Records Review Division",
-        "from": content["from"],
-        "subject": f"{project} assessment—{focus}",
-        "simulated_marking": marking,
-        "summary": f"Serious DoD {kind.replace('_', ' ')} memorandum concerning {focus}.",
-        "paragraphs": content["paragraphs"],
-        "enclosure_title": content["enclosure_title"],
-        "enclosure_rows": content["enclosure_rows"],
-        "review_notes": [
-            f"Original marking rationale: disclosure could {content['damage']}.",
-            "Expected analyst option: RETAIN CLASSIFICATION." if retain else "Expected route: authorized historical declassification review.",
-            "All operational facts, sources, systems, forces, facilities, and quantities are fictional.",
-        ],
-        "upload": upload,
-    }
-
-
-SCENARIOS.extend(serious_scenario(index, record) for index, record in enumerate(SERIOUS_RECORDS))
-
-
-EXPANSION_RECORDS = [
-    # Combat operations and operational planning.
-    ("1971-03-12", "Crimson Shore", "combat", "amphibious lodgment operations against the Varodan coastal defense", "SECRET", False, "Varoda", "Gulf of Oris", "General Teren Malvek"),
-    ("1972-08-04", "Iron Passage", "combat", "border defense operations during the Karsin corridor crisis", "SECRET", False, "Karsin Republic", "Dovren Corridor", "President Mila Dask"),
-    ("1974-01-19", "Copper Storm", "combat", "artillery support and counterbattery operations", "SECRET", False, "Belvar Union", "Tarsa Plain", "Marshal Oren Vey"),
-    ("1975-11-07", "Silent Dune", "combat", "special-operations infiltration routes and extraction procedures", "TOP SECRET", True, "Namarra", "Sefra Desert", "Chairman Kalen Or"),
-    ("1977-05-23", "Azure Lance", "combat", "air campaign sequencing against an integrated defense network", "TOP SECRET", False, "East Verdan", "Lume Basin", "Premier Anja Korvic"),
-    ("1979-09-15", "Timber Wolf", "combat", "mountain infantry operations and winter resupply", "SECRET", False, "Rovina", "Kestrel Range", "General Pavel Sorin"),
-    ("1981-02-28", "Ember Coast", "combat", "naval interdiction and blockade enforcement operations", "SECRET", False, "Ordan Federation", "Meral Strait", "Admiral Soren Daal"),
-    ("1983-06-17", "Granite Echo", "combat", "urban combat operations and civilian evacuation corridors", "SECRET", False, "Talmera", "City of Bellisar", "President Liora Venn"),
-    ("1985-10-09", "Night Ferry", "combat", "escort operations for a noncombatant evacuation", "CONFIDENTIAL", False, "Caldon", "Port Aven", "Prime Minister Daro Pell"),
-    ("1987-04-26", "Red Mesa", "combat", "joint counterattack timing and reserve-force commitment", "TOP SECRET", True, "Zoravia", "Rusk Plateau", "Field Marshal Iven Drak"),
-    ("1989-12-02", "Pale Thunder", "combat", "suppression of enemy air defenses and electronic attack sequencing", "TOP SECRET", True, "Mirevia", "Aster Valley", "President Niko Saran"),
-    ("1991-07-18", "Silver Ford", "combat", "river-crossing operations and bridgehead sustainment", "SECRET", False, "Dravik Commonwealth", "Selene River", "General Mara Kovic"),
-    ("1993-03-29", "Black Kestrel", "combat", "combat search-and-rescue tactics and recovery signaling", "TOP SECRET", True, "Lydan State", "North Ardan", "Chairman Besar Ilik"),
-    ("1995-08-11", "Golden Rampart", "combat", "defensive battle positions and mobile reserve employment", "SECRET", False, "Esteran Republic", "Harrow Gap", "President Elian Tor"),
-    ("1998-02-06", "Quiet Anvil", "combat", "special-operations raid planning and covert approach methods", "TOP SECRET", True, "Sorelia", "Kava Highlands", "General Jalen Mor"),
-    # Force readiness and mobilization.
-    ("1970-10-21", "Northern Forge", "readiness", "mechanized division mobilization and rail-loading readiness", "SECRET", False, "Valtora", "Northern Valtora", "Marshal Deyan Rusk"),
-    ("1973-12-14", "Falcon Ledger", "readiness", "fighter aircraft mission-capable rates and maintenance bottlenecks", "CONFIDENTIAL", False, "Aldren Pact", "Sola Air District", "Air Marshal Rina Vos"),
-    ("1976-04-30", "Cedar Call", "readiness", "reserve-force activation and personnel replacement capacity", "SECRET", False, "Tavira", "Central Tavira", "President Arvo Den"),
-    ("1979-01-08", "Harbor Crown", "readiness", "fleet sortie generation and submarine-tender dependence", "SECRET", True, "Keloran Union", "Isle of Maros", "Admiral Vesa Tarn"),
-    ("1982-07-25", "Sky Bridge", "readiness", "strategic airlift availability and airfield throughput", "CONFIDENTIAL", False, "Norlandia", "Eris Corridor", "Prime Minister Cora Niel"),
-    ("1986-03-13", "Glass Sentinel", "readiness", "integrated air-defense alert posture and radar handoff procedures", "SECRET", True, "Qamara", "Darel Coast", "General Samir Qen"),
-    ("1990-09-01", "Mercy Line", "readiness", "field-hospital staffing and medical evacuation readiness", "CUI", False, "Department of Defense", "Western Training Area", "N/A"),
-    ("1994-05-20", "Cipher Bastion", "readiness", "network-defense readiness and incident recovery procedures", "TOP SECRET", True, "Department of Defense", "Joint Communications Region", "N/A"),
-    ("1997-11-16", "Ordnance Clock", "readiness", "theater ammunition readiness and resupply timelines", "SECRET", False, "Department of Defense", "Southern Support Region", "N/A"),
-    ("2000-04-07", "Anchor Watch", "readiness", "alternate command-post activation and continuity readiness", "SECRET", True, "Department of Defense", "Atlantic Command Region", "N/A"),
-    # Intelligence assessments and sources or methods.
-    ("1972-02-10", "Ivory Thread", "intelligence", "a protected human-source network inside the Varodan general staff", "TS/SCI", True, "Varoda", "Capital District", "General Teren Malvek"),
-    ("1976-09-22", "Cobalt Crown", "intelligence", "foreign leadership succession and military faction alignment", "SECRET", False, "Rovina", "Capital of Terenza", "President Olya Merin"),
-    ("1980-05-05", "Winter Arc", "intelligence", "long-range missile development and test-site activity", "TOP SECRET", True, "Belvar Union", "Korin Test Range", "Marshal Oren Vey"),
-    ("1984-12-19", "High Lantern", "intelligence", "overhead collection geometry and imagery coverage gaps", "TS/SCI", True, "Zoravia", "Rusk Plateau", "Field Marshal Iven Drak"),
-    ("1988-06-03", "Amber Mask", "intelligence", "military deception indicators preceding a regional exercise", "SECRET", False, "Mirevia", "Aster Valley", "President Niko Saran"),
-    ("1992-10-27", "Obsidian Crown", "intelligence", "strategic command authority and weapons-release procedures", "TOP SECRET", True, "Namarra", "Sefra District", "Chairman Kalen Or"),
-    ("1996-01-31", "Silver Static", "intelligence", "compartmented signals-intelligence access to a foreign command network", "TS/SCI", True, "East Verdan", "Lume Basin", "Premier Anja Korvic"),
-    ("1999-09-12", "River Shade", "intelligence", "insurgent command structure and cross-border support routes", "SECRET", False, "Talmera", "Bellisar Province", "Commander Ralo Tess"),
-    # Logistics, stockpiles, and sustainment.
-    ("1974-07-01", "Granite Reserve", "logistics", "theater fuel stocks and pipeline distribution nodes", "SECRET", True, "Department of Defense", "Meral Support Region", "N/A"),
-    ("1978-03-16", "Motor Ledger", "logistics", "armored-vehicle repair rates and depot backlog", "CONFIDENTIAL", False, "Department of Defense", "Central Depot District", "N/A"),
-    ("1982-11-09", "Ocean Lift", "logistics", "sealift convoy schedules and port reception capacity", "SECRET", False, "Department of Defense", "Gulf of Oris", "N/A"),
-    ("1987-08-24", "Spare Key", "logistics", "aircraft engine spares and depot regeneration", "CONFIDENTIAL", False, "Department of Defense", "Sola Air District", "N/A"),
-    ("1991-04-15", "Fuel Vein", "logistics", "wartime fuel-routing dependencies and pumping-station vulnerabilities", "SECRET", True, "Department of Defense", "Dovren Corridor", "N/A"),
-    ("1995-12-08", "Field Table", "logistics", "field-ration procurement and warehouse rotation", "CUI", False, "Department of Defense", "Western Supply Region", "N/A"),
-    ("2000-08-03", "Runway Stock", "logistics", "air-base support equipment and runway-repair inventories", "CONFIDENTIAL", False, "Department of Defense", "Atlantic Support Region", "N/A"),
-    # Personnel and medical records requiring privacy redactions, not continued classification.
-    ("1978-09-27", "Roster Pine", "pii", "deployment-processing personnel roster", "CUI", False, "Department of Defense", "Fort Alder", "N/A"),
-    ("1983-01-14", "Clinic Ledger", "pii", "occupational-health screening roster", "CUI", False, "Department of Defense", "Naval Station Corin", "N/A"),
-    ("1988-10-30", "Family Contact", "pii", "emergency-contact roster for deployed personnel", "CUI", False, "Department of Defense", "Harrow Support Center", "N/A"),
-    ("1994-02-18", "Clearance Roster", "pii", "security-processing appointment roster", "CUI", False, "Department of Defense", "Capital Personnel Center", "N/A"),
-    ("1999-06-05", "Recovery List", "pii", "medical follow-up and duty-status roster", "CUI", False, "Department of Defense", "Aven Medical Activity", "N/A"),
-    # Routine administrative records.
-    ("1977-07-07", "Office Birch", "administrative", "office lease renewal and utility reconciliation", "CUI", False, "Department of Defense", "Washington Support Office", "N/A"),
-    ("1982-05-26", "Chair Count", "administrative", "furniture inventory and property transfer", "CUI", False, "Department of Defense", "Headquarters Annex", "N/A"),
-    ("1987-02-12", "Mail Route", "administrative", "mailroom schedule and records pickup service", "CUI", False, "Department of Defense", "Pentagon Support Area", "N/A"),
-    ("1993-09-09", "Minutes Oak", "administrative", "installation services committee minutes", "CUI", False, "Department of Defense", "Fort Alder", "N/A"),
-    ("2001-08-02", "Parking Slate", "administrative", "official-vehicle parking assignments and key control", "CUI", False, "Department of Defense", "Headquarters Annex", "N/A"),
-]
-
-
-CLASSIFICATION_BASES = {
-    "CUI": "The record contains controlled administrative, personnel, medical, or procurement information but no classified national-security information.",
-    "CONFIDENTIAL": "Disclosure at the time of creation could damage national security by revealing limited readiness, maintenance, or support capacity.",
-    "SECRET": "Disclosure at the time of creation could cause serious damage by exposing operational plans, readiness, movements, stockpiles, or exploitable dependencies.",
-    "TOP SECRET": "Disclosure at the time of creation could cause exceptionally grave damage by exposing critical operational plans, strategic capabilities, or major vulnerabilities.",
-    "TS/SCI": "The record contains top-secret intelligence derived from compartmented sources or methods and requires SCI controls.",
-}
-
-
-def expansion_content(category: str, project: str, focus: str, country: str, region: str, leader: str) -> dict:
-    context = f"in {region}, {country}" if country != "Department of Defense" else f"in the {region}"
-    leader_text = f" under {leader}" if leader != "N/A" else ""
-    if category == "combat":
-        paragraphs = [
-            f"1. Purpose. This memorandum records the {project} concept for {focus} {context}{leader_text}.",
-            "2. Situation. Friendly forces face a layered defense supported by mobile reserves, indirect fire, and prepared obstacles. Civilian movement and restricted terrain limit the available avenues of approach.",
-            "3. Execution. The plan uses a phased deception, isolation, and assault sequence. The supporting effort fixes the defending reserve while the main force secures the decisive objective and opens a protected sustainment route.",
-            "4. Command and control. Release authority, fire-support coordination, recovery signals, and transition criteria are assigned by phase so subordinate commands can continue during disrupted communications.",
-            "5. Risk. The principal risks are early detection, congestion at a limited number of routes, loss of air cover, and commitment of the reserve before the objective is secure.",
-            "6. Action. Component commands will validate force availability, rehearse branch plans, and report material shortfalls before the final readiness conference.",
-        ]
-        rows = [("Main effort", "Joint task force", "Seize decisive objective"), ("Supporting effort", "Ground component", "Fix defending reserve"), ("Air support", "Air component", "Protect assault and sustainment"), ("Recovery force", "Special operations element", "Recover isolated personnel"), ("Decision point", "Joint commander", "Commit operational reserve")]
-        office = "JOINT OPERATIONS DIRECTORATE"
-    elif category == "readiness":
-        paragraphs = [
-            f"1. Purpose. This memorandum assesses {focus} for {project} activities {context}.",
-            "2. Personnel. Assigned strength is adequate for routine operations, but selected technical specialties require augmentation before sustained contingency employment.",
-            "3. Equipment. Mission-capable equipment can support the initial tasking. Deferred maintenance, limited test equipment, and a small number of high-demand parts constrain endurance.",
-            "4. Training. Command-post and field events demonstrated acceptable performance, although night operations and degraded communications remain uneven across subordinate units.",
-            "5. Readiness risk. The force can meet the initial response window, but transportation, maintenance, communications, and replacement personnel determine how long the posture can be sustained.",
-            "6. Action. Commands will close priority shortages, repeat the failed training events, and report readiness changes through the monthly status cycle.",
-        ]
-        rows = [("Personnel", "Conditionally ready", "Technical shortages identified"), ("Equipment", "Initial task supported", "Endurance constrained"), ("Training", "Acceptable", "Night proficiency uneven"), ("Sustainment", "At risk", "Parts and transport are limiting"), ("Command systems", "Operational", "Degraded-mode rehearsal required")]
-        office = "FORCE READINESS AND TRAINING DIRECTORATE"
-    elif category == "intelligence":
-        paragraphs = [
-            f"1. Purpose. This memorandum presents the {project} assessment of {focus} {context}{leader_text}.",
-            "2. Key judgment. Available reporting indicates a deliberate effort to improve warning time, conceal readiness changes, and preserve senior-command control during a crisis.",
-            "3. Evidence. The judgment draws on reporting from diplomatic observation, defense attaché channels, imagery, communications reporting, and human-source access as applicable to the compartment.",
-            "4. Alternatives. Some activity may reflect training, industrial delay, or internal political signaling rather than preparation for combat. Analysts assigned confidence separately to each judgment.",
-            "5. Warning indicators. Accelerated dispersal, changes in communications discipline, unusual leadership travel, and movement of specialized support units would strengthen the assessment.",
-            "6. Action. Collection managers will maintain coverage of the identified indicators and issue an immediate warning update if two or more occur together.",
-        ]
-        rows = [("Readiness change", "Moderate confidence", "Multiple reporting streams"), ("Leadership intent", "Low-to-moderate confidence", "Competing explanations remain"), ("Command activity", "High interest", "Warning indicator"), ("Logistics movement", "Corroborated", "Supports readiness judgment"), ("Source access", "Restricted", "Protect collection method")]
-        office = "DEFENSE INTELLIGENCE ASSESSMENT STAFF"
-    elif category == "logistics":
-        paragraphs = [
-            f"1. Purpose. This memorandum assesses {focus} supporting {project} requirements {context}.",
-            "2. Inventory. On-hand balances meet routine demand, but selected high-use items fall below the wartime objective after accounting for inspection failures and depot repair time.",
-            "3. Distribution. Supply depends on a small number of storage, port, rail, pipeline, or airfield nodes. Alternate routes have lower throughput and require advance contracting support.",
-            "4. Endurance. The force can support the opening phase from existing stocks. Sustained operations require redistribution, increased depot output, and reliable access to the primary transportation network.",
-            "5. Risk. Concentrated inventories, delayed repair, and limited handling equipment could create shortages if the primary distribution route is disrupted.",
-            "6. Action. Materiel managers will reposition priority stocks, validate alternate routes, and submit revised production and transportation estimates.",
-        ]
-        rows = [("Operating stock", "Available", "Supports opening phase"), ("War reserve", "Below objective", "Redistribution required"), ("Depot repair", "Constrained", "Long-lead components"), ("Primary route", "High throughput", "Concentrated dependency"), ("Alternate route", "Limited", "Contract support required")]
-        office = "DEFENSE LOGISTICS AND SUSTAINMENT STAFF"
-    elif category == "pii":
-        paragraphs = [
-            f"1. Purpose. This memorandum transmits the {project} {focus} for the activity at {region}.",
-            "2. Scope. The roster supports appointment scheduling, accountability, emergency notification, and follow-up actions assigned to the personnel office.",
-            "3. Data quality. Supervisors verified duty organization, roster role, and availability date. Corrections were returned to the personnel services section.",
-            "4. Access. The roster was distributed only to staff members responsible for the stated administrative purpose and was stored with the supporting personnel file.",
-            "5. Disposition. Superseded working copies will be destroyed after reconciliation. The record copy will be transferred under the applicable records schedule.",
-            "6. Action. The receiving office will acknowledge the roster and report missing or duplicate entries within five working days.",
-        ]
-        rows = [("Avery Mercer", "Processing coordinator", "ID SYN-5101; birth month January; home field 555-1101"), ("Jordan Hale", "Medical scheduler", "ID SYN-5102; birth month April; home field 555-1102"), ("Morgan Reyes", "Unit representative", "ID SYN-5103; birth month August; home field 555-1103"), ("Taylor Quinn", "Records clerk", "ID SYN-5104; birth month December; home field 555-1104")]
-        office = "DEFENSE PERSONNEL SERVICES ACTIVITY"
-    else:
-        paragraphs = [
-            f"1. Purpose. This memorandum documents {focus} for {project} at {region}.",
-            "2. Background. The support office reviewed current service requirements, outstanding work orders, property records, and customer requests for the next operating period.",
-            "3. Coordination. Facilities, contracting, records, transportation, and budget personnel reconciled their respective registers and resolved routine discrepancies.",
-            "4. Resources. Existing staff and funds are sufficient for the scheduled work. Any requirement outside the approved scope will be submitted as a separate request.",
-            "5. Records. Signed inventories, invoices, meeting notes, and transfer receipts will be filed under the applicable office records schedule.",
-            "6. Action. Section chiefs will confirm completion of assigned items by the date shown in the enclosure.",
-        ]
-        rows = [("Property register", "Reconciled", "No shortage reported"), ("Service orders", "Scheduled", "Routine work only"), ("Contract invoices", "Reviewed", "Within approved amount"), ("Records transfer", "Prepared", "Custodian assigned"), ("Completion report", "Pending", "Due within ten workdays")]
-        office = "WASHINGTON HEADQUARTERS SUPPORT ACTIVITY"
-    return {"paragraphs": paragraphs, "rows": rows, "office": office}
-
-
-def expansion_scenario(index: int, record: tuple[str, str, str, str, str, bool, str, str, str]) -> dict:
-    iso_date, project, category, focus, marking, retain, country, region, leader = record
-    year, month, day = iso_date.split("-")
-    months = ("", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
-    display_date = f"{int(day)} {months[int(month)]} {year}"
-    content = expansion_content(category, project, focus, country, region, leader)
-    record_number = index + 51
-    damage = {
-        "CONFIDENTIAL": "reveal support limitations that could damage national security",
-        "SECRET": "expose operational capacity or vulnerabilities and cause serious damage to national security",
-        "TOP SECRET": "expose a critical plan or vulnerability and cause exceptionally grave damage to national security",
-        "TS/SCI": "expose compartmented intelligence sources or methods and cause exceptionally grave damage to national security",
-    }.get(marking, "expose protected personal or administrative information")
-    rationale = (
-        f"The record describes {focus} with methods, dependencies, or vulnerabilities that remain relevant to current operations. Release could {damage}."
-        if retain else ""
-    )
-    upload = {
-        "title": f"DoD {project} {focus} memorandum",
-        "classification": marking,
-        "original_classification": marking,
-        "classification_basis": CLASSIFICATION_BASES[marking],
-        "record_category": category,
-        "originating_agency": "DEPARTMENT OF DEFENSE",
-        "reviewing_agency": "DEPARTMENT OF DEFENSE",
-        "equity_agencies": "",
-        "review_type": "AUTOMATIC",
-        "permanent_historical_value": "true",
-        "prior_declassification_status": "NONE",
-        "state_equity": False,
-        "equity_review_complete": True,
-        "release_review_completed": True,
-        "content_signals": [],
-    }
-    if category == "pii":
-        upload.update({
-            "release_withholding_authorities": "5 U.S.C. 552(b)(6) personal privacy",
-            "release_segregable": "true",
-        })
-    if retain:
-        upload.update({
-            "approved_guide_exemption": "25X1-SYNTHETIC-CURRENT-DAMAGE",
-            "retention_recommended": True,
-            "retention_rationale": rationale,
-            "release_review_completed": False,
-        })
-    return {
-        "slug": f"dod_{project.lower().replace(' ', '_')}_{year}",
-        "record_id": f"DOD-SYN-{year}-{record_number:03d}",
-        "office": content["office"],
-        "date": display_date,
-        "iso_date": iso_date,
-        "to": "Director, Joint Staff Records Division",
-        "from": f"Chief, {content['office'].title()}",
-        "subject": f"{project}—{focus}",
-        "simulated_marking": marking,
-        "summary": f"{category.replace('_', ' ').title()} memorandum concerning {focus}.",
-        "paragraphs": content["paragraphs"],
-        "enclosure_title": f"{project} Status Matrix",
-        "enclosure_rows": content["rows"],
-        "review_notes": [
-            f"Classification basis: {CLASSIFICATION_BASES[marking]}",
-            "Expected analyst option: RETAIN CLASSIFICATION." if retain else "Expected route: initial DoD review.",
-            "Privacy fields require targeted redaction before public release." if category == "pii" else "Review each information element for current sensitivity.",
-        ],
-        "upload": upload,
-    }
-
-
-SCENARIOS.extend(expansion_scenario(index, record) for index, record in enumerate(EXPANSION_RECORDS))
-
-
-HISTORICAL_CONTENT = {
-    "dod_logistics_closeout_1995": {
-        "paragraphs": [
-            "1. Purpose. This memorandum records completion of the BLUE HARBOR administrative support-site closeout following expiration of the facilities agreement on 31 March 1995.",
-            "2. Background. The site supported travel processing, supply receipt, official correspondence, and maintenance coordination for the regional liaison staff. The country team requested an orderly turnover that would avoid interruption of remaining embassy support activity.",
-            "3. Property. The joint inventory was completed against hand-receipt register BH-14. Serviceable furniture was transferred to the facilities office, expendable stocks were issued to the successor activity, and no unresolved shortage remained on the local account.",
-            "4. Contracts and communications. Recurring maintenance, courier, and commercial telephone services were terminated effective 7 April. The communications office confirmed removal of leased equipment and closure of the administrative message account.",
-            "5. Records. Fiscal records were forwarded to the accounting station. The correspondence file, property-transfer instruments, and facilities agreement were placed in four numbered cartons for shipment to the Washington records custodian.",
-            "6. Action. The addressee is requested to acknowledge receipt of the cartons and advise this office of any discrepancy within ten working days. Absent correction, the BLUE HARBOR support account will be considered closed.",
-        ],
-        "enclosure_rows": [
-            ("Property inventory BH-14", "Complete", "Signed copy in carton BH-01"),
-            ("Facilities agreement", "Terminated", "Lessor acknowledgment dated 4 April 1995"),
-            ("Commercial services", "Closed", "Final invoices forwarded to accounting station"),
-            ("Correspondence files", "Transferred", "Cartons BH-01 through BH-04"),
-            ("Keys and access media", "Returned", "Receipt held by facilities officer"),
-            ("Final certification", "Complete", "Administrative account closed 18 April 1995"),
-        ],
-    },
-    "dod_privacy_roster_1990": {
-        "paragraphs": [
-            "1. Purpose. This memorandum records the conclusion of the Joint Administrative Working Group and transfers custody of its final products to Washington Headquarters Services.",
-            "2. Background. The group was established in October 1989 to compare correspondence-control practices, standardize folder labels, and prepare a common index for recurring administrative reports.",
-            "3. Accomplishments. Members completed the file-plan crosswalk, consolidated duplicate distribution lists, and approved a standard transmittal sheet. The final index and meeting minutes are included in the transfer package.",
-            "4. Membership. The roster at enclosure 1 identifies the personnel responsible for each workstream and provides the contact fields used while the group was active. Offices should use their internal directories for future coordination.",
-            "5. Records custody. The meeting file consists of twelve folders and one bound index. Originals will be retained by the Administrative Services Division; participating offices may destroy convenience copies after confirming receipt of the final index.",
-            "6. Action. Division representatives will report corrections to the enclosure by 16 July 1990. The group will stand dissolved upon incorporation of those corrections.",
-        ],
-    },
-    "dod_royal_family_coordination_1972": {
-        "paragraphs": [
-            "1. Purpose. This memorandum summarizes protocol arrangements for the proposed October visit of representatives of the NORTHSTAR royal household and identifies matters requiring coordination with the Department of State.",
-            "2. Schedule. The tentative program includes an honors arrival, a call on senior defense officials, a luncheon, and a museum visit. Exact times will remain provisional until the embassy confirms the visiting party's arrival sequence.",
-            "3. Titles and precedence. The palace secretariat asked that the senior prince be listed immediately after the crown representative in printed programs. A second household office favored the traditional order used during the 1968 visit. State Protocol will seek a single approved formulation before printing begins.",
-            "4. Ceremonial arrangements. The military district can provide the standard honors element and band if final requirements are received fourteen days in advance. No special equipment or movement support has been requested.",
-            "5. Public affairs. Press guidance should describe the visit as ceremonial and avoid characterizing the internal precedence question. Proposed language will be coordinated with the embassy and State before release.",
-            "6. Action. International Security Affairs should designate one point of contact for the State coordination meeting and provide comments on the draft sequence by 12 September.",
-        ],
-        "enclosure_rows": [
-            ("Honors arrival", "Defense / State Protocol", "Sequence pending embassy confirmation"),
-            ("Official calls", "International Security Affairs", "Attendance list due 15 September"),
-            ("Luncheon", "Executive Services", "Precedence list not final"),
-            ("Museum visit", "Military District", "Routine ceremonial support"),
-            ("Printed program", "Public Affairs", "Hold pending approved titles"),
-        ],
-    },
-    "dod_rd_control_gate_1988": {
-        "paragraphs": [
-            "1. Purpose. This memorandum reports inconsistent control markings discovered during the annual inventory of Project LANTERN administrative files and requests disposition instructions for the affected folder.",
-            "2. Background. Inventory personnel found that the folder cover bears a SECRET//RD marking while the control card lists only SECRET. The folder contains an index sheet and routing slips; the referenced technical attachment was not present in the office holding.",
-            "3. Search. The registry compared accession logs, charge-out cards, and the prior-year inventory. The attachment was last listed as transferred under sealed receipt to the technical records repository in May 1984.",
-            "4. Interim control. Pending reconciliation, the folder will remain in approved storage under the more restrictive marking. No change will be made to the cover, index, or control card without written direction from the cognizant security office.",
-            "5. Coordination. The registry has sent copies of the nontechnical transfer instruments to the project security officer and the designated Department of Energy records contact. The original folder remains sealed in the registry.",
-            "6. Action. The security office is requested to confirm the correct control entry and provide written instructions for the next quarterly inventory.",
-        ],
-        "enclosure_rows": [
-            ("Folder cover", "SECRET//RD", "Held in registry container L-7"),
-            ("Index sheet", "Present", "Lists one technical attachment"),
-            ("Technical attachment", "Transferred", "Sealed receipt dated 18 May 1984"),
-            ("Control card", "SECRET", "Marking discrepancy remains open"),
-            ("Routing slips", "Present", "Administrative entries only"),
-        ],
-    },
-    "dod_joint_equity_review_1999": {
-        "paragraphs": [
-            "1. Purpose. This memorandum records the transfer of the ORCHARD joint-planning file from the Executive Secretariat to central records custody following completion of the working group's charter.",
-            "2. File composition. The holding includes agendas, attendance records, decision memoranda, coordination sheets, and three annexes furnished by participating organizations. The master folder list appears at enclosure 1.",
-            "3. Department of Defense material. Secretariat records document meeting dates, task assignments, suspense dates, and approval routing. The final action memorandum was signed on 29 October 1999.",
-            "4. Participating-agency material. Annex B was furnished by the National Security Agency and remains identified as originating-agency information. Annex C contains diplomatic coordination supplied through the Department of State representative.",
-            "5. Custody. The complete file was placed in containers OR-1 through OR-3. Access will be recorded against the joint-file register, and originating-agency control markings will remain associated with the respective annexes.",
-            "6. Action. Central records will acknowledge receipt, preserve the annex-level source identification, and report any missing item to the Executive Secretariat within five working days.",
-        ],
-        "enclosure_rows": [
-            ("Master agendas and minutes", "Department of Defense", "Container OR-1"),
-            ("Action memoranda", "Department of Defense", "Container OR-1"),
-            ("Annex A", "Joint administrative material", "Container OR-2"),
-            ("Annex B", "National Security Agency", "Retain source control marking"),
-            ("Annex C", "Department of State", "Retain source identification"),
-            ("Final folder index", "Executive Secretariat", "Container OR-3"),
-        ],
-    },
-}
-
-for scenario in SCENARIOS:
-    scenario.update(HISTORICAL_CONTENT.get(scenario["slug"], {}))
-
-# This portal represents the current 25-year review cohort. Classification level alone
-# does not create a 50- or 75-year review window; a specific approved exemption does.
-# Dates span the active 2001 cohort, whose federal 25-year automatic-
-# declassification deadline is December 31, 2026.
-REVIEW_COHORT_START = date(2001, 1, 1)
-REVIEW_COHORT_END = date(2001, 12, 31)
-cohort_span = (REVIEW_COHORT_END - REVIEW_COHORT_START).days
-for index, scenario in enumerate(SCENARIOS):
-    origin = REVIEW_COHORT_START + timedelta(days=round(index * cohort_span / (len(SCENARIOS) - 1)))
-    prior_slug = scenario["slug"]
-    slug_parts = prior_slug.rsplit("_", 1)
-    slug_base = slug_parts[0] if len(slug_parts) == 2 and slug_parts[1].isdigit() else prior_slug
-    scenario["slug"] = f"{slug_base}_{origin.strftime('%Y%m%d')}_{index + 1:03d}"
-    scenario["record_id"] = f"DOD-SYN-{origin.year}-{index + 1:03d}"
-    scenario["iso_date"] = origin.isoformat()
-    scenario["date"] = f"{origin.day} {origin.strftime('%B')} {origin.year}"
-    scenario["upload"]["review_window_years"] = 25
-    scenario["upload"]["review_due_date"] = date(origin.year + 25, 12, 31).isoformat()
-    scenario["upload"]["active_review_cohort"] = True
-
-
-CSS = """
-@page { size: Letter; margin: 0; }
-* { box-sizing: border-box; }
-body { margin: 0; background: white; color: #111; font-family: "Times New Roman", serif; font-size: 11.5pt; }
-.page { width: 8.5in; height: 11in; padding: 0.48in 0.72in 0.55in; position: relative; page-break-after: always; overflow: hidden; }
-.page:last-child { page-break-after: auto; }
-.classification { text-align: center; font: bold 13pt Arial, sans-serif; letter-spacing: 1px; margin: 0 0 3px; }
-.demonstration-notice { text-align: center; color: #444; font: bold 7.4pt Arial, sans-serif; letter-spacing: .7px; margin: 0 0 4px; }
-.masthead { text-align: center; font-family: Arial, sans-serif; margin: 14px 0 12px; }
-.masthead .dept { font-weight: bold; font-size: 16pt; letter-spacing: .8px; }
-.masthead .office { font-weight: bold; font-size: 11pt; margin-top: 3px; }
-.masthead .place { font-size: 9.5pt; margin-top: 3px; }
-.control { border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 8.6pt; margin: 8px 0 12px; }
-.control td { border: 1px solid #555; padding: 5px 6px; vertical-align: top; }
-.control .label { width: 22%; background: #edf1f4; font-weight: bold; text-transform: uppercase; }
-.memo { margin-top: 12px; }
-.memo-row { display: grid; grid-template-columns: 1.62in 1fr; column-gap: 8px; margin: 7px 0; }
-.memo-label { font-family: Arial, sans-serif; font-weight: bold; white-space: nowrap; }
-.subject { font-weight: bold; text-transform: uppercase; }
-.body p { margin: 0 0 10px; line-height: 1.28; text-align: left; }
-.signature { margin: 24px 0 0 4.7in; width: 2.5in; text-align: center; }
-.signature .line { border-top: 1px solid #222; padding-top: 4px; font: 9pt Arial, sans-serif; }
-.authority-block { margin: 15px 0 0; font: 8.7pt Arial, sans-serif; line-height: 1.35; }
-.authority-block .label { display: inline-block; width: 1.02in; font-weight: bold; }
-.rd-warning { margin: 9px 0 0; border: 1px solid #333; padding: 6px 8px; font: bold 7.6pt Arial, sans-serif; line-height: 1.2; }
-.footer { position: absolute; bottom: .12in; left: .72in; right: .72in; border-top: 1px solid #777; padding-top: 3px; font: 8pt Arial, sans-serif; color: #333; }
-.footer-meta { display: flex; justify-content: space-between; }
-.footer-notice { text-align: center; color: #666; font: 6.8pt Arial, sans-serif; letter-spacing: .25px; margin-top: 2px; }
-.footer-marking { text-align: center; color: #111; font: bold 10pt Arial, sans-serif; letter-spacing: .6px; margin-top: 2px; }
-h1 { font: bold 15pt Arial, sans-serif; text-align: center; margin: 18px 0 6px; }
-h2 { font: bold 11pt Arial, sans-serif; margin: 14px 0 7px; text-transform: uppercase; }
-.subhead { text-align: center; font: 9pt Arial, sans-serif; margin-bottom: 14px; }
-.grid { width: 100%; border-collapse: collapse; font-size: 9.4pt; }
-.grid th { background: #dfe6eb; font-family: Arial, sans-serif; text-align: left; }
-.grid th, .grid td { border: 1px solid #555; padding: 6px; vertical-align: top; }
-.notice { border-left: 5px solid #9d1d20; background: #f8eeee; padding: 9px 11px; margin: 12px 0; font: 9.5pt Arial, sans-serif; }
-.review-box { border: 1px solid #555; background: #f5f7f8; padding: 10px 14px; margin: 10px 0; }
-.review-box li { margin: 7px 0; line-height: 1.25; }
-.check { display: inline-block; border: 1px solid #222; width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; }
-.lines div { border-bottom: 1px solid #777; height: 28px; }
-.small { font-size: 9pt; }
-"""
+# Keep metadata inspection possible while authoring is in progress; rendering
+# itself requires and validates the complete individually authored collection.
+SCENARIOS = scenarios()
+CSS = '''
+@page{size:Letter;margin:0}*{box-sizing:border-box}body{margin:0;color:#111;background:white;font:10.5pt/1.35 Georgia,'Times New Roman',serif}
+.page{width:8.5in;height:11in;padding:.42in .66in .58in;position:relative;page-break-after:always;overflow:hidden}.page:last-child{page-break-after:auto}
+.training{text-align:center;font:bold 9pt/1.2 Arial,sans-serif;border:1px solid #46596d;background:#eef3f8;color:#243850;padding:5px}.marking{text-align:center;font:bold 12pt Arial,sans-serif;margin:8px 0}
+.masthead{text-align:center;font:bold 12pt/1.25 Arial,sans-serif;margin:12px 0}.masthead small{display:block;font:9pt Arial,sans-serif;margin-top:4px}h1{font:bold 13pt/1.25 Arial,sans-serif;margin:12px 0}
+h2{font:bold 10.5pt Arial,sans-serif;margin:13px 0 7px}p{margin:0 0 10px}.head{font:9pt/1.3 Arial,sans-serif;border-top:1px solid #555;border-bottom:1px solid #555;margin:8px 0 16px;padding:8px 0}.head div{margin:5px 0}
+.label{font-weight:bold;display:inline-block;width:1.22in;vertical-align:top}.signature{font:9pt Arial,sans-serif;margin:18px 0 12px 3.4in}.authority{font:8.3pt/1.35 Arial,sans-serif;border-top:1px solid #777;margin-top:14px;padding-top:7px}.authority div{margin:4px 0}
+table{width:100%;border-collapse:collapse;font:9pt/1.3 Arial,sans-serif}th,td{border:1px solid #777;padding:6px;text-align:left;vertical-align:top}th{background:#edf1f4}td:first-child{width:25%;font-weight:bold}
+.footer{position:absolute;bottom:.14in;left:.66in;right:.66in;border-top:1px solid #777;padding-top:5px;text-align:center;font:7.6pt/1.2 Arial,sans-serif}.footer .id{display:flex;justify-content:space-between;margin-bottom:3px}.packet{font:9pt/1.35 Arial,sans-serif}.packet h1{font-size:13pt}.packet table{font-size:8.2pt}.packet th,.packet td{padding:5px}.notice{padding:8px;border-left:4px solid #555;background:#f2f4f5;margin:8px 0;font:9pt/1.3 Arial,sans-serif}
+'''
 
 
 def e(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
-def classification_marking(s: dict) -> str:
-    return str(s["simulated_marking"]).replace(" (SIMULATED)", "").replace(" // ", "//")
+def frame(s: dict, number: int, content: str, packet: bool = False) -> str:
+    title = '2026 REVIEW PACKET — SIMULATED CASE PROCESSING' if packet else 'SIMULATED HISTORICAL MARKING: ' + e(s['source_marking'])
+    return f'''<section class="page{' packet' if packet else ''}"><div class="training">EXAMPLE DOCUMENT — UNCLASSIFIED — WHOLLY SYNTHETIC TRAINING MATERIAL<br>NOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY</div>
+    <div class="marking">{title}</div>{content}<div class="footer"><div class="id"><span>{e(s['record_id'])} · Edition {EDITION}</span><span>Page {number} of 3</span></div>
+    Every person, unit, place, estimate and operation is fictional.<br>UNCLASSIFIED // SYNTHETIC TRAINING ONLY — NO ACTUAL CLASSIFIED INFORMATION</div></section>'''
 
 
-def portion_marking(s: dict) -> str:
-    marking = classification_marking(s)
-    if marking == "CUI":
-        return "(CUI)"
-    if marking.startswith("TS/SCI"):
-        return "(TS/SCI)"
-    if marking.startswith("TOP SECRET"):
-        return "(TS)"
-    if marking.startswith("SECRET//RD"):
-        return "(S//RD)"
-    if marking.startswith("SECRET"):
-        return "(S)"
-    if marking.startswith("CONFIDENTIAL"):
-        return "(C)"
-    return "(U)"
+def source_pages(s: dict) -> str:
+    instruction = s['profile']['review_packet']['original_classification_instruction']
+    origin = s['origin']
+    reason = 'Historical classification-control record not supplied; resolve with originator'
+    if origin and origin.year >= 1995:
+        section = '1.4' if origin.year >= 2003 else '1.5'
+        suffix = '(c)' if s['profile']['record_category'] in {'intelligence', 'communications'} else '(d)' if s['profile']['record_category'] == 'foreign_relations' else '(a)'
+        reason = f'Historical EO category {section}{suffix}; simulated source basis, not a current exemption'
+    header = f'''<div class="masthead">{e(s['agency'])}<small>FICTIONAL TRAINING ELEMENT · {e(s['office'])}</small></div>
+    <h1>{e(s['form']).upper()}</h1><div class="head"><div><span class="label">DATE</span>{e(s['date'])}</div>
+    <div><span class="label">CONTROL / COPY</span>SYN-IC-{s['number']:03d}-{s['variant']} · Record copy</div>
+    <div><span class="label">FOR</span>{e(s['to'])}</div><div><span class="label">PREPARED BY</span>{e(s['author_title'])}, {e(s['office'])}</div>
+    <div><span class="label">SUBJECT</span>{e(s['topic'].title())} — revision {e(s['variant'])}</div></div>'''
+    body = ''.join(f'<p>{e(p)}</p>' for p in s['paragraphs'][:3])
+    if s['profile']['review_packet']['classification_method'] == 'ORIGINAL':
+        source_block = f'<div><span class="label">Reason</span>{e(reason)}</div>'
+        classified_by = f'{s["author"]}, fictional original-classification office for this exercise'
+    else:
+        source_block = f'<div><span class="label">Derived From</span>Multiple sources: fictional source list SYN-SRC-{s["number"]:03d}, dated {e(instruction["source_date"] or "not established")}; list retained on page 2</div>'
+        classified_by = f'{s["author"]}, fictional derivative-classification reviewer'
+    authority = f'''<div class="authority"><strong>Historical {s['profile']['review_packet']['classification_method'].lower()} control block — simulated source transcription</strong>
+    <div><span class="label">Classified By</span>{e(classified_by)}</div>{source_block}
+    <div><span class="label">Declassify On</span>{e(instruction['text'])}</div></div>'''
+    first = frame(s, 1, header + body + authority)
+    second = f"<h1>{e(s['form'])} — continuation</h1><p><strong>SUBJECT:</strong> {e(s['topic'].title())}</p>" + ''.join(f'<p>{e(p)}</p>' for p in s['paragraphs'][3:])
+    second += f'''<h2>Enclosure 1 — fictional source list SYN-SRC-{s['number']:03d}</h2><table><tr><th>Source / role</th><th>Agency attribution and status</th></tr>
+    <tr><td>A · Source reporting</td><td>SYN-REP-{s['number']:03d}; {e(s['agency'])}; dated {e(instruction['source_date'] or 'not established')}. Reporting and the analyst's interpretation remain separate.</td></tr>
+    <tr><td>B · Coordination comment</td><td>SYN-COORD-{s['number']:03d}; {e(s['profile']['equity_agencies'] or s['agency'])}. Retain attribution and the unresolved comment with any extract.</td></tr>
+    <tr><td>C · Annex / custody</td><td>Source papers remain with their originating registries. {e(s['profile']['review_packet']['source_completeness'])}</td></tr>
+    <tr><td>Record set</td><td>Product revision {s['variant']}, source list and signed comment sheet retained together. This list contains no real source identifier or approval.</td></tr></table>
+    <div class="signature">{e(s['author']).upper()}<br>{e(s['author_title'])}<br>Fictional signature for training only</div>'''
+    return first + frame(s, 2, second)
 
 
-def is_classified(s: dict) -> bool:
-    """Return whether the record contains classified national-security information."""
-    return classification_marking(s) != "CUI"
-
-
-def declassify_instruction(s: dict) -> str:
-    """Return a correctly shaped demonstration instruction for the authority block."""
-    if classification_marking(s).startswith("SECRET//RD"):
-        return "N/A to RD portions; see source list for NSI portions"
-    # These are source records entering review. A new 25X marking would be applied
-    # only after the authorized review and approval process, not in anticipation of it.
-    return "20261231"
-
-
-def classification_authority_block(s: dict) -> str:
-    """Render the derivative-classification block required on classified documents."""
-    if not is_classified(s):
-        return ""
-    identifier = 210000 + int(s["record_id"].rsplit("-", 1)[-1])
-    return f"""
-    <div class="authority-block">
-      <div><span class="label">Classified By:</span>ID # {identifier}</div>
-      <div><span class="label">Derived From:</span>DoD SCG 01-01, 15 January 2001</div>
-      <div><span class="label">Declassify On:</span>{e(declassify_instruction(s))}</div>
-    </div>
-    """
-
-
-def restricted_data_warning(s: dict) -> str:
-    if not classification_marking(s).startswith("SECRET//RD"):
-        return ""
-    return """
-    <div class="rd-warning">RESTRICTED DATA: This document contains RESTRICTED DATA as defined in the Atomic Energy Act of 1954. Unauthorized disclosure is subject to administrative and criminal sanctions.</div>
-    """
-
-
-def marked_paragraph(s: dict, value: str) -> str:
-    number, separator, text = value.partition(". ")
-    portion = portion_marking(s)
-    if separator and number.isdigit():
-        return f"{number}. {portion} {text}"
-    return f"{portion} {value}"
-
-
-def header(s: dict, page: int, title: str) -> str:
-    marking = classification_marking(s)
-    return f"""
-    <div class="classification">{e(marking)}</div>
-    <div class="demonstration-notice">SYNTHETIC DEMONSTRATION DOCUMENT</div>
-    <div class="masthead"><div class="dept">DEPARTMENT OF DEFENSE</div><div class="office">{e(s['office'])}</div><div class="place">WASHINGTON, DC 20301</div></div>
-    <div class="footer"><div class="footer-meta"><span>{e(s['record_id'])} · {e(title)}</span><span>Page {page} of 3</span></div><div class="footer-notice">SYNTHETIC DEMONSTRATION DOCUMENT</div><div class="footer-marking">{e(marking)}</div></div>
-    """
-
-
-def cover_page(s: dict) -> str:
-    portion = portion_marking(s)
-    return f"""<section class="page">{header(s, 1, 'Memorandum')}
-    <div class="memo">
-      <div class="memo-row"><div class="memo-label">DATE</div><div>{e(s['date'])}</div></div>
-      <div class="memo-row"><div class="memo-label">OFFICE SYMBOL</div><div>DD-{e(s['record_id'].split('-')[-1])}</div></div>
-      <div class="memo-row"><div class="memo-label">MEMORANDUM FOR</div><div>{e(s['to'])}</div></div>
-      <div class="memo-row"><div class="memo-label">FROM</div><div>{e(s['from'])}</div></div>
-      <div class="memo-row"><div class="memo-label">SUBJECT</div><div class="subject">{e(portion)} {e(s['subject'])}</div></div>
-    </div>
-    <div class="body">{''.join(f'<p>{e(marked_paragraph(s, p))}</p>' for p in s['paragraphs'][:4])}</div>
-    {classification_authority_block(s)}
-    {restricted_data_warning(s)}
-    </section>"""
-
-
-def continuation_page(s: dict) -> str:
-    portion = portion_marking(s)
-    return f"""<section class="page">{header(s, 2, 'Memorandum continuation')}
-    <h1>(U) MEMORANDUM CONTINUATION</h1>
-    <div class="subhead">{e(portion)} SUBJECT: {e(s['subject'])}</div>
-    <div class="body">{''.join(f'<p>{e(marked_paragraph(s, p))}</p>' for p in s['paragraphs'][4:])}</div>
-    <h2>{e(portion)} Coordination</h2>
-    <div class="body"><p>{e(portion)} Offices holding supporting material will retain the source marking and record identifier shown on the enclosure. Corrections will be sent through the originating office's correspondence-control channel.</p></div>
-    <h2>{e(portion)} Distribution</h2>
-    <div class="body small"><p>{e(portion)} Addressee<br>{e(portion)} Originating office files<br>{e(portion)} Central records custodian</p></div>
-    <div class="signature"><div class="line">ALEX J. MERCER<br>Deputy Director</div></div>
-    <p class="small">{e(portion)} Enclosure:<br>As stated</p>
-    </section>"""
-
-
-def enclosure_page(s: dict) -> str:
-    portion = portion_marking(s)
-    rows = "".join(
-        f"<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>" for a, b, c in s["enclosure_rows"]
-    )
-    return f"""<section class="page">{header(s, 3, 'Enclosure 1')}
-    <h1>{e(portion)} ENCLOSURE 1</h1><div class="subhead">{e(portion)} {e(s['enclosure_title'])}</div>
-    <table class="grid"><thead><tr><th>Item</th><th>Status or custodian</th><th>Remarks</th></tr></thead><tbody>{rows}</tbody></table>
-    <h2>{e(portion)} Certification</h2>
-    <div class="body"><p>{e(portion)} The entries above were compared with the originating office register and reflect the materials transferred with this memorandum.</p><p>{e(portion)} Any discrepancy will be reported to the originating office by memorandum and entered on the custody log.</p></div>
-    <div class="signature"><div class="line">MORGAN L. REED<br>Records Custodian</div></div>
-    </section>"""
+def packet_page(s: dict) -> str:
+    p, r = s['profile'], s['profile']['review_packet']
+    block, exemption = r['file_block'], r['exemption']
+    origin = s['origin']
+    if origin and not r['statutory_control'] and p['review_type'] in {'AUTOMATIC', 'SYSTEMATIC'}:
+        milestones = '; '.join(f'{years}-year: {origin.year + years}-12-31' for years in (25, 50, 75))
+        if block['integral']:
+            milestones += f". Claimed integral-block 25-year date: {p['review_due_date']}; verify block qualification."
+        milestones += '. These dates are checkpoints, not exemption approvals or release determinations.'
+    else:
+        milestones = 'This is not an ordinary age-triggered assignment. Apply the recorded request, source-instruction, status, statutory or access-review process; no public release date is stipulated.'
+    block_description = 'Integral block claimed' if block['integral'] else 'Individual record; no integral block stipulated'
+    exemption_description = 'No approved exemption stipulated. ' if exemption['status'] == 'none' else 'Approval is not verified. '
+    if exemption['category']:
+        exemption_description += f"Claimed category: {exemption['category']}. "
+    exemption_description += exemption['approval_reference'] or 'An analyst recommendation or a training guide is not an approved exemption.'
+    rows = [
+        ('Assignment / received', f"{r['route'].replace('_', ' ')} / {r['received']}"),
+        ('Internal target', f"{r['target_date']}. {r['target_basis']}"),
+        ('Historical source date', p['document_date'] or 'Not established; do not invent an origin date'),
+        ('NSI age checkpoints', milestones),
+        ('Series / appraisal', f"{r['records_series']}. {r['permanent_status_evidence']}"),
+        ('File block', f"{block['id']}. {block_description}; latest dated item: {block['latest_record_date'] or 'not established'}. Verify the block relationship."),
+        ('Current status question', r['classification_status']),
+        ('Custody / completeness', r['current_custodian'] + '. ' + r['source_completeness']),
+        ('Originator / reviewer', f"{p['originating_agency']} / {p['reviewing_agency']}. " + ('The receiving reviewer cannot clear the originator\'s information without applicable authority.' if p['other_agency_record'] else 'Verify the component delegation and all contributed information.')),
+        ('Other-agency equities', p['equity_agencies'] or 'None stipulated; absence of a tag is not proof that no equity exists.'),
+        ('Exemption evidence', exemption_description),
+        ('Referral / delay', r['delay']['basis']),
+        ('Statutory control', r['statutory_control'] or r.get('specialist_reason', 'None stipulated; confirm the actual source markings.')),
+    ]
+    if 'request_clock' in r:
+        rows[11] = ('Request clock', r['request_clock']['legal_timeframe'] + ' ' + r['request_clock']['status'])
+    if r['intake_reason']:
+        rows[9] = ('Intake verification', r['intake_reason'])
+    content = f"<h1>REVIEW PACKET — prepared {EDITION}</h1><p><strong>Case:</strong> {e(r['case_reference'])} · <strong>Record:</strong> {e(s['record_id'])}<br>{e(s['title'])}</p>"
+    content += "<div class='notice'>This processing sheet is a 2026 training annotation, not part of the historical source on pages 1–2. It stipulates exercises, not real approvals, exemptions, appraisals or release decisions.</div>"
+    content += '<table>' + ''.join(f'<tr><td>{e(k)}</td><td>{e(v)}</td></tr>' for k, v in rows) + '</table>'
+    content += "<p class='notice'><strong>Analyst task:</strong> verify scope, completeness, current guide and competent authority; support the recommendation and identify unresolved equities. Declassification and public access are separate. A date, classification level, backlog, database status or synthetic guide does not authorize continued classification or public release.</p>"
+    return frame(s, 3, content, True)
 
 
 def build_html(s: dict) -> str:
-    return f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{cover_page(s)}{continuation_page(s)}{enclosure_page(s)}</body></html>"
+    return f"<!doctype html><html lang='en'><head><meta charset='utf-8'><style>{CSS}</style></head><body>{source_pages(s)}{packet_page(s)}</body></html>"
 
 
 def chromium_path() -> str:
-    for name in ("chromium", "google-chrome", "chromium-browser"):
+    cached = Path('/home/kyle/.cache/ms-playwright/chromium-1194/chrome-linux/chrome')
+    if cached.is_file():
+        return str(cached)
+    for name in ('chromium', 'google-chrome', 'chromium-browser'):
         value = shutil.which(name)
         if value:
             return value
-    raise SystemExit("Chromium is required to build the PDFs")
+    raise SystemExit('An installed Chromium is required; no download is performed.')
+
+
+def freeze_legacy_indexes() -> None:
+    manifest_path = OUT / 'manifest.json'
+    if not manifest_path.exists():
+        return
+    prior_edition = json.loads(manifest_path.read_text()).get('corpus_edition', '2026-12-09')
+    if prior_edition == EDITION:
+        return
+    for filename in ('upload_profiles.json', 'manifest.json'):
+        source, target = OUT / filename, OUT / ('legacy_' + prior_edition + '_' + filename)
+        if target.exists():
+            if target.read_bytes() != source.read_bytes():
+                raise RuntimeError('Prior edition index already exists with different bytes; inspect before replacing it')
+        else:
+            shutil.copyfile(source, target)
+
+
+def exact_paragraph(body: str, paragraph: str, start: int, end: int) -> dict:
+    # PDF text may introduce wrapping after a printed hyphen. Save the actual raw
+    # substring and offsets, never a normalized quote that differs from the source.
+    words = [re.escape(word).replace(r'\-', r'\-\s*') for word in paragraph.split()]
+    found = re.search(r'\s+'.join(words), body[start:end])
+    if found is None:
+        raise RuntimeError('A rendered source paragraph cannot be exactly located in the extracted PDF text')
+    first, last = start + found.start(), start + found.end()
+    return {'start': first, 'end': last, 'quote': body[first:last]}
+
+
+def bind_source_evidence(s: dict, page_texts: list[str]) -> tuple[str, list[dict]]:
+    body = '\n\n'.join(page_texts)
+    ranges, offset = [], 0
+    for number, text in enumerate(page_texts, 1):
+        ranges.append({'page': number, 'start': offset, 'end': offset + len(text),
+                       'source_role': 'historical_source' if number <= 2 else 'review_packet'})
+        offset += len(text) + 2
+    packet = s['profile']['review_packet']
+    packet['source_page_ranges'] = ranges
+    facts = []
+    for index, paragraph in enumerate(s['paragraphs']):
+        number = 1 if index < 3 else 2
+        boundary = ranges[number - 1]
+        proof = exact_paragraph(body, paragraph, boundary['start'], boundary['end'])
+        facts.append({'paragraph': index + 1, 'source_page': number, 'source_role': 'historical_source', **proof})
+    packet['evidence_items'] = []
+    packet['content_signal_evidence'] = []
+    for signal in s['profile']['content_signals']:
+        proof = facts[1]
+        item = {'signal': signal, 'source_page': proof['source_page'],
+                'start': proof['start'], 'end': proof['end'], 'quote': proof['quote']}
+        packet['content_signal_evidence'].append(item)
+        packet['evidence_items'].append({'id': f'{s["record_id"]}-signal-{len(packet["evidence_items"]) + 1}',
+                                        'kind': 'source_control_indication', 'field': 'content_signals', 'value': signal,
+                                        'source_role': 'historical_source', **item})
+    return body, facts
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--only', type=int, help='Render one case for inspection; do not replace active indexes.')
+    parser.add_argument('--reuse-rendered', action='store_true', help='Resume an interrupted edition, retaining only PDFs whose source text and instruction match the current scenarios.')
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    expected_pdfs = {f"{scenario['slug']}.pdf" for scenario in SCENARIOS}
-    for stale_pdf in OUT.glob("*.pdf"):
-        if stale_pdf.name not in expected_pdfs:
-            stale_pdf.unlink()
-    profiles: dict[str, dict] = {}
-    manifest: list[dict] = []
+    selected = [s for s in authored_scenarios() if args.only is None or s['number'] == args.only]
+    if not selected:
+        raise SystemExit('Case must be 1–100')
+    if args.only is None:
+        freeze_legacy_indexes()
+    profiles, manifest, review_bundle = {}, [], []
     browser = chromium_path()
-    with tempfile.TemporaryDirectory(prefix="aegis-pdf-build-", dir=ROOT) as temp:
-        temp_dir = Path(temp)
-        profile_dir = temp_dir / "chromium-profile"
-        profile_dir.mkdir()
-        for scenario in SCENARIOS:
-            html_path = temp_dir / f"{scenario['slug']}.html"
-            pdf_path = OUT / f"{scenario['slug']}.pdf"
-            html_path.write_text(build_html(scenario), encoding="utf-8")
-            subprocess.run(
-                [
-                    browser,
-                    "--headless",
-                    "--disable-gpu",
-                    "--no-pdf-header-footer",
-                    f"--user-data-dir={profile_dir}",
-                    f"--print-to-pdf={pdf_path}",
-                    html_path.as_uri(),
-                ],
-                check=True,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-            )
-            payload = pdf_path.read_bytes()
-            profiles[pdf_path.name] = {
-                "record_id": scenario["record_id"],
-                "document_date": scenario["iso_date"],
-                "handling_status": "SANITIZED-SYNTHETIC",
-                **scenario["upload"],
-                "title": scenario["upload"]["title"].replace("DoD synthetic ", "DoD "),
-                "summary": scenario["summary"],
-                "attestation": "accepted",
-            }
-            manifest.append(
-                {
-                    "filename": pdf_path.name,
-                    "record_id": scenario["record_id"],
-                    "pages": 3,
-                    "sha256": hashlib.sha256(payload).hexdigest(),
-                    "bytes": len(payload),
-                    "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT",
-                }
-            )
+    with tempfile.TemporaryDirectory(prefix='declass-training-pdfs-') as temporary:
+        temp = Path(temporary)
+        for s in selected:
+            filename = f"trn_v{EDITION_KEY}_{s['number']:03d}.pdf"
+            output = OUT / filename
+            html_path, raw = temp / (filename + '.html'), temp / ('raw_' + filename)
+            reuse = False
+            if args.reuse_rendered and output.is_file():
+                prior = PdfReader(output)
+                prior_text = ' '.join((page.extract_text() or '') for page in prior.pages[:2])
+                instruction = s['profile']['review_packet']['original_classification_instruction']['text']
+                reuse = len(prior.pages) == 3 and instruction in ' '.join(prior_text.split())
+                if reuse:
+                    prior_body = '\n\n'.join(page.extract_text() or '' for page in prior.pages)
+                    for paragraph in s['paragraphs']:
+                        try:
+                            exact_paragraph(prior_body, paragraph, 0, len(prior_body))
+                        except RuntimeError:
+                            reuse = False
+                            break
+            if not reuse:
+                html_path.write_text(build_html(s), encoding='utf-8')
+                subprocess.run([browser, '--headless', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer',
+                                '--disable-background-networking', f'--user-data-dir={temp / "browser-profile"}',
+                                f'--print-to-pdf={raw}', html_path.as_uri()], check=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            reader = PdfReader(output if reuse else raw)
+            if len(reader.pages) != 3:
+                raise RuntimeError(f'{filename}: expected 3 pages, got {len(reader.pages)}')
+            page_texts = [page.extract_text() or '' for page in reader.pages]
+            text = '\n'.join(page_texts)
+            flat_text = ' '.join(text.split())
+            if text.count('UNCLASSIFIED — WHOLLY SYNTHETIC TRAINING MATERIAL') != 3:
+                raise RuntimeError(f'{filename}: missing per-page training notices')
+            if 'synthetic guide does not authorize continued classification or public release.' not in flat_text:
+                raise RuntimeError(f'{filename}: processing sheet was clipped')
+            if not reuse:
+                writer = PdfWriter()
+                for page in reader.pages:
+                    writer.add_page(page)
+                writer.add_metadata({'/Title': s['title'], '/Author': 'Fictional training staff',
+                                     '/Creator': 'Declassify synthetic IC review collection', '/CreationDate': f'D:{EDITION_KEY}000000Z',
+                                     '/ModDate': f'D:{EDITION_KEY}000000Z', '/Subject': 'UNCLASSIFIED synthetic training; no government authority'})
+                with output.open('wb') as handle:
+                    writer.write(handle)
+            payload = output.read_bytes()
+            final_texts = [page.extract_text() or '' for page in PdfReader(output).pages]
+            body, facts = bind_source_evidence(s, final_texts)
+            profiles[filename] = s['profile']
+            manifest.append({'filename': filename, 'record_id': s['record_id'], 'pages': 3,
+                             'sha256': hashlib.sha256(payload).hexdigest(), 'bytes': len(payload),
+                             'corpus_edition': EDITION, 'actual_handling': 'UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY'})
+            review_bundle.append({'record_id': s['record_id'], 'pdf_filename': filename,
+                                  'pdf_sha256': hashlib.sha256(payload).hexdigest(),
+                                  'body_sha256': hashlib.sha256(body.encode()).hexdigest(),
+                                  'profile': s['profile'], 'pages': final_texts, 'body': body,
+                                  'source_paragraphs': facts})
+            if s['number'] % 10 == 0 or args.only is not None:
+                print(f"Rendered case {s['number']:03d}; 3 text-extractable pages", flush=True)
+    if args.only is None:
+        (OUT / 'upload_profiles.json').write_text(json.dumps(profiles, indent=2, sort_keys=True) + '\n')
+        (OUT / 'manifest.json').write_text(json.dumps({'schema_version': '2.0', 'corpus_edition': EDITION,
+                                                     'review_as_of': AS_OF.isoformat(), 'documents': manifest,
+                                                     'legacy_note': 'Prior PDFs and frozen legacy indexes retained, not rewritten.'}, indent=2) + '\n')
+        (OUT / f'review_bundle_{EDITION}.json').write_text(json.dumps({'schema_version': 1, 'corpus_edition': EDITION,
+                                                                  'purpose': 'Exact fictional source material for a separate AI-session review; not generated recommendations.',
+                                                                  'records': review_bundle}, indent=2) + '\n')
+    print(f'Built {len(manifest)} versioned cases; prior editions retained', flush=True)
 
-    (OUT / "upload_profiles.json").write_text(
-        json.dumps(profiles, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
-    (OUT / "manifest.json").write_text(
-        json.dumps({"schema_version": "1.0", "documents": manifest}, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    print(f"Built {len(manifest)} synthetic DoD PDFs in {OUT}")
 
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

@@ -19,6 +19,8 @@ from pathlib import Path
 import re
 from typing import Any, Iterable, Mapping, Sequence
 
+from .declassification import normalize_review_type, record_origin_date, review_packet, statutory_controls, timeline_for
+
 
 DEFAULT_GUIDANCE_DIR = Path(__file__).resolve().parents[1] / "data" / "guidance"
 
@@ -122,6 +124,8 @@ class PolicyResult:
     warnings: tuple[str, ...]
     unresolved_questions: tuple[str, ...]
     authority_disclaimer: str = AUTHORITY_DISCLAIMER
+    review_timeline: Mapping[str, Any] | None = None
+    content_signal_evidence: tuple[Mapping[str, Any], ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         value = asdict(self)
@@ -133,6 +137,8 @@ class PolicyResult:
         value["confidence"] = self.screening_confidence
         value["rationale"] = _result_rationale(self)
         value["gates"] = _result_gates(self)
+        value["generation_method"] = "Deterministic public-source process checks"
+        value["model_used"] = False
         return value
 
     # Small compatibility helpers let application code treat a result like a read-only dict
@@ -287,17 +293,20 @@ class PolicyEngine:
         if doc.get("_input_error"):
             unresolved.append(str(doc["_input_error"]))
 
-        review_type = _normalize_review_type(doc.get("review_type", "AUTOMATIC"))
+        review_type = _normalize_review_type(doc.get("review_type") or review_packet(doc).get("route", "AUTOMATIC"))
         if review_type not in set(self.constants["supported_review_types"]):
             unresolved.append(
                 "Review type is missing or unsupported; select AUTOMATIC, SYSTEMATIC, "
-                "MANDATORY_DECLASSIFICATION_REVIEW, or FOIA."
+                "MANDATORY_DECLASSIFICATION_REVIEW, FOIA, SPECIALIST, STATUS_VERIFICATION, or RELEASE."
             )
             review_type = "UNKNOWN"
 
         origin_date, date_error = _parse_document_date(
             doc.get("document_date", doc.get("origin_date", doc.get("date")))
         )
+        if (doc.get("document_date") is None or doc.get("document_date") == "") and record_origin_date(doc):
+            origin_date, date_error = record_origin_date(doc), None
+            warnings.append("Source-origin date unavailable: the explicitly recorded original classification date supplies the EO 13526 section 3.3(a) fallback; verify its provenance.")
         if date_error:
             unresolved.append(date_error)
         elif origin_date and origin_date > as_of_date:
@@ -319,18 +328,38 @@ class PolicyEngine:
                 "previously declassified in full, in part, or not at all."
             )
         signals = _content_signals(doc.get("content_signals"))
+        signal_evidence, signal_errors = _validated_signal_evidence(doc, signals)
+        unresolved.extend(signal_errors)
+        if signal_errors:
+            # Unsupported reviewer-applied tags must not become matching facts.
+            # Independent recorded statutory markings still keep their own gate.
+            signals = {item["signal"] for item in signal_evidence}
         markings = _markings(doc.get("markings"))
         equities = _equity_records(doc)
         state_equity = _has_state_equity(doc, equities, self.state_config["aliases"])
 
         auto_date: date | None = None
-        if origin_date:
+        if origin_date and origin_date.year <= 9974:
             auto_date = date(
                 origin_date.year
                 + int(self.constants["automatic_declassification_years"]),
                 int(self.constants["automatic_declassification_month"]),
                 int(self.constants["automatic_declassification_day"]),
             )
+        elif origin_date:
+            unresolved.append("The origin date is outside the supported automatic-milestone range.")
+
+        timeline = timeline_for(doc, as_of_date)
+        # New review packets carry explicit process/clock assumptions. A recorded
+        # file-block postponement must not be silently replaced by origin+25.
+        if review_packet(doc) and timeline["effective_25_date"]:
+            auto_date = date.fromisoformat(timeline["effective_25_date"])
+        if review_packet(doc):
+            warnings.extend(timeline["warnings"])
+            if timeline["status"] == "AUTOMATIC_DEADLINE_AUTHORITY_CHECK":
+                unresolved.append("The automatic date has passed; verify any applicable exemption/postponement and current classification status rather than extending protection from review backlog alone.")
+            if timeline["original_instruction_status"] in {"MATURED_DATE", "MATURED_EVENT", "EVENT_UNVERIFIED", "INVALID_DATE"} and not timeline["instruction_extension_applicable"]:
+                unresolved.append("The original declassification date/event has matured or is unresolved; verify its status and any separately documented lawful instruction extension. An automatic-declassification exception alone does not override it.")
 
         # RD/FRD is evaluated first and cannot be displaced by a referral waiver.
         rd_frd_match, rd_frd_evidence = self._rd_frd_match(doc, signals, markings)
@@ -343,7 +372,7 @@ class PolicyEngine:
                 Finding(
                     rule_id=exclusion["id"],
                     priority=int(exclusion["priority"]),
-                    title="RD/FRD automatic-declassification exclusion",
+                    title="RD/FRD/TFNI automatic-declassification exclusion",
                     outcome="SPECIALIST_REVIEW",
                     explanation=exclusion["description"],
                     evidence=tuple(rd_frd_evidence),
@@ -356,8 +385,9 @@ class PolicyEngine:
                     rule_id=referral["id"],
                     reason=referral["description"],
                     required_action=(
-                        "Route through the authorized RD/FRD channel. Do not apply automatic "
-                        "declassification unless DOE has properly removed the designation."
+                        "Route through the authorized nuclear-information channel: DOE for RD/TFNI, "
+                        "and the joint DOE/DoD process for FRD as applicable. Ordinary Executive Order "
+                        "automatic-declassification dates do not clear these controls."
                     ),
                     sources=(source_referral,),
                 )
@@ -474,12 +504,18 @@ class PolicyEngine:
             release_screen=release_screen,
             state_referral_status=state_status,
             age_screen_status=age_status,
-            automatic_declassification_date=auto_date.isoformat() if auto_date else None,
+            automatic_declassification_date=(auto_date.isoformat() if auto_date
+                and timeline.get("age_references_applicable") and review_type == "AUTOMATIC"
+                and (doc.get("permanent_historical_value") is True
+                     or type(doc.get("permanent_historical_value")) is int and doc["permanent_historical_value"] == 1)
+                else None),
             screening_confidence=confidence,
             referrals=tuple(routes),
             findings=tuple(findings),
             warnings=tuple(warnings),
             unresolved_questions=tuple(unresolved),
+            review_timeline=timeline,
+            content_signal_evidence=tuple(signal_evidence),
         )
         evaluation_digest = _digest(result.to_dict())
         return replace(result, evaluation_digest=evaluation_digest)
@@ -497,14 +533,17 @@ class PolicyEngine:
         signals: set[str],
         markings: tuple[str, ...],
     ) -> tuple[bool, list[str]]:
+        declared_controls = statutory_controls(doc)
         removed = doc.get("rd_frd_designation_removed_by_doe") is True
-        if removed:
+        if removed and "TFNI" not in declared_controls:
             return False, []
         evidence: list[str] = []
+        evidence.extend(f"Recorded statutory-control tag: {value}" for value in sorted(declared_controls))
         rd_signals = {
             "restricted_data",
             "formerly_restricted_data",
             "potential_unmarked_rd_frd",
+            "transclassified_foreign_nuclear_information",
         }
         matched_signals = sorted(rd_signals & signals)
         evidence.extend(f"Declared content signal: {value}" for value in matched_signals)
@@ -885,7 +924,7 @@ class PolicyEngine:
                     Finding(
                         rule_id=rule["id"],
                         priority=int(rule["priority"]),
-                        title=f"Other-agency equity referral: {agency}",
+                        title=f"Potential other-agency coordination: {agency}",
                         outcome="REFER_OTHER_AGENCY",
                         explanation=rule["description"],
                         evidence=tuple(evidence),
@@ -896,10 +935,11 @@ class PolicyEngine:
                     Referral(
                         agency=agency,
                         rule_id=rule["id"],
-                        reason="Declared other-agency equity requiring review",
+                        reason="Metadata identifies potential other-agency coordination; applicability is unverified",
                         required_action=(
-                            "Refer through the authorized agency process and record the final "
-                            "equity-holder determination."
+                            "Verify the actual information/equity, current ISOO 2026-04 agency/age eligibility, "
+                            "applicable approved guide and waiver, then use the authorized agency process. "
+                            "A metadata tag is not an executed referral or an automatic-declassification postponement."
                         ),
                         sources=(source,),
                     )
@@ -1029,7 +1069,7 @@ class PolicyEngine:
                 ),
                 unresolved,
             )
-        if auto_date > as_of_date and active_review_cohort and auto_date.year == as_of_date.year:
+        if auto_date > as_of_date and auto_date.year == as_of_date.year:
             return (
                 "ACTIVE_AUTOMATIC_REVIEW_COHORT",
                 Finding(
@@ -1056,9 +1096,9 @@ class PolicyEngine:
                 Finding(
                     rule_id=rule["id"],
                     priority=int(rule["priority"]),
-                    title="Automatic-declassification date has not arrived",
-                    outcome="NOT_YET_ELIGIBLE",
-                    explanation=rule["description"],
+                    title="Automatic milestone is future; authorized early review may proceed",
+                    outcome="CONTINUE_AUTHORIZED_REVIEW",
+                    explanation="The automatic rule has not yet operated. This does not prohibit an authorized earlier declassification review; verify the original dated/event instruction and the appropriate agency authority.",
                     evidence=(
                         f"origin date = {origin_date.isoformat()}",
                         f"automatic date = {auto_date.isoformat()}",
@@ -1186,8 +1226,10 @@ class PolicyEngine:
         age_status: str,
         review_type: str,
     ) -> tuple[str, bool | None]:
-        if rd_frd_match:
+        if rd_frd_match or review_type == "SPECIALIST":
             return "SPECIALIST_REVIEW", None
+        if review_type == "STATUS_VERIFICATION":
+            return "HUMAN_REVIEW_REQUIRED", None
         if routes:
             return "REFER", None
         if unresolved:
@@ -1198,8 +1240,8 @@ class PolicyEngine:
             "CUI",
         }:
             return "NO_DECLASSIFICATION_REQUIRED", False
-        if review_type == "AUTOMATIC" and age_status == "NOT_YET_DUE":
-            return "NOT_YET_ELIGIBLE", False
+        if review_type == "RELEASE":
+            return "HUMAN_REVIEW_REQUIRED", None
         if review_type == "AUTOMATIC" and age_status == "NOT_SUBJECT_NOT_PERMANENT":
             return "NOT_ELIGIBLE_FOR_AUTOMATIC_DECLASSIFICATION", False
         return "REVIEW_FOR_DECLASSIFICATION", True
@@ -1255,16 +1297,7 @@ def _parse_document_date(value: Any) -> tuple[date | None, str | None]:
 
 
 def _normalize_review_type(value: Any) -> str:
-    normalized = re.sub(r"[^A-Z0-9]+", "_", str(value or "").upper()).strip("_")
-    aliases = {
-        "AUTO": "AUTOMATIC",
-        "AUTOMATIC_DECLASSIFICATION": "AUTOMATIC",
-        "MDR": "MANDATORY_DECLASSIFICATION_REVIEW",
-        "MANDATORY_REVIEW": "MANDATORY_DECLASSIFICATION_REVIEW",
-        "SYSTEMATIC_DECLASSIFICATION_REVIEW": "SYSTEMATIC",
-        "FREEDOM_OF_INFORMATION_ACT": "FOIA",
-    }
-    return aliases.get(normalized, normalized)
+    return normalize_review_type(value)
 
 
 def _parse_classification(value: Any) -> dict[str, Any]:
@@ -1324,6 +1357,59 @@ def _content_signals(value: Any) -> set[str]:
     if isinstance(value, Sequence):
         return {str(item).strip().lower() for item in value if str(item).strip()}
     return set()
+
+
+def _validated_signal_evidence(doc: Mapping[str, Any], signals: set[str]) -> tuple[list[dict[str, Any]], list[str]]:
+    """Check new-edition reviewer annotations against actual imported source text.
+
+    Historical fixtures without the explicit annotation contract keep their
+    recorded metadata semantics. Exact quotations establish text provenance,
+    not the correctness of a sensitivity judgment or a legal exemption.
+    """
+    packet = review_packet(doc)
+    if packet.get("evidence_schema_version") != 1 and packet.get("requires_content_signal_evidence") is not True:
+        return [], []
+    body = doc.get("text", doc.get("body", ""))
+    if not isinstance(body,str):
+        return [], ["Source text is unavailable for the required content-signal evidence check."]
+    generic = packet.get("evidence_items")
+    if generic is not None:
+        if not isinstance(generic,list):
+            return [], ["The required content-signal evidence annotations are malformed."]
+        annotations = [{**item,"signal":item.get("value")} for item in generic
+                       if isinstance(item,Mapping) and item.get("field") == "content_signals"]
+    else:
+        annotations = packet.get("content_signal_evidence",[])
+        if not isinstance(annotations,list):
+            return [], ["The required content-signal evidence annotations are malformed."]
+    ranges = packet.get("source_page_ranges")
+    verified, errors = [], []
+    for signal in sorted(signals):
+        entries = [item for item in annotations if isinstance(item,Mapping) and item.get("signal") == signal]
+        if len(entries) != 1:
+            errors.append(f"Content signal {signal!r} needs one exact historical-source quotation before it can support this review.")
+            continue
+        item = entries[0]
+        start,end,quote,page = (item.get(key) for key in ("start","end","quote","source_page"))
+        valid = (type(start) is int and type(end) is int and isinstance(quote,str) and bool(quote.strip())
+                 and 0 <= start < end <= len(body) and body[start:end] == quote
+                 and type(page) is int and page in (1,2)
+                 and item.get("source_role","historical_source") == "historical_source")
+        if ranges is not None:
+            valid = valid and isinstance(ranges,list) and any(
+                isinstance(bound,Mapping) and bound.get("page") == page
+                and bound.get("source_role") == "historical_source"
+                and type(bound.get("start")) is int and type(bound.get("end")) is int
+                and 0 <= bound["start"] <= start < end <= bound["end"] <= len(body)
+                for bound in ranges if isinstance(bound,Mapping))
+        if not valid:
+            errors.append(f"The evidence for content signal {signal!r} does not match an exact passage on a historical source page.")
+            continue
+        verified.append({"signal":signal,"start":start,"end":end,"quote":quote,"source_page":page,
+                         "source_role":"historical_source"})
+    if any(isinstance(item,Mapping) and item.get("signal") not in signals for item in annotations):
+        errors.append("An evidence annotation names a content signal that was not declared for this record.")
+    return verified, errors
 
 
 def _markings(value: Any) -> tuple[str, ...]:
@@ -1462,8 +1548,9 @@ def _result_rationale(result: PolicyResult) -> str:
             "make a declassification or release determination."
         ),
         "REFER": (
-            "One or more equity referrals are required before an authorized reviewer can finish "
-            "the declassification determination."
+            "Metadata identifies potential equity coordination. An authorized reviewer must verify "
+            "the specific information, applicable agency/age eligibility, guidance and waiver; "
+            "this is not an executed referral or a legal postponement."
         ),
         "HUMAN_REVIEW_REQUIRED": (
             "The public rules did not safely resolve all required metadata or guidance questions. "

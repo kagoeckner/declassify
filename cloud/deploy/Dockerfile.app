@@ -10,6 +10,8 @@ COPY app ./app
 COPY data/guidance ./data/guidance
 COPY data/demo_documents ./data/demo_documents
 COPY data/evaluation_cases.json ./data/evaluation_cases.json
+COPY data/current_corpus_acceptance_cases.json ./data/current_corpus_acceptance_cases.json
+COPY data/ai_disposition_reviews.json ./data/ai_disposition_reviews.json
 COPY scripts ./scripts
 COPY deploy ./deploy
 COPY requirements.txt requirements-dev.txt requirements-lock.txt pyproject.toml ./

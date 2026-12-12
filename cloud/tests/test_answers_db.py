@@ -211,7 +211,7 @@ def test_oversized_or_invalid_snapshot_rejected_without_draft(answers_database, 
 
 def test_unknown_document_is_not_persisted(answers_database):
     path, _, _, _, tokens = answers_database
-    with pytest.raises(LookupError, match="Case not available"):
+    with pytest.raises(LookupError, match="Document not available"):
         generate(path, tokens["alice"], document_id="missing")
 
 
@@ -224,6 +224,8 @@ def test_bundled_document_with_saved_history_survives_stale_fixture_cleanup(answ
     (fixtures / "upload_profiles.json").write_text("{}", encoding="utf-8")
     monkeypatch.setattr(db, "PROJECT_ROOT", tmp_path)
     assert db.seed_demo_documents(path) == 0
-    assert db.get_document("UNREFERENCED", path) is None
+    archived = db.get_document("UNREFERENCED", path)
+    assert archived["archived_training_edition"] is True
+    assert archived["body"] == "Stale unused fixture."
     assert db.get_document(GENERATION["document_id"], path)
     assert db.get_owned_answer(tokens["alice"], answer["id"], path=path) == answer

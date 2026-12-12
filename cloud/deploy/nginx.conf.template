@@ -4,7 +4,20 @@ events {}
 http {
     access_log off;
     server_tokens off;
-    client_max_body_size 0;
+    # Match the ASGI pre-parser cap; the default demo PDF limit is five MiB.
+    client_max_body_size 6m;
+    # Empty keys are not counted. Other application paths keep their existing
+    # behavior; login GET/POST share a budget, as do public health probes.
+    map $uri $login_limit_key {
+        default "";
+        /login $binary_remote_addr;
+    }
+    map $uri $health_limit_key {
+        default "";
+        /healthz $binary_remote_addr;
+    }
+    limit_req_zone $login_limit_key zone=login_limit:1m rate=30r/m;
+    limit_req_zone $health_limit_key zone=health_limit:1m rate=2r/s;
     client_body_temp_path /tmp/client_temp;
     proxy_temp_path /tmp/proxy_temp;
     fastcgi_temp_path /tmp/fastcgi_temp;
@@ -24,6 +37,18 @@ http {
         ssl_session_tickets off;
         ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;
         add_header Strict-Transport-Security "max-age=31536000" always;
+        limit_req zone=login_limit burst=20 nodelay;
+        limit_req zone=health_limit burst=10 nodelay;
+        limit_req_status 429;
+        error_page 429 = @request_rate_limited;
+        location @request_rate_limited {
+            default_type text/plain;
+            add_header Retry-After 2 always;
+            add_header Cache-Control "no-store" always;
+            # Defining add_header here replaces inherited add_header directives.
+            add_header Strict-Transport-Security "max-age=31536000" always;
+            return 429 "Too many requests. Wait briefly and try again.\n";
+        }
         location / {
             proxy_pass http://app:8000;
             proxy_set_header Host $http_host;

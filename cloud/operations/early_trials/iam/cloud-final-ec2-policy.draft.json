@@ -1,0 +1,207 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DiscoverEc2InUsEast1",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:Describe*",
+        "ec2:GetEbsEncryptionByDefault",
+        "ec2:GetEbsDefaultKmsKeyId"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-1"
+        }
+      }
+    },
+    {
+      "Sid": "ReadPublicProductPrices",
+      "Effect": "Allow",
+      "Action": "pricing:GetProducts",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-1"
+        }
+      }
+    },
+    {
+      "Sid": "LaunchWithRegionalImageSubnetAndNetworkInterface",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": [
+        "arn:aws:ec2:us-east-1::image/ami-*",
+        "arn:aws:ec2:us-east-1:111122223333:subnet/*",
+        "arn:aws:ec2:us-east-1:111122223333:network-interface/*"
+      ]
+    },
+    {
+      "Sid": "LaunchOnlyTaggedM7iFlexLargeWithDefaultTenancy",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:us-east-1:111122223333:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Project": "CloudFinal",
+          "ec2:InstanceType": "m7i-flex.large",
+          "ec2:Tenancy": "default"
+        }
+      }
+    },
+    {
+      "Sid": "LaunchOnlyTaggedEncryptedGp3VolumesUpTo60GiBEach",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:us-east-1:111122223333:volume/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Project": "CloudFinal",
+          "ec2:VolumeType": "gp3"
+        },
+        "Bool": {
+          "ec2:Encrypted": "true"
+        },
+        "NumericLessThanEquals": {
+          "ec2:VolumeSize": "60"
+        }
+      }
+    },
+    {
+      "Sid": "LaunchUsingOnlyProjectSecurityGroupsAndKeys",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": [
+        "arn:aws:ec2:us-east-1:111122223333:security-group/*",
+        "arn:aws:ec2:us-east-1:111122223333:key-pair/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Project": "CloudFinal"
+        }
+      }
+    },
+    {
+      "Sid": "CreateOnlyTaggedProjectSecurityGroupsAndKeys",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateSecurityGroup",
+        "ec2:CreateKeyPair",
+        "ec2:ImportKeyPair"
+      ],
+      "Resource": [
+        "arn:aws:ec2:us-east-1:111122223333:security-group/*",
+        "arn:aws:ec2:us-east-1:111122223333:key-pair/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Project": "CloudFinal"
+        }
+      }
+    },
+    {
+      "Sid": "AuthorizeSecurityGroupCreationInExistingVpc",
+      "Effect": "Allow",
+      "Action": "ec2:CreateSecurityGroup",
+      "Resource": "arn:aws:ec2:us-east-1:111122223333:vpc/*"
+    },
+    {
+      "Sid": "TagProjectResourcesOnlyAsPartOfAllowedCreation",
+      "Effect": "Allow",
+      "Action": "ec2:CreateTags",
+      "Resource": [
+        "arn:aws:ec2:us-east-1:111122223333:instance/*",
+        "arn:aws:ec2:us-east-1:111122223333:volume/*",
+        "arn:aws:ec2:us-east-1:111122223333:security-group/*",
+        "arn:aws:ec2:us-east-1:111122223333:key-pair/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "ec2:CreateAction": [
+            "RunInstances",
+            "CreateSecurityGroup",
+            "CreateKeyPair",
+            "ImportKeyPair"
+          ],
+          "aws:RequestTag/Project": "CloudFinal"
+        }
+      }
+    },
+    {
+      "Sid": "ManageOnlyProjectM7iFlexLargeInstances",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:StartInstances",
+        "ec2:StopInstances",
+        "ec2:RebootInstances",
+        "ec2:TerminateInstances"
+      ],
+      "Resource": "arn:aws:ec2:us-east-1:111122223333:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Project": "CloudFinal",
+          "ec2:InstanceType": "m7i-flex.large"
+        }
+      }
+    },
+    {
+      "Sid": "ManageRulesOnlyOnProjectSecurityGroups",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:AuthorizeSecurityGroupIngress",
+        "ec2:AuthorizeSecurityGroupEgress",
+        "ec2:RevokeSecurityGroupIngress",
+        "ec2:RevokeSecurityGroupEgress",
+        "ec2:DeleteSecurityGroup"
+      ],
+      "Resource": "arn:aws:ec2:us-east-1:111122223333:security-group/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Project": "CloudFinal"
+        }
+      }
+    },
+    {
+      "Sid": "DeleteOnlyProjectSshKeys",
+      "Effect": "Allow",
+      "Action": "ec2:DeleteKeyPair",
+      "Resource": "arn:aws:ec2:us-east-1:111122223333:key-pair/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Project": "CloudFinal"
+        }
+      }
+    },
+    {
+      "Sid": "DeleteOnlyProjectVolumesForTeardown",
+      "Effect": "Allow",
+      "Action": "ec2:DeleteVolume",
+      "Resource": "arn:aws:ec2:us-east-1:111122223333:volume/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Project": "CloudFinal"
+        }
+      }
+    },
+    {
+      "Sid": "UpdateTagsOnlyOnExistingProjectResources",
+      "Effect": "Allow",
+      "Action": "ec2:CreateTags",
+      "Resource": [
+        "arn:aws:ec2:us-east-1:111122223333:instance/*",
+        "arn:aws:ec2:us-east-1:111122223333:volume/*",
+        "arn:aws:ec2:us-east-1:111122223333:security-group/*",
+        "arn:aws:ec2:us-east-1:111122223333:key-pair/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Project": "CloudFinal"
+        },
+        "StringEqualsIfExists": {
+          "aws:RequestTag/Project": "CloudFinal"
+        }
+      }
+    }
+  ]
+}

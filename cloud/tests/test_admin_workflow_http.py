@@ -69,7 +69,8 @@ def workspace(tmp_path, monkeypatch):
     for name, day, owner in (("ADMIN-A", 1, alpha), ("ADMIN-B", 2, alpha), ("ADMIN-C", 3, None),
                               ("ADMIN-D", 4, deleted), ("ADMIN-E", 5, beta), ("ADMIN-F", 6, beta)):
         db.insert_document({"id": name, "title": "Case " + name, "body": "Synthetic source for " + name,
-                            "document_date": f"{year}-01-{day:02d}", "source_type": "synthetic", "synthetic": True})
+                            "document_date": f"{year}-01-{day:02d}", "source_type": "synthetic", "synthetic": True,
+                            "classification": "SECRET", "permanent_historical_value": True})
         db.save_recommendation(name, evaluate_document(db.get_document(name)).to_dict())
         if owner:
             db.assign_document(name, owner["id"], admin["id"], tokens[admin["id"]])
@@ -300,8 +301,8 @@ def test_audit_search_accepts_the_displayed_event_name_and_raw_event_code(worksp
     async def scenario():
         async with browser() as client:
             await login(client)
-            displayed = await client.get("/audit", params={"q": "Case Assigned"})
-            assert displayed.status_code == 200 and "Case Assigned" in displayed.text
+            displayed = await client.get("/audit", params={"q": "Document assigned"})
+            assert displayed.status_code == 200 and "Document assigned" in displayed.text
             count = context(workspace)["audit_filtered_count"]
             assert count > 0
             coded = await client.get("/audit", params={"q": "CASE_ASSIGNED"})

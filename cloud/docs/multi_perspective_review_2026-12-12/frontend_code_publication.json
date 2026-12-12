@@ -1,0 +1,26 @@
+{
+  "repository": "kagoeckner/declassify",
+  "base_commit": "1fc11dc73ab886460590337832784eab723a02cd",
+  "base_tree": "80f13d3ff97a5eb2e51eff6752711f87841dc669",
+  "commit": "31d5d8524fa16a66b479507ccb5fd8c9e44a3008",
+  "published": true,
+  "files": {
+    "assets/app.js": {
+      "sha256": "6e7bcb97374fdde54e466f2d94cac974d1d2c5a295960ac78b42402ac0b05e19",
+      "bytes": 8488
+    },
+    "data/public_references.json": {
+      "sha256": "fb5e68f42fc7f248dfbc91e9cf900b725521d10adf3e46deb52e978a0d6bea18",
+      "bytes": 5890
+    },
+    "index.html": {
+      "sha256": "d236e0c944b584b2a3c2984bcc0b767631bfd992f1b0001edb445092329bd97a",
+      "bytes": 1548
+    }
+  },
+  "exact_changed_file_count": 3,
+  "recorded_material_files_or_links_included": false,
+  "reference_records_equal_actual_R1": true,
+  "scope": "Authorized public frontend code fixes only; no video, transcript, caption or recorded-material payload.",
+  "evidence_scope": "Whitelisted code-only publication receipt; remote main was updated by the root publisher, not this verifier."
+}

@@ -33,12 +33,15 @@ def write_catalogue(root, catalogue):
 
 def test_catalogue_distinguishes_official_copies_synthetic_aid_and_local_check_scope():
     sources = guidance.get_guidance_catalog()
-    assert len(sources) == 7
+    assert len(sources) == 8
     synthetic = [source for source in sources if source["kind"] == "synthetic_aid"]
-    assert len(synthetic) == 1
-    assert synthetic[0]["source_url"] is None
-    assert synthetic[0]["pdf_url"] is None
-    assert "not official" in synthetic[0]["authority_notice"]
+    assert len(synthetic) == 2
+    assert {source["id"] for source in synthetic} == guidance._SYNTHETIC_IDS
+    assert [source["id"] for source in synthetic if source["current_training_guide"]] == [guidance._SYNTHETIC_ID]
+    for source in synthetic:
+        assert source["source_url"] is None
+        assert source["pdf_url"] is None
+        assert "not official" in source["authority_notice"]
     for source in sources:
         assert source["local_verified"] and source["reader_verified"]
         assert source["actual_sha256"] == source["source_sha256"] == source["sha256"]
@@ -151,7 +154,7 @@ def test_catalogue_cannot_introduce_arbitrary_paths_urls_or_passage_ids(local_ca
     catalogue["passages"].append({"id": "arbitrary", "source_id": "EVIL", "text": "Injected."})
     write_catalogue(local_catalogue, catalogue)
     sources = guidance.get_guidance_catalog()
-    assert len(sources) == 7
+    assert len(sources) == 8
     assert not sources[0]["local_verified"]
     assert sources[0]["filename"] == "dodi_5200_01_change_2.pdf"
     assert sources[0]["source_url"].startswith("https://www.esd.whs.mil/")
@@ -160,7 +163,7 @@ def test_catalogue_cannot_introduce_arbitrary_paths_urls_or_passage_ids(local_ca
 
 
 def test_source_symlink_outside_fixed_directory_is_not_read(local_catalogue, tmp_path):
-    source = local_catalogue / "source" / "dod_synthetic_declassification_analyst_desk_guide.html"
+    source = local_catalogue / "source" / guidance.DESK_GUIDE_FILENAME
     outside = tmp_path / "private.html"
     outside.write_bytes(source.read_bytes())
     source.unlink()
@@ -213,9 +216,40 @@ def test_unknown_reference_never_becomes_a_source_link():
     assert any("outside the fixed local catalogue" in warning for warning in finding["warnings"])
 
 
+@pytest.mark.parametrize("uri", list(guidance._PUBLIC_REFERENCE_SOURCES))
+def test_current_state_public_references_are_explicit_external_links_without_fabricated_verification(uri):
+    original = {"findings": [{"finding_id": "STATE-WAIVE-PRE-1977", "sources": [{"uri": uri, "page": "2", "section": "Public waiver examples"}]}]}
+    snapshot = json.dumps(original, sort_keys=True)
+    finding = guidance.get_finding_evidence(original, {})[0]
+    assert "unsupported_scenario_rule" not in finding["warning_codes"]
+    citation = next(item for item in finding["citations"] if item.get("public_reference"))
+    assert citation["url"] == citation["external_url"] == f"{uri}#page=2"
+    assert citation["pdf_page_number"] == 2 and citation["page_verified"] is False
+    assert citation["local_verified"] is False and citation["quote"] is None
+    assert "source_sha256" not in citation and "reader_url" not in citation
+    assert "No local copy or approval is verified" in citation["authority_notice"]
+    assert json.dumps(original, sort_keys=True) == snapshot
+
+
+@pytest.mark.parametrize("suffix", ["?redirect=https://evil.example/", "#page=2", "/../evil.pdf"])
+def test_public_reference_allowlist_does_not_accept_modified_publisher_uris(suffix):
+    uri = next(iter(guidance._PUBLIC_REFERENCE_SOURCES)) + suffix
+    finding = guidance.get_finding_evidence({"findings": [{"finding_id": "UNKNOWN", "sources": [{"uri": uri, "page": "1"}]}]}, {})[0]
+    assert finding["citations"] == []
+
+
+@pytest.mark.parametrize("page", ["2<script>", True, "999", {}, -1])
+def test_public_reference_invalid_pinpoint_opens_only_fixed_full_source(page):
+    uri = next(iter(guidance._PUBLIC_REFERENCE_SOURCES))
+    finding = guidance.get_finding_evidence({"findings": [{"finding_id": "STATE-WAIVE-PRE-1977", "sources": [{"uri": uri, "page": page}]}]}, {})[0]
+    citation = next(item for item in finding["citations"] if item.get("public_reference"))
+    assert citation["external_url"] == uri and citation["pdf_page"] is None
+    assert citation["warnings"]
+
+
 def test_policy_citation_revision_matches_observed_pdf_sections():
     policy = json.loads((ORIGINAL_ROOT / "policy_rules.json").read_text())
-    assert policy["version"] == policy["profile_version"] == policy["profile"]["version"] == "2026.12.06"
+    assert policy["version"] == policy["profile_version"] == policy["profile"]["version"] == "2026.12.11"
     for key in ("rd_frd_referral", "rd_frd_exclusion"):
         assert policy["sources"][key]["page"] == "52"
         assert "12.e" in policy["sources"][key]["section"]

@@ -89,16 +89,29 @@
       "reader_bytes": 2317
     },
     {
-      "id": "DOD-SYNTHETIC-ANALYST-GUIDE-1.0",
-      "title": "DoD Historical Declassification Analyst Desk Guide \u2014 Synthetic Demonstration Aid",
+      "id": "IC-SYNTHETIC-ANALYST-GUIDE-1.1",
+      "title": "Historical Declassification Analyst Desk Guide — Synthetic Training Aid",
       "url": null,
-      "filename": "dod_synthetic_declassification_analyst_desk_guide.html",
-      "effective_date": "2026-08-09",
-      "role": "Concrete analyst workflow, decision, routing, redaction, and quality-control training",
+      "filename": "ic_synthetic_declassification_analyst_desk_guide_2026-12-12.html",
+      "effective_date": "2026-12-12",
+      "role": "Current fictional IC-record exercise workflow; originating-agency scope, public references and no operational approval",
       "local": true,
       "synthetic": true,
-      "sha256": "e82f895fa4cabb446cd29c58a6127a737bd6ab5c47061692bd6f9f7160baf8db",
-      "bytes": 10510,
+      "sha256": "09ac5782093a71eebe00156697d49af564d59c6d44c68416b6f2714c733c1db9",
+      "bytes": 25923,
+      "media_type": "text/html"
+    },
+    {
+      "id": "DOD-SYNTHETIC-ANALYST-GUIDE-1.0",
+      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
+      "url": null,
+      "filename": "dod_synthetic_declassification_analyst_desk_guide.html",
+      "effective_date": "2026-12-10",
+      "role": "Synthetic initial-review workflow, legal-track and deadline training; no operational approval",
+      "local": true,
+      "synthetic": true,
+      "sha256": "db3c9e352e632b17806afbfc5f4476458a6842f8c7dace35aace9b15e1d765d6",
+      "bytes": 25395,
       "media_type": "text/html"
     }
   ],

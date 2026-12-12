@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Review access revocation · declassify{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ account_return_url }}">← Account roster</a>
+<div class="page-heading"><div class="eyebrow">Administrator · account access</div><h1>{{ 'Revoke access for ' if target_account.active else 'Access already revoked for ' }}{{ target_account.username }}{% if target_account.active %}?{% endif %}</h1><p>{{ target_account.display_name }} · Regular user</p></div>
+<section class="panel account-access-review" aria-labelledby="access-review-title">
+  <h2 id="access-review-title">{{ 'Check the impact before continuing' if target_account.active else 'Ownership and history are retained' }}</h2>
+  {% if target_account.active %}<p>This ends {{ target_account.username }}'s current sessions and prevents future sign-in. You cannot restore this account through this interface; the username remains reserved.</p>{% else %}<p>This account can no longer sign in. No further access change is needed.</p>{% endif %}
+  <p><strong>{{ target_account.assigned_count }} active-edition document{{ '' if target_account.assigned_count == 1 else 's' }} remain{{ 's' if target_account.assigned_count == 1 else '' }} assigned, including {{ target_account.pending_count }} awaiting a recommendation.</strong> Revoking access does not transfer these documents. The analyst's source text, recorded recommendations and attribution stay available.</p>
+  {% if target_account.archived_count %}<p>{{ target_account.archived_count }} archived source{{ '' if target_account.archived_count == 1 else 's' }} also remain{{ 's' if target_account.archived_count == 1 else '' }} preserved read-only under this account.</p>{% endif %}
+  <p><a href="{{ target_account.assignment_url }}">Review this account's active assignments</a>{% if target_account.archived_count %} · <a href="{{ target_account.archive_url }}">Review archived ownership</a>{% endif %}</p>
+  <div class="account-access-actions">
+  {% if target_account.active %}
+    <form method="post" action="/admin/users/{{ target_account.id }}/delete">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% for key, value in account_filters|items %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+      <button class="button primary" type="submit">Revoke access for {{ target_account.username }}</button>
+    </form>
+    <a class="button secondary" href="{{ account_return_url }}">Cancel — keep access</a>
+  {% else %}<a class="button secondary" href="{{ account_return_url }}">Return to accounts</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

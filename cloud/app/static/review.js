@@ -2,8 +2,17 @@
 
 (() => {
   const heading = document.querySelector(".review-heading[data-document-id]");
-  let confirmNavigation = () => true;
-  let hasDraft = () => false;
+  let chatDraft = false;
+  let chatBusy = false;
+  let hasDraft = () => chatDraft || chatBusy;
+  const draftLeaveMessage = () => chatBusy
+    ? "Leave while a chat reply is preparing? Completed turns stay in your conversation; unsent questions and unsubmitted review entries will close."
+    : "Leave this document? Your unsent chat question and unsubmitted review entries will be cleared.";
+  let confirmNavigation = message => !hasDraft() || window.confirm(message || draftLeaveMessage());
+  document.addEventListener("document-chat-state", event => {
+    chatDraft = Boolean(event.detail?.draft);
+    chatBusy = Boolean(event.detail?.busy);
+  });
   let leaving = false;
   let postingAssessment = false;
   let recordedSubmission = false;
@@ -19,7 +28,7 @@
     else leaving = true;
   });
   document.addEventListener("submit", event => {
-    if (event.defaultPrevented || ["assessment-form", "redaction-reason-form"].includes(event.target.id)) return;
+    if (event.defaultPrevented || ["assessment-form", "redaction-reason-form", "document-chat-form"].includes(event.target.id)) return;
     if (!confirmNavigation()) event.preventDefault();
     else leaving = true;
   });
@@ -44,7 +53,7 @@
     if (!heading || !["ArrowLeft", "ArrowRight"].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target;
     if (target instanceof HTMLElement && (target.matches("input, textarea, select, button, a") || target.isContentEditable)) return;
-    if (target instanceof Element && target.closest(".document-panel, .passage-picker, .redaction-list")) return;
+    if (target instanceof Element && target.closest(".document-panel, .passage-picker, .redaction-list, .suggestions-panel, .document-chat-panel")) return;
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed) return;
     if (document.querySelector("dialog[open], .redaction-context-menu:not([hidden])")) return;
@@ -60,17 +69,72 @@
 
   const serverSummary = document.getElementById("assessment-validation-summary");
   (serverSummary || document.getElementById("submission-confirmation"))?.focus();
+  const reviewFragmentTargets = new Set([
+    "document-text", "case-timeline", "assessment-choice", "submitted-assessment",
+    "review-reference", "analyst-rationale", "analyst-redaction-tools", "evidence-error", "case-assignment",
+  ]);
+  const focusReviewFragment = () => {
+    let id;
+    try { id = decodeURIComponent(window.location.hash.slice(1)); }
+    catch (_) { return; }
+    if (!reviewFragmentTargets.has(id)) return;
+    const target = document.getElementById(id);
+    if (!target || target.hidden) return;
+    if (id === "review-reference") target.open = true;
+    const focusTarget = id === "review-reference" ? target.querySelector("summary") : target;
+    focusTarget?.focus({ preventScroll: true });
+  };
+  window.addEventListener("hashchange", () => requestAnimationFrame(focusReviewFragment));
+  document.querySelectorAll('.review-task-links a[href^="#"], .assessment-error-summary a[href^="#"], #review-assignment-link').forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      requestAnimationFrame(focusReviewFragment);
+    });
+  });
+  document.querySelectorAll('.reference-work-links a[href^="#"]').forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      // Move focus once, synchronously. A queued native hashchange must not
+      // steal focus after the analyst has already returned to typing.
+      event.preventDefault();
+      const fragment = link.getAttribute("href");
+      if (window.location.hash !== fragment) window.history.pushState(null, "", fragment);
+      focusReviewFragment();
+      document.getElementById(fragment.slice(1))?.scrollIntoView({ block: "start" });
+    });
+  });
+  if (!serverSummary && !document.getElementById("submission-confirmation")) requestAnimationFrame(focusReviewFragment);
   const suggestionsTrigger = document.getElementById("reveal-recommendation");
-  const suggestionsDialog = document.getElementById("suggestions-dialog");
+  const suggestionsPanel = document.getElementById("suggestions-panel");
+  const caseWorkspace = document.getElementById("case-workspace");
+  const casePrimaryWork = document.getElementById("case-primary-work");
   const suggestionsStatus = document.getElementById("suggestions-status");
   const suggestionsContent = document.getElementById("suggestions-content");
   const retrySuggestions = document.getElementById("retry-suggestions");
   let applySuggestions = () => {};
   let suggestionsRequest = 0;
   let suggestionsController = null;
+  let lastCaseControl = null;
+  document.addEventListener("focusin", event => {
+    if (event.target instanceof HTMLElement && casePrimaryWork?.contains(event.target)) lastCaseControl = event.target;
+  });
+
+  function closeSuggestions() {
+    if (!suggestionsPanel) return;
+    ++suggestionsRequest;
+    suggestionsController?.abort();
+    suggestionsContent?.setAttribute("aria-busy", "false");
+    suggestionsPanel.hidden = true;
+    caseWorkspace?.classList.remove("has-reference");
+    suggestionsTrigger?.setAttribute("aria-expanded", "false");
+    if (suggestionsTrigger) suggestionsTrigger.textContent = "Show suggestions";
+    const returnTarget = lastCaseControl?.isConnected && !lastCaseControl.closest("[hidden]")
+      ? lastCaseControl : suggestionsTrigger;
+    returnTarget?.focus();
+  }
 
   async function loadSuggestions() {
-    if (!suggestionsTrigger || !suggestionsDialog || !suggestionsStatus || !suggestionsContent) return;
+    if (!suggestionsTrigger || !suggestionsPanel || !suggestionsStatus || !suggestionsContent) return;
     const requestId = ++suggestionsRequest;
     suggestionsController?.abort();
     suggestionsController = new AbortController();
@@ -90,7 +154,7 @@
         const messages = {
           401: "Your session has expired. Your entries are still on this page. Sign in again before continuing.",
           403: "Your sign-in has changed or this request could not be verified. Your entries are still on this page.",
-          404: "Suggestions are unavailable or your access to this case has changed. Your entries are still on this page.",
+          404: "Suggestions are unavailable or your access to this document has changed. Your entries are still on this page.",
         };
         throw new Error(messages[response.status] || "Suggestions could not be loaded. Your entries are still here; try again.");
       }
@@ -103,7 +167,7 @@
       // stored source text and findings are autoescaped on the server.
       suggestionsContent.innerHTML = payload.html;
       applySuggestions(payload);
-      suggestionsStatus.textContent = "Suggestions loaded. Close this box to continue your recommendation.";
+      suggestionsStatus.textContent = "Suggestions loaded. You can continue working beside this panel.";
     } catch (error) {
       if (requestId !== suggestionsRequest || error.name === "AbortError") return;
       suggestionsStatus.textContent = error instanceof TypeError
@@ -116,13 +180,27 @@
   }
 
   suggestionsTrigger?.addEventListener("click", () => {
-    if (!suggestionsDialog) return;
-    if (!suggestionsDialog.open) suggestionsDialog.showModal();
+    if (!suggestionsPanel) return;
+    if (!suggestionsPanel.hidden) {
+      closeSuggestions();
+      return;
+    }
+    suggestionsPanel.hidden = false;
+    caseWorkspace?.classList.add("has-reference");
+    suggestionsTrigger.setAttribute("aria-expanded", "true");
+    suggestionsTrigger.textContent = "Hide suggestions";
+    document.getElementById("suggestions-title")?.focus();
     loadSuggestions();
   });
   retrySuggestions?.addEventListener("click", loadSuggestions);
-  document.getElementById("close-suggestions")?.addEventListener("click", () => suggestionsDialog?.close());
-  suggestionsDialog?.addEventListener("close", () => suggestionsTrigger?.focus({ preventScroll: true }));
+  document.getElementById("close-suggestions")?.addEventListener("click", closeSuggestions);
+  suggestionsPanel?.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !event.defaultPrevented) {
+      event.preventDefault();
+      closeSuggestions();
+    }
+  });
+  if (suggestionsPanel && !suggestionsPanel.hidden && suggestionsTrigger) suggestionsTrigger.textContent = "Hide suggestions";
 
   const documentText = document.getElementById("document-text");
   // Keep one immutable copy. Wrapping passages must never change stored offsets.
@@ -160,6 +238,38 @@
     fragment.appendChild(document.createTextNode(recordCharacters.slice(cursor).join("")));
     documentText.replaceChildren(fragment);
   }
+
+  // Chat evidence uses immutable Unicode-codepoint source offsets. Selecting
+  // a source range never changes candidate blackout data or the document text.
+  document.addEventListener("document-chat-locate-source", event => {
+    const { start, end, body_sha256: sourceHash } = event.detail || {};
+    if (!documentText || sourceHash !== heading?.dataset.documentHash || !inRecord({ start, end })) return;
+    const startUnits = recordCharacters.slice(0, start).join("").length;
+    const endUnits = recordCharacters.slice(0, end).join("").length;
+    const walker = document.createTreeWalker(documentText, NodeFilter.SHOW_TEXT);
+    let node;
+    let offset = 0;
+    let first = null;
+    let last = null;
+    while ((node = walker.nextNode())) {
+      const next = offset + node.textContent.length;
+      if (!first && startUnits >= offset && startUnits < next) first = { node, offset: startUnits - offset };
+      if (endUnits > offset && endUnits <= next) { last = { node, offset: endUnits - offset }; break; }
+      offset = next;
+    }
+    if (!first || !last) return;
+    const range = document.createRange();
+    range.setStart(first.node, first.offset);
+    range.setEnd(last.node, last.offset);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    documentText.focus({ preventScroll: true });
+    documentText.scrollIntoView({ block: "center" });
+    const bounds = range.getBoundingClientRect();
+    const viewport = documentText.getBoundingClientRect();
+    documentText.scrollTop += bounds.top - viewport.top - documentText.clientHeight / 3;
+  });
 
   const form = document.getElementById("assessment-form");
   if (!form) {
@@ -221,14 +331,14 @@
   let reasonReturnTarget = null;
   let appliedSelection = null;
   let dirty = Boolean(disposition() || rationale.value || redactions.length);
-  hasDraft = () => Boolean(disposition() || rationale.value.trim() || redactions.length
+  hasDraft = () => Boolean(chatDraft || chatBusy || disposition() || rationale.value.trim() || redactions.length
     || invalidStoredData || findingInputs.some(input => input.checked));
   confirmNavigation = message => {
     if (postingAssessment) {
-      status.textContent = "Submission is in progress. Wait for its result before leaving this record.";
+      status.textContent = "Submission is in progress. Wait for its result before leaving this document.";
       return false;
     }
-    return !hasDraft() || window.confirm(message || "Leave this record? Your unsubmitted entries will be cleared.");
+    return !hasDraft() || window.confirm(message || draftLeaveMessage());
   };
   let redactionHelpShown = disposition() === "declassify_with_redactions" || redactions.length > 0;
   const editedFields = new Set();
@@ -251,7 +361,7 @@
     const spans = [];
     for (const item of redactions) {
       if (!item || !Number.isInteger(item.start) || !Number.isInteger(item.end) || item.start < 0 || item.end <= item.start || item.end > recordCharacters.length) {
-        return "A candidate blackout is outside this record. Remove it and select the passage again.";
+        return "A candidate blackout is outside this document. Remove it and select the passage again.";
       }
       if (typeof item.reason !== "string" || !item.reason.trim() || item.reason.includes("\0") || characterLength(item.reason.trim()) > 300) {
         return "Give every candidate blackout a reason of 1–300 characters.";
@@ -287,8 +397,8 @@
     }
     if (!candidateError && redactionMode && !redactions.length && !findingInputs.some(input => input.checked)) {
       candidateError = findingInputs.length
-        ? "Select at least one supporting finding above, or select a passage in the record and add a candidate blackout with a reason."
-        : "Select a passage in the record, choose “Black out selected text,” and enter a reason. You can also reveal the supporting guidance to select a finding.";
+        ? "Select at least one supporting finding above, or select a passage in the document text and add a candidate blackout with a reason."
+        : "Select a passage in the document text, choose “Black out selected text,” and enter a reason. You can also reveal the supporting guidance to select a finding.";
     }
     const errors = [assessmentError, rationaleError, candidateError].filter(Boolean);
     rationale.minLength = minimum;
@@ -357,7 +467,7 @@
     redactionList.replaceChildren();
     if (!redactions.length) {
       const hint = document.createElement("small");
-      hint.textContent = "No candidate redactions yet. Highlight record text, right-click and choose “Black out selected text,” then give a reason.";
+      hint.textContent = "No candidate redactions yet. Highlight document text, right-click and choose “Black out selected text,” then give a reason.";
       redactionList.appendChild(hint);
     }
     redactions.forEach((item, index) => {
@@ -373,7 +483,7 @@
       locate.type = "button";
       locate.className = "redaction-locate";
       locate.textContent = "Locate";
-      locate.setAttribute("aria-label", `Locate candidate redaction ${index + 1} in the record`);
+      locate.setAttribute("aria-label", `Locate candidate redaction ${index + 1} in the document text`);
       locate.disabled = !inRecord(item);
       locate.addEventListener("click", () => {
         const mark = document.getElementById(`candidate-blackout-${index}`);
@@ -388,7 +498,7 @@
       quote.textContent = inRecord(item) ? recordCharacters.slice(item.start, item.end).join("") : "Invalid passage selection";
       const metadata = document.createElement("small");
       metadata.className = "redaction-item-meta";
-      metadata.textContent = `Record characters ${item?.start}–${item?.end}`;
+      metadata.textContent = `Document text characters ${item?.start}–${item?.end}`;
       const label = document.createElement("label");
       label.className = "redaction-reason-field";
       label.htmlFor = `candidate-reason-${index}`;
@@ -583,7 +693,7 @@
       submitButton.disabled = true;
       form.setAttribute("aria-busy", "true");
       if (sessionMessage) sessionMessage.hidden = true;
-      status.textContent = "Checking your sign-in and current case access before submission…";
+      status.textContent = "Checking your sign-in and current document access before submission…";
       let postStarted = false;
       let timeout = null;
       try {
@@ -598,7 +708,7 @@
           return;
         }
         if (response.status === 403 || response.status === 404) {
-          showSessionProblem("Your access to this case has changed. Your entries are still on this page, but they cannot be submitted with the current access. Inspect the current case or ask an administrator to check the assignment.", { retry: false });
+          showSessionProblem("Your access to this document has changed. Your entries are still on this page, but they cannot be submitted with the current access. Inspect the current document or ask an administrator to check the assignment.", { retry: false });
           return;
         }
         if (!response.ok) throw new Error("Session check unavailable");
@@ -609,7 +719,10 @@
           return;
         }
         if (!payload.can_submit) {
-          showSessionProblem("A recommendation has already been recorded for this case. Your entries are still here, but they have not replaced the submitted recommendation. Inspect the current case in a new tab.", { retry: false });
+          const reason = typeof payload.detail === "string" && payload.detail
+            ? payload.detail
+            : "A recommendation has already been recorded for this document. Your entries have not replaced it. Inspect the current document in a new tab.";
+          showSessionProblem(`${reason} Your entries are still on this page.`, { retry: false });
           return;
         }
         if (typeof payload.csrf_token !== "string" || !payload.csrf_token) throw new Error("Session token unavailable");
@@ -635,20 +748,20 @@
           window.clearTimeout(timeout);
           recordedSubmission = true;
           leaving = true;
-          status.textContent = "Recommendation saved. Opening the next case and its confirmation…";
+          status.textContent = "Recommendation saved. Opening the next document and its confirmation…";
           window.location.assign(destination.href);
           return;
         }
         if ((destination.origin === window.location.origin && destination.pathname === "/login") || submitted.status === 401 || submitted.status === 403) {
-          showSessionProblem("Your sign-in or verification changed during submission. Your entries are still here. Sign in again, then inspect the current case before retrying: a recommendation may already have been recorded.", { signIn: true });
+          showSessionProblem("Your sign-in or verification changed during submission. Your entries are still here. Sign in again, then inspect the current document before retrying: a recommendation may already have been recorded.", { signIn: true });
           return;
         }
         if (submitted.status === 404) {
-          showSessionProblem("Access to this case changed during submission. Your entries are still here. Inspect the current case or ask an administrator to check its assignment before retrying.");
+          showSessionProblem("Access to this document changed during submission. Your entries are still here. Inspect the current document or ask an administrator to check its assignment before retrying.");
           return;
         }
         if ([400, 409, 422].includes(submitted.status)) {
-          let explanation = "The server could not accept this recommendation. Inspect the current case before retrying.";
+          let explanation = "The server could not accept this recommendation. Inspect the current document before retrying.";
           if ((submitted.headers.get("content-type") || "").includes("text/html")) {
             const errorPage = new DOMParser().parseFromString(await submitted.text(), "text/html");
             const summary = errorPage.querySelector("#assessment-validation-summary")?.textContent.trim().replace(/\s+/g, " ");
@@ -657,11 +770,11 @@
           showSessionProblem(`${explanation} Your entries are still on this page.`);
           return;
         }
-        showSessionProblem("The submission result could not be verified. Your entries are still here. Inspect the current case before retrying: a recommendation may already have been recorded.");
+        showSessionProblem("The submission result could not be verified. Your entries are still here. Inspect the current document before retrying: a recommendation may already have been recorded.");
       } catch (_) {
         showSessionProblem(postStarted
-          ? "The connection ended before the submission result could be confirmed. Your entries are still here. Inspect the current case before retrying: a recommendation may already have been recorded."
-          : "The sign-in and case check could not be completed. Your entries are still here and nothing has been submitted. Check the connection and choose Retry submission.");
+          ? "The connection ended before the submission result could be confirmed. Your entries are still here. Inspect the current document before retrying: a recommendation may already have been recorded."
+          : "The sign-in and document check could not be completed. Your entries are still here and nothing has been submitted. Check the connection and choose Retry submission.");
       } finally {
         window.clearTimeout(timeout);
         submitPending = false;
@@ -717,12 +830,12 @@
   function captureSelection(reportError = false) {
     const selection = window.getSelection();
     if (!selection || selection.rangeCount !== 1 || selection.isCollapsed) {
-      if (reportError) redactionError("Select a specific passage in the record text first.");
+      if (reportError) redactionError("Select a specific passage in the document text first.");
       return null;
     }
     const range = selection.getRangeAt(0);
     if (!documentText.contains(range.startContainer) || !documentText.contains(range.endContainer)) {
-      if (reportError) redactionError("The selected text must be inside the record.");
+      if (reportError) redactionError("The selected text must be inside the document text.");
       return null;
     }
     const prefix = range.cloneRange();
@@ -732,14 +845,14 @@
     const selected = range.toString();
     const end = start + characterLength(selected);
     if (!selected.trim() || recordCharacters.slice(start, end).join("") !== selected) {
-      if (reportError) redactionError("Select record text rather than empty space or another part of the page.");
+      if (reportError) redactionError("Select document text rather than empty space or another part of the page.");
       return null;
     }
     return { start, end };
   }
 
   function selectionError(span) {
-    if (!inRecord(span)) return "Select a specific passage in the record text first.";
+    if (!inRecord(span)) return "Select a specific passage in the document text first.";
     if (span.end - span.start > 2000) return "Select a smaller, minimum-necessary passage of 2,000 characters or fewer.";
     if (redactions.some(item => inRecord(item) && span.start < item.end && span.end > item.start)) {
       return "That passage overlaps an existing candidate blackout. Remove the overlap first.";
@@ -877,14 +990,14 @@
     passageResults?.replaceChildren();
     redactionInteractionError = "";
     validate();
-    if (passageStatus) passageStatus.textContent = "Choose Find passage to search the record.";
+    if (passageStatus) passageStatus.textContent = "Choose Find passage to search the document text.";
   });
   document.getElementById("find-passage")?.addEventListener("click", () => {
     if (!passageQuery || !passageResults || !passageStatus) return;
     passageResults.replaceChildren();
     const query = passageQuery.value.trim();
     if (!query || characterLength(query) > 2000) {
-      passageStatus.textContent = "Enter an exact passage of 1–2,000 characters from the record.";
+      passageStatus.textContent = "Enter an exact passage of 1–2,000 characters from the document text.";
       passageQuery.focus();
       return;
     }
@@ -898,7 +1011,7 @@
       offset = found + 1;
     }
     if (!matches.length) {
-      passageStatus.textContent = "No exact match. Check spelling, capitalization and line breaks, or select text directly in the record.";
+      passageStatus.textContent = "No exact match. Check spelling, capitalization and line breaks, or select text directly in the document text.";
       return;
     }
     matches.slice(0, 20).forEach((span, index) => {

@@ -1,0 +1,13 @@
+{
+  "scope": "Coordinator-run test of the curated cloud/ relocation; not a model or AWS acceptance run.",
+  "command": ".venv interpreter from the original installed environment; pytest -q --tb=short -p no:cacheprovider against candidate/cloud",
+  "result": "passed",
+  "passed": 1344,
+  "subtests_passed": 12,
+  "skipped": 1,
+  "warnings": 1,
+  "seconds": 349.0,
+  "source_log_sha256": "66575bd76e879e1baac36ee1b2cf78455c0cc3615ef5de711b3f5693e1c8f79d",
+  "raw_log_included": false,
+  "evidence_basis": "Actual private integration-pytest.txt final summary, not a reconstructed execution."
+}

@@ -215,7 +215,9 @@ def test_failed_attempt_preserves_bundled_source_during_stale_cleanup(journal_da
     (fixtures / "upload_profiles.json").write_text("{}", encoding="utf-8")
     monkeypatch.setattr(db, "PROJECT_ROOT", tmp_path)
     assert db.seed_demo_documents(path) == 0
-    assert db.get_document("UNREFERENCED", path) is None
+    archived = db.get_document("UNREFERENCED", path)
+    assert archived["archived_training_edition"] is True
+    assert archived["body"] == "Stale unused fixture."
     assert db.get_document(SOURCE["document_id"], path)
     assert db.list_generation_attempts(tokens["alice"], path)[0]["status"] == "failed"
 

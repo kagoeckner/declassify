@@ -249,6 +249,38 @@ def test_question_validation_authentication_and_csrf_precede_inference(answer_wo
     asyncio.run(scenario())
 
 
+def test_administrator_cannot_open_or_generate_legacy_questions_but_keeps_owned_history(answer_workspace, monkeypatch):
+    def unexpected_model(*args, **kwargs):
+        pytest.fail("Administrator access reached inference")
+    monkeypatch.setattr(inference, "generate_answer", unexpected_model)
+    monkeypatch.setattr(inference, "generate_guidance_answer", unexpected_model)
+
+    async def scenario():
+        async with _client() as admin:
+            await _login(admin, "owner-admin")
+            token = admin.cookies.get("aegis_session")
+            generated = _generated()
+            earlier = db.record_generated_answer(token, document_id=DOCUMENT_ID, excerpt=EXCERPT,
+                question=QUESTION, prompt=generated.prompt, model=generated.model,
+                model_revision=generated.model_revision, output=ANSWER,
+                generation_settings={"test_double":True,"mode":"factual"},
+                elapsed_seconds=generated.elapsed_seconds, request_id="earlier-admin-answer-fixture")
+            page = await admin.get(f"/answers/{earlier['id']}")
+            assert page.status_code == 200 and ANSWER in page.text
+            assert "Ask another question" not in page.text and "Revise this question" not in page.text
+            before = db.list_generation_attempts(token)
+            for document_id in (DOCUMENT_ID, "missing"):
+                assert (await admin.get(f"/documents/{document_id}/ask")).status_code == 403
+                for mode in ("factual", "guidance"):
+                    denied = await admin.post(f"/documents/{document_id}/ask", data={
+                        "csrf_token":_csrf(page),"excerpt":EXCERPT,"question":QUESTION,"mode":mode})
+                    assert denied.status_code == 403 and ANSWER not in denied.text
+            assert db.list_generation_attempts(token) == before
+            assert db.get_owned_answer(token, earlier["id"])["output"] == ANSWER
+            assert db.verify_audit_chain()["valid"]
+    asyncio.run(scenario())
+
+
 def test_output_is_escaped_and_save_requires_csrf(answer_workspace, monkeypatch):
     monkeypatch.setattr(inference, "generate_answer", lambda *args, **kwargs: _generated("<script>alert('model')</script>"))
 

@@ -12,13 +12,15 @@ def sample_document(document_id: str = "TEST-001") -> dict:
         "id": document_id,
         "title": "Synthetic historical policy memorandum",
         "text": "This is synthetic training content with no operational information.",
-        "document_date": "1980-01-01",
-        "classification": "SANITIZED-SYNTHETIC",
+        "document_date": "2018-01-01",
+        "classification": "SECRET",
+        "original_classification": "SECRET",
         "originating_agency": "STATE",
         "equity_agencies": ["STATE"],
-        "markings": [],
+        "markings": ["SECRET"],
         "permanent_historical_value": True,
-        "review_type": "systematic",
+        "review_type": "MANDATORY_DECLASSIFICATION_REVIEW",
+        "review_packet": {"route": "MANDATORY_DECLASSIFICATION_REVIEW", "received": "2026-12-01"},
         "content_signals": [],
         "release_review": {"completed": False},
         "source_type": "synthetic",
@@ -153,6 +155,8 @@ def test_export_is_content_addressed(tmp_path):
     assert record["schema"] == "DeclassifyDecisionRecord/1.0"
     assert len(record["export_sha256"]) == 64
     assert "NOT FINAL DECLASSIFICATION" in record["prototype_warning"]
-    assert record["nara_review_metadata"]["SecurityClassification"] == "SANITIZED-SYNTHETIC"
+    assert record["nara_review_metadata"]["SecurityClassification"] == "SECRET"
     assert record["nara_review_metadata"]["ReviewAction"] == "Pending"
-    assert record["nara_review_metadata"]["ReviewDate"].isdigit()
+    assert record["nara_review_metadata"]["ReviewDate"] is None
+    assert record["nara_review_metadata"]["ReviewAgent"] is None
+    assert record["nara_review_metadata"]["Authority"] is None

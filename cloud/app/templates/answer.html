@@ -1,28 +1,33 @@
 {% extends "base.html" %}
 {% block title %}{{ 'Saved answer' if answer.saved_at else 'Review answer' }} · declassify{% endblock %}
+{% block page_class %}answer-page{% endblock %}
 {% block content %}
 {% set answer_mode = mode|default(answer.generation_settings.mode|default('historical')) %}
 {% set answer_support = support|default(answer.generation_settings.support|default({})) %}
 {% set saved_guidance = guidance_snapshot|default(answer.generation_settings.guidance|default({})) %}
+{% set chat_snapshot = answer.generation_settings.get('chat', {}) %}
+{% set response_kind = answer.generation_settings.get('response_kind', chat_snapshot.get('response_kind', 'model')) %}
+{% set application_reference = answer.generation_settings.get('actual_model_request', chat_snapshot.get('actual_model_request', true)) == false or response_kind in ['application_reference', 'guidance_reference', 'workflow_reference', 'site_help'] %}
 <div class="page-heading split-heading">
   <div>
     <a class="back-link" href="{{ answer_list_url }}">← Saved answers and drafts</a>
-    <div class="eyebrow">Record {{ answer.document_id }}</div>
+    <div class="eyebrow">Document {{ answer.document_id }}</div>
     <h1>{{ 'Saved answer' if answer.saved_at else 'Review your answer' }}</h1>
-    <p>This optional AI note is separate from your case recommendation. Check it against the source and any supporting quotations before relying on it.</p>
+    <p>This optional {{ 'reference' if application_reference else 'AI' }} note is separate from your document recommendation. Check it against the source and any supporting quotations before relying on it.</p>
   </div>
-  <div class="heading-actions"><a class="button secondary" href="{{ revise_url }}">Revise this question</a><a class="button secondary" href="{{ ask_url }}">Ask another question</a><a class="button secondary" href="{{ record_url }}">Return to record</a></div>
+  <div class="heading-actions">{% if user.role != 'admin' and not answer_read_only|default(false) %}<a class="button secondary" href="{{ revise_url }}">Revise this question</a><a class="button secondary" href="{{ ask_url }}">Ask another question</a>{% endif %}<a class="button secondary" href="{{ record_url }}">Return to document</a></div>
 </div>
+{% if answer_read_only|default(false) %}<p class="navigation-notice" id="archived-answer-notice"><strong>Earlier-edition document.</strong> This answer and its source remain available for your document history. New questions and revisions are disabled for this historical edition. Choose a current document from the <a href="/">Review queue</a> for new work.</p>{% endif %}
 <div class="two-column-form">
   <section class="panel">
-    <div class="eyebrow">{{ 'Guidance comparison' if answer_mode == 'guidance' else 'Factual question' if answer_mode == 'factual' else 'Earlier answer' }}</div>
+    <div class="eyebrow">{{ 'Conversation reply' if chat_snapshot else 'Guidance comparison' if answer_mode == 'guidance' else 'Factual question' if answer_mode == 'factual' else 'Earlier answer' }}</div>
     <h2>{{ answer.question }}</h2>
-    <div class="eyebrow">Model answer</div>
-    <pre class="rationale-text">{{ answer.output }}</pre>
+    <div class="eyebrow">{{ 'Application reference reply' if application_reference else 'Model answer' }}</div>
+    <pre class="rationale-text" id="answer-output">{{ answer.output }}</pre>
     {% if answer_support.status == 'supported' %}
     <section class="answer-support" aria-labelledby="answer-support-title">
       <h3 id="answer-support-title">Supporting quotations</h3>
-      {% if answer_support.record_quote %}<strong class="evidence-label">Exact quote from the record excerpt</strong><blockquote class="supporting-quote">{{ answer_support.record_quote }}</blockquote>{% endif %}
+      {% if answer_support.record_quote %}<strong class="evidence-label">Exact quote from the document excerpt</strong><blockquote class="supporting-quote">{{ answer_support.record_quote }}</blockquote>{% endif %}
       {% if answer_support.guidance_quote %}<strong class="evidence-label">Exact quote from the selected guidance</strong><blockquote class="supporting-quote">{{ answer_support.guidance_quote }}</blockquote>{% endif %}
       <p class="muted">These quotations match the saved source text. That match does not verify the model's reasoning or establish that a rule applies.</p>
     </section>
@@ -49,7 +54,23 @@
     <div class="eyebrow">Source excerpt</div>
     <h2>Check the supporting passage</h2>
     <pre class="rationale-text">{{ answer.excerpt }}</pre>
-    <a href="{{ record_url }}">Open source record</a>
+    <a href="{{ record_url }}">Open document source</a>
+    {% if chat_snapshot.get('references') %}
+    <section class="answer-chat-references" aria-labelledby="answer-chat-references-title">
+      <h2 id="answer-chat-references-title">Document, guidance and workflow sources</h2>
+      <p>These are the passages provided with this reply. {% if chat_snapshot.get('citation_status') == 'invalid_citations' %}The reply includes a reference that was not provided; verify its claims carefully.{% elif chat_snapshot.get('citations') %}The reply mentions {{ chat_snapshot.citations|join(', ') }}.{% else %}The reply did not identify a reference.{% endif %} Check its claims against the actual text.</p>
+      {% for reference in chat_snapshot.references %}
+      <details class="answer-chat-reference">
+        <summary>{{ reference.id }} · {{ reference.title }}</summary>
+        <p>{{ reference.kind|title }} reference</p>
+        <blockquote class="supporting-quote">{{ reference.text }}</blockquote>
+        {% if reference.source_sha256|default('') %}<small>Source hash <code>{{ reference.source_sha256[:16] }}…</code></small>{% endif %}
+        {% if reference.kind == 'document' %}<p><a href="{{ record_url }}#document-text">Open document source</a></p>
+        {% else %}{% set reader = reference.reader_url|default('', true)|string %}{% if reader.startswith('/guidance/') and '..' not in reader %}<p><a href="{{ reader }}" target="_blank" rel="noopener">Open {{ 'workflow guide' if reference.kind == 'workflow' else 'guidance source' }} ↗</a></p>{% endif %}{% endif %}
+      </details>
+      {% endfor %}
+    </section>
+    {% endif %}
     {% if saved_guidance %}
     <section class="saved-guidance">
       <div class="eyebrow">Selected guidance</div>
@@ -69,9 +90,8 @@
     <details>
       <summary>Answer details</summary>
       <p>Generated {{ answer.created_at|utc_timestamp }}</p>
-      <p>Model: {{ answer.model }}</p>
-      <p>Model revision: {{ answer.model_revision }}</p>
-      <p>Response time: {{ '%.2f'|format(answer.elapsed_seconds) }} seconds, excluding model startup.</p>
+      {% if application_reference %}<p>Prepared directly from application guidance or workflow references. No model was called.</p>{% else %}<p>Model: {{ answer.model }}</p><p>Model revision: {{ answer.model_revision }}</p>{% endif %}
+      {% if not application_reference %}<p>Response time: {{ '%.2f'|format(answer.elapsed_seconds) }} seconds, excluding model startup.</p>{% endif %}
     </details>
   </section>
 </div>

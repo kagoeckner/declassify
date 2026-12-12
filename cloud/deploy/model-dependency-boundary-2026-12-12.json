@@ -1,0 +1,674 @@
+{
+  "schema_version": 1,
+  "review_id": "model-advisory-containment-2026-12-12",
+  "scope": "Configured nonstreaming chat only; known package advisories remain installed.",
+  "versions": {
+    "agent-detector": "2.0.0",
+    "aiohappyeyeballs": "2.7.1",
+    "aiohttp": "3.14.5",
+    "aiosignal": "1.4.0",
+    "annotated-doc": "0.0.6",
+    "annotated-types": "0.8.0",
+    "anthropic": "2.8.0",
+    "anyio": "4.16.0",
+    "apache-tvm-ffi": "0.1.16",
+    "astor": "0.8.1",
+    "attrs": "26.1.0",
+    "av": "19.0.2",
+    "azure-core": "1.41.0",
+    "azure-identity": "1.27.0",
+    "azure-storage-blob": "12.31.1",
+    "blake3": "1.0.11",
+    "boto3": "1.44.3",
+    "botocore": "1.44.3",
+    "cachetools": "8.0.0",
+    "cbor2": "6.3.0",
+    "certifi": "2026.10.23",
+    "cffi": "2.1.1",
+    "charset-normalizer": "3.5.2",
+    "click": "8.5.1",
+    "cloudpickle": "3.1.2",
+    "compressed-tensors": "0.17.0",
+    "contourpy": "1.4.0",
+    "cryptography": "50.0.2",
+    "cycler": "0.12.1",
+    "datasets": "5.2.0",
+    "depyf": "0.20.0",
+    "detect-installer": "0.2.1",
+    "dill": "0.4.1",
+    "dnspython": "2.9.2",
+    "docstring-parser": "0.18.0",
+    "einops": "0.8.2",
+    "email-validator": "2.4.0",
+    "fastapi": "0.136.3",
+    "fastapi-cli": "0.0.34",
+    "fastapi-cloud-cli": "0.28.0",
+    "fastar": "0.12.0",
+    "filelock": "4.2.10",
+    "fonttools": "4.68.0",
+    "frozenlist": "1.8.0",
+    "fsspec": "2026.9.0",
+    "google-api-core": "2.44.0",
+    "google-auth": "2.62.2",
+    "google-cloud-core": "2.8.0",
+    "google-cloud-storage": "3.17.1",
+    "google-crc32c": "1.9.0",
+    "google-resumable-media": "2.11.0",
+    "googleapis-common-protos": "1.76.0",
+    "grpcio": "1.85.1",
+    "h11": "0.16.0",
+    "hf-xet": "1.8.0",
+    "httpcore": "1.0.9",
+    "httpcore2": "2.16.0",
+    "httptools": "0.9.0",
+    "httpx": "0.28.1",
+    "httpx2": "2.16.0",
+    "huggingface-hub": "2.4.0",
+    "humanize": "4.17.0",
+    "idna": "3.20",
+    "ijson": "3.6.0",
+    "intel-cmplr-lib-ur": "2024.2.1",
+    "intel-openmp": "2024.2.1",
+    "interegular": "0.3.3",
+    "isodate": "0.7.2",
+    "jinja2": "3.1.6",
+    "jiter": "0.19.0",
+    "jmespath": "1.1.0",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "kiwisolver": "1.5.1",
+    "lark": "1.2.2",
+    "llguidance": "1.7.6",
+    "llvmlite": "0.47.0",
+    "lm-format-enforcer": "0.11.3",
+    "loguru": "0.8.0",
+    "markdown-it-py": "4.3.0",
+    "markupsafe": "3.0.4",
+    "matplotlib": "3.11.2",
+    "mcp": "2.3.0",
+    "mcp-types": "2.3.0",
+    "mdurl": "0.1.2",
+    "mistral-common": "1.13.1",
+    "model-hosting-container-standards": "0.1.16",
+    "mpmath": "1.3.0",
+    "msal": "1.39.0",
+    "msal-extensions": "1.3.1",
+    "msgspec": "0.22.0",
+    "multidict": "7.2.1",
+    "multiprocess": "0.70.19",
+    "narwhals": "2.28.0",
+    "networkx": "3.7",
+    "ninja": "1.13.2",
+    "numba": "0.65.0",
+    "numpy": "2.3.5",
+    "openai": "3.51.0",
+    "opencv-python-headless": "5.0.0.93",
+    "opentelemetry-api": "1.45.2",
+    "opentelemetry-exporter-http-transport": "0.66b2",
+    "opentelemetry-exporter-otlp": "1.45.2",
+    "opentelemetry-exporter-otlp-common": "0.66b2",
+    "opentelemetry-exporter-otlp-proto-common": "1.45.2",
+    "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+    "opentelemetry-exporter-otlp-proto-http": "1.45.2",
+    "opentelemetry-proto": "1.45.2",
+    "opentelemetry-sdk": "1.45.2",
+    "opentelemetry-semantic-conventions": "0.66b2",
+    "opentelemetry-semantic-conventions-ai": "0.5.1",
+    "orjson": "3.13.0",
+    "oss-harmony": "0.0.12",
+    "outlines-core": "0.2.14",
+    "packaging": "26.3",
+    "pandas": "3.1.1",
+    "partial-json-parser": "0.2.1.1.post7",
+    "pillow": "13.0.0",
+    "pip": "26.3",
+    "plotly": "7.1.0",
+    "prometheus-client": "0.26.0",
+    "prometheus-fastapi-instrumentator": "8.1.0",
+    "propcache": "0.5.4",
+    "proto-plus": "1.29.0",
+    "protobuf": "7.36.2",
+    "psutil": "7.2.2",
+    "py-cpuinfo": "9.0.0",
+    "pyarrow": "26.0.1",
+    "pyasn1": "0.6.5",
+    "pyasn1-modules": "0.4.2",
+    "pybase64": "1.5.2",
+    "pycountry": "26.2.16",
+    "pycparser": "3.12",
+    "pydantic": "2.14.3",
+    "pydantic-core": "2.50.4",
+    "pydantic-extra-types": "2.11.1",
+    "pydantic-settings": "2.16.3",
+    "pygments": "2.21.0",
+    "pyjwt": "2.15.1",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "2.9.0.post0",
+    "python-dotenv": "1.2.4",
+    "python-json-logger": "4.2.0",
+    "python-multipart": "0.0.33",
+    "pyyaml": "6.0.3",
+    "pyzmq": "27.3.0",
+    "referencing": "0.37.0",
+    "regex": "2026.11.15",
+    "requests": "2.34.2",
+    "rich": "15.0.0",
+    "rich-toolkit": "0.20.6",
+    "rignore": "0.8.1",
+    "rpds-py": "2026.9.1",
+    "runai-model-streamer": "0.17.3",
+    "runai-model-streamer-azure": "0.17.3",
+    "runai-model-streamer-gcs": "0.17.3",
+    "runai-model-streamer-s3": "0.17.3",
+    "s3transfer": "0.19.3",
+    "safetensors": "0.8.0",
+    "scipy": "1.18.1",
+    "seaborn": "0.13.2",
+    "sentencepiece": "0.2.3",
+    "sentry-sdk": "2.75.0",
+    "setproctitle": "1.3.8",
+    "setuptools": "78.1.1",
+    "shellingham": "1.5.4",
+    "six": "1.17.0",
+    "sniffio": "1.3.1",
+    "soundfile": "0.14.0",
+    "soxr": "1.1.0",
+    "sse-starlette": "3.7.0",
+    "starlette": "1.10.0",
+    "supervisor": "4.3.0",
+    "sympy": "1.14.0",
+    "tiktoken": "0.14.0",
+    "tokenizers": "0.23.3",
+    "torch": "2.14.0+cpu",
+    "torchaudio": "2.11.1+cpu",
+    "torchcodec": "0.17.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "tqdm": "4.70.1",
+    "transformers": "5.22.2",
+    "triton": "3.8.0+cpu",
+    "truststore": "0.10.5",
+    "typer": "0.29.1",
+    "typing-extensions": "4.16.0",
+    "typing-inspection": "0.4.5",
+    "urllib3": "2.8.0",
+    "uvicorn": "0.54.0",
+    "uvloop": "0.23.0",
+    "vllm": "0.34.0+cpu",
+    "watchfiles": "1.3.0",
+    "websockets": "17.4",
+    "xgrammar": "0.2.8",
+    "xxhash": "4.1.0",
+    "yarl": "1.25.1"
+  },
+  "sources": {
+    "fastapi/responses.py": {
+      "distribution": "fastapi",
+      "sha256": "04cec9b6267f1b88f667b42f1d4cd5d4ab593e78cea027d7df946a6179590e1d"
+    },
+    "starlette/requests.py": {
+      "distribution": "starlette",
+      "sha256": "86da15ffa9b425831728bde97a8d56f5f80156dfa701ff1aff891e0882820454"
+    },
+    "starlette/responses.py": {
+      "distribution": "starlette",
+      "sha256": "bdc555b820c2f4c433c06895c00fbf915ddc3fdd20f3388e99996b0c1d08e228"
+    },
+    "vllm/entrypoints/launchers/app.py": {
+      "distribution": "vllm",
+      "sha256": "edb09bc78527440a037fd077b11e98971c7376a9380afe7e918c8c0d1ad88ec2"
+    },
+    "vllm/entrypoints/openai/chat_completion/api_router.py": {
+      "distribution": "vllm",
+      "sha256": "dba087f61dd7accc90999bd303123a0c407e5c617cf5a3a7a7974c1314d2392a"
+    },
+    "vllm/entrypoints/serve/exception_handling/__init__.py": {
+      "distribution": "vllm",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "vllm/entrypoints/serve/exception_handling/error_response.py": {
+      "distribution": "vllm",
+      "sha256": "66f9eee71606efaf478aca09e271abeefe952f94f3c2d71dd5d697b121831481"
+    },
+    "vllm/entrypoints/serve/exception_handling/handlers/__init__.py": {
+      "distribution": "vllm",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "vllm/entrypoints/serve/exception_handling/handlers/exception.py": {
+      "distribution": "vllm",
+      "sha256": "20a933aab30e36fd72c03f07915625fceaf76651314a0686c6e23416c389b4f6"
+    },
+    "vllm/entrypoints/serve/exception_handling/handlers/http.py": {
+      "distribution": "vllm",
+      "sha256": "ae710c07f319f56e105a8d143300b0d1042ab4cdedc437da2c7dd88df21e5a18"
+    },
+    "vllm/entrypoints/serve/exception_handling/handlers/validation.py": {
+      "distribution": "vllm",
+      "sha256": "ed14c81cc5685c7521ed1b5b8c51b4e7a5de05d2fb6310e7a3faa3d31548cca0"
+    },
+    "vllm/entrypoints/serve/exception_handling/handlers/vllm_error.py": {
+      "distribution": "vllm",
+      "sha256": "6d5e4872a1d7cb0d5366fbf3180bcf5eda1e9d6739301770200414a92e268346"
+    },
+    "vllm/entrypoints/serve/exception_handling/register.py": {
+      "distribution": "vllm",
+      "sha256": "8a023f5c066a7b1bc291535450c47c62cae9d9747a6f08a48c3431092393af17"
+    },
+    "vllm/entrypoints/serve/exception_handling/utils.py": {
+      "distribution": "vllm",
+      "sha256": "17b0d5af7feac26d9a5cbace604b480471a526bbb41eba1ceea806e0fc94956e"
+    },
+    "vllm/entrypoints/serve/middleware/__init__.py": {
+      "distribution": "vllm",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "vllm/entrypoints/serve/middleware/authenticate.py": {
+      "distribution": "vllm",
+      "sha256": "ceb576aa3c053a5bcf145cfbe3f81def0f7213480c4aa1531fc4c00e32955225"
+    },
+    "vllm/entrypoints/serve/middleware/log_response.py": {
+      "distribution": "vllm",
+      "sha256": "79d1a8111c2b19bcd2f110224acb2346caccd829557c61d8c25f3a98b7c66df8"
+    },
+    "vllm/entrypoints/serve/middleware/register.py": {
+      "distribution": "vllm",
+      "sha256": "cff2d2c00e16f45a942eb1c1ef591834cb58d34ec9eefb3269f9134c4b1087bf"
+    },
+    "vllm/entrypoints/serve/middleware/x_request_id.py": {
+      "distribution": "vllm",
+      "sha256": "bf734587c7a23edbfa3276f6466a5168ab7ae5d5e94c1eeccb4949737f39872a"
+    },
+    "vllm/entrypoints/serve/utils/api_utils.py": {
+      "distribution": "vllm",
+      "sha256": "a7a048dc24f7ec454a3c45cea7d6fb80dcafeef2e22e3b0112ba3b24d5ad728d"
+    },
+    "/opt/declassify/helpers/model_entrypoint.py": {
+      "distribution": null,
+      "sha256": "18ffb0e8217cb7376d6ed83c8661d23ed3f08c846a2885c208811e66af1dd02c"
+    },
+    "vllm/entrypoints/serve/elastic_ep/middleware.py": {
+      "distribution": "vllm",
+      "sha256": "1c563de2af83d64a624a719091dc1dcc8ba130feca3eedf8f994544e20e75e45"
+    },
+    "vllm/entrypoints/serve/sagemaker/api_router.py": {
+      "distribution": "vllm",
+      "sha256": "944815f501fefbf57d1b0127fe9097c79405701cf20d4fad092080eb43e1ceb4"
+    },
+    "vllm/plugins/endpoint_plugins/interface.py": {
+      "distribution": "vllm",
+      "sha256": "b4acdb222013594d84503bede1fe3f182503f34551a6c2798a8278a93bf36110"
+    },
+    "model_hosting_container_standards/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "3ff3d8d8e25d4152af82d8312c6572e56b89182eaa226dee6305107696cb987d"
+    },
+    "model_hosting_container_standards/common/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "869dcd21187ca1eb3c15a2e2df88be8df5b55e92a65833f915dfeb2c903ece56"
+    },
+    "model_hosting_container_standards/common/custom_code_ref_resolver/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "e7397ae05e012c3c35a86a41ab8bafbe8b0c1d66da59f57cc55a07cfb3fde0e3"
+    },
+    "model_hosting_container_standards/common/custom_code_ref_resolver/file_loader.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "fc4389bc3f27bf162677c5bd4d8294974588e5bc38b6b42acab06a38398898e4"
+    },
+    "model_hosting_container_standards/common/custom_code_ref_resolver/function_loader.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "c22db74f484329a0d13bea15be296abc65d7dba5dcaa1717519efa420b97eb37"
+    },
+    "model_hosting_container_standards/common/custom_code_ref_resolver/module_loader.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "47e83d6cd0ceabbdf91f2ac05f69bf7cce347c9c93fb91c1d92f5e22143aec6b"
+    },
+    "model_hosting_container_standards/common/dependency_manager.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "4def2ec288d78905a6afd2b0975244dd199820d0ff2b35dc9cf25c597573c752"
+    },
+    "model_hosting_container_standards/common/fastapi/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "8b6e579ddd2a11760b68c0d22e1c9e508c2f1dacf820bd7e12e9349177864147"
+    },
+    "model_hosting_container_standards/common/fastapi/config.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "bda57e9c26d880c495ee138804618f2c48b8f9c41956d06109f48294a4019abc"
+    },
+    "model_hosting_container_standards/common/fastapi/middleware/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "786c81ce90a41c602a5f466f2f2499589c22676a7a37d71fa7f040a07c8413d4"
+    },
+    "model_hosting_container_standards/common/fastapi/middleware/core.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "0a8c5df31f0acdfdea523eed7229b31ddd89cd241ac9fad23e9424833030c989"
+    },
+    "model_hosting_container_standards/common/fastapi/middleware/decorators.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "3a690069cc275f17bee11e9bfc1e8ca50648dbb5d91ef3fcab36ddb1dcef4130"
+    },
+    "model_hosting_container_standards/common/fastapi/middleware/registry.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "7b65ecd217b0420cb97fc983cfe8b8ad4f35350f8cdfeee3afafaf9cde50aded"
+    },
+    "model_hosting_container_standards/common/fastapi/middleware/source/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "0678b39a31bf26382e7ea54e60563692f52fa1156a41414f691c69be307c58ce"
+    },
+    "model_hosting_container_standards/common/fastapi/middleware/source/base.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "dcc07fae51e229fce126aff90ffa462dabf0f65d23dc12745e339d9bb5b45e21"
+    },
+    "model_hosting_container_standards/common/fastapi/middleware/source/decorator_loader.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "2e7998fe1abe1237c4aeb4229fc3c37a8f226d6d0423d4a8abd915115e4d888d"
+    },
+    "model_hosting_container_standards/common/fastapi/middleware/source/environment_loader.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "4c7df05f4d16564c95514c027a6712380566251b597af4a35333cc76338018f4"
+    },
+    "model_hosting_container_standards/common/fastapi/routing.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "50af4007d345ab801264ce5441efd3d2997c83a3143991948c8a05f99ca8ca2e"
+    },
+    "model_hosting_container_standards/common/fastapi/utils.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "f4af53e31e4df4dedf480359155399caede5bdde7b2549d3a0cbb08dbb8e14a7"
+    },
+    "model_hosting_container_standards/common/handler/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "7c52b4b10c9a5ef039e76f0af20485b0016206d3a55c2920874a9fb55b1114a0"
+    },
+    "model_hosting_container_standards/common/handler/decorators.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "9c7c04d21291a8b0fb1c3251e59a38a7684612a653ab5c5fd25e8bfd8fab4f08"
+    },
+    "model_hosting_container_standards/common/handler/registry.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "c09d71e5d6a6dadb16ab68a2adffc0a704474ec290f0c7dc19f20450d32bd3d3"
+    },
+    "model_hosting_container_standards/common/handler/resolver.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "5286aa825c735bd000a7f3c21c0f351de34dfef3a7578c55b985fa170da87a0a"
+    },
+    "model_hosting_container_standards/common/handler/spec/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "43a1a0f081b72ef95d6232cd53c17a3adb4fc3cccf8002b6d7248717394a4007"
+    },
+    "model_hosting_container_standards/common/handler/spec/parser.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "cab12d43c53be0189d848080705aa4957dcc8611f2a0db433a66247dceb0e2b8"
+    },
+    "model_hosting_container_standards/common/transforms/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "model_hosting_container_standards/common/transforms/base_api_transform.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "b5a6d1a38d58c0e5c077b9eea23e1c811cf4807291356124f3543e6c38824b17"
+    },
+    "model_hosting_container_standards/common/transforms/base_api_transform2.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "6334952925ad2455614177be53ff68d4ba8463c4e98179e19c0cc42834c63062"
+    },
+    "model_hosting_container_standards/common/transforms/base_factory.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "8f985e429ebcfe71386a564c627a796e86fe32431c44ca79178057ce66aa41b7"
+    },
+    "model_hosting_container_standards/common/transforms/defaults_config.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "1228c087a2470ddcc38f2355556432d36c6dc056bb82169b0e36cbc2d5897f35"
+    },
+    "model_hosting_container_standards/common/transforms/utils.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "33695854a89c242fd9d92147d1a0510700c8072dec6f3ff784648efbd6cc082a"
+    },
+    "model_hosting_container_standards/config.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "dda88eb771819b0297453e6668fe8ed0d6a7d70d328463a0c9ba81ded1f37b96"
+    },
+    "model_hosting_container_standards/exceptions.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "5e852f561c4f4a5cb01a72b9243d939bc05d2d18c359f6bad6654b6507ff07dc"
+    },
+    "model_hosting_container_standards/logging_config.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "ee605449364ced81bf8f8a694dd8c6b2899a8b3de0f6c7bf8ffd3a1a37f11d43"
+    },
+    "model_hosting_container_standards/sagemaker/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "71b66f5d62a8ed37e43e2c1fb55644c61224228f241a006629e5cf81a720bb09"
+    },
+    "model_hosting_container_standards/sagemaker/config.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "1f95f63af104cf13883d5b43a809289f972af6d2c45d19853a2f622f97dfa927"
+    },
+    "model_hosting_container_standards/sagemaker/handler_resolver.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "a4616501c52f647b1a088c8bf0e7414b28c98954d5ffae8ca0904997326380a7"
+    },
+    "model_hosting_container_standards/sagemaker/lora/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "ee54ff5151cab1d16ca0182fc65d9f77e8afb9457d9b7ddfc8ddb3d768e10eaa"
+    },
+    "model_hosting_container_standards/sagemaker/lora/base_lora_api_transform.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "589718f579d73c5dfae09c051c59f307056777a64cf59aee2c9b106c8d2bc497"
+    },
+    "model_hosting_container_standards/sagemaker/lora/constants.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "307fb4709c2c1dd7391483e4631ac6e138cb2ecd78217f825cb63939f5bc1107"
+    },
+    "model_hosting_container_standards/sagemaker/lora/factory.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "bd4db0a01fb37ebc990665393ad77e2a075780db3168384d5fd1c299cdfdee4f"
+    },
+    "model_hosting_container_standards/sagemaker/lora/models/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "fcf48e5052ea170467d8e7ff8cab10c328dedace449911bec015ee2e1966c674"
+    },
+    "model_hosting_container_standards/sagemaker/lora/models/request.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "0c44ea313057a083f3d5ce469fd8e5c567b611ecbaac35eda4cef20ecb2c1b3c"
+    },
+    "model_hosting_container_standards/sagemaker/lora/models/transform.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "b7ca5a88c52cf48c9214a91da93faa5df0742c7bd39f678d74a2c8fedb7cfd34"
+    },
+    "model_hosting_container_standards/sagemaker/lora/routes.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "5799abecb6ccf0d6b769978c7dab237efec06385e64cbd4fd38f9fbf870ee282"
+    },
+    "model_hosting_container_standards/sagemaker/lora/transforms/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "65e4fcdcdf5bc481aefd030f57e393c7948733ad22be129711eac2d24898320d"
+    },
+    "model_hosting_container_standards/sagemaker/lora/transforms/inject_to_body.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "3945c29c554e1569b226985702c3d15778ee025cd90a94192ec04a57b93cf764"
+    },
+    "model_hosting_container_standards/sagemaker/lora/transforms/register.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "ec51758028f6dc94deff8a87ed2459ce9eb062283f9fafeaa6b98699ad1a5c4c"
+    },
+    "model_hosting_container_standards/sagemaker/lora/transforms/unregister.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "3ce0337abf4145f55ec0d0b702d2564503a6e764c312b3da10b43efa887a4097"
+    },
+    "model_hosting_container_standards/sagemaker/lora/utils.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "23f504ea536b5aaa7c536595c7a9926147800076b0aa1e7f6bbff873fc112bcf"
+    },
+    "model_hosting_container_standards/sagemaker/sagemaker_loader.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "531820372f199d5cff1263aea8878b1b599f0777d31f9d795c0421b19fce8be0"
+    },
+    "model_hosting_container_standards/sagemaker/sagemaker_router.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "54899da6ea33af0c79b16b0f40dfa7b1931d375ade5e8295a28f4cf5fca85320"
+    },
+    "model_hosting_container_standards/sagemaker/sessions/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "55b6332a30bc74fdeb9b7cbf3b1a9d43494f5d584c37b82d15e69211ed74d3d7"
+    },
+    "model_hosting_container_standards/sagemaker/sessions/close_session.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "876becbf4068416ff7bf389b4f96ed5999bc60f9e734854f00bae5642987937b"
+    },
+    "model_hosting_container_standards/sagemaker/sessions/create_session.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "59d453965e4e2cdf53ec01603c7759de9e2a82d6e65127f4ea25ac28265faf3a"
+    },
+    "model_hosting_container_standards/sagemaker/sessions/handlers.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "9a2cd73340e64f30eab81a1dace637450a35a017f81b40012cc5cf2b7582afa1"
+    },
+    "model_hosting_container_standards/sagemaker/sessions/manager.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "278624bbc5448cf20d5762776da54c4c6c4344a72638582c4a780832068a72e3"
+    },
+    "model_hosting_container_standards/sagemaker/sessions/models.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "41f8b7bacbe4aebf473b10aeeec4ab2115236fc2e146b511d7157e842c461a18"
+    },
+    "model_hosting_container_standards/sagemaker/sessions/transform.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "556d21b57ac496105e94ae3dc80bb2269cfd4638b446ec814ee87ae5feedbfdf"
+    },
+    "model_hosting_container_standards/sagemaker/sessions/utils.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "f12bfa7ee1978abd0860ad3d0cc42f2884dc80f311d59d6e3d48a1f582fbc4c5"
+    },
+    "model_hosting_container_standards/supervisor/__init__.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "9f018311a4ea7d837399348c038631a0705147a8e1f68b58a144a50d468e00ff"
+    },
+    "model_hosting_container_standards/supervisor/generator.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "7167a8f28cf2b2205578f8eed214308817e38c9f816d1c2f53d3a1d1123ba842"
+    },
+    "model_hosting_container_standards/supervisor/models.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "5596c6b1927f95fba2798be3cc2f9bbd5da35200523ed10f2aea6cccc89c9e16"
+    },
+    "model_hosting_container_standards/supervisor/scripts/generate_supervisor_config.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "9e96da53480327bdb7cbacf6657ba304405c482108da12be8a60ad91f8d056fa"
+    },
+    "model_hosting_container_standards/supervisor/scripts/standard_supervisor.py": {
+      "distribution": "model-hosting-container-standards",
+      "sha256": "393d5b66c0078b924398914af3c29c12883d0df02e7bf7adba96c2fdca86ee92"
+    }
+  },
+  "directories": {
+    "/tmp": {
+      "uid": 10002,
+      "gid": 10002,
+      "mode": 448,
+      "is_directory": true,
+      "symlink": false,
+      "readonly": false
+    },
+    "/tmp/vllm-cache": {
+      "uid": 10002,
+      "gid": 10002,
+      "mode": 448,
+      "is_directory": true,
+      "symlink": false,
+      "readonly": false
+    },
+    "/tmp/cache": {
+      "uid": 10002,
+      "gid": 10002,
+      "mode": 448,
+      "is_directory": true,
+      "symlink": false,
+      "readonly": false
+    },
+    "/tmp/hf-home": {
+      "uid": 10002,
+      "gid": 10002,
+      "mode": 448,
+      "is_directory": true,
+      "symlink": false,
+      "readonly": false
+    },
+    "/tmp/torch-inductor": {
+      "uid": 10002,
+      "gid": 10002,
+      "mode": 448,
+      "is_directory": true,
+      "symlink": false,
+      "readonly": false
+    },
+    "/run/vllm-triton": {
+      "uid": 10002,
+      "gid": 10002,
+      "mode": 448,
+      "is_directory": true,
+      "symlink": false,
+      "readonly": false
+    },
+    "/model": {
+      "uid": 0,
+      "gid": 10002,
+      "mode": 488,
+      "is_directory": true,
+      "symlink": false,
+      "readonly": true
+    }
+  },
+  "environment": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "VLLM_NO_USAGE_STATS": "1",
+    "DO_NOT_TRACK": "1",
+    "VLLM_CACHE_ROOT": "/tmp/vllm-cache",
+    "XDG_CACHE_HOME": "/tmp/cache",
+    "HF_HOME": "/tmp/hf-home",
+    "TORCHINDUCTOR_CACHE_DIR": "/tmp/torch-inductor",
+    "TRITON_CACHE_DIR": "/run/vllm-triton",
+    "TMPDIR": "/run/vllm-triton",
+    "VLLM_DEBUG_LOG_API_SERVER_RESPONSE": null,
+    "VLLM_PLUGINS": null,
+    "CUSTOM_FASTAPI_PING_HANDLER": null,
+    "CUSTOM_FASTAPI_INVOCATION_HANDLER": null,
+    "CUSTOM_PRE_PROCESS": null,
+    "CUSTOM_POST_PROCESS": null,
+    "CUSTOM_FASTAPI_MIDDLEWARE_THROTTLE": null,
+    "CUSTOM_FASTAPI_MIDDLEWARE_PRE_POST_PROCESS": null,
+    "CUSTOM_SCRIPT_FILENAME": null,
+    "SAGEMAKER_MODEL_PATH": null,
+    "SAGEMAKER_ENABLE_STATEFUL_SESSIONS": null
+  },
+  "vllm_entrypoints": [
+    [
+      "vllm.general_plugins",
+      "lora_filesystem_resolver",
+      "vllm.plugins.lora_resolvers.filesystem_resolver:register_filesystem_resolver"
+    ],
+    [
+      "vllm.general_plugins",
+      "lora_hf_hub_resolver",
+      "vllm.plugins.lora_resolvers.hf_hub_resolver:register_hf_hub_resolver"
+    ]
+  ],
+  "expected_host_scope": {
+    "configured_image": "vllm/vllm-openai-cpu@sha256:b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4",
+    "user": "10002:10002",
+    "read_only_rootfs": true,
+    "published_ports": [],
+    "networks": [
+      {
+        "name": "declassify_inference",
+        "internal": true
+      }
+    ],
+    "model_mount_readonly": true,
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "reviewed_entrypoint": true,
+    "empty_command": true,
+    "no_new_privileges": true,
+    "cap_drop_all": true
+  }
+}

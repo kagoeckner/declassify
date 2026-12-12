@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import UTC, datetime
 import re
 
 from fastapi.testclient import TestClient
@@ -46,7 +47,7 @@ def test_health_reports_no_external_ai_and_valid_audit():
 def test_initial_recommendation_routes_and_loads_next_document():
     with TestClient(app) as client:
         _login(client)
-        document = next(item for item in db.list_documents() if not item["equity_agencies"])
+        document = next(item for item in db.list_documents() if not item["equity_agencies"] and item["review_type"] == "AUTOMATIC" and item["status"] == "new")
         page = client.get(f"/documents/{document['id']}")
         assert page.status_code == 200
         assert "Recommend a disposition" in page.text
@@ -67,8 +68,9 @@ def test_initial_recommendation_routes_and_loads_next_document():
         assert db.get_latest_decision(document["id"])["action"] == "human_review"
         tracked = client.get(f"/documents/{document['id']}")
         assert "Analyst recommendation submitted" in tracked.text
-        assert "Read-only case tracking" in tracked.text
-        assert "The receiving authority must review it" in tracked.text
+        assert "Read-only document tracking" in tracked.text
+        assert "The receiving authority must apply the process and authority for this document" in tracked.text
+        assert "the platform does not approve a declassification, exemption or release" in tracked.text
         assert "Record candidate disposition" not in tracked.text
 
 
@@ -87,12 +89,12 @@ def test_state_changing_request_rejects_bad_csrf():
         assert response.status_code == 403
 
 
-def test_external_equity_waits_for_internal_dod_adjudication():
+def test_internal_recommendation_does_not_clear_external_equities():
     with TestClient(app) as client:
         _login(client)
         documents = db.list_documents()
-        no_equity = next(item for item in documents if item["status"] == "new" and not item["equity_agencies"])
-        with_equity = next(item for item in documents if item["status"] == "new" and item["equity_agencies"])
+        no_equity = next(item for item in documents if item["status"] == "new" and not item["equity_agencies"] and item["review_type"] == "AUTOMATIC")
+        with_equity = next(item for item in documents if item["status"] == "new" and item["equity_agencies"] and item["review_type"] == "AUTOMATIC")
 
         ordinary_page = client.get(f"/documents/{no_equity['id']}?show_recommendation=1")
         assert "Refer to external agency" not in ordinary_page.text
@@ -114,9 +116,10 @@ def test_external_equity_waits_for_internal_dod_adjudication():
 
         equity_page = client.get(f"/documents/{with_equity['id']}?show_recommendation=1")
         assert "Refer to external agency" not in equity_page.text
-        assert "External equities tagged for later routing" in equity_page.text
-        assert "Internal DoD adjudication comes first" in equity_page.text
-        assert "Why the system suggests this" in equity_page.text
+        assert "External equities require coordinated review" in equity_page.text
+        assert "does not close an equity, create a referral postponement or authorize release" in equity_page.text
+        assert "AI suggested disposition" in equity_page.text
+        assert "Separate process and authority checks" in equity_page.text
         assert "Exact age eligibility" not in equity_page.text
         assert "Do not refer this other-agency" not in equity_page.text
 
@@ -134,13 +137,14 @@ def test_external_equity_waits_for_internal_dod_adjudication():
         assert db.get_latest_decision(with_equity["id"])["action"] == "declassify_candidate"
         tracked = client.get(f"/documents/{with_equity['id']}")
         assert "Awaiting internal DoD reviewer" in tracked.text
-        assert "follows internal DoD adjudication" in tracked.text
+        assert "Coordinated external-equity review" in tracked.text
+        assert "The prototype&#39;s next internal step does not close these equities" in tracked.text or "The prototype's next internal step does not close these equities" in tracked.text
 
         export_attempt = client.get(f"/documents/{no_equity['id']}/export")
         assert export_attempt.status_code == 403
 
 
-def test_equity_referral_does_not_become_insufficient_information_suggestion():
+def test_equity_referral_keeps_unresolved_authority_visible_without_suggesting_clearance():
     scores = _disposition_scores(
         {
             "recommendation": "REFER",
@@ -151,19 +155,29 @@ def test_equity_referral_does_not_become_insufficient_information_suggestion():
         ["Department of State"],
     )
     suggestion = max(scores, key=lambda item: item["score"])
-    assert sum(item["score"] for item in scores) == 100
-    assert suggestion["label"] == "Declassify without redactions"
-    assert "after internal DoD adjudication" in suggestion["rationale"]
+    assert suggestion["label"] == "Insufficient information"
+    assert suggestion["score"] > max(item["score"] for item in scores if item is not suggestion)
+    assert "coordinated review" in suggestion["rationale"]
+    assert "not authority to clear another agency" in suggestion["rationale"]
 
 
 def test_analyst_can_recommend_retaining_classification():
     with TestClient(app) as client:
         _login(client)
-        document = next(
-            item
-            for item in db.list_documents()
-            if item.get("retention_recommended") is True and item["status"] == "new"
-        )
+        document = {
+            "id": "TEST-WEB-RETENTION-CURRENT", "title": "Fictional current planning request",
+            "body": "A wholly fictional current planning assumption requires originator verification.",
+            "document_date": f"{datetime.now(UTC).year - 5}-01-01", "classification": "SECRET",
+            "original_classification": "SECRET", "markings": ["SECRET"], "equity_agencies": [],
+            "review_type": "MANDATORY_DECLASSIFICATION_REVIEW", "permanent_historical_value": True,
+            "retention_recommended": True, "retention_rationale": "The fictional current assumption requires a supported authority review.",
+            "review_packet": {"route": "MANDATORY_DECLASSIFICATION_REVIEW", "received": datetime.now(UTC).date().isoformat()},
+            "source_type": "synthetic", "synthetic": True,
+        }
+        db.insert_document(document)
+        db.save_recommendation(document["id"], evaluate_document(db.get_document(document["id"])).to_dict())
+        actor = db.get_user("analyst")
+        db.claim_document(document["id"], actor["id"], client.cookies["aegis_session"])
         page = client.get(f"/documents/{document['id']}?show_recommendation=1")
         assert "Retain classification" in page.text
         assert document["retention_rationale"] in page.text
@@ -195,7 +209,7 @@ def test_queue_includes_plain_text_document_summaries():
         assert response.status_code == 200
         assert "<th>Summary</th>" in response.text
         assert 'data-sort="summary"' not in response.text
-        assert "Materiel requisition and shortfall memorandum" in response.text
+        assert "regional mobility assessment" in response.text
 
 
 def test_guidance_page_renders_only_locally_hosted_dod_sources():
@@ -226,7 +240,7 @@ def test_downstream_case_is_read_only_in_initial_analyst_build():
         "title": "Synthetic web supervisor gate",
         "text": "Synthetic training content used only to verify a second-person workflow gate.",
         "document_date": "2001-01-01",
-        "classification": "SANITIZED-SYNTHETIC",
+        "classification": "CONFIDENTIAL",
         "original_classification": "CONFIDENTIAL",
         "originating_agency": "TEST",
         "equity_agencies": [],
@@ -262,7 +276,7 @@ def test_downstream_case_is_read_only_in_initial_analyst_build():
         response = client.get(f"/documents/{document['id']}")
         assert response.status_code == 200
         assert "Analyst recommendation submitted" in response.text
-        assert "Read-only case tracking" in response.text
+        assert "Read-only document tracking" in response.text
         assert "Tracking only" in response.text
         assert "Record supervisor review" not in response.text
 

@@ -1,0 +1,9 @@
+# Domain and course review boundaries
+
+The active 100-record edition uses simulated S/TS markings and wholly fictional narratives. Historical source portions, later exercise packet, agency equities, archived instructions and current public authorities have separate evidence roles. This source review is not independent practitioner validation or an agency decision.
+
+The source-bound reviews preserve integral-block, 50/75-year, matured-instruction, unknown-provenance and missing-annex distinctions. Age alone is not a public-release decision. Case 069 retains an unverified exemption/content mismatch as a question rather than silently repairing the index or inventing approval. Ordinary specialist cases concern source/accountability gaps; the active set does not claim nuclear or SCI authority.
+
+Originator/equity participation requires actual responsible-office review; metadata labels are not concurrence. Classification and access withholding are separate. Public sources include [EO 13526](https://www.archives.gov/isoo/policy-documents/cnsi-eo.html), [32 CFR 2001.34](https://www.ecfr.gov/current/title-32/subtitle-B/chapter-XX/part-2001/subpart-D/section-2001.34), [NARA declassified-record guidance](https://www.archives.gov/research/declassification.html) and [ICD 203](https://archive.dni.gov/files/documents/ICD/ICD-203.pdf). Applicability, current delegation and source status still require competent review.
+
+[Coverage](corpus_domain_coverage.json) records all 100 bindings and 600 distinct paragraphs, not a human acceptance claim. [Validation](validation_summary.md), [customer limits](customer_evaluation_boundaries.md) and [the final requirements map](professor_requirements_matrix.md) distinguish technical evidence, source integration and instructor submission. The user canceled video work/publication; no video is included or marked submitted. Repository integration preserves the existing project lineage instead of creating a fabricated history.

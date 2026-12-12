@@ -98,6 +98,10 @@ class Settings:
         "AEGIS_VLLM_MODEL_REVISION", "7ae557604adf67be50417f59c2c2f167def9a775"
     )
     vllm_timeout_seconds: int = int(os.getenv("AEGIS_VLLM_TIMEOUT_SECONDS", "120"))
+    enable_experimental_guidance: bool = field(
+        default_factory=lambda: _env_bool("AEGIS_ENABLE_EXPERIMENTAL_GUIDANCE", False)
+    )
+    enable_demo_reset: bool = field(default_factory=lambda: _env_bool("AEGIS_ENABLE_DEMO_RESET", False))
 
     def __post_init__(self) -> None:
         if self.vllm_api_key_file is not None:
@@ -107,13 +111,19 @@ class Settings:
 
     @property
     def is_production(self) -> bool:
-        return self.environment.lower() == "production"
+        return isinstance(self.environment, str) and self.environment.lower() == "production"
 
     @property
     def local_demo(self) -> bool:
-        return self.environment.lower() == "demo" and self.demo_mode
+        return isinstance(self.environment, str) and self.environment.lower() == "demo" and self.demo_mode
 
     def validate(self) -> None:
+        if not isinstance(self.environment, str) or self.environment.lower() not in {"cloud", "demo", "production"}:
+            raise ValueError("AEGIS_ENV must be cloud, demo or production; unrecognized modes cannot start.")
+        if type(self.enable_experimental_guidance) is not bool:
+            raise ValueError("Experimental guidance must be enabled or disabled explicitly.")
+        if type(self.enable_demo_reset) is not bool:
+            raise ValueError("Demo reset must be enabled or disabled explicitly.")
         if self.demo_mode and not self.local_demo:
             raise ValueError("Demo mode requires AEGIS_ENV=demo; use it only on loopback.")
         if self.is_production and not self.secure_cookies:

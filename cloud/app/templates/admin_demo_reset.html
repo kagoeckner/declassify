@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Reset demo · declassify{% endblock %}
+{% block content %}
+<a class="back-link" href="/">← Document management</a>
+<div class="page-heading">
+  <div><div class="eyebrow">Administrator · demonstration controls</div><h1>Reset demo</h1>
+  <p>Start a fresh training run with unassigned documents and no previous review work or conversations.</p></div>
+</div>
+{% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
+<section class="panel account-access-review" aria-labelledby="reset-impact-title">
+  <h2 id="reset-impact-title">Review what will change</h2>
+  <div class="warning-block prominent"><strong>This deletes all other accounts and clears demo work.</strong> Everyone will be signed out, including you. Sign back in with the same administrator username and password.</div>
+  <p><strong>Kept:</strong> {{ reset_preview.preserved_admin.username|default(user.username) }}'s administrator account and password, source documents, guidance publications and the security audit trail. A private backup is created before any data is cleared.</p>
+  <p><strong>Cleared:</strong> all other accounts, document assignments, analyst rationales and recommendations, decisions, review progress and all document and workspace conversations. Usernames from removed accounts can be used again.</p>
+  {% if reset_preview.eligible %}{% set counts = reset_preview.counts %}
+  <div class="table-wrap"><table class="demo-reset-impact-table">
+    <caption>Current demo activity affected by this reset</caption>
+    <thead><tr><th scope="col">Activity</th><th scope="col">Count</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Other accounts to delete</th><td>{{ counts.users_to_remove }}</td></tr>
+      <tr><th scope="row">Document assignments to clear</th><td>{{ counts.assigned_documents }}</td></tr>
+      <tr><th scope="row">Analyst recommendations and rationales</th><td>{{ counts.assessments }}</td></tr>
+      <tr><th scope="row">Decisions and supervisor reviews</th><td>{{ counts.decisions + counts.supervisor_reviews }}</td></tr>
+      <tr><th scope="row">Recorded document chat messages</th><td>{{ counts.chat_turns }}</td></tr>
+      <tr><th scope="row">Recorded workspace chat messages</th><td>{{ counts.workspace_chat_turns }}</td></tr>
+      <tr><th scope="row">Active training documents kept</th><td>{{ counts.active_documents }}</td></tr>
+      <tr><th scope="row">Archived source documents kept</th><td>{{ counts.archived_documents }}</td></tr>
+    </tbody>
+  </table></div>
+  <p>After reset, active training documents return to the unassigned queue. Archived source editions remain archived. Earlier review activity remains in the security audit, separate from the new demo run.</p>
+  {% endif %}
+</section>
+{% if reset_preview.eligible %}
+<section class="panel account-access-review" aria-labelledby="reset-confirm-title">
+  <h2 id="reset-confirm-title">Confirm reset</h2>
+  <p>Use this only when you are ready to clear the current demonstration. This action cannot be undone through the website.</p>
+  <form class="stacked-form" action="/admin/demo-reset" method="post" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="demo-reset-password">Current administrator password<input id="demo-reset-password" name="current_password" type="password" autocomplete="current-password" maxlength="256" required></label>
+    <label for="demo-reset-confirmation">Type RESET DEMO to confirm<input id="demo-reset-confirmation" name="confirmation" value="{{ confirmation|default('') }}" pattern="RESET DEMO" maxlength="32" autocomplete="off" spellcheck="false" required aria-describedby="reset-confirm-help"></label>
+    <small id="reset-confirm-help">All other accounts, chats and review work will be removed. Your administrator login stays the same.</small>
+    <div class="heading-actions"><button class="button primary" type="submit">Reset demo and delete other accounts</button><a class="button secondary" href="/">Cancel — keep this demo</a></div>
+  </form>
+</section>
+{% else %}<div class="warning-block" role="status"><strong>Reset is unavailable.</strong> {{ reset_preview.blocked_reason }}</div>{% endif %}
+{% endblock %}

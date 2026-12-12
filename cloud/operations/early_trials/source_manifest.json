@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "prepared_at_utc": "2026-12-12T17:25:15.703908+00:00",
+  "purpose": "Original historical operator/prototype source preservation, not a current installer.",
+  "original_layout": "final_project/session_1 beside final_project/cloud_app and private final_project/.local",
+  "preserved_files": [
+    {
+      "preserved_path": "aws",
+      "source_origin": "ms_ai_cua/cloud_computing_510/final_project/session_1/aws",
+      "bytes": 1075,
+      "sha256": "010a68f30aa42bb736c5196bbfd87bf3dc7e3314cd99cbecf63a268a490be0c0",
+      "mode": "0700",
+      "byte_identical": true
+    },
+    {
+      "preserved_path": "bootstrap_host.sh",
+      "source_origin": "ms_ai_cua/cloud_computing_510/final_project/session_1/bootstrap_host.sh",
+      "bytes": 992,
+      "sha256": "9e42a9334777ff648ddc8e2aff64529bf5de86219deea3e60aff1d7299e52a7f",
+      "mode": "0664",
+      "byte_identical": true
+    },
+    {
+      "preserved_path": "preflight/account_preflight.py",
+      "source_origin": "ms_ai_cua/cloud_computing_510/final_project/session_1/preflight/account_preflight.py",
+      "bytes": 22394,
+      "sha256": "b13921c7a0ba005f053bf80106a8f4fca50dc41763be1b437ca76a6c1c27bd97",
+      "mode": "0664",
+      "byte_identical": true
+    },
+    {
+      "preserved_path": "prepare_trial.py",
+      "source_origin": "ms_ai_cua/cloud_computing_510/final_project/session_1/prepare_trial.py",
+      "bytes": 8804,
+      "sha256": "c85db530d4f5c4e65ce50b94000390e8910d1dd1c199007d0d317209077efc51",
+      "mode": "0664",
+      "byte_identical": true
+    },
+    {
+      "preserved_path": "run_guidance_evaluation.py",
+      "source_origin": "ms_ai_cua/cloud_computing_510/final_project/session_1/run_guidance_evaluation.py",
+      "bytes": 29348,
+      "sha256": "2826d56d8d893af49e52f7a6e8494d9ce7ad55e08e1780fb5ebf262547919751",
+      "mode": "0664",
+      "byte_identical": true
+    },
+    {
+      "preserved_path": "test_run_guidance_evaluation.py",
+      "source_origin": "ms_ai_cua/cloud_computing_510/final_project/session_1/test_run_guidance_evaluation.py",
+      "bytes": 9961,
+      "sha256": "5212b260d2202d45003ac03e533e5a1a31aa8d3bf908e1b6c614f86c14c74ca6",
+      "mode": "0664",
+      "byte_identical": true
+    },
+    {
+      "preserved_path": "model_proof/bootstrap.py",
+      "source_origin": "ms_ai_cua/cloud_computing_510/final_project/session_1/model_proof/bootstrap.py",
+      "bytes": 2221,
+      "sha256": "105c6332a66342127453df34100ae9f70c512955d1239c82ccb941c1ea7ec26d",
+      "mode": "0664",
+      "byte_identical": true,
+      "comparison_with_current_helper_copy": {
+        "path": "cloud/deploy/model_proof/bootstrap.py",
+        "same_sha256": true
+      }
+    },
+    {
+      "preserved_path": "model_proof/probe.py",
+      "source_origin": "ms_ai_cua/cloud_computing_510/final_project/session_1/model_proof/probe.py",
+      "bytes": 13621,
+      "sha256": "4a316a84b9126d8bac3fcd7513f26d16ed22ce74270c6faf7363d41c93dc87d3",
+      "mode": "0664",
+      "byte_identical": true,
+      "comparison_with_current_helper_copy": {
+        "path": "cloud/deploy/model_proof/probe.py",
+        "same_sha256": true
+      }
+    },
+    {
+      "preserved_path": "model_proof/server.py",
+      "source_origin": "ms_ai_cua/cloud_computing_510/final_project/session_1/model_proof/server.py",
+      "bytes": 3635,
+      "sha256": "51411250e4d8a5f5eeb0d211694e8e664cd3723f274c071248e5771ce23d9903",
+      "mode": "0664",
+      "byte_identical": true,
+      "comparison_with_current_helper_copy": {
+        "path": "cloud/deploy/model_proof/server.py",
+        "same_sha256": true
+      }
+    },
+    {
+      "preserved_path": "model_proof/start.sh",
+      "source_origin": "ms_ai_cua/cloud_computing_510/final_project/session_1/model_proof/start.sh",
+      "bytes": 6093,
+      "sha256": "6cde59b019b3207a2d9dc1c7016af5ab75732f93dfe90e8cc74d60406883c6e1",
+      "mode": "0664",
+      "byte_identical": true,
+      "comparison_with_current_helper_copy": {
+        "path": "cloud/deploy/model_proof/start.sh",
+        "same_sha256": true
+      }
+    },
+    {
+      "preserved_path": "model_proof/README.txt",
+      "source_origin": "ms_ai_cua/cloud_computing_510/final_project/session_1/model_proof/README.txt",
+      "bytes": 5398,
+      "sha256": "f0e96e5d3f5348ce9c401a8c0fca0cf5cca29e3accd7299d17e5c55da0509fc2",
+      "mode": "0664",
+      "byte_identical": true,
+      "comparison_with_current_helper_copy": {
+        "path": "cloud/deploy/model_proof/README.txt",
+        "same_sha256": false
+      }
+    },
+    {
+      "preserved_path": "iam/cloud-final-ec2-policy.json",
+      "source_origin": "ms_ai_cua/cloud_computing_510/final_project/session_1/iam/cloud-final-ec2-policy.json",
+      "bytes": 6434,
+      "sha256": "d4ac360a36430a50177a598e2ecbe2dde3fc17edab0fb1931e95b6fc14ac620e",
+      "mode": "0664",
+      "byte_identical": true
+    },
+    {
+      "preserved_path": "iam/cloud-final-ec2-policy.draft.json",
+      "source_origin": "ms_ai_cua/cloud_computing_510/final_project/session_1/iam/cloud-final-ec2-policy.draft.json",
+      "bytes": 5810,
+      "sha256": "912a48190ba6de09e9560bf87dafe135df9444162fc32bce9fdc2f4bb256ab68",
+      "mode": "0664",
+      "byte_identical": true
+    }
+  ],
+  "file_count": 13,
+  "source_bytes": 115786,
+  "modifications_to_original_code": false,
+  "excluded": [
+    ".local, credential/login/token/SSH-key material",
+    "STATUS.txt and NEXT_SESSION.txt handoffs",
+    "evidence/ raw trial captures and report outputs",
+    "runtime state, databases, model weights, cached images",
+    "assignment PDF and unrelated course materials"
+  ],
+  "review_scope": "Original source read; SHA-256/byte equality and file modes checked. Only the focused offline/disposable test was executed, with all cloud/SSH operations stubbed or forbidden. No AWS/network/model/Git action.",
+  "operator_identifiers": "Original source retains operator-specific account/ARN/instance pins and dated path/price assumptions. No values are reproduced in this manifest. Publication audit is separate.",
+  "credential_pattern_scan": "No AWS access-key identifier, private-key block or static assigned AWS credential pattern found in the 13 selected source files; this is not a guarantee of absence.",
+  "historical_helper_test": {
+    "status": "passed",
+    "checked_at_utc": "2026-12-12T17:27:29.576992+00:00",
+    "command": "python -B -m unittest -v test_run_guidance_evaluation.py",
+    "working_directory": "cloud/operations/early_trials",
+    "environment": "Original cloud_app/.venv/bin/python; no installations or interpreter changes",
+    "tests": 9,
+    "elapsed_seconds": 0.007,
+    "exit_code": 0,
+    "aws_model_git_network_calls": false,
+    "temporary_fixtures_only": true,
+    "source_code_changes": false,
+    "scope": "Separate historical-helper fixture check; not a current deployment or broad operational acceptance."
+  }
+}

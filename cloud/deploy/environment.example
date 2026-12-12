@@ -9,3 +9,6 @@ DECLASSIFY_HTTPS_PORT=443
 # If changing the published HTTPS port, include the same port in PUBLIC_ORIGIN.
 # An SSH tunnel can use a different external port; PUBLIC_ORIGIN must match the
 # browser-visible HTTPS authority and the certificate SAN must match its host.
+
+# Unaccepted guidance mode stays off until separately qualified.
+AEGIS_ENABLE_EXPERIMENTAL_GUIDANCE=false

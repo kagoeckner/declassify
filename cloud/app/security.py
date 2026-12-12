@@ -6,12 +6,22 @@ import base64
 import hashlib
 import hmac
 import secrets
+import threading
 
 from pwdlib import PasswordHash
 from pwdlib.exceptions import HashVerificationError, UnknownHashError
 
 
 PASSWORD_HASH = PasswordHash.recommended()
+# Missing/revoked accounts still perform the same library-managed verification
+# class as current accounts. This removes the immediate no-hash failure path;
+# it is not a claim that database and network timings are constant.
+DUMMY_PASSWORD_HASH = PASSWORD_HASH.hash(secrets.token_urlsafe(32))
+# Current Argon2 parameters use 64 MiB per operation. Bound public login work
+# separately from the shared thread pool and per-IP proxy request budgets.
+# This is process-local; the production entrypoint deliberately uses one worker.
+MAX_CONCURRENT_LOGIN_VERIFICATIONS = 2
+LOGIN_VERIFICATION_GATE = threading.BoundedSemaphore(MAX_CONCURRENT_LOGIN_VERIFICATIONS)
 
 
 def hash_password(password: str, *, salt: bytes | None = None) -> str:

@@ -35,6 +35,7 @@
   let selectedText = "";
   const touched = { excerpt: false, question: false, guidance: false };
   const modelAvailable = form.dataset.modelAvailable === "true";
+  const guidanceEnabled = form.dataset.experimentalGuidanceEnabled === "true";
   const excerptLimit = excerpt.maxLength;
   const questionLimit = question.maxLength;
 
@@ -46,9 +47,10 @@
 
   function validate(showAll = false) {
     const comparison = mode.value === "guidance";
+    const comparisonUnavailable = comparison && !guidanceEnabled;
     guidanceField.hidden = !comparison;
-    guidance.disabled = submitting || !comparison;
-    guidance.required = comparison;
+    guidance.disabled = submitting || !comparison || comparisonUnavailable;
+    guidance.required = comparison && !comparisonUnavailable;
     passages.hidden = !comparison;
     const selectedPassage = comparison && guidance.value;
     passages.querySelectorAll(".guidance-passage").forEach(article => {
@@ -57,19 +59,23 @@
     updateText(passages.querySelector("summary"), selectedPassage ? "Read the selected guidance passage" : "Browse available guidance passages");
     document.getElementById("ask-comparison-notice").hidden = !comparison;
     const excerptValue = normalizedExcerpt();
+    const automaticSource = !comparison && !strip(excerptValue);
+    excerpt.required = comparison;
+    const excerptOptions = document.getElementById("ask-excerpt-options");
+    if (excerptOptions && (comparison || strip(excerptValue))) excerptOptions.open = true;
     const questionValue = strip(question.value);
     const guidanceText = comparison ? preparation?.passages[guidance.value] : "";
-    const excerptError = !strip(excerptValue) ? "Select or copy an exact passage from the source record."
+    const excerptError = automaticSource ? "" : !strip(excerptValue) ? "Select or copy an exact passage from the document source."
       : count(excerptValue) > excerptLimit ? `Choose a shorter source passage (at most ${excerptLimit} characters).`
       : excerptValue.includes("\0") ? "Remove the unsupported control character from the excerpt."
-      : !original.includes(excerptValue) ? "The excerpt does not match the record. Select its text and choose Use selected text."
+      : !original.includes(excerptValue) ? "The excerpt does not match the document text. Select its text and choose Use selected text."
       : "";
-    const questionError = !questionValue ? "Enter one focused question about the excerpt."
+    const questionError = !questionValue ? "Enter one focused question about the document."
       : count(questionValue) > questionLimit ? `Shorten the question to at most ${questionLimit} characters.`
       : questionValue.includes("\0") ? "Remove the unsupported control character from the question." : "";
     const guidanceError = comparison && !guidanceText ? "Choose one available verified guidance passage." : "";
     let tooLarge = false;
-    if (preparation && (!comparison || guidanceText)) {
+    if (preparation && !automaticSource && (!comparison || guidanceText)) {
       // These are the same source separators and per-message raw/NFC maximum
       // used by inference.validate_model_input/validate_guidance_input.
       const content = comparison
@@ -95,15 +101,18 @@
     }
     updateText(document.getElementById("ask-excerpt-count"), `${count(excerpt.value)} / ${excerptLimit} characters`);
     updateText(document.getElementById("ask-question-count"), `${count(question.value)} / ${questionLimit} characters`);
-    const valid = !excerptError && !questionError && !guidanceError && !tooLarge && Boolean(preparation);
-    updateText(capacity, !preparation ? "Preparation feedback is unavailable. Reload the page before generating."
-      : budgetError || (valid ? "The excerpt and question fit together. Check the source before generating."
-        : "Choose an exact excerpt and enter one focused question."));
+    mode.setCustomValidity(comparisonUnavailable ? "Guidance comparison is disabled. Choose Find a fact in the document to continue." : "");
+    const valid = !comparisonUnavailable && !excerptError && !questionError && !guidanceError && !tooLarge && Boolean(preparation);
+    updateText(capacity, comparisonUnavailable ? "Choose Find a fact in the document to prepare a new question; the guidance comparison cannot be generated."
+      : !preparation ? "Preparation feedback is unavailable. Reload the page before generating."
+      : budgetError || (valid ? automaticSource ? "The app will select a source passage for this question. Check the source shown with the reply." : "The excerpt and question fit together. Check the source before generating."
+        : "Enter a focused question. You can leave the optional source excerpt blank."));
     capacity.classList.toggle("form-field-error", tooLarge || !preparation);
     capacity.closest(".ask-input-feedback")?.classList.toggle("error", tooLarge || !preparation);
     generate.disabled = submitting || !modelAvailable || !valid;
     if (!submitting) updateText(status, !modelAvailable
       ? "Question answering is unavailable. You can return to your review without an AI answer."
+      : comparisonUnavailable ? "New guidance comparisons are disabled. Choose Find a fact in the document explicitly to prepare a factual question."
       : valid ? "Ready to generate an advisory draft."
       : budgetError || "Complete the required fields to enable generation.");
     return valid;
@@ -128,7 +137,7 @@
     button.addEventListener("mousedown", event => event.preventDefault());
     button.addEventListener("click", () => {
       if (!strip(selectedText) || !original.includes(selectedText)) {
-        updateText(selectionStatus, "Select a passage inside this source record first.");
+        updateText(selectionStatus, "Select a passage inside this document source first.");
         return;
       }
       if (count(selectedText) > excerptLimit) {
@@ -224,7 +233,7 @@
         const expired = session.status === 401 || session.redirected;
         showRequestError(expired
           ? "Your session has expired. Sign in again as the original account in a separate tab, then return here and choose Generate answer."
-          : "Your access to this record has changed. Keep any notes you need and contact an administrator before continuing.", expired);
+          : "Your access to this document has changed. Keep any notes you need and contact an administrator before continuing.", expired);
         return;
       }
       const fresh = await session.json();
@@ -253,7 +262,7 @@
       if (response.status === 403) {
         showRequestError("Your sign-in changed while the request was being checked. Use the original account in a separate tab, then return here and retry.", true);
       } else if (response.status === 404) {
-        showRequestError("This record is no longer available to your account. Your prepared question remains here; contact an administrator before continuing.");
+        showRequestError("This document is no longer available to your account. Your prepared question remains here; contact an administrator before continuing.");
       } else {
         const returned = new DOMParser().parseFromString(await response.text(), "text/html");
         const detail = returned.querySelector("#ask-error-summary > p, .alert.error");

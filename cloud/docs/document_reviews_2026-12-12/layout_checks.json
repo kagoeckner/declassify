@@ -1,0 +1,2707 @@
+{
+  "all_passed": true,
+  "record_count": 100,
+  "network_requests": 0,
+  "results": [
+    {
+      "record_id": "IC-TRN-20261212-001",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": 628.421875,
+          "footer_top": 997.09375,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 1730,
+          "footer_top": 2053.09375,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 2904.125,
+          "footer_top": 3109.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-002",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -363.109375,
+          "footer_top": -58.90625,
+          "gap": 304.203125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-003",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-004",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-005",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-006",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-007",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-008",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-009",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-010",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -363.109375,
+          "footer_top": -58.90625,
+          "gap": 304.203125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-011",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-012",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 806.34375,
+          "footer_top": 997.09375,
+          "gap": 190.75,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-013",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-014",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-015",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-016",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-017",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-018",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-019",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-020",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-021",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-022",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -363.109375,
+          "footer_top": -58.90625,
+          "gap": 304.203125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-023",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-024",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 806.34375,
+          "footer_top": 997.09375,
+          "gap": 190.75,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-025",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-026",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-027",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-028",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-029",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-030",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-031",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-032",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-033",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-034",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-035",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-036",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 806.34375,
+          "footer_top": 997.09375,
+          "gap": 190.75,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-037",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-038",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-039",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-040",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-041",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-042",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-043",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -363.109375,
+          "footer_top": -58.90625,
+          "gap": 304.203125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-044",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-045",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-046",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-047",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-048",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 806.34375,
+          "footer_top": 997.09375,
+          "gap": 190.75,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-049",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-050",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-051",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-052",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-053",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-054",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-055",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-056",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-057",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-058",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-059",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-060",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 806.34375,
+          "footer_top": 997.09375,
+          "gap": 190.75,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-061",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-062",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-063",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-064",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-065",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-066",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-067",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-068",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-069",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-070",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1483.578125,
+          "footer_top": -1114.90625,
+          "gap": 368.671875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -382,
+          "footer_top": -58.90625,
+          "gap": 323.09375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 792.125,
+          "footer_top": 997.09375,
+          "gap": 204.96875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-071",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1502.46875,
+          "footer_top": -1114.90625,
+          "gap": 387.5625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -419.78125,
+          "footer_top": -58.90625,
+          "gap": 360.875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-072",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-073",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -419.78125,
+          "footer_top": -58.90625,
+          "gap": 360.875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-074",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1502.46875,
+          "footer_top": -1114.90625,
+          "gap": 387.5625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-075",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-076",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-077",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -419.78125,
+          "footer_top": -58.90625,
+          "gap": 360.875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-078",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -419.78125,
+          "footer_top": -58.90625,
+          "gap": 360.875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-079",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -419.78125,
+          "footer_top": -58.90625,
+          "gap": 360.875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-080",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-081",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -419.78125,
+          "footer_top": -58.90625,
+          "gap": 360.875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-082",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-083",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-084",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-085",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1540.25,
+          "footer_top": -1114.90625,
+          "gap": 425.34375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-086",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-087",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -419.78125,
+          "footer_top": -58.90625,
+          "gap": 360.875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-088",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1502.46875,
+          "footer_top": -1114.90625,
+          "gap": 387.5625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -419.78125,
+          "footer_top": -58.90625,
+          "gap": 360.875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-089",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -419.78125,
+          "footer_top": -58.90625,
+          "gap": 360.875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-090",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -419.78125,
+          "footer_top": -58.90625,
+          "gap": 360.875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-091",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 806.34375,
+          "footer_top": 997.09375,
+          "gap": 190.75,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-092",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 806.34375,
+          "footer_top": 997.09375,
+          "gap": 190.75,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-093",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1559.140625,
+          "footer_top": -1114.90625,
+          "gap": 444.234375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 806.34375,
+          "footer_top": 997.09375,
+          "gap": 190.75,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-094",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 806.34375,
+          "footer_top": 997.09375,
+          "gap": 190.75,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-095",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 806.34375,
+          "footer_top": 997.09375,
+          "gap": 190.75,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-096",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1540.25,
+          "footer_top": -1114.90625,
+          "gap": 425.34375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-097",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1502.46875,
+          "footer_top": -1114.90625,
+          "gap": 387.5625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 777.90625,
+          "footer_top": 997.09375,
+          "gap": 219.1875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-098",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1502.46875,
+          "footer_top": -1114.90625,
+          "gap": 387.5625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 777.90625,
+          "footer_top": 997.09375,
+          "gap": 219.1875,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-099",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1559.140625,
+          "footer_top": -1114.90625,
+          "gap": 444.234375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -400.890625,
+          "footer_top": -58.90625,
+          "gap": 341.984375,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    },
+    {
+      "record_id": "IC-TRN-20261212-100",
+      "passed": true,
+      "pages": [
+        {
+          "content_bottom": -1521.359375,
+          "footer_top": -1114.90625,
+          "gap": 406.453125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": -438.671875,
+          "footer_top": -58.90625,
+          "gap": 379.765625,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        },
+        {
+          "content_bottom": 820.5625,
+          "footer_top": 997.09375,
+          "gap": 176.53125,
+          "training_label": "EXAMPLE DOCUMENT \u2014 UNCLASSIFIED \u2014 WHOLLY SYNTHETIC TRAINING MATERIAL\nNOT AN AUTHENTIC GOVERNMENT RECORD OR CLASSIFICATION / RELEASE AUTHORITY",
+          "horizontal_overflow": false
+        }
+      ]
+    }
+  ]
+}

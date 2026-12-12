@@ -1,0 +1,908 @@
+{
+  "schema_version": "2.0",
+  "corpus_edition": "2026-12-11",
+  "review_as_of": "2026-12-11",
+  "documents": [
+    {
+      "filename": "trn_v20261211_001.pdf",
+      "record_id": "IC-TRN-20261211-001",
+      "pages": 3,
+      "sha256": "d20d066593d55f359c7a67f510eabbaeed3940103e846b156f775382aa05cdb3",
+      "bytes": 61224,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_002.pdf",
+      "record_id": "IC-TRN-20261211-002",
+      "pages": 3,
+      "sha256": "6efac0bcb9212e232c389d5454c7543abeb418654f0d70376a785aacd0845a1c",
+      "bytes": 61955,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_003.pdf",
+      "record_id": "IC-TRN-20261211-003",
+      "pages": 3,
+      "sha256": "85425cc310544e8fd873bcab18ee0ecd41c414efd056005086d0a5084867b36b",
+      "bytes": 61178,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_004.pdf",
+      "record_id": "IC-TRN-20261211-004",
+      "pages": 3,
+      "sha256": "58249246d5b67f447683edf6d143cdd5d7d7fb68dcd68566772f595d2ca64a81",
+      "bytes": 61890,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_005.pdf",
+      "record_id": "IC-TRN-20261211-005",
+      "pages": 3,
+      "sha256": "64c6030cdc64e721d91e6a9cd73dba7315e114e5494cae5a971b64db7463b800",
+      "bytes": 61268,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_006.pdf",
+      "record_id": "IC-TRN-20261211-006",
+      "pages": 3,
+      "sha256": "da71dae2d610d49222fa873e46d0ee266f4ae9f30b11038e0e50df235485e238",
+      "bytes": 61657,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_007.pdf",
+      "record_id": "IC-TRN-20261211-007",
+      "pages": 3,
+      "sha256": "8708024f01c94c1f0ac821f32a7737803c95b70c8a59c819eb8a4b4e65156a4b",
+      "bytes": 61180,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_008.pdf",
+      "record_id": "IC-TRN-20261211-008",
+      "pages": 3,
+      "sha256": "99a0f9d01fa6de17657c4cf156298895c7b78ea5cc1c97b9264dba05b5066e80",
+      "bytes": 61936,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_009.pdf",
+      "record_id": "IC-TRN-20261211-009",
+      "pages": 3,
+      "sha256": "9323f8c471a13b3bd15788908c17600fcb6b37744f66d172162d9b8edd8f56b2",
+      "bytes": 62223,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_010.pdf",
+      "record_id": "IC-TRN-20261211-010",
+      "pages": 3,
+      "sha256": "5515d470e71d07821bd402c5366dde2e37da35eae80efce09de31c2067becc76",
+      "bytes": 62070,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_011.pdf",
+      "record_id": "IC-TRN-20261211-011",
+      "pages": 3,
+      "sha256": "a21594c482f953585cdbd8e73483e51393c4a0bbef68f5035f2ebc82a8446d58",
+      "bytes": 61207,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_012.pdf",
+      "record_id": "IC-TRN-20261211-012",
+      "pages": 3,
+      "sha256": "4cff4d9eac30a7a97e97c73d75087b9114bc36a65e943f4f45d25c6a719c9e2f",
+      "bytes": 62063,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_013.pdf",
+      "record_id": "IC-TRN-20261211-013",
+      "pages": 3,
+      "sha256": "0f0781c96bc998cf7eb5b38d244a7d7813249e10223ceba75cf528ec02fe95bc",
+      "bytes": 61290,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_014.pdf",
+      "record_id": "IC-TRN-20261211-014",
+      "pages": 3,
+      "sha256": "b940fc32c6af134de54fd93b7a69618c4538def4c4973d5f074e592dd09d4be2",
+      "bytes": 61297,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_015.pdf",
+      "record_id": "IC-TRN-20261211-015",
+      "pages": 3,
+      "sha256": "bb73d6cbc18dfce0644ea51cbb526389ff76116f1aa6317ca7ce58428f1f7c0c",
+      "bytes": 62275,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_016.pdf",
+      "record_id": "IC-TRN-20261211-016",
+      "pages": 3,
+      "sha256": "e1a7b84f5191da6932d49969b474f8cdd075e4f83bc239a3c9da7e1e7cdce991",
+      "bytes": 60828,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_017.pdf",
+      "record_id": "IC-TRN-20261211-017",
+      "pages": 3,
+      "sha256": "22d00cdd22858771825fcbcdffe6938a5b21c087ff871127607bf32e1e3b6822",
+      "bytes": 62626,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_018.pdf",
+      "record_id": "IC-TRN-20261211-018",
+      "pages": 3,
+      "sha256": "43d01e854a53bea732d1f466eac45cd7db43d75ae0405559402900a5e86b0ff0",
+      "bytes": 62649,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_019.pdf",
+      "record_id": "IC-TRN-20261211-019",
+      "pages": 3,
+      "sha256": "25e4a6b7806ca0a456033636f2f6ba42ecf469b3734a6fbc467e7ec4b94bb537",
+      "bytes": 61752,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_020.pdf",
+      "record_id": "IC-TRN-20261211-020",
+      "pages": 3,
+      "sha256": "c020eb5d781107b7de3a67b462018f551ad0f4169d75d5f8c2dfa65b4f9acd8b",
+      "bytes": 61075,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_021.pdf",
+      "record_id": "IC-TRN-20261211-021",
+      "pages": 3,
+      "sha256": "e304ec2b481e597243385d46fbbfaccdd68afa078279d59f682ba1cae8804148",
+      "bytes": 62485,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_022.pdf",
+      "record_id": "IC-TRN-20261211-022",
+      "pages": 3,
+      "sha256": "0c742f2ec55327742b4f63cf899ce21281af1923b2fbeebbba5cb9bbeb21bbb4",
+      "bytes": 61966,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_023.pdf",
+      "record_id": "IC-TRN-20261211-023",
+      "pages": 3,
+      "sha256": "7c9e73582119dce4ddf1c4e7d6309949fc27b9999ac6c67449f19d641161bc43",
+      "bytes": 61185,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_024.pdf",
+      "record_id": "IC-TRN-20261211-024",
+      "pages": 3,
+      "sha256": "b146b629e34417a7ab30f3c8776a845290a0fd7b31db2e0785e9c5a2b32ebf7d",
+      "bytes": 63048,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_025.pdf",
+      "record_id": "IC-TRN-20261211-025",
+      "pages": 3,
+      "sha256": "d5683ce6d7339396fc5b2d93b3014b846097a9552416bfa654ed473b6f5cbbde",
+      "bytes": 61362,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_026.pdf",
+      "record_id": "IC-TRN-20261211-026",
+      "pages": 3,
+      "sha256": "9b29aa02d871454e572b9a2ae83cee1ded2f3a3b154996846520a635c94a8b53",
+      "bytes": 61721,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_027.pdf",
+      "record_id": "IC-TRN-20261211-027",
+      "pages": 3,
+      "sha256": "635336cd69d56cc099157c8b7768612ace68fd65a78becc7468d14cd3664db54",
+      "bytes": 62476,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_028.pdf",
+      "record_id": "IC-TRN-20261211-028",
+      "pages": 3,
+      "sha256": "0a135b1d9f45cc8cb69475306b454a306b7ef0d82d889f9e452e4619b1ad3ec5",
+      "bytes": 61881,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_029.pdf",
+      "record_id": "IC-TRN-20261211-029",
+      "pages": 3,
+      "sha256": "f54e4ea862ef3b700d54b5b5e3fed1bfe8ca9dc47102ba9b79b4f8949ed2a567",
+      "bytes": 62218,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_030.pdf",
+      "record_id": "IC-TRN-20261211-030",
+      "pages": 3,
+      "sha256": "94727509327472fed2ec878b584fdb2e0d53e7a9ec6d504eb15cccb30ef64fbf",
+      "bytes": 62616,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_031.pdf",
+      "record_id": "IC-TRN-20261211-031",
+      "pages": 3,
+      "sha256": "ab2696c80645d9b260b6ddc7fa6d87844b91b79f9407dbe67282420f64f54ac5",
+      "bytes": 61459,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_032.pdf",
+      "record_id": "IC-TRN-20261211-032",
+      "pages": 3,
+      "sha256": "85a51989ac9f10cd816b29e4449844fc9b7e7fb75349ff18f3bb06e6e4818ccf",
+      "bytes": 62317,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_033.pdf",
+      "record_id": "IC-TRN-20261211-033",
+      "pages": 3,
+      "sha256": "edff32bcf989b16bb86c3a9300727ae919110d1d5c1fa889723da42c3362dbf7",
+      "bytes": 62235,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_034.pdf",
+      "record_id": "IC-TRN-20261211-034",
+      "pages": 3,
+      "sha256": "36e33485111714c5e1a04ccec6f7a46010e3dbbbfec844be58c879351bfe52e6",
+      "bytes": 61356,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_035.pdf",
+      "record_id": "IC-TRN-20261211-035",
+      "pages": 3,
+      "sha256": "b3b5565eb18adce3129d613288ce81f7f8087f4fbe71094d1ecb2978fbad11b9",
+      "bytes": 61293,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_036.pdf",
+      "record_id": "IC-TRN-20261211-036",
+      "pages": 3,
+      "sha256": "ecc13102bda291e2d0fd1d545e1f7a89c9b450a7b31a775458b2bc63b22ec2e1",
+      "bytes": 62534,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_037.pdf",
+      "record_id": "IC-TRN-20261211-037",
+      "pages": 3,
+      "sha256": "56471d27faed90fd601b9545d40955a9b67a743808d1e7c5e293b2ffc035dfbb",
+      "bytes": 63049,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_038.pdf",
+      "record_id": "IC-TRN-20261211-038",
+      "pages": 3,
+      "sha256": "c1914f37c83df52f034733659ad325567a131c3a3b48b569a1a95979677ca41f",
+      "bytes": 61771,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_039.pdf",
+      "record_id": "IC-TRN-20261211-039",
+      "pages": 3,
+      "sha256": "8a0d07323f687a813507ba6728e57391cf49c99e773db115c217ae6967dcea95",
+      "bytes": 63202,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_040.pdf",
+      "record_id": "IC-TRN-20261211-040",
+      "pages": 3,
+      "sha256": "acd18bb81edf3ec8cd6713ba54120c72104680e5da3408581680584339426425",
+      "bytes": 61057,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_041.pdf",
+      "record_id": "IC-TRN-20261211-041",
+      "pages": 3,
+      "sha256": "2d43c4937598876bbcb0a1781e81f0fb1980d810a77a05c069d2e2a57defdbb4",
+      "bytes": 61414,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_042.pdf",
+      "record_id": "IC-TRN-20261211-042",
+      "pages": 3,
+      "sha256": "2c7e27a5bbc31af0d3fa099d81cc94fb5502a0b4a584406c9694db776141a8a6",
+      "bytes": 62813,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_043.pdf",
+      "record_id": "IC-TRN-20261211-043",
+      "pages": 3,
+      "sha256": "8a88a8764bdcc4db03cad569c9a7eb828db023a3088360d2036929fab3a6b0d4",
+      "bytes": 61277,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_044.pdf",
+      "record_id": "IC-TRN-20261211-044",
+      "pages": 3,
+      "sha256": "007b34aa767d8c36e768955441879d14bb603426cec545cd18631338673cef59",
+      "bytes": 61899,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_045.pdf",
+      "record_id": "IC-TRN-20261211-045",
+      "pages": 3,
+      "sha256": "ee28b75eaa61787652e2ef63f68dfc22eb0712c1812d2ae20720bbda93353c08",
+      "bytes": 62565,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_046.pdf",
+      "record_id": "IC-TRN-20261211-046",
+      "pages": 3,
+      "sha256": "55fb937d6abcdf96f7a3b9125ca72a35ed3da6139a06c469c8b45ef4fde87bb5",
+      "bytes": 61963,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_047.pdf",
+      "record_id": "IC-TRN-20261211-047",
+      "pages": 3,
+      "sha256": "328c8430bb37125c7b8906662052eee23ae21bd21b00438169da0e3466883026",
+      "bytes": 61503,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_048.pdf",
+      "record_id": "IC-TRN-20261211-048",
+      "pages": 3,
+      "sha256": "851a3fcd18c32e4659e60de7374f11a536198b196e67c2933b278b55762b7b18",
+      "bytes": 63322,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_049.pdf",
+      "record_id": "IC-TRN-20261211-049",
+      "pages": 3,
+      "sha256": "b9534729e16853fc4bea0ae4cd344a9bb156406c863b6b15cb7cb6b84b6ff592",
+      "bytes": 62326,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_050.pdf",
+      "record_id": "IC-TRN-20261211-050",
+      "pages": 3,
+      "sha256": "5d551ed5c2c597ccfd204ee24aabf22cbd0aa53c816976ea77ecf41f0e686ee9",
+      "bytes": 61521,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_051.pdf",
+      "record_id": "IC-TRN-20261211-051",
+      "pages": 3,
+      "sha256": "2e75c93f596992059f2f6ff5e7a31ed4f8058051982adef86eb17974c235db98",
+      "bytes": 62516,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_052.pdf",
+      "record_id": "IC-TRN-20261211-052",
+      "pages": 3,
+      "sha256": "284325714a11780dc6cd99e86de13c7c877fae08ddd686cc88b0cb623bc76b1c",
+      "bytes": 62276,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_053.pdf",
+      "record_id": "IC-TRN-20261211-053",
+      "pages": 3,
+      "sha256": "05c1fe43ce02bbd40a066b1661090b89d8711b4bf3b8b94eb626f81b8fcdfd09",
+      "bytes": 61586,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_054.pdf",
+      "record_id": "IC-TRN-20261211-054",
+      "pages": 3,
+      "sha256": "0725db98d984a89dee4851aea4c639cc4981c3913f23be5f342acdef49cf0435",
+      "bytes": 62248,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_055.pdf",
+      "record_id": "IC-TRN-20261211-055",
+      "pages": 3,
+      "sha256": "a0a6d2c0534c8e3089f4b5c7c3e54e0ffd3689df19b31aeb652c66f720dfc48b",
+      "bytes": 61079,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_056.pdf",
+      "record_id": "IC-TRN-20261211-056",
+      "pages": 3,
+      "sha256": "323ba1191311b98efb713b7bdee271e227b40dc70d6a60d3dadde6ad6b464d1d",
+      "bytes": 61150,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_057.pdf",
+      "record_id": "IC-TRN-20261211-057",
+      "pages": 3,
+      "sha256": "f9feb81e1760a6e9f02988e8c1b918a4bd4dbd429a4140f0be9eaa83a844df6d",
+      "bytes": 62773,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_058.pdf",
+      "record_id": "IC-TRN-20261211-058",
+      "pages": 3,
+      "sha256": "cf92dcff72450e7a8f0d508ce625a8f5395187c38e16f2ef7b316c2a8004a937",
+      "bytes": 61629,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_059.pdf",
+      "record_id": "IC-TRN-20261211-059",
+      "pages": 3,
+      "sha256": "fcdc7079564d2f557f2e801d844fa59c851a08f7657868ab83f64607b44a967d",
+      "bytes": 61830,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_060.pdf",
+      "record_id": "IC-TRN-20261211-060",
+      "pages": 3,
+      "sha256": "c4a3983f1f2bfb5bcc087373f01534a21d220305f5e761899c35ceb91f6480e6",
+      "bytes": 62034,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_061.pdf",
+      "record_id": "IC-TRN-20261211-061",
+      "pages": 3,
+      "sha256": "d75481572e8325070ed6c702f9f02b8c7ce681f89e24ee7a9ee2f17dc0ffdbf4",
+      "bytes": 61418,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_062.pdf",
+      "record_id": "IC-TRN-20261211-062",
+      "pages": 3,
+      "sha256": "bad4c6e54905ca4f624da6b52d428c4c43f2493ffdfde075cd731386392c3682",
+      "bytes": 61385,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_063.pdf",
+      "record_id": "IC-TRN-20261211-063",
+      "pages": 3,
+      "sha256": "546ad6a8ccee541a9a476b9e139f5ab92901cfbefe4e99829a2e87fd805b0472",
+      "bytes": 61374,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_064.pdf",
+      "record_id": "IC-TRN-20261211-064",
+      "pages": 3,
+      "sha256": "bd9736787177d27095ca502833b332ba922ee4225348a6fa2008209483dd684b",
+      "bytes": 61969,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_065.pdf",
+      "record_id": "IC-TRN-20261211-065",
+      "pages": 3,
+      "sha256": "dbe261ed88fe27a586d5211a86862ca13367c27d835410600933ce1d19a3e8a6",
+      "bytes": 61439,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_066.pdf",
+      "record_id": "IC-TRN-20261211-066",
+      "pages": 3,
+      "sha256": "cc74f4a4881d7e355d66854c78484c507adec4139816679a83526bc9f8e4568b",
+      "bytes": 61412,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_067.pdf",
+      "record_id": "IC-TRN-20261211-067",
+      "pages": 3,
+      "sha256": "de15bb6f1cf14e8c175cd17ed0d7d52553abd3cba940c5b536cf1d40d8d2ab32",
+      "bytes": 61605,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_068.pdf",
+      "record_id": "IC-TRN-20261211-068",
+      "pages": 3,
+      "sha256": "0fac470cb31b3d976e0dd66561bde51dfa533942d6a024d20d0acd59950e8946",
+      "bytes": 62123,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_069.pdf",
+      "record_id": "IC-TRN-20261211-069",
+      "pages": 3,
+      "sha256": "dfde1f8a193119f85e7bd03d9ea8b738ae6236d627ae43a1e4d731428908b7e0",
+      "bytes": 62269,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_070.pdf",
+      "record_id": "IC-TRN-20261211-070",
+      "pages": 3,
+      "sha256": "3938fe37956982afc3919cd4e0f859e1c9211e1a341f5497e17e10827ec192ae",
+      "bytes": 61699,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_071.pdf",
+      "record_id": "IC-TRN-20261211-071",
+      "pages": 3,
+      "sha256": "815d997e170aae8c8f0275d916a717c0b40fe208a854df818cd33b1e2ef45101",
+      "bytes": 62270,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_072.pdf",
+      "record_id": "IC-TRN-20261211-072",
+      "pages": 3,
+      "sha256": "684bb1c1eae92a0031870fd48648cdb1d2ce2467adbe12bc90b78de4366df986",
+      "bytes": 62962,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_073.pdf",
+      "record_id": "IC-TRN-20261211-073",
+      "pages": 3,
+      "sha256": "81c4e0887481284e90e66ad86de0908604000618c35f5ff2cd865c1579e66e20",
+      "bytes": 62405,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_074.pdf",
+      "record_id": "IC-TRN-20261211-074",
+      "pages": 3,
+      "sha256": "e315b5a53e277232fa0bd73e1b686532ce4a05b48e7745ccc59f7358ed92bdfa",
+      "bytes": 62175,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_075.pdf",
+      "record_id": "IC-TRN-20261211-075",
+      "pages": 3,
+      "sha256": "a8f8e547f4d2b4d490b1333179ab0a3b5120d0852b75e42342cc1184b4ef974c",
+      "bytes": 63155,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_076.pdf",
+      "record_id": "IC-TRN-20261211-076",
+      "pages": 3,
+      "sha256": "a1de12fef7241e3f93f16a72502d7ea4981133d7309bf84c17cb05b7f5b36600",
+      "bytes": 62161,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_077.pdf",
+      "record_id": "IC-TRN-20261211-077",
+      "pages": 3,
+      "sha256": "4ec168eb22eb5e20125adfabe191ba28c8462eb18c8e169df4ce47f0cc40d332",
+      "bytes": 63430,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_078.pdf",
+      "record_id": "IC-TRN-20261211-078",
+      "pages": 3,
+      "sha256": "f45867d7517c6bae889dc8d57b3682e41afd01c7aaca454af20605ecc71b9e58",
+      "bytes": 63661,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_079.pdf",
+      "record_id": "IC-TRN-20261211-079",
+      "pages": 3,
+      "sha256": "1cd1552496c0a330404e08c972c68dc048c8664e8b58e0fb718a7f340d3b7670",
+      "bytes": 62591,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_080.pdf",
+      "record_id": "IC-TRN-20261211-080",
+      "pages": 3,
+      "sha256": "8bb9a824aa90004e71fdfbc3ee3b960af6074fa49b10c170efd16e77cf119945",
+      "bytes": 62134,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_081.pdf",
+      "record_id": "IC-TRN-20261211-081",
+      "pages": 3,
+      "sha256": "f623523b6213c422411ebf367ea0ae21f8c01df0d0be99449e190ff206f27169",
+      "bytes": 63059,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_082.pdf",
+      "record_id": "IC-TRN-20261211-082",
+      "pages": 3,
+      "sha256": "7a57c46444b9670e4a98049ee5a2e7ced89c5783e220234b4e3dde8de5baede5",
+      "bytes": 62474,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_083.pdf",
+      "record_id": "IC-TRN-20261211-083",
+      "pages": 3,
+      "sha256": "94937cb87b4546599cd49d19e061cc5458f8416c2f488cd5d27d2b74a25ca31b",
+      "bytes": 61739,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_084.pdf",
+      "record_id": "IC-TRN-20261211-084",
+      "pages": 3,
+      "sha256": "e4c333c25c691c32079a02b56b1eaae11c25af9b16ee7759bc4217f310159be1",
+      "bytes": 63530,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_085.pdf",
+      "record_id": "IC-TRN-20261211-085",
+      "pages": 3,
+      "sha256": "cee31b36b8e6c1b5d911bb2410adb1e89b518d0ff625383a19399520c8016bc7",
+      "bytes": 61797,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_086.pdf",
+      "record_id": "IC-TRN-20261211-086",
+      "pages": 3,
+      "sha256": "25bb050d8d6cc2d2a46b57af4dd609e0d3f3c160c59fc6bf1ab0b7ee2f46b5a9",
+      "bytes": 62448,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_087.pdf",
+      "record_id": "IC-TRN-20261211-087",
+      "pages": 3,
+      "sha256": "7eb7c27354aaef16d706d8f9653ed88c034ba5f9024059f3274e191010e12d89",
+      "bytes": 62884,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_088.pdf",
+      "record_id": "IC-TRN-20261211-088",
+      "pages": 3,
+      "sha256": "43de466943bb6157a93b7c7029cd8dcb32ab44d6fc28a29571385f7b341ba113",
+      "bytes": 62153,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_089.pdf",
+      "record_id": "IC-TRN-20261211-089",
+      "pages": 3,
+      "sha256": "1d29abeafc65cfb8de718c55951b5dc0794a9873e21d0c5b6093bde98c0b94ca",
+      "bytes": 62748,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_090.pdf",
+      "record_id": "IC-TRN-20261211-090",
+      "pages": 3,
+      "sha256": "c0d1bbe1592d6f9961ccb5dd72b1d4c2815ade681dac012472e319d14263ca0f",
+      "bytes": 63091,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_091.pdf",
+      "record_id": "IC-TRN-20261211-091",
+      "pages": 3,
+      "sha256": "5a93048c41f7604fce96f8cb6f26c4c4bc4cfe36c39480b83ff987a0f808380c",
+      "bytes": 61390,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_092.pdf",
+      "record_id": "IC-TRN-20261211-092",
+      "pages": 3,
+      "sha256": "55b7592fd2970a950381d21551b49e76f2a4b405898553462ec1db46ecbf7181",
+      "bytes": 61169,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_093.pdf",
+      "record_id": "IC-TRN-20261211-093",
+      "pages": 3,
+      "sha256": "df8ffa70dbe399ce9b1c5797f0a5e1bb6d25d05e8f87cb748413156edccf95a6",
+      "bytes": 61465,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_094.pdf",
+      "record_id": "IC-TRN-20261211-094",
+      "pages": 3,
+      "sha256": "189dfebf0d5ac578f655c844c8531f625dabe95bda7823c51dfee4b1b0997eb3",
+      "bytes": 61487,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_095.pdf",
+      "record_id": "IC-TRN-20261211-095",
+      "pages": 3,
+      "sha256": "65a543da6e38604d0733b2dceeb275d09ea29e41f55b6b6aa05b1cedc926444a",
+      "bytes": 61257,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_096.pdf",
+      "record_id": "IC-TRN-20261211-096",
+      "pages": 3,
+      "sha256": "c8481a5a8e285fab024ba5ec9ba3c4a2439c3c7601d3f557b9c5565e687a772a",
+      "bytes": 62866,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_097.pdf",
+      "record_id": "IC-TRN-20261211-097",
+      "pages": 3,
+      "sha256": "43d1954f7c58831481a1733ac2c0983ccb2ff87c49043b87aae7795069f775a7",
+      "bytes": 62262,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_098.pdf",
+      "record_id": "IC-TRN-20261211-098",
+      "pages": 3,
+      "sha256": "2654b250bb6d59aff22da0238babfb1965881b2b093003ef7fc4b03ec1a3a978",
+      "bytes": 61887,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_099.pdf",
+      "record_id": "IC-TRN-20261211-099",
+      "pages": 3,
+      "sha256": "1e7ea1e489c1b2b830032f3dfdb947fd313b1a0693693df55068a826212391d7",
+      "bytes": 63741,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261211_100.pdf",
+      "record_id": "IC-TRN-20261211-100",
+      "pages": 3,
+      "sha256": "40dbd36ab1ad115471ec7cf126a73a8444741c8e209de26aefb38e82d9314118",
+      "bytes": 60887,
+      "corpus_edition": "2026-12-11",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    }
+  ],
+  "legacy_note": "Prior PDFs and frozen legacy indexes retained, not rewritten."
+}

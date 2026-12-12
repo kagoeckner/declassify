@@ -498,7 +498,7 @@ def test_start_empty_queue_never_claims_available_work_or_runs_on_get(workspace)
             response = await client.post("/queue/start", data={"csrf_token": Page(queue.text).csrf()})
             assert response.status_code == 303 and response.headers["location"] == "/?queue=empty#review-queue"
             returned = await client.get(response.headers["location"])
-            assert "Your queue has no unreviewed cases ready" in returned.text
+            assert "Your queue has no unreviewed documents ready" in returned.text
             assert "PRIVATE BODY FOR" not in returned.text
             assert db.get_document("NAV-B")["assigned_to"] is None
             assert db.get_document("NAV-C")["assigned_to"] is None

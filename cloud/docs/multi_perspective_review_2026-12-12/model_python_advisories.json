@@ -1,0 +1,1321 @@
+{
+  "checked_at_utc": "2026-12-12T15:30:00.599148+00:00",
+  "installed_package_count": 196,
+  "query_count": 202,
+  "scope": "All Python distributions returned by importlib.metadata in the actual private model container; local build public versions are additional checks. Excludes OS packages, image-wide SBOM, CPU build provenance and model-weight security certification.",
+  "queries": [
+    {
+      "package": "jinja2",
+      "version": "3.1.6",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "markupsafe",
+      "version": "3.0.4",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pyjwt",
+      "version": "2.15.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pyyaml",
+      "version": "6.0.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pygments",
+      "version": "2.21.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "agent-detector",
+      "version": "2.0.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "aiohttp",
+      "version": "3.14.5",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "aiosignal",
+      "version": "1.4.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "annotated-doc",
+      "version": "0.0.6",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "annotated-types",
+      "version": "0.8.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "anthropic",
+      "version": "2.8.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "anyio",
+      "version": "4.16.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "apache-tvm-ffi",
+      "version": "0.1.16",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "astor",
+      "version": "0.8.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "attrs",
+      "version": "26.1.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "av",
+      "version": "19.0.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "azure-core",
+      "version": "1.41.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "azure-identity",
+      "version": "1.27.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "azure-storage-blob",
+      "version": "12.31.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "blake3",
+      "version": "1.0.11",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "boto3",
+      "version": "1.44.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "botocore",
+      "version": "1.44.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "cachetools",
+      "version": "8.0.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "cbor2",
+      "version": "6.3.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "certifi",
+      "version": "2026.10.23",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "cffi",
+      "version": "2.1.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "charset-normalizer",
+      "version": "3.5.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "click",
+      "version": "8.5.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "cloudpickle",
+      "version": "3.1.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "compressed-tensors",
+      "version": "0.17.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "contourpy",
+      "version": "1.4.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "cryptography",
+      "version": "50.0.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "cycler",
+      "version": "0.12.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "datasets",
+      "version": "5.2.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "depyf",
+      "version": "0.20.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "detect-installer",
+      "version": "0.2.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "dill",
+      "version": "0.4.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "dnspython",
+      "version": "2.9.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "docstring-parser",
+      "version": "0.18.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "einops",
+      "version": "0.8.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "email-validator",
+      "version": "2.4.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "fastapi",
+      "version": "0.136.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "fastapi-cli",
+      "version": "0.0.34",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "fastapi-cloud-cli",
+      "version": "0.28.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "fastar",
+      "version": "0.12.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "filelock",
+      "version": "4.2.10",
+      "basis": "installed metadata",
+      "advisory_ids": [
+        "GHSA-22wc-j8c9-7gxg",
+        "GHSA-386w-3w6q-9c53",
+        "GHSA-57mc-wxv7-332q",
+        "GHSA-5qxg-3g64-7g62",
+        "GHSA-69rv-9gxw-r2jh",
+        "GHSA-6hxh-7x44-pwfg",
+        "GHSA-6w8w-m5rc-xhvp",
+        "GHSA-7mx6-8qvh-pvc4",
+        "GHSA-8f2v-28m2-26xx",
+        "GHSA-8gxc-gmm5-cjc4",
+        "GHSA-c7vg-7rqj-fjhq",
+        "GHSA-cx2x-xp53-fq3w",
+        "GHSA-f37p-fqrx-f498",
+        "GHSA-f65c-c2qh-wf3m",
+        "GHSA-fff3-xpx8-wvvv",
+        "GHSA-fmp2-7mgr-gp5h",
+        "GHSA-gqj6-5294-r46r",
+        "GHSA-gvhc-qmqx-22pq",
+        "GHSA-h4mc-mqxc-5vrm",
+        "GHSA-hjx8-83j4-9x3q",
+        "GHSA-j77v-qg7h-37qr",
+        "GHSA-jcf5-mpj4-xfg8",
+        "GHSA-jcqr-c9r9-vgjh",
+        "GHSA-jw9g-h6rh-jp8v",
+        "GHSA-q5j8-xrw5-8mhf",
+        "GHSA-qg3h-xpfc-449f",
+        "GHSA-qhq2-c99f-cqjv",
+        "GHSA-v72p-9mx4-gh3c",
+        "GHSA-vggp-mrgc-7g8j",
+        "GHSA-x3f4-g3q6-f985"
+      ]
+    },
+    {
+      "package": "fonttools",
+      "version": "4.68.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "frozenlist",
+      "version": "1.8.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "fsspec",
+      "version": "2026.9.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "google-api-core",
+      "version": "2.44.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "google-auth",
+      "version": "2.62.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "google-cloud-core",
+      "version": "2.8.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "google-cloud-storage",
+      "version": "3.17.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "google-crc32c",
+      "version": "1.9.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "google-resumable-media",
+      "version": "2.11.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "googleapis-common-protos",
+      "version": "1.76.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "grpcio",
+      "version": "1.85.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "h11",
+      "version": "0.16.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "hf-xet",
+      "version": "1.8.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "httpcore",
+      "version": "1.0.9",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "httpcore2",
+      "version": "2.16.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "httptools",
+      "version": "0.9.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "httpx",
+      "version": "0.28.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "httpx2",
+      "version": "2.16.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "huggingface-hub",
+      "version": "2.4.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "humanize",
+      "version": "4.17.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "idna",
+      "version": "3.20",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "ijson",
+      "version": "3.6.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "intel-cmplr-lib-ur",
+      "version": "2024.2.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "intel-openmp",
+      "version": "2024.2.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "interegular",
+      "version": "0.3.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "isodate",
+      "version": "0.7.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "jiter",
+      "version": "0.19.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "jmespath",
+      "version": "1.1.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "jsonschema",
+      "version": "4.26.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "kiwisolver",
+      "version": "1.5.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "lark",
+      "version": "1.2.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "llguidance",
+      "version": "1.7.6",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "llvmlite",
+      "version": "0.47.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "lm-format-enforcer",
+      "version": "0.11.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "loguru",
+      "version": "0.8.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "markdown-it-py",
+      "version": "4.3.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "matplotlib",
+      "version": "3.11.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "mcp",
+      "version": "2.3.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "mcp-types",
+      "version": "2.3.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "mdurl",
+      "version": "0.1.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "mistral-common",
+      "version": "1.13.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "model-hosting-container-standards",
+      "version": "0.1.16",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "mpmath",
+      "version": "1.3.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "msal",
+      "version": "1.39.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "msal-extensions",
+      "version": "1.3.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "msgspec",
+      "version": "0.22.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "multidict",
+      "version": "7.2.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "multiprocess",
+      "version": "0.70.19",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "narwhals",
+      "version": "2.28.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "networkx",
+      "version": "3.7",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "ninja",
+      "version": "1.13.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "numba",
+      "version": "0.65.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "numpy",
+      "version": "2.3.5",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "openai",
+      "version": "3.51.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "opencv-python-headless",
+      "version": "5.0.0.93",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "opentelemetry-api",
+      "version": "1.45.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "opentelemetry-exporter-http-transport",
+      "version": "0.66b2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "opentelemetry-exporter-otlp",
+      "version": "1.45.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "opentelemetry-exporter-otlp-common",
+      "version": "0.66b2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "opentelemetry-exporter-otlp-proto-common",
+      "version": "1.45.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "opentelemetry-exporter-otlp-proto-grpc",
+      "version": "1.45.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "opentelemetry-exporter-otlp-proto-http",
+      "version": "1.45.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "opentelemetry-proto",
+      "version": "1.45.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "opentelemetry-sdk",
+      "version": "1.45.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "opentelemetry-semantic-conventions",
+      "version": "0.66b2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "opentelemetry-semantic-conventions-ai",
+      "version": "0.5.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "orjson",
+      "version": "3.13.0",
+      "basis": "installed metadata",
+      "advisory_ids": [
+        "PYSEC-2026-4403",
+        "PYSEC-2026-4404",
+        "PYSEC-2026-4405",
+        "PYSEC-2026-4406"
+      ]
+    },
+    {
+      "package": "oss-harmony",
+      "version": "0.0.12",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "outlines-core",
+      "version": "0.2.14",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "packaging",
+      "version": "26.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pandas",
+      "version": "3.1.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "partial-json-parser",
+      "version": "0.2.1.1.post7",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pillow",
+      "version": "13.0.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pip",
+      "version": "26.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "plotly",
+      "version": "7.1.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "prometheus-fastapi-instrumentator",
+      "version": "8.1.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "prometheus-client",
+      "version": "0.26.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "propcache",
+      "version": "0.5.4",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "proto-plus",
+      "version": "1.29.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "protobuf",
+      "version": "7.36.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "psutil",
+      "version": "7.2.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "py-cpuinfo",
+      "version": "9.0.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pyarrow",
+      "version": "26.0.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pyasn1",
+      "version": "0.6.5",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pyasn1-modules",
+      "version": "0.4.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pybase64",
+      "version": "1.5.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pycountry",
+      "version": "26.2.16",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pycparser",
+      "version": "3.12",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pydantic",
+      "version": "2.14.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pydantic-extra-types",
+      "version": "2.11.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pydantic-settings",
+      "version": "2.16.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pydantic-core",
+      "version": "2.50.4",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pyparsing",
+      "version": "3.3.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "python-dateutil",
+      "version": "2.9.0.post0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "python-dotenv",
+      "version": "1.2.4",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "python-json-logger",
+      "version": "4.2.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "python-multipart",
+      "version": "0.0.33",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "pyzmq",
+      "version": "27.3.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "referencing",
+      "version": "0.37.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "regex",
+      "version": "2026.11.15",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "requests",
+      "version": "2.34.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "rich",
+      "version": "15.0.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "rich-toolkit",
+      "version": "0.20.6",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "rignore",
+      "version": "0.8.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "rpds-py",
+      "version": "2026.9.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "runai-model-streamer",
+      "version": "0.17.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "runai-model-streamer-azure",
+      "version": "0.17.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "runai-model-streamer-gcs",
+      "version": "0.17.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "runai-model-streamer-s3",
+      "version": "0.17.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "s3transfer",
+      "version": "0.19.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "safetensors",
+      "version": "0.8.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "scipy",
+      "version": "1.18.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "seaborn",
+      "version": "0.13.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "sentencepiece",
+      "version": "0.2.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "sentry-sdk",
+      "version": "2.75.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "setproctitle",
+      "version": "1.3.8",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "setuptools",
+      "version": "78.1.1",
+      "basis": "installed metadata",
+      "advisory_ids": [
+        "GHSA-h35f-9h28-mq5c",
+        "GHSA-xmj3-9gf7-h52w",
+        "PYSEC-2026-3447"
+      ]
+    },
+    {
+      "package": "shellingham",
+      "version": "1.5.4",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "six",
+      "version": "1.17.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "sniffio",
+      "version": "1.3.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "soundfile",
+      "version": "0.14.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "soxr",
+      "version": "1.1.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "sse-starlette",
+      "version": "3.7.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "starlette",
+      "version": "1.10.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "supervisor",
+      "version": "4.3.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "sympy",
+      "version": "1.14.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "tiktoken",
+      "version": "0.14.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "tokenizers",
+      "version": "0.23.3",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "torch",
+      "version": "2.14.0+cpu",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "torch",
+      "version": "2.14.0",
+      "basis": "additional public-version comparison of local build",
+      "advisory_ids": []
+    },
+    {
+      "package": "torchaudio",
+      "version": "2.11.1+cpu",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "torchaudio",
+      "version": "2.11.1",
+      "basis": "additional public-version comparison of local build",
+      "advisory_ids": []
+    },
+    {
+      "package": "torchcodec",
+      "version": "0.17.0+cpu",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "torchcodec",
+      "version": "0.17.0",
+      "basis": "additional public-version comparison of local build",
+      "advisory_ids": []
+    },
+    {
+      "package": "torchvision",
+      "version": "0.29.2+cpu",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "torchvision",
+      "version": "0.29.2",
+      "basis": "additional public-version comparison of local build",
+      "advisory_ids": []
+    },
+    {
+      "package": "tqdm",
+      "version": "4.70.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "transformers",
+      "version": "5.22.2",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "triton",
+      "version": "3.8.0+cpu",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "triton",
+      "version": "3.8.0",
+      "basis": "additional public-version comparison of local build",
+      "advisory_ids": []
+    },
+    {
+      "package": "truststore",
+      "version": "0.10.5",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "typer",
+      "version": "0.29.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "typing-inspection",
+      "version": "0.4.5",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "typing-extensions",
+      "version": "4.16.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "urllib3",
+      "version": "2.8.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "uvicorn",
+      "version": "0.54.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "uvloop",
+      "version": "0.23.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "vllm",
+      "version": "0.34.0+cpu",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "vllm",
+      "version": "0.34.0",
+      "basis": "additional public-version comparison of local build",
+      "advisory_ids": []
+    },
+    {
+      "package": "watchfiles",
+      "version": "1.3.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "websockets",
+      "version": "17.4",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "xgrammar",
+      "version": "0.2.8",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "xxhash",
+      "version": "4.1.0",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    },
+    {
+      "package": "yarl",
+      "version": "1.25.1",
+      "basis": "installed metadata",
+      "advisory_ids": []
+    }
+  ],
+  "findings": [
+    {
+      "package": "filelock",
+      "version": "4.2.10",
+      "basis": "installed metadata",
+      "advisory_ids": [
+        "GHSA-22wc-j8c9-7gxg",
+        "GHSA-386w-3w6q-9c53",
+        "GHSA-57mc-wxv7-332q",
+        "GHSA-5qxg-3g64-7g62",
+        "GHSA-69rv-9gxw-r2jh",
+        "GHSA-6hxh-7x44-pwfg",
+        "GHSA-6w8w-m5rc-xhvp",
+        "GHSA-7mx6-8qvh-pvc4",
+        "GHSA-8f2v-28m2-26xx",
+        "GHSA-8gxc-gmm5-cjc4",
+        "GHSA-c7vg-7rqj-fjhq",
+        "GHSA-cx2x-xp53-fq3w",
+        "GHSA-f37p-fqrx-f498",
+        "GHSA-f65c-c2qh-wf3m",
+        "GHSA-fff3-xpx8-wvvv",
+        "GHSA-fmp2-7mgr-gp5h",
+        "GHSA-gqj6-5294-r46r",
+        "GHSA-gvhc-qmqx-22pq",
+        "GHSA-h4mc-mqxc-5vrm",
+        "GHSA-hjx8-83j4-9x3q",
+        "GHSA-j77v-qg7h-37qr",
+        "GHSA-jcf5-mpj4-xfg8",
+        "GHSA-jcqr-c9r9-vgjh",
+        "GHSA-jw9g-h6rh-jp8v",
+        "GHSA-q5j8-xrw5-8mhf",
+        "GHSA-qg3h-xpfc-449f",
+        "GHSA-qhq2-c99f-cqjv",
+        "GHSA-v72p-9mx4-gh3c",
+        "GHSA-vggp-mrgc-7g8j",
+        "GHSA-x3f4-g3q6-f985"
+      ]
+    },
+    {
+      "package": "orjson",
+      "version": "3.13.0",
+      "basis": "installed metadata",
+      "advisory_ids": [
+        "PYSEC-2026-4403",
+        "PYSEC-2026-4404",
+        "PYSEC-2026-4405",
+        "PYSEC-2026-4406"
+      ]
+    },
+    {
+      "package": "setuptools",
+      "version": "78.1.1",
+      "basis": "installed metadata",
+      "advisory_ids": [
+        "GHSA-h35f-9h28-mq5c",
+        "GHSA-xmj3-9gf7-h52w",
+        "PYSEC-2026-3447"
+      ]
+    }
+  ],
+  "status": "findings"
+}

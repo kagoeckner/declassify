@@ -79,6 +79,7 @@ def workspace(tmp_path, monkeypatch):
     db.insert_document({"id": "USABILITY-VALID", "title": "Openable synthetic training record", "body": SOURCE,
                         "document_date": f"{datetime.now(UTC).year - 25}-01-01",
                         "originating_agency": "AGENCY-TARGET",
+                        "classification": "SECRET", "permanent_historical_value": True,
                         "source_type": "synthetic", "synthetic": True})
     db.save_recommendation("USABILITY-VALID", evaluate_document(db.get_document("USABILITY-VALID")).to_dict())
     db.assign_document("USABILITY-VALID", analyst["id"], admin["id"], token)
@@ -104,7 +105,10 @@ async def login(client, username="usability-analyst"):
 def test_queue_omits_unopenable_legacy_dates_and_counts_only_openable_work(workspace, bad_date, username):
     db.insert_document({"id": "USABILITY-BAD-DATE", "title": "Unopenable legacy date record", "body": "PRIVATE LEGACY SOURCE",
                         "document_date": f"{datetime.now(UTC).year - 25}-{bad_date}"})
-    db.assign_document("USABILITY-BAD-DATE", workspace.analyst["id"], workspace.admin["id"], workspace.token)
+    # Simulate an invalid assignment retained from an earlier application version.
+    # The current assignment boundary correctly rejects this intake.
+    with db.connection() as conn:
+        conn.execute("UPDATE documents SET assigned_to=? WHERE id='USABILITY-BAD-DATE'", (workspace.analyst["id"],))
     async def scenario():
         async with browser() as client:
             await login(client, username)
@@ -114,9 +118,11 @@ def test_queue_omits_unopenable_legacy_dates_and_counts_only_openable_work(works
             text = Page(response.text).visible_text()
             assert "Openable synthetic training record" in text
             assert "USABILITY-BAD-DATE" not in text and "Unopenable legacy date record" not in text
-            assert "1 Total documents" in text and "1 Unreviewed" in text
             if username == "usability-analyst":
+                assert "1 document in To review" in text and "1 pending assignment" in text
                 assert "Start queue · 1 pending" in text
+            else:
+                assert "1 Total documents" in text and "1 Unreviewed" in text
             assert db.verify_audit_chain() == before
             assert db.get_document("USABILITY-BAD-DATE")["assigned_to"] == workspace.analyst["id"]
     asyncio.run(scenario())
@@ -276,7 +282,8 @@ def test_claimable_agency_search_matches_assigned_search_without_exposing_record
             assert "CLAIMABLE-PRIVATE-SOURCE" not in response.text
             rows = db.list_claimable_documents(workspace.analyst, query="AGENCY-TARGET")
             assert [row["id"] for row in rows] == ["USABILITY-FIELD"]
-            assert all(set(row) == {"id", "title", "document_date"} for row in rows)
+            assert all(set(row) == {"id", "title", "document_date", "review_type", "case_timeline", "processing_target"} for row in rows)
+            assert "CLAIMABLE-PRIVATE-SOURCE" not in str(rows)
     asyncio.run(scenario())
 
 
@@ -342,7 +349,7 @@ def test_deleted_account_retains_ownership_and_has_actionable_current_assignment
                 data={"csrf_token": Page(accounts.text).value("csrf_token")})
             assert response.status_code == 303
             confirmation = await client.get(response.headers["location"])
-            assert "2 current-cohort cases remain assigned" in Page(confirmation.text).visible_text()
+            assert "2 accessible documents remain assigned" in Page(confirmation.text).visible_text()
             assert "1 awaiting a recommendation" in Page(confirmation.text).visible_text()
             recovery_url = f"/?assignee={workspace.analyst['id']}#review-queue"
             assert any(tag == "a" and attrs.get("href") == recovery_url for tag, attrs in Page(confirmation.text).elements)

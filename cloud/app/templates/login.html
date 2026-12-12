@@ -5,21 +5,21 @@
 <section class="login-shell">
   <div class="login-intro">
     <div class="eyebrow">Declassification disposition support</div>
-    <h1>Evidence before disposition.<br>Human authority at every gate.</h1>
-    <p>A training workspace for guidance-grounded triage, factual questions, review controls, and tamper-evident accountability.</p>
+    <h1>Review the source.<br>Record your recommendation.</h1>
+    <p>A class prototype for reviewing fictional records and recording an analyst recommendation.</p>
     <ul class="trust-list">
-      <li>Every finding maps to an exact public source</li>
-      <li>Initial analyst judgment is captured and routed forward</li>
-      <li>Downstream reviewer and specialist activity is read-only here</li>
+      <li>Inspect source passages and public process references</li>
+      <li>Compare saved AI suggestions with your own assessment</li>
+      <li>Example records use simulated SECRET and TOP SECRET markings</li>
     </ul>
+    <p>Account roles control access to this prototype; they do not grant agency authority.</p>
   </div>
   <div class="login-card">
     <div class="brand large">
       <img class="brand-mark" src="{{ url_for('static', path='/declassify-mark.svg') }}" alt="">
       <span><strong>declassify</strong><small>Research prototype</small></span>
     </div>
-    <h2>Authorized demonstration access</h2>
-    <div class="warning-block"><strong>Do not enter classified information or CUI.</strong> This instance is for synthetic, public, or already-declassified records only.</div>
+    {% if request.query_params.get('reset') == 'completed' %}<div class="navigation-notice" role="status"><strong>Demo reset complete.</strong> Sign in with the same administrator account. Other accounts have been removed; you can create new accounts for the next demonstration.</div>{% endif %}
     {% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
     <form method="post" action="/login" class="stacked-form">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">

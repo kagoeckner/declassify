@@ -47,7 +47,8 @@ def test_unassigned_catalog_is_metadata_only_and_direct_review_or_inference_requ
     case = cases
     public = db.list_claimable_documents(case.alice, path=case.path)
     assert len(public) == 2
-    assert all(set(item) == {"id", "title", "document_date"} for item in public)
+    assert all(set(item) == {"id", "title", "document_date", "review_type", "case_timeline", "processing_target"} for item in public)
+    assert "BODY MUST NOT APPEAR" not in str(public) and "PRIVATE-METADATA" not in str(public)
     assert db.list_accessible_documents(case.alice, path=case.path) == []
     assert not db.can_access_document(db.get_document("ONE", case.path), case.alice, path=case.path)
     with pytest.raises(LookupError):
@@ -153,11 +154,11 @@ def test_assignment_and_access_survive_reopen(cases):
     assert not db.can_access_document(db.get_document("ONE", case.path), case.bob, path=case.path)
 
 
-def test_old_cohort_is_not_claimable_by_guessed_identifier(cases):
+def test_future_record_is_not_claimable_by_guessed_identifier(cases):
     case = cases
-    db.insert_document({"id": "OLD", "body": "Older synthetic record", "document_date": "1980-01-01"}, path=case.path)
+    db.insert_document({"id": "FUTURE", "body": "Future synthetic record", "document_date": f"{datetime.now(UTC).year + 1}-01-01"}, path=case.path)
     with pytest.raises(LookupError):
-        db.claim_document("OLD", case.alice["id"], case.tokens[case.alice["id"]], path=case.path)
+        db.claim_document("FUTURE", case.alice["id"], case.tokens[case.alice["id"]], path=case.path)
 
 
 def test_unassigned_preview_records_observation_without_granting_review_access(cases):

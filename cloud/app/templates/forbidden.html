@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Access restricted · declassify{% endblock %}
+{% block content %}
+<section class="panel unavailable-panel" aria-labelledby="forbidden-title">
+  <div class="eyebrow">Access restricted</div>
+  <h1 id="forbidden-title">This page is not available to your account</h1>
+  <p>Your current access does not allow this request. Return to the workspace to continue with the documents and tools available to you.</p>
+  <p>If you need help with your access, contact the administrator.</p>
+  <a class="button primary" href="/">Return to workspace</a>
+</section>
+{% endblock %}

@@ -1,22 +1,30 @@
-DECLASSIFY -- PREPARED ONE-HOST HTTPS DEPLOYMENT
-Later same-day execution: aws_deployment_2026-12-06.txt and
-aws_deployment_checks_2026-12-06.json record the actual AWS deployment, corrections,
-acceptance and recovery checks. The preparation-stage limitations below describe
-their original checkpoint; current Compose includes the verified native-cache fix.
-Prepared December 6, 2026. No Docker service or AWS resource was started by this
-work. Deployment requires the later explicit AWS approval and a reviewed cost
-window. The archived deploy/model_proof helpers remain unchanged.
+DECLASSIFY -- CURRENT CLOUD SOURCE DEPLOYMENT RUNBOOK
 
-WHAT IS AND IS NOT VERIFIED
-  The official checksum-verified Compose CLI accepted deploy/compose.yaml with
-  config --quiet without a daemon. Its version/checksum are recorded in
-  deploy/configuration-checks.json. Offline deployment tests check artifact
-  tampering, source scope, private network boundaries, secrets and proxy origins.
-  The separate local HTTPS proxy test exercises a temporary certificate and
-  synthetic app database with an extracted Ubuntu NGINX binary. It does not test
-  the selected container images, cached model under its new UID, Docker mounts,
-  AWS ports, certificate renewal, restart persistence or resource headroom.
-  Those full deployment checks remain unexecuted.
+Run repository commands from cloud/. This is a curated recipe, not a new execution.
+Current source and dated R2 observations are in README.md and
+multi_perspective_review_2026-12-12/validation_summary.md. The old model_proof
+sources are historical; do not run their default bootstrap over the current cache.
+
+Use an authorized host/budget window and verify current identity, IP, certificate,
+state and images. Reuse the existing selected Qwen cache on an initialized host.
+Do not create a second model container, replace an existing administrator, restore
+old work over live state, or commit keys/databases/weights. Hardware is the selected
+CPU host; model allowance remains 6 GiB/two CPUs/2-GiB shm. Current chat context is
+4096, with chunked prefill and a1024-token batched-token limit; legacy proof defaults
+are not current serving settings. A fresh-host recipe below downloads pinned public
+weights and is separate from the previously executed deployment.
+
+Only the HTTPS proxy is public. Verify actual security-group/firewall/metadata
+boundaries, internal networks and unpublished app/model ports, not just Compose.
+The root-owned systemd templates under deploy/systemd/ document lifecycle and
+certificate/metadata guards. Inspect host-specific operations before installation.
+A scheduled stop is not an observed stopped instance; retained storage may cost.
+
+Bring a browser-trusted certificate/key matching AEGIS_PUBLIC_ORIGIN. Do not use
+insecure TLS acceptance flags. After replacing individually mounted certificate
+files, recreate the proxy to remount the new inodes. Current model dependencies
+retain known advisories; run the documented source-bound preflight and review its
+conditional scope before a changed deployment. No package/image is declared clean.
 
 FILES AND IDENTITIES
   deploy/compose.yaml                 JSON syntax accepted as Compose YAML
@@ -41,60 +49,6 @@ FILES AND IDENTITIES
   overwrites forwarded IP/scheme and preserves the incoming Host authority,
   including a nondefault port/IPv6 brackets; production app middleware validates
   that authority against AEGIS_PUBLIC_ORIGIN.
-
-PREREQUISITES -- DO NOT EXECUTE UNTIL DEPLOYMENT APPROVAL
-  Use only the approved existing CPU host and encrypted 60 GiB disk. Refresh the
-  scoped identity/state/cost checks; refuse unrelated or already-running work.
-  Stop the old standalone proof container before starting the Compose model;
-  never run two model containers on the host together. Keep the selected Qwen
-  revision/image and existing 6 GiB/2-CPU/2-GiB-shm allocation unchanged. No new
-  quotas, throttling, request/body bounds or resource-abuse controls are added.
-
-  Verify Docker and Compose availability. If Compose is absent, separately stage
-  the official checksum-verified CLI described in configuration-checks.json; do
-  not execute an unreviewed installer. No global installation was done locally.
-  Pull/build only the reviewed immutable app-base/proxy references after that
-  deployment approval; pull_policy:never prevents runtime downloads. Reuse the
-  already cached vLLM image and Qwen weights; never run historical bootstrap.
-  The current task retrieved image MANIFEST METADATA only, not image layers.
-
-  Bring a valid certificate/key whose SAN matches the browser-visible origin.
-  A private/test CA is usable only when the intended browser explicitly trusts
-  that CA; a self-signed file does not by itself provide verified identity.
-  HTTPS is configured here even though the classroom allowed an HTTP prototype.
-  No agency approval, FIPS validation or classified authorization is claimed.
-
-OBSERVED RUNTIME CORRECTIONS AND CURRENT-HOST OPERATION
-  The private model requires native libraries from both its Triton cache and
-  Python temporary files. Compose now points TRITON_CACHE_DIR and TMPDIR to the
-  dedicated UID10002 mode0700 executable /run/vllm-triton tmpfs. General /tmp stays
-  nonexecuting. A normal health response was insufficient: actual generation
-  exposed both paths, and real generation passed after this correction.
-
-  On the deployed host, use /srv/declassify/releases/bb412ed and
-  /srv/declassify/deployment.env. Verify the current instance/IP before connecting.
-  Only HTTPS443 is allowed publicly; SSH22 remains operator/32. Model/app have no
-  published ports. Before starting the stack after a host or Docker restart,
-  reapply/check the current-boot metadata rule; no persistence service was added:
-    sudo iptables -C DOCKER-USER -d 169.254.169.254/32 -j REJECT || sudo iptables -I DOCKER-USER 1 -d 169.254.169.254/32 -j REJECT
-
-  The actual Let's Encrypt IP certificate is browser trusted, with SAN matching
-  the public IP; it expires December13 at14:10:36UTC. No automatic renewal was
-  installed. A new public IP requires matching certificate and public-origin
-  regeneration before exposure. See the execution record for the pinned one-shot
-  Certbot image and temporary HTTP validation rule. Close that temporary ingress
-  after each issuance, including failures. Keep ACME account state root0700.
-  Standalone Certbot needs host port80: stop the proxy before another issuance
-  to release its existing host binding, then recreate it after installing the
-  verified matching certificate/key. Keep the app/model private during that work.
-  Cert/key mounts bind individual files: after installing replacements, recreate
-  the proxy to remount their inodes; a reload alone can retain the old mounted file:
-    sudo docker compose --env-file /srv/declassify/deployment.env -f deploy/compose.yaml up -d --force-recreate --no-deps proxy
-
-  Current boot retains its automatic two-hour host stop, approximately December6
-  8:03p.m.Eastern. The deployment was deliberately left running for Kyle's use;
-  end-of-window shutdown has not yet been observed. Later availability needs a
-  fresh state/certificate/budget check; do not promise an unchanged URL indefinitely.
 
 FRESH HOST ONLY -- SAME SELECTED MODEL, DOCUMENTED BUT NOT EXECUTED HERE
   The normal project path reuses the original cache. A new reader without that
@@ -136,7 +90,8 @@ for name in ('config.json', 'model.safetensors', 'tokenizer.json', 'tokenizer_co
 manifest = {'schema_version': 1, 'model': model, 'model_revision': revision,
   'image_digest': 'vllm/vllm-openai-cpu@sha256:b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4',
   'vllm_version': importlib.metadata.version('vllm'), 'dtype': 'float32',
-  'max_model_len': 1024, 'max_num_seqs': 1, 'kv_cache_gib': 0.25,
+  'max_model_len': 4096, 'max_num_seqs': 1, 'kv_cache_gib': 0.25,
+  'max_num_batched_tokens': 1024, 'enable_chunked_prefill': True,
   'bootstrap_only_downloads': True}
 target = Path('/artifacts/manifest.json')
 with target.open('x') as handle:
@@ -298,22 +253,20 @@ ROOT-PROTECTED BACKUPS AND AUDIT CHECKPOINTS -- MANUAL, NO NEW SERVICE
   blindly. Review/verify the new file and explicitly switch it during maintenance.
   No automated backup, checkpoint, restore or retention job was installed.
 
-LIVE ACCEPTANCE AND SHUTDOWN STILL REQUIRED
-  Verify certificate hostname/chain/expiry with a trusting browser and openssl
-  s_client -verify_return_error; do not use insecure TLS flags as acceptance.
-  Inspect effective image IDs, UIDs, read-only mounts and private networks. Test
-  model/app public-port denial, model external-egress/IMDS denial, certificate
-  reload, account creation, real generation, Save/logout/restart/Retrieve,
-  cross-user denial, deletion/session revocation and consistent backup recovery.
-  Model-quality limitations remain: the last real evaluation had four passing
-  factual outputs, two failed absent-information checks and four invalid guidance
-  responses. Stronger packaging does not make model reasoning accepted.
-  Verify OS/image advisories separately: the OSV check covers Python packages,
-  not the Python/NGINX/vLLM images or host OS. No publisher signatures were checked.
+LIVE ACCEPTANCE AND SHUTDOWN
+  Follow the account/model/logout/restart/retrieve/revocation sequence in README.md
+  and multi_perspective_review_2026-12-12/backend_teaching_runbook.md. Verify source,
+  actual model/revision/timing, ownership, public-port denial, TLS and current NGINX
+  syntax/loaded caps. A correct narrow answer is not broad model acceptance.
 
-  Stop only this stack with compose down (no volume deletion), then use the
-  approved host stop command and verify stopped state. Retained disk bills
-  continue. The existing root EBS DeleteOnTermination setting was true; choose
-  and verify retention/backup/teardown policy before any termination. Do not
-  silently change that setting or delete resources. Keep the existing two-hour
-  host stop guard until a different availability/budget window is approved.
+  After installing a new certificate, recreate only the proxy as appropriate:
+    sudo docker compose --env-file /srv/declassify/deployment.env -f deploy/compose.yaml up -d --force-recreate --no-deps proxy
+
+  Stop containers, then the verified authorized EC2 instance. Do not delete volumes
+  or terminate the host as a casual stop. Use an operator-supplied verified ID:
+    sudo docker compose --env-file /srv/declassify/deployment.env -f deploy/compose.yaml stop
+    aws ec2 stop-instances --instance-ids i-REPLACE_WITH_VERIFIED_INSTANCE_ID
+    aws ec2 describe-instances --instance-ids i-REPLACE_WITH_VERIFIED_INSTANCE_ID --query 'Reservations[].Instances[].State.Name'
+  Confirm stopped. Storage/snapshots/addresses can still incur charges. Preserve
+  data and separately held audit/artifact baselines; never overwrite live work to
+  manufacture recovery evidence. No commands in this curation were executed.

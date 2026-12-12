@@ -1,25 +1,27 @@
 {% extends "base.html" %}
-{% block title %}{{ 'Case preview unavailable' if preview_unavailable|default(false) else 'Preview · ' ~ document.id }} · declassify{% endblock %}
+{% block title %}{{ 'Document preview unavailable' if preview_unavailable|default(false) else 'Preview · ' ~ document.id }} · declassify{% endblock %}
 {% block page_class %}case-preview-page{% endblock %}
 {% block content %}
 {% if preview_unavailable|default(false) %}
 <section class="panel unavailable-panel" id="preview-unavailable" aria-labelledby="preview-unavailable-title" role="status">
-  <div class="eyebrow">Case availability changed</div>
-  <h1 id="preview-unavailable-title">This case preview is unavailable</h1>
-  <p>{{ claim_error|default('This case is no longer available to preview or claim. Another analyst may have claimed it while you were reading.', true) }}</p>
-  <a class="button primary" id="preview-back" href="{{ back_to_queue_url }}">Return to unassigned cases</a>
+  <div class="eyebrow">Document availability changed</div>
+  <h1 id="preview-unavailable-title">This document preview is unavailable</h1>
+  <p>{{ claim_error|default('This document is no longer available to preview or claim. Another analyst may have claimed it while you were reading.', true) }}</p>
+  <a class="button primary" id="preview-back" href="{{ back_to_queue_url }}">Return to unassigned documents</a>
 </section>
 {% else %}
 <div class="page-heading">
-  <a class="back-link" id="preview-back" href="{{ back_to_queue_url }}">← Back to unassigned cases</a>
-  <div class="eyebrow">Read-only preview · Case {{ document.id }}</div>
+  <a class="back-link" id="preview-back" href="{{ back_to_queue_url }}">← Back to unassigned documents</a>
+  <div class="eyebrow">Read-only preview · Document {{ document.id }}</div>
   <h1>{{ document.title }}</h1>
-  <p>Read this record before deciding whether to add it to your review queue. A preview does not reserve the case.</p>
+  <p>Read this document before deciding whether to add it to your review queue. A preview does not reserve the document.</p>
 </div>
+
+<nav class="review-task-links" aria-label="Preview tasks"><a href="#preview-record-text">Read document text</a><a href="#case-timeline">Review process and timing</a><a href="#preview-actions">Claim options</a></nav>
 
 {% if claim_error|default('') %}<p class="alert error" role="alert">{{ claim_error }}</p>{% endif %}
 
-<section class="panel case-preview-actions-panel" id="preview-actions" aria-label="Choose how to claim this case">
+<section class="panel case-preview-actions-panel" id="preview-actions" tabindex="-1" aria-label="Choose how to claim this document">
   <div class="case-preview-actions">
     <form method="post" action="/documents/{{ document.id }}/claim">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -40,22 +42,24 @@
       <button class="button primary" id="case-preview-start" type="submit">Start working now →</button>
     </form>
   </div>
-  <p><strong>Claim and add to queue</strong> keeps you on the homepage to choose more cases. <strong>Start working now</strong> claims and opens this specific record. Claiming removes it from other analysts' available list.</p>
+  <p><strong>Claim and add to queue</strong> keeps you on the homepage to choose more documents. <strong>Start working now</strong> claims and opens this specific document. Claiming removes it from other analysts' available list.</p>
 </section>
 
-<div class="metadata-strip" aria-label="Record metadata">
-  <div><span>Record date</span><strong>{{ document.document_date or 'Missing' }}</strong></div>
+<div class="metadata-strip" aria-label="Document metadata">
+  <div><span>Source date</span><strong>{{ document.document_date or 'Missing' }}</strong></div>
   <div><span>Originator</span><strong>{{ document.originating_agency or 'Unknown' }}</strong></div>
   <div><span>Equities</span><strong>{{ document.equity_agencies|agency_names or 'Not supplied' }}</strong></div>
   <div><span>Marking</span><strong>{{ document.classification }}</strong></div>
   <div><span>Content hash</span><code>{{ document.content_sha256[:12] }}…</code></div>
 </div>
 
-<p class="case-preview-guidance">Use the <a href="{{ analyst_guide_url|default('/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html', true) }}#workflow" target="_blank" rel="noopener">Analyst Guide ↗</a> for the training workflow. Claim the case before recording a recommendation or candidate redactions.</p>
+{% include "partials/case_timeline.html" %}
+
+<p class="case-preview-guidance">Use the <a href="{{ analyst_guide_url|default('/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html', true) }}#workflow" target="_blank" rel="noopener">Analyst Guide ↗</a> for the training workflow. Claim the document before recording a recommendation or candidate redactions.</p>
 
 <section class="panel case-preview-record" aria-labelledby="preview-record-title">
-  <div class="panel-header"><div><div class="eyebrow">Original extracted content</div><h2 id="preview-record-title">Record text</h2></div><span class="tag">Preview only</span></div>
-  <pre class="document-text case-preview-text" id="preview-record-text">{{ document.body }}</pre>
+  <div class="panel-header"><div><div class="eyebrow">Original extracted content</div><h2 id="preview-record-title">Document text</h2></div><span class="tag">Preview only</span></div>
+  <pre class="document-text case-preview-text" id="preview-record-text" tabindex="0" role="region" aria-label="Preview source text">{{ document.body }}</pre>
   <p class="case-preview-end"><a href="#preview-actions">Return to claim options ↑</a></p>
 </section>
 {% endif %}

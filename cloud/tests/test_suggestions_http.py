@@ -221,10 +221,10 @@ def test_suggestions_denies_unauthed_csrf_and_other_ownership_without_disclosure
     asyncio.run(scenario())
 
 
-@pytest.mark.parametrize("date_value", ["01-01T12:30:00", "02-30", "old"])
-def test_suggestions_uses_the_same_strict_current_cohort_dates_as_review(workspace, date_value):
+@pytest.mark.parametrize("date_value", ["01-01T12:30:00", "02-30", "future"])
+def test_suggestions_uses_the_same_strict_admissible_dates_as_review(workspace, date_value):
     year = datetime.now(UTC).year - 25
-    value = f"{year - 1}-01-01" if date_value == "old" else f"{year}-{date_value}"
+    value = f"{datetime.now(UTC).year + 1}-01-01" if date_value == "future" else f"{year}-{date_value}"
     with db.connection() as conn:
         conn.execute("UPDATE documents SET document_date=? WHERE id='SUGGESTION-A'", (value,))
     async def scenario():
@@ -290,5 +290,50 @@ def test_suggestion_disclosure_rechecks_current_authorization_before_tracking(wo
             assert response.headers["content-type"].startswith("application/json")
             assert MARKER not in response.text and CANDIDATE_TEXT not in response.text
             assert "html" not in response.json() and presented() == []
+            assert_unsubmitted()
+    asyncio.run(scenario())
+
+
+def test_suggestions_reference_has_an_explicit_nonmodal_region_beside_case_work(workspace):
+    async def scenario():
+        async with browser() as client:
+            await login(client)
+            response = await client.get("/documents/SUGGESTION-A")
+            page = Page(response.text)
+            by_id = {attrs["id"]: (tag, attrs) for tag, attrs in page.elements if attrs.get("id")}
+            tag, panel = by_id["suggestions-panel"]
+            assert tag == "aside" and "hidden" in panel
+            assert panel["aria-labelledby"] == "suggestions-title"
+            assert "aria-modal" not in panel and "inert" not in panel
+            trigger = by_id["reveal-recommendation"][1]
+            assert trigger["aria-expanded"] == "false" and trigger["aria-controls"] == "suggestions-panel"
+            assert "aria-haspopup" not in trigger
+            assert by_id["case-primary-work"][0] == "div"
+            assert by_id["document-text"][0] == "pre" and by_id["assessment-form"][0] == "form"
+            assert not any("inert" in attrs for _, attrs in page.elements)
+            assert not any(tag == "dialog" and attrs.get("id", "").startswith("suggestions")
+                           for tag, attrs in page.elements)
+            assert MARKER not in response.text and presented() == []
+            assert_unsubmitted()
+    asyncio.run(scenario())
+
+
+def test_explicit_no_javascript_fallback_renders_one_visible_reference_and_tracks_once(workspace):
+    async def scenario():
+        async with browser() as client:
+            await login(client)
+            for _ in range(2):
+                response = await client.get("/documents/SUGGESTION-A?show_recommendation=1")
+                assert response.status_code == 200
+                page = Page(response.text)
+                panels = [(tag, attrs) for tag, attrs in page.elements if attrs.get("id") == "suggestions-panel"]
+                assert len(panels) == 1 and panels[0][0] == "aside" and "hidden" not in panels[0][1]
+                trigger = next(attrs for _, attrs in page.elements if attrs.get("id") == "reveal-recommendation")
+                assert trigger["aria-expanded"] == "true"
+                assert MARKER in response.text and page.has_id("suggested-redactions-data")
+                assert not page.has_id("legacy-suggestions")
+                assert page.has_id("assessment-form") and page.has_id("document-text")
+                assert not any("inert" in attrs for _, attrs in page.elements)
+            assert len(presented()) == 1
             assert_unsubmitted()
     asyncio.run(scenario())

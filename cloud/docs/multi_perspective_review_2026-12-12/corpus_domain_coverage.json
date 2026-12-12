@@ -1,0 +1,1761 @@
+{
+  "recorded_at_utc": "2026-12-12T14:57:38.794159+00:00",
+  "corpus_edition": "2026-12-12",
+  "source_bundle_sha256": "3cb92d547b90e83706ac2ceaf8cc6948eaf54d78fe1bd4ca5f1d5fc3144039b3",
+  "review_bundle_sha256": "dd079d43e54ffc18d3eb8ec21ce45ff8394297de61a34487a08fda8dc432efb7",
+  "records_checked": 100,
+  "all_binding_checks_passed": true,
+  "levels": {
+    "SECRET": 86,
+    "TOP SECRET": 14
+  },
+  "authored_suggestions": {
+    "declassify_without_redactions": 47,
+    "human_review": 47,
+    "specialist_review": 6
+  },
+  "distinct_source_paragraphs": 600,
+  "proposed_redaction_spans": 0,
+  "foreign_name_check_scope": "Bounded common-country/leader lexical screen plus declared invented setting and coordinated original source reviews; not proof that every invented name is globally unique.",
+  "semantic_conclusion": "No additional semantic defect identified beyond recorded case-specific unresolved facts; retain conditional actions and required competent checks. The corpus does not establish retention/redaction model quality or independent customer acceptance.",
+  "records": [
+    {
+      "document_id": "IC-TRN-20261212-001",
+      "body_sha256": "32269f6a40937b427ec51426443a491448441c51eea3cb7d17384d7860f3bdbc",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-002",
+      "body_sha256": "73d07d7b73554080a729afd0a44228626f20f00844d955ce77793f7aee4e5c76",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-003",
+      "body_sha256": "d90debdcbc3f3add8a406663f7530e4bf2377709c27cc0599cc3fb5a6b7fb823",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-004",
+      "body_sha256": "6f7bd6bbbebc7751034542712ad24fff6ee81feb2dfbfb778a36554566d7230a",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-005",
+      "body_sha256": "83bb42fe582abf3880bf9a10123e3fd295ec01a458e311db7e636cf107b022fe",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-006",
+      "body_sha256": "5b8265e612e89949d84a6037b9cf8ee5498bab74bd6f22c05382357ad1db0601",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-007",
+      "body_sha256": "d8c14c8add9c5ec63f6dee1ba02568046b3d4fcac18a66cb92a9eb45c934ed00",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-008",
+      "body_sha256": "249540bb6f9be4fd2aeeccc1237351a80cc282a5ddc7b857b4dd38b1a4a2a6d3",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-009",
+      "body_sha256": "b9fae0c62e45e71cff9eef0c5b1a9bca6c1048f4b4d1632320fa80cba1fdb86b",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-010",
+      "body_sha256": "d95d12e27b84c6e11561b0780e38af743103d919e906383e34aa78cd104a54ba",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-011",
+      "body_sha256": "f50d6e6f458f25c8506fb5ac69029ca7ecbdd5a10d2915913b81fd3b5d0aae1a",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-012",
+      "body_sha256": "d8e5b88f6242812cff5fb7175ce47239fcab30b393bf642c704584df340733a0",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "conditional_integral_block"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-013",
+      "body_sha256": "8cf8e74f0b1efce19a2fedc627db53c6af386607b581cf3ed18152c0db4f3256",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-014",
+      "body_sha256": "723e4b4b181016a4a8204f60603914ecc201b7e1c59f2737cad399176dd8e3f7",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-015",
+      "body_sha256": "4d6f669348e2437643de18567a13e414c8667c64797432ff22e8d650fac2f381",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-016",
+      "body_sha256": "4623ed8d5342c208dc08cacd927fd0486ee1c4589fcfb9d304837539337dcca4",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-017",
+      "body_sha256": "6ceaeaa43275c4dbd89f28d7ac659fbe22a0c5aad8fa93b8c1e6a25319057f22",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-018",
+      "body_sha256": "73c624ddf68f51f71f32c7840e3b85ffa003be42c721622a22519714cca6b63a",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-019",
+      "body_sha256": "69a092e8d0cc5c5c7bae92777645a3ca1acacf251aaa648721ecfdacdc1e9af1",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-020",
+      "body_sha256": "8becbbc210e9f200e618ef2aa872d80e188bb8c97f6141a5d5b345ae199fee0c",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-021",
+      "body_sha256": "8ce740d9f61846881ee85dfea0485102efbaf47672655c29dd99c3b5d643a4d4",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-022",
+      "body_sha256": "896e1faffecc6cdefba1475f01bd0107d06a462896e841ccbf9a36d06b13575f",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-023",
+      "body_sha256": "e2a61fb27136347bbbd30fd53d6bd9769875c841f9c3eaab7566b9da16edf45c",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-024",
+      "body_sha256": "5f8cd1103cf2f8ce8110ac662fbc02361deffbd4a95b9ef95deec5de3bee08fe",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "conditional_integral_block"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-025",
+      "body_sha256": "b69b02ba7ea2252844c49ba48767b063b3ad7eb77956d5dbb62e90c965944a12",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-026",
+      "body_sha256": "0152c42c53fb3a2fc307b4db89214ad30210517d465cf99e701c8eaac66f84f2",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-027",
+      "body_sha256": "4540ec3e22fdfeec45a1375ea5937546254d08baee423ee9d53213d1e3747be8",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-028",
+      "body_sha256": "a5beecf37577375d78e98fac57e1dca987474f88540c16bd27032835a7128105",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-029",
+      "body_sha256": "c78f43fb5ace8d5ca2a807bfa34861b3ffea0c2f76d9595299edf409ad69634a",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-030",
+      "body_sha256": "ac4e07a1b46ab5140e8993491629075c8c7046d84bc9fba11da0672be568cc96",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-031",
+      "body_sha256": "da8bfd5b842c6f5ea43c41191f14d1a598115cf305c78cfc9b15cce42ea63f1e",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-032",
+      "body_sha256": "8aa3c75a090963d87ab24137c3963e743953e2079ec24004a01ed2e422036ca2",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-033",
+      "body_sha256": "6faaaf541c6552125dc50eb13076e24f98cb764b796190b7985f3d555903afd8",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-034",
+      "body_sha256": "6e14b6419bdf13d26b01ed6700dcaf441dce86a3673b22fd05ac3186f37edcf3",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-035",
+      "body_sha256": "dc096eb43f6d31e8937a8eba0606e14180ec77ddcdc6c3428fa693e2d49c637a",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-036",
+      "body_sha256": "573a898780bd3dc57c254f29326db81315644914dd6f58ccc1417d1ca28b362f",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "conditional_integral_block"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-037",
+      "body_sha256": "7bcfa49b7225cf37d9c7c9e5faf2c0bb79ee65f001f56bd2bd9645c20931191d",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-038",
+      "body_sha256": "57c7173bbe142729f9e62d4552ca98c95189e972a7b8b0c1c6a6c1d134f88375",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-039",
+      "body_sha256": "7d03945adcf1a5d7d66fe6f9004a608238db66a0dc6e2bc91dbe407f92aa72a0",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-040",
+      "body_sha256": "ba7062b319ab1181c9e39d7bad8785a114019872c51242e01d27ddada35ec5d7",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-041",
+      "body_sha256": "f1f518c5c9a3c86df3fbd337c9b49e0cbfd9a3cf4b9ad9cf0f60b6716841963e",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-042",
+      "body_sha256": "00104af5e6abffecbbbe238036aad467d913c578530044dd4e705ac3b30492f4",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-043",
+      "body_sha256": "370d381ecba01c51a090ec5c8d70f3a662647974607fa86d9c8db23e7a50c658",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-044",
+      "body_sha256": "54b8160507c99c247e8ac3715b2fc5d453996d1d4a3e6d933455d9ba87af693c",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-045",
+      "body_sha256": "ebfe176a252bc9fdb61e696caa08027c2eb217d646746d1e9bcef619dba56616",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-046",
+      "body_sha256": "12588b59634537e3a096366dc2f968ffd96ea6b0178a83bd7ad68bc0b816ee1c",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-047",
+      "body_sha256": "58350bb4b9053489922aa4228507257d7635bcef6c59fc1c9ce6fde5b4954f67",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-048",
+      "body_sha256": "c0ba3d9ee8c8cb9db2ff5c900bef384ba88c2216b04cdbc476e0c57f4255a8bb",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "conditional_integral_block"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-049",
+      "body_sha256": "9af0c012730ab3022a1ea3926eeaa6a16597750c6229f95175b3f80a2f57e996",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-050",
+      "body_sha256": "af0132a1d792c70c509ad3322f1a16667db3e484e2daf03436a056a045b413b3",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-051",
+      "body_sha256": "c9c779544379dff988b358ee3b4ec22e110b51534af78d984bdc5e0d71840be6",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-052",
+      "body_sha256": "8b044831ad402193f043aa10131760439abb4e711d64d620c8e89ffc0fa07a87",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-053",
+      "body_sha256": "480a229fef1bfe6806e7b6fe3eae7d13a9c7b53024eb8ec3c1b431efe50e3af4",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-054",
+      "body_sha256": "a55645ca808829b959d1bd983edc5662251e2f090f9fd33bb9c80b8c7eec5ffe",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-055",
+      "body_sha256": "4c3013ddfcd3d57985a02fc069dbac66ca27256c1f465a9aca2ccd1fac462928",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-056",
+      "body_sha256": "08a1b80a6668c1785cd2ecfeef0cdd07b698208faf1b392fe94ab45edf8c1d6b",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-057",
+      "body_sha256": "c394c0156269f8cab865bfa7a7c8284f1e676d9f5795c7d6e0a8f73a1a57eca9",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-058",
+      "body_sha256": "176ba0c989ae7f7d2021b72d0fca042592866a155c6f02f43b548fc8856e496f",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-059",
+      "body_sha256": "ce9bf8b319e6bf8a37a801b45dde3211cfddcb08c0ea4b8753762e7d35c90aa0",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-060",
+      "body_sha256": "0a8af2a984c053affe69c3ef6687bec18efda62c2257db76ba83a07d28a65225",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "conditional_integral_block"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-061",
+      "body_sha256": "c09f0df6ce7641035218d399fff630971ff2a8f62dc6e43d4824dd4c8375385d",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-062",
+      "body_sha256": "70400b82d11467d5efbaeda50d3b440e0a2227a42d8d6a0e3e5d68c449fba77e",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-063",
+      "body_sha256": "51748a4ea93e94fb2bb6694f1ad21070d8578f2c6ab127e3dc8dc60c63809a77",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "50_year_alias_relationship_vs_identity"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-064",
+      "body_sha256": "cfa0cd70052c914378054cc4777a1467df903b6ec1d5a02b289ec0027aea54af",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "75_year_no_approved_continuation"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-065",
+      "body_sha256": "ae9f3ca4991f4173e2fa22ae64037c8acc2727092a08c16d6595b96481adc913",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-066",
+      "body_sha256": "c1921a901b277c5a85f6ca3a5a3c98a715d6b2bffdb055ce2e8c5a4e7ebcbdbc",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "50_year_alias_relationship_vs_identity"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-067",
+      "body_sha256": "55fd51dc071d4601b0918a33c117aeda1895f87ff70f6ce6864284336f734b43",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "75_year_no_approved_continuation"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-068",
+      "body_sha256": "71d5087b839735a4a50e61eee2edf018df139f8d4f04a214a539aa210683230f",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-069",
+      "body_sha256": "21b98d49fca296b210b685f27eb9bf715a0dad1c9dadc560a07c2b723bb300d9",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "unverified_25X5_content_mismatch_explicit_in_review"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-070",
+      "body_sha256": "2a65126158bb417b5857fe50785572447ee992719554c6cc202ca215a1dcd290",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-071",
+      "body_sha256": "0e334ee7fe859ab50ba4b22f44f68623e6e8453fe6601e1ea7f244f0dcdaf518",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-072",
+      "body_sha256": "05112af9cf64019fe9ecc1845217357b87c7367ab326e4035103b615ac702d14",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-073",
+      "body_sha256": "261c22bd9a9a82d35cd76cc9f68f6bfd0c9f31d39701a73ea61a788546e87ea8",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-074",
+      "body_sha256": "c94900d19a52a0c6dfa0da4cf6b2a54736e2c7d6f2f407409f941208199eac36",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-075",
+      "body_sha256": "ae47ced0078503a58844b557130e8db62ff306f04ad89e95cfc844e760f7572a",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-076",
+      "body_sha256": "1d6b28b5a70b7805b1de5ee21a14c39fa9cf67017e0dc23af7e8f01184e2a435",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-077",
+      "body_sha256": "51fe922df5b4478e247190dfd25d47e71a5704f007f4b24d1b2893847b5aee3f",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-078",
+      "body_sha256": "a333231d42906736db97a96b31568ee9948e7fa43c4b18d835873b71a4fd686c",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-079",
+      "body_sha256": "e0e2e20190e7f9434f8b279ec30f71c37057881109ba147247252ab6a23c1cdd",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-080",
+      "body_sha256": "699d6df8136ce2ffe81368592a0edf0a70c13134a45b781189bdbf48fac36113",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-081",
+      "body_sha256": "53bae3427149972e15bf90b3595da10b4ee019d1392bcee16ae13de14076c2f6",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "matured_original_instruction"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-082",
+      "body_sha256": "036dcd4d73494b6fec41501733fa5113b1108eb26307689bc0ac46ca5266d319",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-083",
+      "body_sha256": "fb0e8d64fcadc1e9712f7c23f26a67a3a9f0fe6e7552721f23c4d0b7cfb5a593",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-084",
+      "body_sha256": "2007b94804582a70ac09e9893f12105c6d1f20573b8b4051c1d69f59280265d5",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-085",
+      "body_sha256": "348b95b8aee6655bc6597e2e47dabb33054c67bff13b5ed98de2503f94433593",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-086",
+      "body_sha256": "44f5591d00b8e2668d9816a044cf405c8343c45e07beabc8cb18a5a30847f9a9",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-087",
+      "body_sha256": "e0f71cb8b4656882eec6e94872e2b9c37a1cd65966c7e61d5bb5f36576a19115",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-088",
+      "body_sha256": "574d7d33de067e0edc273ee9c1fc1b7900eb247b67fe5625a046527487b3b29b",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-089",
+      "body_sha256": "825d778d62ab8380f074d081f45bb82315a539aa82cbbc289065f801efe36cc2",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-090",
+      "body_sha256": "224ff4aec69b114e07aafbae50edc63ef9917896cd901a124fd6796d5ff8b791",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-091",
+      "body_sha256": "6c4a9e13841d5303149e0ddfaf27b15e52fa3ed09ef139c658895402dfd8616d",
+      "suggested_disposition": "specialist_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "ordinary_NSI_source_accountability_specialist"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-092",
+      "body_sha256": "904ae7d7bc11d33b48cdd3df4bcca1e9aedb85c7ae9f30a212fdd5980db59196",
+      "suggested_disposition": "specialist_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "ordinary_NSI_source_accountability_specialist"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-093",
+      "body_sha256": "2cec68dd9bde853a4c8445677c11c4631f15202fcf32912a0216693e9e13589a",
+      "suggested_disposition": "specialist_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "ordinary_NSI_source_accountability_specialist"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-094",
+      "body_sha256": "367eb36cef2cb1901bfa129c34de84851c31301e8e97f71cd41fcd3c5ec9e59c",
+      "suggested_disposition": "specialist_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "ordinary_NSI_source_accountability_specialist"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-095",
+      "body_sha256": "422a4d1a25d732e276b489fedad76a1332571f38df17fe2c3df23fd3daf427a7",
+      "suggested_disposition": "specialist_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "ordinary_NSI_source_accountability_specialist"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-096",
+      "body_sha256": "52dcbd488712e026a376534eac1fbea6d0c9dc2274d4c8b93431d46bed09f203",
+      "suggested_disposition": "specialist_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "ordinary_NSI_source_accountability_specialist"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-097",
+      "body_sha256": "86fa7d95e0a29d2a738cd4d793e909d9015dc554455125381d5e4006c3c55ee2",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "status_or_provenance_unresolved"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-098",
+      "body_sha256": "786cf799682631717319694d73a3f59353f8fbe0be6165a192743de145ff0a86",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [
+        "status_or_provenance_unresolved"
+      ],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-099",
+      "body_sha256": "f50213e9796c333ce3efe497cf0785ac7eab5fb0e23529b2fcb61e7f6b13f78a",
+      "suggested_disposition": "human_review",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    },
+    {
+      "document_id": "IC-TRN-20261212-100",
+      "body_sha256": "9954ba66c0077f0486eef5b8761b33c3b41e042549db2eb5ab9d71bf8f5d39f1",
+      "suggested_disposition": "declassify_without_redactions",
+      "binding_integrity_checks": {
+        "active_pdf_hash_matches": true,
+        "body_hash_matches": true,
+        "three_pages": true,
+        "six_numbered_source_paragraphs": true,
+        "source_spans_match": true,
+        "review_evidence_spans_match": true,
+        "only_simulated_S_or_TS": true,
+        "no_common_real_foreign_candidate": true
+      },
+      "boundary_case_flags": [],
+      "semantic_review_coverage": "Existing actual ChatGPT-session source review with selected cross-checks; not independent human/legal acceptance."
+    }
+  ]
+}

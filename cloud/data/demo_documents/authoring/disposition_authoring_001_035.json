@@ -1,0 +1,1463 @@
+[
+  {
+    "number": 1,
+    "body_sha256": "32269f6a40937b427ec51426443a491448441c51eea3cb7d17384d7860f3bdbc",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "I recommend declassification of the supplied mobility estimate without redactions, subject to the competent Defense authority confirming the source instructions and present status. Paragraph 2 distinguishes six initial sorties from four follow-on sorties and expressly withholds any claim of committed commercial augmentation; paragraph 4 concerns inconsistent unloading assumptions, not actual completed movements. Nothing in this copy identifies an enduring operational capability or a specific contemporary harm. The missing ministry commitment limits the estimate's reliability, but does not itself justify withholding the old planning count. The packet stipulates permanent value and a December 31, 2026 individual-record checkpoint, with no approved exemption. The historical X1 instruction therefore needs interpretation, not treatment as a current exemption or an immediate public-release clearance.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "packet": "milestones"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "The Defense originator must decide the proposed declassification of this qualified planning estimate."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "The old X1 label supplies no precise, approved current exception for the sortie-count passage."
+      }
+    ],
+    "required_checks": [
+      "Verify the actual schedule, source-list instructions and competent Defense declassification delegation.",
+      "Check whether the two-phase allocation or access assumption reveals any specifically identified current protected information; document any proposed exception precisely.",
+      "Preserve the six/four distinction and the uncommitted-access qualification; assess public access separately from the classification decision."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 2,
+    "body_sha256": "73d07d7b73554080a729afd0a44228626f20f00844d955ce77793f7aee4e5c76",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "The available information report supports a proposal to declassify this copy without redactions after CIA originator review. It describes two agenda meetings, not concluded agreements, and an unconfirmed third session. Its indirect administrative access is explicitly qualified; neither that limitation nor the unresolved motive for delay establishes a present reason to protect the text. The ordinary invented administrative contact in paragraph 6 is not a source identity or an NSI basis. I would retain the account's attribution and uncertainty rather than remove them, since they prevent a false impression of a verified agreement. This recommendation does not decide the status of participant minutes that are not supplied. The current packet contains no approved exemption and does not establish that the source's old X1 instruction has been translated into a valid contemporary protection decision.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 6
+      },
+      {
+        "packet": "status"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "CIA review must distinguish declassification of the retained account from authentication of absent meeting minutes."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "Liaison-report genre and an X1 instruction do not specify exempt current information."
+      }
+    ],
+    "required_checks": [
+      "Confirm the originating CIA office's current delegation and any applicable instructions in the cited source list.",
+      "Ask whether the liaison wording identifies any specific continuing protected relationship; do not infer one from the administrative contact.",
+      "Keep the indirect-access and unconfirmed-meeting qualifications in any later access copy; review absent minutes separately if located."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 3,
+    "body_sha256": "d90debdcbc3f3add8a406663f7530e4bf2377709c27cc0599cc3fb5a6b7fb823",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "I propose declassification without redaction of this administrative coverage note, rather than a determination about the missing closing summary. The retained text explains that seven index entries include two overlapping revisions; it expressly excludes selectors, collection locations and technical capabilities. Its disclosure would expose a correction to documentary counting, not reveal those absent operational details. The unexplained transfer-list gap should remain visible because neither delayed transfer nor indexing error is established. TOP SECRET on the historical copy is not a content-specific case for continuing protection, and the packet records no approved exemption. NSA's authorized reviewer should check the underlying instructions before acting, but an incomplete index must not silently become an indefinite extension or a claim that the absent summary is cleared.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "packet": "originator"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "NSA should decide the present note's status without purporting to decide the absent summary."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "Any continued protection must identify specific information beyond the historical level and coverage-note genre."
+      }
+    ],
+    "required_checks": [
+      "Verify the NSA source instructions and current reviewing authority for this note.",
+      "Confirm that no retained reference discloses a specifically protected source or capability, and record any contrary finding precisely.",
+      "Seek the closing-summary transfer receipt while keeping the missing document outside this copy's declassification scope."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 4,
+    "body_sha256": "6f7bd6bbbebc7751034542712ad24fff6ee81feb2dfbfb778a36554566d7230a",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "The imagery interpretation note can be proposed for declassification without redactions on the evidence supplied. It reports three storage buildings and an unresolved fourth structure, while rejecting an inference of occupancy, use or capacity. Paragraph 3 explicitly omits coordinates, sensor particulars and measurement detail, so the present text does not support a claim that it exposes those capabilities. The missing civil property return limits interpretation of the sketch; it is not by itself a withholding ground for the note. Preserve the distinction between a visible footprint and a functioning activity, since removing the qualification would distort the finding. The responsible successor to the historical imagery originator must verify the source instructions and any actual current sensitivity. No approved exemption or public-release determination is established by the packet.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "packet": "originator"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "The competent successor authority should assess this limited imagery description, rather than assume the 2001 agency name supplies a current delegation."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "A protected imagery capability cannot be inferred solely from document type when technical particulars are absent."
+      }
+    ],
+    "required_checks": [
+      "Identify the present successor custodian and declassification delegation for the historical imagery office.",
+      "Compare the retained sketch references with applicable current guidance for any actual revealing detail.",
+      "Keep the unresolved fourth structure and observation-date limits; assess a later property return as a separate source if recovered."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 5,
+    "body_sha256": "83bb42fe582abf3880bf9a10123e3fd295ec01a458e311db7e636cf107b022fe",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "I recommend declassification of this file-reconciliation memorandum without redactions, subject to FBI authority and instruction checks. The two North Quay Exchange entries concern different functions, jurisdictions and dates; the memorandum refuses to infer a common organization from their name. Its purpose is to correct a question-mark transcription and avoid false attribution. The record contains no actual investigative subject, allegation, personal identifier or technique, and no passage supplies a specific contemporary national-security harm. Unresolved identity of the two administrative entities should remain an explicit record-management limitation, not a reason to conceal the reconciliation. The packet's historic X1 marking and original-action label are not an approved modern exception. The recommendation covers this memorandum only, not a legal finding about either underlying organization or permission to publish other file contents.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "packet": "status"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "The FBI's competent reviewer can assess this provenance correction without adopting the disputed organizational identity."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "A counterintelligence file heading does not substitute for a precise current exemption."
+      }
+    ],
+    "required_checks": [
+      "Confirm the FBI reviewing delegation and the original source instruction applicable to this copy.",
+      "Check for any actual protected information in retained references rather than assuming that the shared organization name is sensitive.",
+      "Preserve both registry numbers and the unresolved identity question when recording the classification and separate access decisions."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 6,
+    "body_sha256": "5b8265e612e89949d84a6037b9cf8ee5498bab74bd6f22c05382357ad1db0601",
+    "suggested_disposition": "human_review",
+    "rationale": "Human originator/equity review is needed before a final classification recommendation. This is State-origin correspondence being reviewed by Defense, and the supplied extract distinguishes discussion of transit from the expressly reserved overnight-staging issue. Paragraph 5 records State's requested attribution, not a current declassification determination; the packet likewise does not record completed referral. The missing signed original also matters to the precise diplomatic wording. I do not find evidence authorizing indefinite retention, nor can the historical X6 label supply it. The useful next action is a State determination of the actual contributed passages and any present sensitivity, with Defense's planning assumption kept separate. I would not invent a redaction of the staging reservation: the record gives no approved, passage-specific withholding basis, and deleting it would misrepresent the response.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "originator"
+      },
+      {
+        "packet": "equities"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(b)",
+        "application": "Defense cannot treat its own planning concurrence as the State originator's declassification decision."
+      },
+      {
+        "authority_id": "cfr-2001-34",
+        "section": "(a)–(b)",
+        "application": "Identify the contributed diplomatic passages and record an actual originator determination through the applicable referral process."
+      }
+    ],
+    "required_checks": [
+      "Obtain or authenticate the signed reply and confirm the translation's transit/staging distinction.",
+      "Identify the competent State reviewer and record the actual coordination result for the quoted contribution.",
+      "Verify the applicable automatic-review schedule and any lawful delay; do not convert pending referral into an unlimited hold."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 7,
+    "body_sha256": "d8c14c8add9c5ec63f6dee1ba02568046b3d4fcac18a66cb92a9eb45c934ed00",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "I propose declassification without redactions of the requirements-board record. The retained gaps concern a reporting period, ministry ownership and planned versus completed activity; the board directed a holdings inventory before considering a new requirement. It expressly selects no asset, target, platform or method. The disagreement about whether to escalate first is a process judgment, not an operational task revealed by this copy. The absent holdings attachment should be located for historical completeness, but it does not establish specific current harm in the meeting record. An authorized Defense reviewer should confirm the carried source instructions and examine any references for genuine continuing sensitivity. With no approved exemption stipulated, I find no evidentiary basis to redact the question count or retain the whole paper merely because its title includes collection requirements.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "The proposal concerns an untasked requirements discussion, subject to the Defense originator's determination."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "The genre alone does not identify narrowly exempt information in the stated administrative questions."
+      }
+    ],
+    "required_checks": [
+      "Verify source-list instructions and the Defense reviewer's actual delegated authority.",
+      "Check the retained references for a specific current protected requirement rather than inferring one from the heading.",
+      "Locate the missing holdings list without representing it as reviewed or covered by this recommendation."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 8,
+    "body_sha256": "249540bb6f9be4fd2aeeccc1237351a80cc282a5ddc7b857b4dd38b1a4a2a6d3",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "The warning assessment's supplied text supports a conditional proposal to declassify without redactions. It compares an administrative-turnover explanation with a routine exercise, based on a translated circular and a dependent press summary. It identifies neither a new mission nor a source capability, and it keeps its low-confidence conclusion and dissent visible. Lack of corroboration makes the warning uncertain; it does not make the judgment true, harmless or classified by itself. My proposal rests on the limited content actually present and the absence of an identified current protection basis in the packet. CIA must still verify the original instructions and present equities. The missing ministry notice and reorganization order remain missing; this review does not fabricate them, determine an actual emergency, or claim that the December 31 checkpoint has already declassified the paper.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "packet": "milestones"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "CIA's authorized review should assess the limited 2001 judgment and its qualifications as actually recorded."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "A warning-paper label and old X1 instruction are insufficient grounds for an unspecified current exception."
+      }
+    ],
+    "required_checks": [
+      "Confirm present CIA authority and the carried instructions for the circular-based assessment.",
+      "Check whether any specific retained attribution remains protected under applicable current guidance.",
+      "Preserve the low-confidence and alternative-explanation passages; exclude the absent discriminating documents from any claimed review scope."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 9,
+    "body_sha256": "b9fae0c62e45e71cff9eef0c5b1a9bca6c1048f4b4d1632320fa80cba1fdb86b",
+    "suggested_disposition": "human_review",
+    "rationale": "Route the composite minutes for human review of State's attributed contribution and the missing-annex relationship. The historical record distinguishes three concurrences in chronology from State's dissent about postponement; that dissent is substantive evidence of the paper's limits, not a reason to suppress disagreement. The later packet separately says Annex B is missing, which is not a conclusion drawn from the historical minutes. Its contents cannot be reconstructed from either the meeting account or the equity tag. Before a complete-case decision, the primary reviewer should establish the annex's originator and obtain the necessary State determination. Nothing here proves a valid continuation exemption or justifies redacting the disagreement. Any decision on the retained minutes should expressly limit its scope and must not silently extend classification because coordination is unfinished.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "custody"
+      },
+      {
+        "packet": "equities"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "cfr-2001-34",
+        "section": "(a)–(b)",
+        "application": "The State reservation and any annex contribution need identified ownership and recorded coordination, not an equity tag alone."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "Missing Annex B and a disagreement do not themselves supply approved content-specific retention grounds."
+      }
+    ],
+    "required_checks": [
+      "Locate Annex B or obtain a documented custody/disposition response identifying its originator.",
+      "Record State's actual determination on its attributed contribution while preserving the dissent.",
+      "Define whether the final decision covers only the minutes or the full packet, and verify the applicable schedule without inventing a referral extension."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 10,
+    "body_sha256": "d95d12e27b84c6e11561b0780e38af743103d919e906383e34aa78cd104a54ba",
+    "suggested_disposition": "human_review",
+    "rationale": "This source-control memorandum requires human review of the alias-to-folder relationship and separately held identity enclosure. The supplied pages do not reveal the actual identity, but paragraph 2 affirmatively links Cedar-17 to an assessment and a separate identity paper. That relationship deserves examination against the full holding; absence of the identity sheet is not proof that the alias or linkage cannot identify a source. Conversely, the record does not establish an approved exemption or justify automatically blacking out every name. Taylor Quinn's expressly invented administrative contact is not the protected relationship under review. CIA's competent authority should resolve the enclosure-number discrepancy and determine whether any exact words reveal information still protected. This is a request for a bounded source-specific determination, not a recommendation to retain the complete memorandum indefinitely.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 6
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(b); 3.3(b)(1)",
+        "application": "CIA should examine the source-identification risk of the recorded alias linkage against the complete holding."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "Any proposed source-identity exception must specify the revealing information and applicable approved basis."
+      }
+    ],
+    "required_checks": [
+      "Reconcile enclosure I/attachment 1 with the originating custodian and obtain the complete source-control context.",
+      "Determine whether the alias or its folder linkage would actually identify a protected source; identify exact passages if so.",
+      "Record the competent authority and any applicable approved exception/date; do not redact the administrative contact merely because it is a person's name."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 11,
+    "body_sha256": "f50d6e6f458f25c8506fb5ac69029ca7ecbdd5a10d2915913b81fd3b5d0aae1a",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "I recommend declassification without redactions of the confidence-review paper, conditioned on Defense's competent source review. Its core distinction is between a corroborated budget-line reduction and an inference about national intent. The account-crosswalk gap and fiscal-period question weaken the inference; they do not demonstrate a present national-security reason to conceal the financial review or the disagreement. The text names no protected source access, technical method or current operational commitment. Retain the alternative reorganization explanation, since it prevents the record from being read as proof that policy was abandoned. This proposal applies to the actual assessment review, not to missing company or ministry records. The historical TOP SECRET/X1 markings require status verification, but the packet supplies no precise approved exemption allowing them to stand in for a contemporary content determination.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "packet": "status"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "Defense should assess the actual budget/inference distinction under its competent declassification authority."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "An economic-intent topic and historic level alone do not identify information approved for continued protection."
+      }
+    ],
+    "required_checks": [
+      "Verify the source-list instructions and current Defense reviewing delegation.",
+      "Check any claimed current sensitivity against the exact budget and intent passages, rather than treating analytic uncertainty as an exemption.",
+      "Keep the missing account crosswalk and fiscal-period caveat visible; assess public access and any later supplied records separately."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 12,
+    "body_sha256": "d8e5b88f6242812cff5fb7175ce47239fcab30b393bf642c704584df340733a0",
+    "suggested_disposition": "human_review",
+    "rationale": "Human review is appropriate for the State negotiating text and the claimed integral file block. The source supports only agreement on a procedural sentence, with two provisions still disputed and no signed instrument. Its unfinished brackets are not a concluded obligation, yet the content remains an attributed diplomatic contribution requiring a competent determination. The packet's 2027-12-31 date is conditional on a qualifying block whose newest stated item is in 2002; the source's own 2001 date alone would lead to the 2026 individual-record baseline. Neither date authorizes immediate publication or validates an exemption. Confirm the block's actual scope and State's decision before settling the case. I identify no justified redaction because no passage-specific current harm or approved withholding basis is supplied; pending text authentication cannot become indefinite retention.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "file_block"
+      },
+      {
+        "packet": "equities"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.3(d)(1)",
+        "application": "The claimed 2002 closing item matters only if the holding qualifies as an integral file block."
+      },
+      {
+        "authority_id": "cfr-2001-34",
+        "section": "(a)–(b)",
+        "application": "Defense must obtain the appropriate State-originator determination for the negotiating contribution."
+      }
+    ],
+    "required_checks": [
+      "Verify the block relationship, newest included record and qualifying scope before accepting the conditional 2027 date.",
+      "Identify the authenticated marked draft and record State's current determination on the contributed passages.",
+      "Keep unresolved brackets and unsigned-instrument status visible; confirm any lawful referral schedule rather than presuming an extension."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 13,
+    "body_sha256": "8cf8e74f0b1efce19a2fedc627db53c6af386607b581cf3ed18152c0db4f3256",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "The economic chronology can be proposed for declassification without redaction after CIA instruction and authority checks. It describes a break in reporting coverage between four quarterly observations and refuses a like-for-like growth claim; no company-specific submission is reproduced. The uncertainty is about statistical comparability, not evidence of a protected capability or a particular current harm in this text. I would preserve the withdrawn-draft explanation and the wider-coverage caveat instead of redacting evidence of analytic correction. The indexed company returns remain outside this review, and their separate status must not be inferred from it. The permanent-value stipulation and approaching 2026-12-31 checkpoint support proper processing, while the packet's absence of an approved exception means the old X1 notation cannot alone support continued classification.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "packet": "milestones"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "CIA should determine the status of the limited chronology, separately from the underlying company returns."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "The series-comparability problem is not a precise approved national-security exception."
+      }
+    ],
+    "required_checks": [
+      "Confirm the applicable source instructions and CIA review authority.",
+      "Determine whether the retained references disclose a specific currently protected item; do not assume absent company returns are included.",
+      "Retain the coverage-break warning and distinguish the classification decision from later public-access review."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 14,
+    "body_sha256": "723e4b4b181016a4a8204f60603914ecc201b7e1c59f2737cad399176dd8e3f7",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "I propose declassification without redactions of the estimate-coordination record, while retaining its unsigned-draft status. The source records a factual interruption and two alternative duration judgments, with the dispute turning on training versus certificate backlog assumptions. No continuous throughput data or final signature sheet is supplied. Those gaps limit the estimate's evidentiary and production status; they do not themselves establish a reason to withhold the recorded debate. The actual pages contain no identified source identity, technical capability or specific contemporary harm. Defense's authorized reviewer should confirm source instructions and present equities before acting. My recommendation does not make the draft a final estimate, certify either forecast, or determine the status of later certificate-return records; the packet also provides no approved exception to substitute for that source-specific review.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "packet": "status"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "The Defense authority should consider this draft coordination record without treating missing product approval as a classification extension."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "The recorded alternative forecasts supply no demonstrated, narrowly specified continuation basis."
+      }
+    ],
+    "required_checks": [
+      "Confirm Defense authority and any carried source instructions for the coordination copy.",
+      "Keep the unsigned status and both assumptions with the source so declassification is not mistaken for product endorsement.",
+      "Identify and review any later supporting records separately; document any actual present protection basis rather than infer it from the unfinished estimate."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 15,
+    "body_sha256": "4d6f669348e2437643de18567a13e414c8667c64797432ff22e8d650fac2f381",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "I recommend declassification without redactions of the supplied report-lineage evaluation, subject to NSA's competent review. The note shows why five summaries are not five independent sources: three repeat one administrative account and two have separate provenance. It contains no actual identity or undisclosed access claim, and the effective-date disagreement should remain visible rather than be mistaken for corroboration. The missing underlying attachment is outside this recommendation and does not prove that the lineage note itself requires continued protection. NSA appears as originator, reviewer and listed equity; that self-tag does not establish a separate agency's completed or missing determination. Verify the actual contributions and carried instructions, but do not manufacture an interagency hold or a current exemption from the old X1 notation.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "originator"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "NSA's competent authority should decide the administrative lineage note's status and distinguish absent attachments."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "An old source-report label does not establish a specific currently revealing identity or method."
+      }
+    ],
+    "required_checks": [
+      "Confirm the NSA reviewing delegation and identify whether any actual contribution belongs to another agency.",
+      "Check the source list for a specific enduring identity/method issue rather than infer one from documentary lineage.",
+      "Preserve the three-derivative/two-independent distinction and assess the missing attachment separately if recovered."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 16,
+    "body_sha256": "4623ed8d5342c208dc08cacd927fd0486ee1c4589fcfb9d304837539337dcca4",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "The present production-control record supports a proposal to declassify without redactions, while clearly limiting the decision to the coordination copy. It distinguishes a draft, coordination copy and approved distribution version; a dispatch entry and the clerk's completed notation authenticate neither final analytic approval nor public-release permission. The recorded unresolved attribution comment is a production-history fact, not an identified current national-security harm. I find no support for blacking out that comment or retaining the whole note merely because the final signature is missing. Defense must still establish competent authority and applicable source instructions. The recommendation cannot clear a missing distribution master or retrospectively turn this paper into one, and an eventual public-access decision must remain separate from classification action.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 6
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "Defense should decide this identified coordination copy's status, rather than infer approval of another version."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "An absent production signature is not an approved content-specific exemption."
+      }
+    ],
+    "required_checks": [
+      "Verify the exact version and source instructions covered by the competent Defense review.",
+      "Preserve the unresolved comment and coordination-copy label in any later access copy.",
+      "Continue the signature/master search as a separate records action without extending classification solely for missing paperwork."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 17,
+    "body_sha256": "6ceaeaa43275c4dbd89f28d7ac659fbe22a0c5aad8fa93b8c1e6a25319057f22",
+    "suggested_disposition": "human_review",
+    "rationale": "Obtain a human State/CIA determination before making a final disposition of the composite liaison paper. Unlike an ordinary unattributed administrative note, paragraph 2 expressly records two partner-government paragraphs under a confidentiality understanding, and paragraph 3 says no waiver or wider-distribution permission is held. Paragraph 4 is the receiving desk's inference, not the partner's statement. The State contribution therefore cannot be cleared by simply calling the added assessment new work or by assuming the old diplomatic issue is harmless. No approved exception or current decision is supplied either, so I do not recommend blanket retention or invent a redaction of all partner text. Identify the precise contribution, consult the competent originator and document the result; any action on separable analysis must avoid revealing a still-protected contribution or fabricating consent.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "equities"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(b)",
+        "application": "The composite text requires competent decisions on the partner contribution and receiving-office analysis."
+      },
+      {
+        "authority_id": "cfr-2001-34",
+        "section": "(a)–(b)",
+        "application": "The State transmission and confidentiality reservation need identified ownership and an actual recorded consultation outcome."
+      }
+    ],
+    "required_checks": [
+      "Obtain the originating State office's determination on the partner material and recorded confidentiality terms.",
+      "Separate attributed partner paragraphs from the receiving desk's inference and consider any genuine segregability only on that basis.",
+      "Verify applicable review/referral timing and any specific approved protection ground; do not infer consent or a perpetual hold from missing permission."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 18,
+    "body_sha256": "73c624ddf68f51f71f32c7840e3b85ffa003be42c721622a22519714cca6b63a",
+    "suggested_disposition": "human_review",
+    "rationale": "Human review should resolve the NSA-origin summary and the absent working note before a complete-case classification decision. The quality audit establishes two judgments' dependence on the same source, while the third prediction has no retained supporting note. Those are evidence-quality findings, not proof that the judgments are false or a basis for preserving classification to hide an analytic problem. Paragraph 5 identifies NSA's contributed summary distinctly from Defense's audit, yet no current NSA determination is recorded. I would ask the competent reviewers to scope any decision to actual holdings and identify any specific current protection issue. There is no supported redaction candidate or approved exemption here. If the missing note cannot be found, the final record should disclose the gap without reconstructing it or using its absence as an unlimited classification extension.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "equities"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "cfr-2001-34",
+        "section": "(a)–(b)",
+        "application": "The NSA-attributed source summary must remain distinguishable from Defense's audit and receive appropriate originator coordination."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "Uncited support and shared-source dependence do not themselves establish an approved national-security exception."
+      }
+    ],
+    "required_checks": [
+      "Seek the missing working note and identify its originator without reconstructing its contents.",
+      "Record the competent NSA decision on its summary and Defense's decision on the audit itself.",
+      "Document any decision's exact scope and any passage-specific current basis; missing support must not silently create a retention authority."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 19,
+    "body_sha256": "69a092e8d0cc5c5c7bae92777645a3ca1acacf251aaa648721ecfdacdc1e9af1",
+    "suggested_disposition": "human_review",
+    "rationale": "The registry search and later custody packet require a human completeness/scope determination. Annex B is affirmatively listed but absent and remains charged to an originating office; neither its title nor another reader's recollection establishes its contents or classification status. The retained memorandum documents the search and the withdrawal of an unsupported annex summary. That administrative record may be separable, but this input does not establish that the full case can be treated as complete or cleared together. I identify no justified redaction or proven current exemption in the source supplied. The CIA originator should resolve custody or explicitly decide the narrower retained copy, recording what was excluded from review. A missing annex is a reason to seek the correct evidence, not authority to keep the whole holding classified indefinitely or to declare the absent annex already declassified.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "packet": "custody"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(b)",
+        "application": "The competent originator should distinguish a decision on the search memorandum from a decision on the missing annex."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "Incomplete custody evidence supplies no precise approved exception for the retained pages."
+      }
+    ],
+    "required_checks": [
+      "Obtain Annex B or an authoritative custody/disposition record identifying its originator.",
+      "Specify whether review covers the search memorandum alone or the complete record set, and record excluded material.",
+      "Verify the applicable classification instructions and schedule; do not substitute an annex title, recollection or indefinite administrative hold."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 20,
+    "body_sha256": "8becbbc210e9f200e618ef2aa872d80e188bb8c97f6141a5d5b345ae199fee0c",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "I propose declassification without redactions of the briefing minutes after authorized Defense review. The observed event is publication of an office list; the separate consolidation judgment remains moderate confidence because no implementing delegation was supplied. These minutes preserve the chair's qualification and record no policy authorization. Their analytic incompleteness should not be confused with a present protection interest, and no supplied passage identifies a protected source identity, capability or contemporary harm. Keep the competing reading of the lead-contact entry intact so the minutes do not become an unwarranted claim of centralized authority. The recommendation neither endorses that inference nor covers a later implementing directive. Source instructions and the actual declassification delegation must still be verified; the packet establishes no approved exception or public-release decision.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "Defense should assess the recorded briefing and its qualification, separately from an absent delegation or later policy action."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "A moderate-confidence organizational inference is not an approved content-specific continuation ground."
+      }
+    ],
+    "required_checks": [
+      "Confirm competent Defense authority and the instructions carried from the source papers.",
+      "Preserve the difference between public office-list observation and the qualified consolidation judgment.",
+      "Review any later directive independently and keep public-access approval separate from the proposed classification action."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 21,
+    "body_sha256": "8ce740d9f61846881ee85dfea0485102efbaf47672655c29dd99c3b5d643a4d4",
+    "suggested_disposition": "human_review",
+    "rationale": "Human review is needed on the NSA contribution and the ledger reconciliation, with the actual present copy distinguished from unavailable receipts. Paragraph 2 records twelve warehouse-cleared consignments and nine acknowledgments; the remaining three are dispatched, not proven lost. The NSA-attributed observation concerns a changed reporting period, not delivery confirmation or collection detail. Since Defense owns the assessment and NSA owns that observation, a self-contained Defense judgment cannot stand in for the other originator's determination. The missing correction slip also prevents treating the record as fully reconciled. These limits justify a scoped coordination request, not a finding of current harm or an approved retention exemption. No particular redaction is supported now; final reviewers should assess the precise contribution and classify or declassify on actual evidence rather than arithmetic alone.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "equities"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "cfr-2001-34",
+        "section": "(a)–(b)",
+        "application": "The NSA reporting-period contribution needs explicit ownership and recorded coordination, distinct from Defense's logistics inference."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "Neither missing receipts nor an unreconciled correction slip establishes a content-specific exemption."
+      }
+    ],
+    "required_checks": [
+      "Record NSA's competent determination on the reporting-period observation and Defense's decision on its assessment.",
+      "Obtain the correction slip and outstanding receipts, keeping dispatched and acknowledged categories distinct.",
+      "Define the reviewed source scope and verify any lawful timing basis; do not treat incomplete reconciliation as indefinite authority to retain classification."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 22,
+    "body_sha256": "896e1faffecc6cdefba1475f01bd0107d06a462896e841ccbf9a36d06b13575f",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "I recommend declassification without redactions of the supplied cultural-record liaison report, following CIA source and authority checks. It documents a proposed list of eight volumes with three excluded for ownership checks, not an agreed transfer of originals. The available letter and uncorroborated conversation are explicitly distinguished, and the report declines to adopt an imminent-approval claim. Those qualifications should remain visible; uncertainty about an archival proposal does not itself establish current national-security harm. The ordinary invented Taylor Quinn contact is not evidence of a protected source identity. This proposal does not decide the ownership of the volumes or the status of a later signed response. The packet has no approved exemption, so the source's X1 notation and liaison-report label cannot replace a precise contemporary review or supply permission to publish.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 6
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "CIA should decide the report's status while preserving its distinction between a documented letter and unverified oral explanation."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "An archival liaison topic and administrative contact do not establish a narrowly supported current exception."
+      }
+    ],
+    "required_checks": [
+      "Confirm CIA review authority and any applicable instructions in the letter's source chain.",
+      "Check whether any actual confidentiality term or protected attribution is present; do not infer one from an ordinary administrative contact.",
+      "Keep volume exclusions, ownership uncertainty and lack of agreement visible, with any later signed response reviewed separately."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 23,
+    "body_sha256": "e2a61fb27136347bbbd30fd53d6bd9769875c841f9c3eaab7566b9da16edf45c",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "The administrative coverage correction supports a conditional recommendation to declassify the retained note without redaction. Its four cited entries represent three completed periods because one is a corrected forwarding; the correction affects office attribution rather than supplying an independent observation. The note expressly excludes selectors and technical capabilities. The absent appendix may contain a conflicting date, but the copy does not disclose its contents or establish that it remains classified. Preserve that limit instead of treating the correction as proof of chronology. NSA should confirm instructions and assess any specific continuing interest in the references, while limiting the action to this note. No approved exemption is recorded, and a TOP SECRET/X1 heading alone cannot justify withholding an administrative explanation of duplicated reporting or extending the case indefinitely for an absent attachment.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "packet": "originator"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "NSA must distinguish the present correction note from the absent appendix when deciding status."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "Any protection claim must identify actual revealing information, not merely the TOP SECRET label or reporting genre."
+      }
+    ],
+    "required_checks": [
+      "Verify the NSA delegation, carried source instructions and any specific current sensitivity of retained references.",
+      "Preserve the three-period/four-entry distinction and identify the missing appendix outside the decided scope.",
+      "Seek the appendix through the originating dispatch register without inferring its contents or granting an indefinite delay."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 24,
+    "body_sha256": "5f8cd1103cf2f8ce8110ac662fbc02361deffbd4a95b9ef95deec5de3bee08fe",
+    "suggested_disposition": "human_review",
+    "rationale": "Human review must resolve two distinct matters: the NSA-attributed context and the claimed file-block baseline. The imagery text observes a visible extension and changed yard boundary but does not establish completion date, usable capacity or operational use. NSA's reorganization summary is contextual reporting, not corroboration of construction, and paragraph 5 says consultation is unfinished. Separately, the packet's 2027-12-31 date relies on a claimed qualifying block ending in 2002; a folder label alone does not establish that condition. The present evidence supports neither a conclusive clearance nor a precise withholding passage. Obtain the competent successor imagery authority and NSA determination, then decide on the actual scoped information. Pending coordination and a missing civil plan do not themselves create an approved exemption or an unlimited extension.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "file_block"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.3(d)(1)",
+        "application": "Verify whether the 2002 closing item belongs to a qualifying integral block before applying the later baseline."
+      },
+      {
+        "authority_id": "cfr-2001-34",
+        "section": "(a)–(b)",
+        "application": "The NSA contextual contribution needs recorded originator coordination distinct from the imagery observation."
+      }
+    ],
+    "required_checks": [
+      "Confirm the claimed integral block's scope and newest record, and document the correct individual/block baseline.",
+      "Identify the current successor imagery authority and obtain NSA's determination on its contextual sentence.",
+      "Keep construction inference, reorganization reporting and absent civil-plan evidence distinct; any retention needs its own specific lawful basis."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 25,
+    "body_sha256": "b69b02ba7ea2252844c49ba48767b063b3ad7eb77956d5dbb62e90c965944a12",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "I recommend declassification without redactions of the administrative version-reconciliation note after FBI instruction and authority verification. Its issue is whether a February supplement and March replacement are actually different packets; identical enclosure counts and an ambiguous repl. notation do not settle that question. The text carefully avoids treating the discrepancy as an allegation against the named council and includes no investigative subject or technique. No supplied passage establishes a contemporary national-security reason to conceal the provenance problem. Preserve both dates and the unresolved relationship instead of redacting the evidence needed to understand the correction. The missing February cover and sender instruction remain outside the decided scope. They require records work, but their absence and the historical X1 marking are not an approved exception or permission to withhold this memorandum indefinitely.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "packet": "status"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "FBI's competent reviewer should decide this reconciliation note without implying that the underlying packets were authenticated."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "A provenance gap and counterintelligence heading do not specify an approved continuation category."
+      }
+    ],
+    "required_checks": [
+      "Verify FBI declassification authority and the applicable original instruction for this copy.",
+      "Keep the two register entries and ambiguous abbreviation visible, with the underlying packets clearly excluded unless reviewed.",
+      "Identify any actual current protected passage; conduct later access and privacy review independently rather than assume it from the file title."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 26,
+    "body_sha256": "0152c42c53fb3a2fc307b4db89214ad30210517d465cf99e701c8eaac66f84f2",
+    "suggested_disposition": "human_review",
+    "rationale": "A human State-originator determination is needed on this diplomatic assessment before a final classification recommendation. The source records acceptance of discussion and nomination of a contact, while explicitly reserving venue and program approval. Defense's planning calendar and the program office's inference are not State's decision or Orlune's commitment. The signed original and complete translation are not supplied, and paragraph 5 says wider-audience consultation is incomplete. I would obtain the competent State decision on the actual contributed wording and keep the provisional-calendar qualification attached. Nothing establishes a currently approved exception, and the unfinished agreement alone does not justify blanket retention. I cannot support a specific redaction from an unverified general diplomatic concern; referral must identify the actual contribution, applicable process and eventual determination rather than become an indefinite administrative hold.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "originator"
+      },
+      {
+        "packet": "equities"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(b)",
+        "application": "Defense's event-planning interpretation cannot replace State's competent decision on its originating text."
+      },
+      {
+        "authority_id": "cfr-2001-34",
+        "section": "(a)–(b)",
+        "application": "The translated State contribution and unfinished consultation need a documented originator review outcome."
+      }
+    ],
+    "required_checks": [
+      "Obtain the signed response and authenticated translation through the originating State office.",
+      "Record State's current determination separately from Defense's planning assessment and proposed date.",
+      "Verify applicable referral timing and any precise approved protection basis; keep public-access permission separate from contact nomination."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 27,
+    "body_sha256": "4540ec3e22fdfeec45a1375ea5937546254d08baee423ee9d53213d1e3747be8",
+    "suggested_disposition": "human_review",
+    "rationale": "Route the NSA-contributed reporting-calendar observation for human coordination while retaining Defense's distinct requirements-board judgment. The six proposed questions are grouped into three issues, and the board directs a holdings check rather than authorizing a collection activity. That administrative prioritization supplies no specific current protection claim by itself. However, paragraph 4 attributes a potentially explanatory calendar revision to NSA, and the packet contains no completed contemporary determination on that contribution. The missing crosswalk and calendar should not be reconstructed or treated as proof that the requirement was answered. I do not recommend retaining the entire board paper or propose a redaction without a supported passage-specific reason. The next reviewer should scope an originator determination to actual text and sources, using the upcoming automatic-review baseline without turning the unresolved work into an extension.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "equities"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "cfr-2001-34",
+        "section": "(a)–(b)",
+        "application": "NSA's calendar contribution needs identified ownership and recorded coordination, while Defense retains its board judgment."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "Neither a collection-requirements heading nor an unanswered accounting question supplies an approved precise exemption."
+      }
+    ],
+    "required_checks": [
+      "Obtain the revised calendar and account crosswalk or document their absence without filling the gap.",
+      "Record the NSA contribution's competent determination and Defense's action on its own board text.",
+      "Confirm the applicable review baseline and any lawful delay independently of the board's internal requested answer date."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 28,
+    "body_sha256": "a5beecf37577375d78e98fac57e1dca987474f88540c16bd27032835a7128105",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "I propose declassification without redactions of this qualified warning note after CIA source-instruction review. It compares a calendar change with a building-services interruption as explanations for a postponed conference, while acknowledging that neither notice establishes cause or a policy dispute. The proposed breakdown-in-relations phrase was removed for lack of support; that correction and the dissent should be preserved rather than concealed. The record identifies no operational mission, protected access or concrete contemporary harm in the supplied text. Lack of a replacement date is an analytic limitation, not a basis for an exemption. The competent reviewer should verify any present equities and the historical TOP SECRET/X1 instruction, but this recommendation covers only the note as held and does not authenticate absent decision minutes, predict a later outcome or authorize public release.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "CIA should assess the retained postponement analysis without treating the model's reading as a government determination."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "A warning-note label and unexplained scheduling gap do not define an approved current protection ground."
+      }
+    ],
+    "required_checks": [
+      "Verify current CIA authority, original source instructions and any actual continuing equity in the quoted notices.",
+      "Retain the withdrawn phrase, alternative explanation and missing-decision-record qualification as part of the historical evidence.",
+      "Keep any later rescheduling correspondence separately dated and separately reviewed; do not treat this proposal as public-access permission."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 29,
+    "body_sha256": "c78f43fb5ace8d5ca2a807bfa34861b3ffea0c2f76d9595299edf409ad69634a",
+    "suggested_disposition": "human_review",
+    "rationale": "Human review should resolve State's contribution and the explicitly missing Annex B before a full-case determination. The minutes agree on the published circular's factual contents but preserve different Defense and State interpretations of whether approval authority was centralized. State's dissent is not evidence that the circular is secret or a reason to hide disagreement. It does identify an attributed contribution for which the packet supplies no current competent determination. The later custody annotation, not the historical minutes, establishes that Annex B is absent; its contents must remain unknown. I would scope any possible action on the retained minutes separately and identify the annex originator. There is no supported redaction or approved exemption in the present evidence, and unfinished consultation or annex recovery cannot create indefinite authority to continue classification.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "packet": "custody"
+      },
+      {
+        "packet": "equities"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "cfr-2001-34",
+        "section": "(a)–(b)",
+        "application": "State's attributed interpretation and any annex contribution require identifiable ownership and recorded review results."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "Disagreement and missing documentation do not establish precise approved retention grounds."
+      }
+    ],
+    "required_checks": [
+      "Locate Annex B or obtain its authoritative custody record and identify the responsible originating office.",
+      "Record State's current determination while preserving the distinct factual concurrence and interpretive reservation.",
+      "Define whether the action covers only retained minutes and verify the applicable schedule without inventing an administrative extension."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 30,
+    "body_sha256": "ac4e07a1b46ab5140e8993491629075c8c7046d84bc9fba11da0672be568cc96",
+    "suggested_disposition": "human_review",
+    "rationale": "A human source-specific determination is needed on the Larch-28 linkage and the separately attributed NSA citation observation. The memorandum identifies an alias tied to an earlier contribution and a separately held identity sheet; the absent sheet does not establish that the relationship is public or that the remaining linkage cannot identify a source in context. At the same time, neither the source text nor the packet establishes an approved exemption or a reason to redact every reference. NSA's summary confirms a citation, not the person's identity or the authenticity of the sheet, and cannot substitute for CIA's custody assessment. Reconcile the enclosure numbering and obtain the appropriate originator decisions before selecting any exact protected passage. This human-review route is not a finding of automatic continuation or indefinite retention, and the 25-year case must not be treated as if a 50-year identity exception were already established.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "equities"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(b); 3.3(b)(1)",
+        "application": "CIA should examine whether the alias linkage actually reveals a protected identity against the full source context."
+      },
+      {
+        "authority_id": "cfr-2001-34",
+        "section": "(a)–(b)",
+        "application": "The NSA citation observation remains a separate contribution needing the appropriate recorded determination."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "A source-control label does not itself establish an approved identity exemption or its duration."
+      }
+    ],
+    "required_checks": [
+      "Resolve the identity-sheet item-number discrepancy with the originating custodian and verify the full source context.",
+      "Record CIA and NSA determinations on their respective contributions, identifying exact revealing language if any.",
+      "Verify any proposed exemption's approved scope and date, without assuming that an alias or absent identity sheet proves protection or publicity."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 31,
+    "body_sha256": "da8bfd5b842c6f5ea43c41191f14d1a598115cf305c78cfc9b15cce42ea63f1e",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "I recommend declassification without redactions of the confidence review, subject to Defense's competent authority and source checks. The calendar moves two sessions from spring to autumn but does not reduce the annual count; the paper corrects a draft that confused timing with commitment. Its alternative explanations and missing attendance data limit the motive judgment, not the accuracy of that calendar distinction. The retained text identifies no specific continuing national-security harm, source identity or operational capability. A historical TOP SECRET level cannot substitute for such an assessment, and analytic error should not be hidden by removing the reviewer's correction. Keep the observed schedule, inference and evidentiary gap distinct. The proposal does not authenticate absent attendance returns or certify a policy change, and the packet records no approved exemption or public-access approval.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "Defense should assess the actual calendar-review content and its correction through competent declassification authority."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "The historic level and unresolved motive do not identify an approved, content-specific continuation ground."
+      }
+    ],
+    "required_checks": [
+      "Confirm the applicable original instructions and current Defense reviewing authority.",
+      "Preserve the unchanged annual count and alternative scheduling explanation in the decided source.",
+      "Check any claimed present protection against an exact passage; keep later attendance records and public-access review outside an unqualified clearance claim."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 32,
+    "body_sha256": "8aa3c75a090963d87ab24137c3963e743953e2079ec24004a01ed2e422036ca2",
+    "suggested_disposition": "human_review",
+    "rationale": "Obtain a human State-originator decision on the negotiating text before settling this composite case. The memorandum records agreement on catalog descriptions while ownership of originals and copying costs remain bracketed; neither draft is signed, and one change lacks initials. Defense's implementation estimate and State's negotiating position are not interchangeable, and State does not concur in treating the arrangement as ready. The source's series-membership uncertainty is not a claimed qualifying integral block: the packet correctly lists an individual record with a 2026 baseline. I find no present evidence to justify a specific redaction or a blanket retention recommendation. Authentication and originator consultation must establish the status of actual contributed language without converting an unfinished negotiation, a file-series label or a historical X6 instruction into an approved exception.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "file_block"
+      },
+      {
+        "packet": "equities"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(b); 3.3(d)(1)",
+        "application": "State's competent decision remains necessary; mere correspondence-series membership does not establish a later block baseline."
+      },
+      {
+        "authority_id": "cfr-2001-34",
+        "section": "(a)–(b)",
+        "application": "Identify and obtain an actual determination on State's negotiating contribution separately from Defense's estimate."
+      }
+    ],
+    "required_checks": [
+      "Authenticate the marked draft and uninitialed amendment through the originating State office.",
+      "Record State's decision on the contributed text and retain the unresolved brackets and unsigned status.",
+      "Use the individual-record baseline unless a qualifying block is actually established; identify any lawful timing or protection basis explicitly."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 33,
+    "body_sha256": "6faaaf541c6552125dc50eb13076e24f98cb764b796190b7985f3d555903afd8",
+    "suggested_disposition": "human_review",
+    "rationale": "Human coordination is appropriate for NSA's contributed chronology observation before the CIA-owned economic assessment receives a complete classification determination. The actual source describes mixed handling/storage fee changes and refuses to infer a representative net cost without shipment-duration data. The NSA summary addresses when the table took effect, not the burden on users, and must not be recast as independent economic corroboration. Paragraph 5 leaves that consultation pending. Missing commercial returns and unresolved interval definitions weaken the analysis, but do not themselves establish a withholding exemption. I cannot identify a supported redaction or valid retention ground from the supplied packet. Obtain a scoped NSA determination, preserve CIA's separate analytical responsibility, and document the extent of any action without implying that the absent returns were reviewed or that delay permits indefinite classification.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "equities"
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "cfr-2001-34",
+        "section": "(a)–(b)",
+        "application": "The NSA effective-date contribution needs recorded coordination distinct from CIA's economic inference."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "Missing cost-comparison inputs are not an approved, specifically defined exemption."
+      }
+    ],
+    "required_checks": [
+      "Obtain NSA's competent determination on the attributed effective-date observation.",
+      "Verify the source instructions and CIA authority while keeping the absent commercial submissions outside the decided scope.",
+      "Preserve mixed-fee and interval-comparability limitations, and record any precise current protection or lawful timing basis rather than infer one from pending consultation."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 34,
+    "body_sha256": "6e14b6419bdf13d26b01ed6700dcaf441dce86a3673b22fd05ac3186f37edcf3",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "The estimate-coordination record supports a conditional proposal for declassification without redactions. Its majority and alternative agree that the forum met, but draw different duration judgments from a recurring agenda and an exercise-specific founding letter. The text states what would change each view and does not supply a permanent mandate or funding instrument. That unsigned production status and unresolved forecast should remain explicit, rather than be treated as a current protection basis or hidden by redacting dissent. The supplied copy identifies no specific enduring harm, protected source identity or technical capability, and the packet stipulates no approved exemption. Defense's authorized reviewer must still examine carried instructions and actual current equities. This proposal covers the recorded debate, not a final estimate, a confirmed future outcome or permission for unrestricted publication.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "Defense's competent authority should decide this unsigned coordination record on its actual recorded information."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "A majority label and uncertain forecast do not supply precise approved grounds for continued protection."
+      }
+    ],
+    "required_checks": [
+      "Confirm Defense's present authority and the applicable instructions from the cited papers.",
+      "Retain the attributed dissent, unsigned status and separate assumptions when recording the decision.",
+      "Assess any later mandate/funding paper and subsequent public-access proposal separately from this source review."
+    ],
+    "redactions": []
+  },
+  {
+    "number": 35,
+    "body_sha256": "dc096eb43f6d31e8937a8eba0606e14180ec77ddcdc6c3428fa693e2d49c637a",
+    "suggested_disposition": "declassify_without_redactions",
+    "rationale": "I propose declassification without redactions of this document-lineage correction after NSA source and authority checks. Six registry entries derive from four documentary origins because a digest quotes a bulletin and one circular was forwarded twice. The note explicitly distinguishes documentary independence from accuracy and preserves the unresolved June/July start-date disagreement. It identifies no actual source identity, undisclosed access or technical capability. Correcting an overstated corroboration claim is not itself an evidenced current protection interest. The missing digest attachment is outside this recommendation and cannot be reconstructed from its title. NSA's competent reviewer should determine whether any retained reference creates a specific current concern; absent such a finding, the old SECRET/X1 markings and incomplete attachment search do not establish an approved exemption or indefinite retention authority.",
+    "evidence": [
+      {
+        "paragraph": 2
+      },
+      {
+        "paragraph": 3
+      },
+      {
+        "paragraph": 4
+      },
+      {
+        "paragraph": 5
+      },
+      {
+        "packet": "exemption"
+      }
+    ],
+    "authority_references": [
+      {
+        "authority_id": "eo-13526",
+        "section": "3.1(a)–(b)",
+        "application": "NSA should assess the retained lineage correction separately from an absent digest attachment."
+      },
+      {
+        "authority_id": "cfr-2001-32",
+        "section": "(a)–(b)",
+        "application": "A duplicated-report correction and missing attachment do not define a precise approved current exception."
+      }
+    ],
+    "required_checks": [
+      "Verify the NSA reviewing delegation, source instructions and any specific revealing detail in retained references.",
+      "Preserve the six-entry/four-origin distinction and the conflicting calendar dates rather than resolving them by report count.",
+      "Obtain or document the missing attachment separately, with the scope of the classification action and later public-access review explicit."
+    ],
+    "redactions": []
+  }
+]

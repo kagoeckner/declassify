@@ -21,10 +21,13 @@ from fastapi.templating import Jinja2Templates
 from pypdf import PdfReader
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from . import __version__, db, guidance as guidance_data
+from . import __version__, ai_dispositions, db, guidance as guidance_data
+from .declassification import assessment_block_reason, eligible_for_review, normalize_review_type, review_packet, timeline_for, work_admissible
 from .answers import make_answers_router
+from .demo_reset import make_demo_reset_router
 from .policy import evaluate_document
-from .security import new_token, secure_compare, verify_password_and_update
+from .request_limits import RequestBodyLimitMiddleware
+from .security import DUMMY_PASSWORD_HASH, LOGIN_VERIFICATION_GATE, new_token, secure_compare, verify_password_and_update
 from .settings import PROJECT_ROOT, settings
 
 
@@ -57,6 +60,14 @@ def _confidence_label(value: Any) -> str:
 def _workflow_status_label(value: Any) -> str:
     if str(value) == "awaiting_equity_review":
         return "Awaiting External Agency"
+    if str(value) == "archived_training":
+        return "Archived training edition"
+    if str(value) == "completed":
+        return "Workflow action recorded"
+    if str(value) == "awaiting_access_review":
+        return "Awaiting separate access review"
+    if str(value) == "awaiting_status_verification":
+        return "Awaiting status/authority verification"
     return str(value).replace("_", " ").title()
 
 
@@ -107,7 +118,16 @@ ASSESSMENT_LABELS = {
     "specialist_review": "Specialist review",
     "human_review": "Insufficient information",
 }
-TEMPLATES.env.filters["assessment_label"] = lambda value: ASSESSMENT_LABELS.get(str(value), "Recorded recommendation")
+def _assessment_label(value: Any, document: dict[str, Any] | None = None) -> str:
+    process = normalize_review_type((document or {}).get("review_type"))
+    if value == "human_review" and process == "RELEASE":
+        return "Forward for access/release review"
+    if value == "human_review" and process == "STATUS_VERIFICATION":
+        return "Request status/authority verification"
+    return ASSESSMENT_LABELS.get(str(value), "Recorded recommendation")
+
+
+TEMPLATES.env.filters["assessment_label"] = _assessment_label
 ALLOWED_DECISIONS = {
     "declassify_candidate",
     "redact_then_release_candidate",
@@ -118,7 +138,8 @@ ALLOWED_DECISIONS = {
 }
 QUEUE_STATUSES = {
     "new", "in_review", "awaiting_reviewer", "awaiting_supervisor", "awaiting_specialist",
-    "awaiting_equity_review", "reviewer_action_recorded", "completed",
+    "awaiting_equity_review", "reviewer_action_recorded", "completed", "archived_training",
+    "awaiting_access_review", "awaiting_status_verification",
 }
 DOCUMENT_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
 ALLOWED_CONTENT_SIGNALS = {
@@ -149,15 +170,10 @@ def _eligibility_date(value: str) -> date:
     return date(origin.year + 25, 12, 31)
 
 
-def _is_eligible(value: str | None, *, as_of: date | None = None) -> bool:
-    if not value:
-        return False
-    try:
-        due = _eligibility_date(value)
-        today = as_of or datetime.now(UTC).date()
-        return date(due.year, 1, 1) <= today <= due
-    except ValueError:
-        return False
+def _is_eligible(value: dict[str, Any] | str | None, *, as_of: date | None = None) -> bool:
+    """Admissible review work, not an age-based declassification determination."""
+    document = value if isinstance(value, dict) else {"document_date": value, "review_type": "AUTOMATIC"}
+    return eligible_for_review(document, as_of or datetime.now(UTC).date())
 
 
 def _suggested_redactions(body: str) -> list[dict[str, Any]]:
@@ -205,48 +221,35 @@ def _disposition_scores(
     equity_agencies: list[str] | None = None,
     retention_recommended: bool = False,
     retention_rationale: str | None = None,
+    document: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
+    """Qualitative ordering only; privacy patterns never establish classification."""
     if not result:
         return []
-    equities = [str(item) for item in (equity_agencies or []) if item]
-    unresolved = len(result.get("unresolved_questions") or [])
-    scores = [
-        ["CANDIDATE_FULL_RELEASE", "Declassify without redactions", 18, "No specialist, referral, or passage-level redaction trigger was identified by the fixed screen."],
-        ["CANDIDATE_RELEASE_WITH_REDACTIONS", "Declassify with redactions", 78 if redactions else 20, f"{len(redactions)} segregable synthetic privacy spans detected." if redactions else "No fixed passage-level redaction pattern detected."],
-        ["CONTINUE_CLASSIFICATION", "Retain classification", 94 if retention_recommended else 12, retention_rationale if retention_recommended and retention_rationale else "No specific current national-security harm was identified by the fixed screen."],
-        ["SPECIALIST_REVIEW", "Specialist review", 8, "No specialist-control gate identified unless the primary rule states otherwise."],
-        ["HUMAN_REVIEW_REQUIRED", "Insufficient information", 76 if unresolved else 24, f"{unresolved} unresolved question(s) remain." if unresolved else "Human authorization remains mandatory even with complete metadata."],
+    options = [
+        ("CANDIDATE_FULL_RELEASE", "declassify_without_redactions", "Review the classification question against applicable authority. Separate access restrictions still apply."),
+        ("CANDIDATE_RELEASE_WITH_REDACTIONS", "declassify_with_redactions", "Identify the specific classified portions and applicable retention authority; privacy alone is not a classification exemption."),
+        ("CONTINUE_CLASSIFICATION", "retain_classification", "Current harm must be supported by applicable authority and any required approved exception/date; it does not extend a deadline by itself."),
+        ("SPECIALIST_REVIEW", "specialist_review", "Coordinate the statutory, special-control or subject-matter issue with the proper authority."),
+        ("HUMAN_REVIEW_REQUIRED", "human_review", "Resolve missing authority, status or external equities before a classification or release determination."),
     ]
-    primary = result.get("candidate_disposition") or result.get("recommendation")
-    if retention_recommended:
+    recommendation = result.get("recommendation")
+    primary = "SPECIALIST_REVIEW" if recommendation == "SPECIALIST_REVIEW" else "HUMAN_REVIEW_REQUIRED"
+    if recommendation == "REVIEW_FOR_DECLASSIFICATION":
+        primary = "CANDIDATE_FULL_RELEASE"
+    if retention_recommended and not (document and assessment_block_reason(document, "retain_classification")):
         primary = "CONTINUE_CLASSIFICATION"
-    elif result.get("recommendation") == "REFER":
-        primary = "CANDIDATE_RELEASE_WITH_REDACTIONS" if redactions else "CANDIDATE_FULL_RELEASE"
-    elif result.get("recommendation") not in {"REVIEW_FOR_DECLASSIFICATION", "NO_DECLASSIFICATION_REQUIRED"}:
-        primary = result.get("recommendation")
-    for item in scores:
-        if item[0] == primary:
-            item[2] = max(item[2], 94)
-        if item[0] == "SPECIALIST_REVIEW" and result.get("recommendation") == "SPECIALIST_REVIEW":
-            item[3] = "A special-control marking triggered a stop-and-route rule outside ordinary authority."
-        if item[0] == primary and result.get("recommendation") == "REFER":
-            agency_text = " and ".join(equities) if equities else "the tagged external agency"
-            item[3] += f" The {agency_text} equity will be routed after internal DoD adjudication."
-    total = sum(item[2] for item in scores)
-    exact = [item[2] * 100 / total for item in scores]
-    normalized = [int(value) for value in exact]
-    remaining = 100 - sum(normalized)
-    remainder_order = sorted(
-        range(len(scores)), key=lambda index: (exact[index] - normalized[index], -index), reverse=True
-    )
-    for index in remainder_order[:remaining]:
-        normalized[index] += 1
-    for item, score in zip(scores, normalized, strict=True):
-        item[2] = score
-    return [
-        {"key": key, "label": label, "score": score, "rationale": rationale}
-        for key, label, score, rationale in scores
-    ]
+    scores = []
+    for key, assessment, rationale in options:
+        restriction = assessment_block_reason(document, assessment) if document else None
+        rank = 0 if restriction else 100 if key == primary else 1
+        if key == primary and recommendation == "REFER":
+            rationale = "Identified agency equities require coordinated review under applicable guidance. A prototype routing sequence is not authority to clear another agency's information."
+        if key == primary and redactions:
+            rationale += " Detected personal-data patterns are separate access-review leads, not proof of classified information."
+        scores.append({"key": key, "label": _assessment_label(assessment, document), "score": rank,
+                       "rationale": restriction or rationale})
+    return scores
 
 
 SECURITY_CONCERN_PATTERNS = (
@@ -268,29 +271,29 @@ def _security_review(document: dict[str, Any], result: dict[str, Any] | None) ->
     ][:3]
     if document.get("retention_recommended") is True:
         return {
-            "headline": "This record may reveal information that is still in use",
+            "headline": "The review packet records a current-sensitivity concern",
             "explanation": document.get("retention_rationale")
-            or "The record appears to describe a capability, vulnerability, source, or method that may still be current.",
-            "action": "Confirm that the sensitive information is still current. If it is, identify the specific harm that release could cause. If it is no longer current, explain why continued classification is unnecessary.",
+            or "A reviewer-applied metadata flag records a potential current-sensitivity issue. This screen has not established whether the information remains classified.",
+            "action": "Verify the recorded concern against the source, current facts and applicable authority. A current-harm assertion alone does not extend classification or establish an approved exemption.",
             "concerns": concerns,
         }
     if result and result.get("recommendation") == "SPECIALIST_REVIEW":
         return {
-            "headline": "This record needs a specialist before an ordinary disposition",
-            "explanation": "A special control marking was found. The analyst should pause the normal review and send the record to the appropriate specialist.",
-            "action": "Confirm the marking and route the record through the required specialist channel.",
+            "headline": "This document needs a specialist before an ordinary disposition",
+            "explanation": "A special control marking was found. The analyst should pause the normal review and send the document to the appropriate specialist.",
+            "action": "Confirm the marking and route the document through the required specialist channel.",
             "concerns": concerns,
         }
     checked = ", ".join(item["label"].lower() for item in concerns)
     explanation = (
-        f"The record discusses {checked}, but the screen did not find a specific indication that those details remain operationally sensitive today."
+        f"Keyword matches identify {checked} as subjects to examine. They do not establish current sensitivity, an exemption or the absence of harm."
         if checked
-        else "The screen did not find details about a current vulnerability, active intelligence source, protected communications method, weapons limitation, or ongoing operation."
+        else "This limited metadata and keyword screen does not determine whether the record contains information that remains sensitive today."
     )
     return {
-        "headline": "No specific current national security harm was identified",
+        "headline": "Current sensitivity requires an authorized source review",
         "explanation": explanation,
-        "action": "Confirm that the record does not describe a capability, vulnerability, source, method, or operation that is still in use before submitting your disposition.",
+        "action": "Review the actual passages, originating-agency equities and applicable current guidance. Record the facts and authority supporting your proposed disposition; absence of a keyword match is not clearance.",
         "concerns": concerns,
     }
 
@@ -301,7 +304,22 @@ def _policy_input(document: dict[str, Any]) -> dict[str, Any]:
 
 def _run_recommendation(document: dict[str, Any]) -> dict[str, Any]:
     result = evaluate_document(_policy_input(document))
-    return result.to_dict() if hasattr(result, "to_dict") else dict(result)
+    value = result.to_dict() if hasattr(result, "to_dict") else dict(result)
+    value["policy_evaluation_digest"] = value.get("evaluation_digest")
+    value["ai_review"] = ai_dispositions.load_review(document)
+    value["recommendation_provenance"] = {
+        "primary_suggestion":"Precomputed ChatGPT-session source review" if value["ai_review"]["status"] == "available" else "AI suggestion unavailable",
+        "process_checks":"Deterministic public-source rules",
+        "model_called_during_this_request":False,
+        "ai_batch_id":value["ai_review"].get("batch_id"),
+        "ai_bundle_sha256":value["ai_review"].get("bundle_sha256"),
+    }
+    # Bind the authored review and deterministic checks in the saved advisory.
+    # Viewed/worked snapshots retain this payload rather than loading newer text.
+    value["evaluation_digest"] = hashlib.sha256(db.canonical_json(
+        {key:item for key,item in value.items() if key != "evaluation_digest"}
+    ).encode("utf-8")).hexdigest()
+    return value
 
 
 def _review_checks(result: dict[str, Any] | None) -> list[dict[str, str]]:
@@ -326,7 +344,7 @@ def _review_checks(result: dict[str, Any] | None) -> list[dict[str, str]]:
     for finding in result.get("findings") or []:
         if isinstance(finding, dict) and "SPECIALIST" in str(finding.get("outcome", "")):
             add(finding.get("explanation") or finding.get("title"), "specialist")
-    add("Confirm that the cited guidance version applies to this record and that the reviewer has the required authority.", "authority")
+    add("Confirm that the cited guidance version applies to this document and that the reviewer has the required authority.", "authority")
     return checks
 
 
@@ -343,10 +361,11 @@ def _suggestion_context(document: dict[str, Any], result: dict[str, Any] | None)
                 known_checks.add(text)
     return {
         "recommendation": result, "finding_evidence": evidence, "review_checks": checks,
+        "ai_review": ai_dispositions.validate_saved_review(document, result.get("ai_review") if result else None),
         "suggested_redactions": redactions,
         "disposition_scores": _disposition_scores(
             result, redactions, document.get("equity_agencies"),
-            document.get("retention_recommended") is True, document.get("retention_rationale"),
+            document.get("retention_recommended") is True, document.get("retention_rationale"), document=document,
         ),
         "security_review": _security_review(document, result),
     }
@@ -369,8 +388,11 @@ def _bootstrap() -> None:
         policy_changed = prior.get("ruleset_digest") != candidate.get("ruleset_digest")
         evaluation_date_changed = prior.get("evaluated_as_of") != candidate.get("evaluated_as_of")
         input_changed = prior.get("input_digest") != candidate.get("input_digest")
+        previous_ai = prior.get("ai_review") if isinstance(prior.get("ai_review"),dict) else {}
+        candidate_ai = candidate.get("ai_review") if isinstance(candidate.get("ai_review"),dict) else {}
+        ai_review_changed = any(previous_ai.get(key) != candidate_ai.get(key) for key in ("status","batch_id","bundle_sha256"))
         # Never silently change the support already revealed on an active/completed case.
-        if document["status"] == "new" and (policy_changed or evaluation_date_changed or input_changed):
+        if document["status"] == "new" and not db.recommendation_in_use(document["id"]) and (policy_changed or evaluation_date_changed or input_changed or ai_review_changed):
             db.save_recommendation(document["id"], candidate)
 
 
@@ -388,6 +410,7 @@ app = FastAPI(
     redoc_url=None,
     lifespan=lifespan,
 )
+app.add_middleware(RequestBodyLimitMiddleware)
 app.mount("/static", StaticFiles(directory=PROJECT_ROOT / "app" / "static"), name="static")
 
 
@@ -395,11 +418,12 @@ app.mount("/static", StaticFiles(directory=PROJECT_ROOT / "app" / "static"), nam
 async def unavailable_page(request: Request, exc: StarletteHTTPException):
     wants_html = any(part.split(";", 1)[0].strip().lower() == "text/html"
                      for part in request.headers.get("accept", "").split(","))
-    if exc.status_code != 404 or request.url.path.startswith("/api/") or not wants_html:
+    if exc.status_code not in {403, 404} or request.url.path.startswith("/api/") or not wants_html:
         return await http_exception_handler(request, exc)
     user, csrf = _auth(request)
     return TEMPLATES.TemplateResponse(
-        request=request, name="unavailable.html", status_code=404,
+        request=request, name="forbidden.html" if exc.status_code == 403 else "unavailable.html",
+        status_code=exc.status_code,
         context=_context(request, user, csrf),
     )
 
@@ -490,17 +514,17 @@ def _next_review_response(
 
 def _navigation_message(request: Request) -> str:
     if request.query_params.get("navigation") == "empty":
-        return "No additional case was available. Check the review queue for new assignments or unassigned cases."
+        return "No additional document was available. Check the review queue for new assignments or unassigned documents."
     return ""
 
 
 def _queue_message(request: Request, user: dict[str, Any], documents: list[dict[str, Any]]) -> str:
     if request.query_params.get("queue") == "empty":
-        return "Your queue has no unreviewed cases ready. Choose Available cases to build it, then Start queue."
+        return "Your queue has no unreviewed documents ready. Choose Available documents to build it, then Start queue."
     if request.query_params.get("queue") == "added" and user["role"] == "analyst":
         document_id = request.query_params.get("case", "")
         if any(item["id"] == document_id and item.get("assigned_to") == user["id"] for item in documents):
-            return f"{document_id} is in your review queue. Keep choosing available cases, or select Start queue when ready."
+            return f"{document_id} is in your review queue. Keep choosing available documents, or select Start queue when ready."
     return ""
 
 
@@ -520,6 +544,8 @@ def _review_queue_filters(user: dict[str, Any], q: str = "", status: str = "", a
     ):
         parameters["assignee"] = assignee
     if user["role"] == "analyst" and view in {"pending", "available", "history"}:
+        parameters["view"] = view
+    if user["role"] in {"admin", "supervisor"} and view == "archive":
         parameters["view"] = view
     return parameters
 
@@ -567,12 +593,30 @@ def _context(
     csrf: str | None,
     **values: Any,
 ) -> dict[str, Any]:
+    document = values.get("document")
+    if isinstance(document, dict):
+        timeline = timeline_for(document, datetime.now(UTC).date())
+        restrictions = {value: reason for value in ASSESSMENT_LABELS
+                        if (reason := assessment_block_reason(document, value, datetime.now(UTC).date()))}
+        values.setdefault("case_timeline", timeline)
+        values.setdefault("case_read_only", document.get("archived_training_edition") is True)
+        values.setdefault("permitted_assessments", [value for value in ASSESSMENT_LABELS if value not in restrictions])
+        values.setdefault("assessment_restrictions", restrictions)
+        hints = {"declassify_without_redactions": "Classification recommendation only; separate access review still applies",
+                 "declassify_with_redactions": "Identify information proposed for continued protection and its specific authority",
+                 "retain_classification": "Identify current harm, applicable approved exemption and next date/event where required",
+                 "specialist_review": "Coordinate with the relevant statutory, special-control or equity authority",
+                 "human_review": "Resolve missing authority, source provenance or processing status"}
+        values.setdefault("assessment_options", [{"value": value, "label": _assessment_label(value, document),
+                          "hint": hints[value], "allowed": value not in restrictions, "reason": restrictions.get(value, "")}
+                         for value in ASSESSMENT_LABELS])
     return {
         "request": request,
         "user": user,
         "csrf_token": csrf,
         "app_name": settings.app_name,
         "demo_mode": settings.local_demo,
+        "demo_reset_enabled": getattr(settings, "enable_demo_reset", False) is True,
         "upload_enabled": settings.local_demo,
         "version": __version__,
         "analyst_guide_url": guidance_data.DESK_GUIDE_URL,
@@ -591,27 +635,32 @@ def _submission_confirmation(request: Request, user: dict[str, Any] | None) -> d
     if not user or not DOCUMENT_ID_PATTERN.fullmatch(document_id):
         return None
     document = db.get_document(document_id)
-    if not document or not db.can_access_document(document, user) or not _is_eligible(document.get("document_date")):
+    if not document or not db.can_access_document(document, user) or not _is_eligible(document):
         return None
     assessment = db.get_assessment(document_id, user["id"])
     if not assessment:
         return None
     return {"id": document_id, "title": document["title"],
-            "label": ASSESSMENT_LABELS.get(assessment["assessment"], "Recorded recommendation"),
+            "label": _assessment_label(assessment["assessment"], document),
             "url": _review_url(document_id, {"view": "history"} if user["role"] == "analyst" else {}),
             "routing": _workflow_status_label(document["status"])}
 
 
 @app.get("/healthz")
-def health() -> dict[str, Any]:
-    audit = db.verify_audit_chain()
-    return {
-        "status": "ok" if audit["valid"] else "degraded",
+def health() -> JSONResponse:
+    try:
+        audit_valid = db.verify_audit_chain().get("valid") is True
+    except (OSError, sqlite3.Error, ValueError, TypeError, KeyError):
+        # Storage failures and malformed audit data must fail the health contract
+        # without disclosing the path, recorded content or verification details.
+        audit_valid = False
+    return JSONResponse({
+        "status": "ok" if audit_valid else "degraded",
         "version": __version__,
         "mode": "demo" if settings.local_demo else "configured",
-        "audit_chain_valid": audit["valid"],
+        "audit_chain_valid": audit_valid,
         "external_ai": False,
-    }
+    }, status_code=200 if audit_valid else 503)
 
 
 def _login_form(request: Request, *, error: str | None = None, username: str = "", status_code: int = 200):
@@ -662,46 +711,63 @@ def login(
             request, username=username,
             error="Enter a username of 1–64 characters and a password of 1–256 characters.", status_code=400,
         )
-    user = db.get_user(username.strip())
-    session_token = None
-    valid, replacement_hash = (
-        verify_password_and_update(password, user["password_hash"]) if user else (False, None)
-    )
-    if valid and replacement_hash is not None:
-        valid = db.upgrade_password_hash(user["id"], user["password_hash"], replacement_hash)
-    if valid:
-        try:
-            session_token, _ = db.create_session(user["id"])
-        except PermissionError:
-            # Account deletion can race the password check; never restore access.
-            pass
-    if session_token is None:
-        db.append_audit(
-            actor=username.strip() or "anonymous",
-            event_type="LOGIN_FAILED",
-            object_type="session",
-            object_id="login",
-            details={"reason": "invalid_credentials"},
+    if not LOGIN_VERIFICATION_GATE.acquire(blocking=False):
+        response = _login_form(
+            request, username=username,
+            error="Sign-in is busy. Wait briefly and try again.", status_code=429,
         )
-        return _login_form(request, username=username, error="Invalid username or password.", status_code=401)
-    db.append_audit(
-        actor=user["username"],
-        event_type="LOGIN_SUCCEEDED",
-        object_type="session",
-        object_id=str(user["id"]),
-        details={"role": user["role"]},
-    )
-    response = RedirectResponse("/", status_code=303)
-    response.set_cookie(
-        "aegis_session",
-        session_token,
-        httponly=True,
-        secure=settings.secure_cookies,
-        samesite="strict",
-        max_age=settings.session_hours * 3600,
-    )
-    response.delete_cookie("aegis_login_csrf")
-    return response
+        response.headers["Retry-After"] = "2"
+        return response
+    try:
+        user = db.get_user(username.strip())
+        session_token = None
+        valid, replacement_hash = verify_password_and_update(
+            password, user["password_hash"] if user else DUMMY_PASSWORD_HASH,
+        )
+        if user is None:
+            # Even a successful dummy verification must never identify an account
+            # or create/upgrade credentials. Existing account races remain checked
+            # in upgrade_password_hash/create_session below.
+            valid, replacement_hash = False, None
+        if valid and replacement_hash is not None:
+            valid = db.upgrade_password_hash(user["id"], user["password_hash"], replacement_hash)
+        if valid:
+            try:
+                session_token, _ = db.create_session(
+                    user["id"], expected_password_hash=replacement_hash or user["password_hash"],
+                )
+            except PermissionError:
+                # Revocation or password rotation can race proof; never restore access.
+                pass
+        if session_token is None:
+            db.append_audit(
+                actor=username.strip() or "anonymous",
+                event_type="LOGIN_FAILED",
+                object_type="session",
+                object_id="login",
+                details={"reason": "invalid_credentials"},
+            )
+            return _login_form(request, username=username, error="Invalid username or password.", status_code=401)
+        db.append_audit(
+            actor=user["username"],
+            event_type="LOGIN_SUCCEEDED",
+            object_type="session",
+            object_id=str(user["id"]),
+            details={"role": user["role"]},
+        )
+        response = RedirectResponse("/", status_code=303)
+        response.set_cookie(
+            "aegis_session",
+            session_token,
+            httponly=True,
+            secure=settings.secure_cookies,
+            samesite="strict",
+            max_age=settings.session_hours * 3600,
+        )
+        response.delete_cookie("aegis_login_csrf")
+        return response
+    finally:
+        LOGIN_VERIFICATION_GATE.release()
 
 
 @app.post("/logout")
@@ -723,6 +789,30 @@ def logout(request: Request, csrf_token: str = Form(...)):
     return response
 
 
+def _account_filters(q: str = "", access: str = "") -> dict[str, str]:
+    filters = {}
+    if q.strip():
+        filters["q"] = q.strip()[:200]
+    if access in {"active", "revoked"}:
+        filters["access"] = access
+    return filters
+
+
+def _account_inventory(user: dict[str, Any]) -> list[dict[str, Any]]:
+    accounts = db.list_users()
+    visible = [item for item in db.list_accessible_documents(user) if _is_eligible(item)]
+    for account in accounts:
+        owned = [item for item in visible if item.get("assigned_to") == account["id"]]
+        assigned = [item for item in owned if work_admissible(item)]
+        account["assigned_count"] = len(assigned)
+        account["pending_count"] = sum(item["status"] == "new" and not item.get("latest_action")
+                                       and not item.get("assessment_count") for item in assigned)
+        account["archived_count"] = sum(bool(item.get("archived_training_edition")) for item in owned)
+        account["assignment_url"] = f"/?assignee={account['id']}#review-queue"
+        account["archive_url"] = f"/?view=archive&assignee={account['id']}#review-queue"
+    return accounts
+
+
 def _accounts_page(
     request: Request,
     user: dict[str, Any],
@@ -733,36 +823,46 @@ def _accounts_page(
     status_code: int = 200,
     account_form: dict[str, str] | None = None,
     deleted_account_id: str = "",
+    created_account_id: str = "",
+    q: str = "",
+    access: str = "",
 ):
-    accounts = db.list_users()
-    visible = [item for item in db.list_accessible_documents(user) if _is_eligible(item.get("document_date"))]
-    for account in accounts:
-        assigned = [item for item in visible if item.get("assigned_to") == account["id"]]
-        account["assigned_count"] = len(assigned)
-        account["pending_count"] = sum(item["status"] == "new" and not item.get("latest_action")
-                                       and not item.get("assessment_count") for item in assigned)
-        account["assignment_url"] = f"/?assignee={account['id']}#review-queue"
+    accounts = _account_inventory(user)
     deleted_account = next((account for account in accounts
                             if str(account["id"]) == deleted_account_id and not account["active"]), None)
+    created_account = next((account for account in accounts
+                            if str(account["id"]) == created_account_id and account["role"] == "analyst"), None)
+    filters = _account_filters(q, access)
+    for account in accounts:
+        account["revoke_url"] = f"/admin/users/{account['id']}/revoke" + ("?" + urlencode(filters) if filters else "")
+    query = filters.get("q", "").casefold()
+    matching = [account for account in accounts
+                if (not query or query in f"{account['username']} {account['display_name']}".casefold())
+                and (not filters.get("access") or bool(account["active"]) == (filters["access"] == "active"))]
     return TEMPLATES.TemplateResponse(
         request=request,
         name="accounts.html",
-        context=_context(request, user, csrf, accounts=accounts, error=error, message=message,
-                         account_form=account_form or {}, deleted_account=deleted_account),
+        context=_context(request, user, csrf, accounts=matching, error=error, message=message,
+                         account_form=account_form or {}, deleted_account=deleted_account,
+                         created_account=created_account, account_filters=filters,
+                         account_query=filters.get("q", ""), account_access=filters.get("access", ""),
+                         account_total_count=len(accounts), account_matching_count=len(matching),
+                         account_active_count=sum(bool(account["active"]) for account in accounts)),
         status_code=status_code,
     )
 
 
 @app.get("/admin/users", response_class=HTMLResponse)
-def accounts_page(request: Request, completed: str | None = None, account: str = ""):
+def accounts_page(request: Request, completed: str | None = None, account: str = "", q: str = "", access: str = ""):
     user, csrf = _auth(request)
     if not user:
         return _login_redirect()
     if user["role"] != "admin":
         raise HTTPException(status_code=403, detail="Administrator role required")
-    messages = {"created": "Regular account created.", "deleted": "Account deleted and its sessions revoked."}
+    messages = {"created": "Regular account created.", "deleted": "Account access revoked and its sessions ended."}
     return _accounts_page(request, user, csrf, message=messages.get(completed),
-                          deleted_account_id=account if completed == "deleted" else "")
+                          deleted_account_id=account if completed == "deleted" else "",
+                          created_account_id=account if completed == "created" else "", q=q, access=access)
 
 
 @app.post("/admin/users", response_class=HTMLResponse)
@@ -772,6 +872,8 @@ def create_regular_account(
     password: str = Form(""),
     display_name: str = Form(""),
     csrf_token: str = Form(""),
+    q: str = Form(""),
+    access: str = Form(""),
 ):
     user, expected_csrf = _auth(request)
     if not user:
@@ -780,17 +882,39 @@ def create_regular_account(
         raise HTTPException(status_code=403, detail="Administrator role required")
     _check_csrf(csrf_token, expected_csrf)
     try:
-        db.create_regular_user(user["id"], username, password, display_name.strip() or None)
+        created = db.create_regular_user(user["id"], username, password, display_name.strip() or None)
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail="Administrator role required") from exc
     except ValueError as exc:
         return _accounts_page(request, user, expected_csrf, error=str(exc), status_code=400,
-                              account_form={"username": username, "display_name": display_name})
-    return RedirectResponse("/admin/users?completed=created", status_code=303)
+                              account_form={"username": username, "display_name": display_name}, q=q, access=access)
+    return RedirectResponse(f"/admin/users?completed=created&account={created['id']}#account-roster-title", status_code=303)
+
+
+@app.get("/admin/users/{user_id}/revoke", response_class=HTMLResponse)
+def confirm_account_revocation(request: Request, user_id: int, q: str = "", access: str = ""):
+    user, csrf = _auth(request)
+    if not user:
+        return _login_redirect()
+    if user["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Administrator role required")
+    target = next((account for account in _account_inventory(user) if account["id"] == user_id), None)
+    if target is None:
+        raise HTTPException(status_code=404, detail="Account not found")
+    if target["role"] != "analyst":
+        raise HTTPException(status_code=403, detail="Only regular accounts can have access revoked here")
+    filters = _account_filters(q, access)
+    return_url = "/admin/users" + ("?" + urlencode(filters) if filters else "") + "#account-roster-title"
+    return TEMPLATES.TemplateResponse(
+        request=request, name="account_revoke.html",
+        context=_context(request, user, csrf, target_account=target,
+                         account_filters=filters, account_return_url=return_url),
+    )
 
 
 @app.post("/admin/users/{user_id}/delete", response_class=HTMLResponse)
-def delete_regular_account(request: Request, user_id: int, csrf_token: str = Form("")):
+def delete_regular_account(request: Request, user_id: int, csrf_token: str = Form(""),
+                           q: str = Form(""), access: str = Form("")):
     user, expected_csrf = _auth(request)
     if not user:
         return _login_redirect()
@@ -804,8 +928,9 @@ def delete_regular_account(request: Request, user_id: int, csrf_token: str = For
     except LookupError as exc:
         raise HTTPException(status_code=404, detail="Account not found") from exc
     except ValueError as exc:
-        return _accounts_page(request, user, expected_csrf, error=str(exc), status_code=400)
-    return RedirectResponse(f"/admin/users?completed=deleted&account={user_id}", status_code=303)
+        return _accounts_page(request, user, expected_csrf, error=str(exc), status_code=400, q=q, access=access)
+    parameters = {**_account_filters(q, access), "completed": "deleted", "account": str(user_id)}
+    return RedirectResponse("/admin/users?" + urlencode(parameters) + "#account-roster-title", status_code=303)
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -822,8 +947,13 @@ def queue(request: Request, status: str | None = None, q: str | None = None, ass
     q = filters.get("q", "")
     documents = [item for item in db.list_accessible_documents(
         user, status=status_filter, query=(q or "").strip() or None,
-    ) if _is_eligible(item.get("document_date"))]
-    visible = [item for item in db.list_accessible_documents(user) if _is_eligible(item.get("document_date"))]
+    ) if _is_eligible(item)]
+    visible = [item for item in db.list_accessible_documents(user) if _is_eligible(item)]
+    archived_case_count = sum(bool(item.get("archived_training_edition")) for item in visible)
+    archived_view = user["role"] in {"admin", "supervisor"} and filters.get("view") == "archive"
+    if user["role"] in {"admin", "supervisor"}:
+        visible = [item for item in visible if bool(item.get("archived_training_edition")) == archived_view]
+        documents = [item for item in documents if bool(item.get("archived_training_edition")) == archived_view]
     selected_assignee = ""
     assignment_options = []
     if user["role"] in {"admin", "supervisor"}:
@@ -837,21 +967,20 @@ def queue(request: Request, status: str | None = None, q: str | None = None, ass
             documents = [item for item in documents if
                          (item.get("assigned_to") is None if assignee == "unassigned"
                           else str(item.get("assigned_to")) == assignee)]
-    claimable = [item for item in db.list_claimable_documents(user) if _is_eligible(item.get("document_date"))]
+    claimable = db.list_claimable_documents(user)
     claimable_count = len(claimable)
     pending_case_count = sum(
-        item["status"] == "new" and _is_eligible(item.get("document_date"))
+        item["status"] == "new" and work_admissible(item)
         and not item.get("latest_action") and not item.get("assessment_count")
         for item in visible
     )
     history_case_count = len(visible) - pending_case_count
     if user["role"] == "analyst":
         documents = [item for item in documents if
-                     ((item["status"] == "new" and not item.get("latest_action") and not item.get("assessment_count"))
+                     ((item["status"] == "new" and work_admissible(item) and not item.get("latest_action") and not item.get("assessment_count"))
                       == (active_view == "pending"))] if active_view != "available" else []
     if q:
-        claimable = [item for item in db.list_claimable_documents(user, query=q.strip())
-                     if _is_eligible(item.get("document_date"))]
+        claimable = db.list_claimable_documents(user, query=q.strip())
     preview_filters = urlencode(_review_queue_filters(user, q or "", status_filter or "", view="available"))
     for item in claimable:
         item["preview_url"] = f"/documents/{item['id']}/preview" + (f"?{preview_filters}" if preview_filters else "")
@@ -876,9 +1005,12 @@ def queue(request: Request, status: str | None = None, q: str | None = None, ass
         document["review_url"] = _review_url(document["id"], filters)
         document["summary"] = document.get("summary") or summaries.get(
             document["id"],
-            f"A {document.get('classification', 'marked')} Department of Defense record concerning {document['title']}.",
+            f"A {document.get('classification', 'marked')} Department of Defense document concerning {document['title']}.",
         )
-        document["review_due_date"] = _eligibility_date(document["document_date"]).isoformat()
+        document["case_timeline"] = timeline_for(document, datetime.now(UTC).date())
+        document["processing_target"] = db._work_target(document)
+        document["review_due_date"] = document["case_timeline"].get("due_date")
+    documents.sort(key=db._work_sort_key)
     return TEMPLATES.TemplateResponse(
         request=request,
         name="queue.html",
@@ -894,12 +1026,14 @@ def queue(request: Request, status: str | None = None, q: str | None = None, ass
             pending_case_count=pending_case_count,
             history_case_count=history_case_count,
             active_view=active_view,
+            archived_view=archived_view,
+            archived_case_count=archived_case_count,
             analyst_view_links=[
                 {"value": tab, "label": label, "count": count,
                  "url": _queue_url({**({"q": q} if q else {}), "view": tab})}
                 for tab, label, count in (("pending", "To review", pending_case_count),
-                                          ("available", "Available cases", claimable_count),
-                                          ("history", "Case history", history_case_count))
+                                          ("available", "Available documents", claimable_count),
+                                          ("history", "Document history", history_case_count))
             ] if user["role"] == "analyst" else [],
             queue_message=_queue_message(request, user, visible),
             navigation_message=_navigation_message(request),
@@ -967,13 +1101,13 @@ def preview_case(request: Request, document_id: str, q: str = "", status: str = 
     if user["role"] != "analyst":
         raise HTTPException(status_code=403, detail="Analyst role required")
     if not DOCUMENT_ID_PATTERN.fullmatch(document_id):
-        raise HTTPException(status_code=404, detail="Case not available")
+        raise HTTPException(status_code=404, detail="Document not available")
     try:
         preview = db.get_case_preview(document_id, user["id"], request.cookies.get("aegis_session"))
     except PermissionError:
         return _login_redirect()
     except LookupError as exc:
-        raise HTTPException(status_code=404, detail="Case not available") from exc
+        raise HTTPException(status_code=404, detail="Document not available") from exc
     if preview["already_claimed"]:
         return RedirectResponse(_review_url(document_id, _review_queue_filters(user, q, status, view=view)), status_code=303)
     return _case_preview_response(request, user, csrf, document=preview["document"], q=q, status=status, view=view)
@@ -999,11 +1133,11 @@ def show_suggestions(request: Request, document_id: str, csrf_token: str = Form(
     if not DOCUMENT_ID_PATTERN.fullmatch(document_id):
         raise HTTPException(status_code=404, detail="Document not found")
     document = _accessible_document(document_id, user)
-    if not _is_eligible(document.get("document_date")):
+    if not _is_eligible(document):
         raise HTTPException(status_code=404, detail="Document not found")
     stored = db.get_recommendation(document_id)
     if not stored:
-        return JSONResponse({"detail": "Suggestions are temporarily unavailable for this record. Try again later."}, status_code=503)
+        return JSONResponse({"detail": "Suggestions are temporarily unavailable for this document. Try again later."}, status_code=503)
     result = stored["result"]
     context = _suggestion_context(document, result)
     content = TEMPLATES.get_template("partials/suggestion_content.html").render(**context)
@@ -1030,12 +1164,15 @@ def review_session(request: Request, document_id: str):
     if not user:
         return JSONResponse({"detail": "Sign in again to continue. Your entries are still on this page."}, status_code=401)
     if not DOCUMENT_ID_PATTERN.fullmatch(document_id):
-        raise HTTPException(status_code=404, detail="Case not available")
+        raise HTTPException(status_code=404, detail="Document not available")
     document = _accessible_document(document_id, user)
-    if not _is_eligible(document.get("document_date")):
-        raise HTTPException(status_code=404, detail="Case not available")
-    return JSONResponse({"csrf_token": csrf, "user_id": user["id"],
-                         "can_submit": db.get_latest_assessment(document_id) is None})
+    if not _is_eligible(document):
+        raise HTTPException(status_code=404, detail="Document not available")
+    payload = {"csrf_token": csrf, "user_id": user["id"],
+               "can_submit": work_admissible(document) and db.get_latest_assessment(document_id) is None}
+    if document.get("archived_training_edition"):
+        payload["detail"] = "This archived training edition is retained for reference and cannot receive new recommendations."
+    return JSONResponse(payload)
 
 
 def _render_review_page(
@@ -1055,7 +1192,7 @@ def _render_review_page(
     if not DOCUMENT_ID_PATTERN.fullmatch(document_id):
         raise HTTPException(status_code=404)
     document = _accessible_document(document_id, user)
-    if not _is_eligible(document.get("document_date")):
+    if not _is_eligible(document):
         raise HTTPException(status_code=404, detail="Document not found")
     filters = queue_filters if queue_filters is not None else _review_queue_filters(
         user, request.query_params.get("q", ""), request.query_params.get("status", ""),
@@ -1067,7 +1204,7 @@ def _render_review_page(
     assignment_message = ""
     if user["role"] == "admin" and request.query_params.get("assigned") == "1":
         assignment_message = (f"Assignment saved. Current assignment: {owner['display_name']} ({owner['username']})."
-                              if owner else "This case is currently unassigned.")
+                              if owner else "This document is currently unassigned.")
     decision = db.get_latest_decision(document_id)
     own_assessment = db.get_assessment(document_id, user["id"])
     assessment = own_assessment or (db.get_latest_assessment(document_id) if decision else None)
@@ -1082,8 +1219,8 @@ def _render_review_page(
     recommendation = db.get_recommendation(document_id) if assessment or reveal_requested else None
     recommendation_result = recommendation["result"] if recommendation else None
     queue_documents = sorted(
-        [item for item in db.list_accessible_documents(user) if _is_eligible(item.get("document_date"))],
-        key=lambda item: (item.get("document_date") or "", item["id"]),
+        [item for item in db.list_accessible_documents(user) if _is_eligible(item)],
+        key=db._work_sort_key,
     )
     queue_index = next(
         (index for index, item in enumerate(queue_documents) if item["id"] == document_id), 0
@@ -1091,21 +1228,26 @@ def _render_review_page(
     previous_document = queue_documents[queue_index - 1] if queue_index > 0 else None
     pending_documents = [
         item for item in queue_documents
-        if item["id"] != document_id and item["status"] == "new"
+        if item["id"] != document_id and item["status"] == "new" and work_admissible(item)
         and not item.get("latest_action") and not item.get("assessment_count")
     ]
+    pending_case_count = sum(
+        item["status"] == "new" and work_admissible(item)
+        and not item.get("latest_action") and not item.get("assessment_count")
+        for item in queue_documents
+    )
     next_document = pending_documents[0] if pending_documents else None
-    claimable_count = sum(_is_eligible(item.get("document_date")) for item in db.list_claimable_documents(user))
+    claimable_count = len(db.list_claimable_documents(user))
     can_claim_next = user["role"] == "analyst" and next_document is None and claimable_count > 0
     if user["role"] == "analyst":
         previous_reason = (
-            "This is the only record in your assigned case history."
-            if len(queue_documents) == 1 else "This is the first record in your assigned case history."
+            "This is the only document in your assigned history."
+            if len(queue_documents) == 1 else "This is the first document in your assigned history."
         )
-        next_reason = "No other unreviewed assigned cases or unassigned training cases are available right now."
+        next_reason = "No other unreviewed assigned documents or unassigned training documents are available right now."
     else:
-        previous_reason = "This is the first record in the case history available to you."
-        next_reason = "There are no other unreviewed cases available in this queue."
+        previous_reason = "This is the first document in the history available to you."
+        next_reason = "There are no other unreviewed documents available in this queue."
     suggestions = _suggestion_context(document, recommendation_result)
     return TEMPLATES.TemplateResponse(
         request=request,
@@ -1123,8 +1265,8 @@ def _render_review_page(
             form_errors=form_errors or {},
             **suggestions,
             decision=decision,
-            eligible_on=_eligibility_date(document["document_date"]).isoformat(),
-            events=db.list_audit_events(object_id=document_id, limit=25),
+            eligible_on=timeline_for(document).get("effective_25_date"),
+            events=db.list_audit_events(object_id=document_id, limit=25, since_reset=True),
             actions=ALLOWED_DECISIONS,
             previous_document=previous_document,
             next_document=next_document,
@@ -1138,6 +1280,8 @@ def _render_review_page(
             assignment_message=assignment_message,
             next_document_is_pending=next_document is not None,
             assigned_case_count=len(queue_documents),
+            pending_case_count=pending_case_count,
+            history_case_count=len(queue_documents) - pending_case_count,
             claimable_count=claimable_count,
             can_claim_next=can_claim_next,
             previous_unavailable_reason=previous_reason,
@@ -1187,12 +1331,12 @@ def claim_case(
     if intent not in {"queue", "start"}:
         return _case_preview_response(
             request, user, csrf, q=q, status=status, view=view, status_code=400,
-            error="Choose whether to add this case to your queue or start working now.",
+            error="Choose whether to add this document to your queue or start working now.",
         )
     try:
         document = db.get_document(document_id)
-        if not document or not _is_eligible(document.get("document_date")):
-            raise LookupError("Case not found")
+        if not document or not _is_eligible(document):
+            raise LookupError("Document not found")
         db.claim_document(document_id, user["id"], request.cookies.get("aegis_session"))
     except PermissionError:
         return _login_redirect()
@@ -1200,12 +1344,12 @@ def claim_case(
         return _case_preview_response(
             request, user, csrf, q=q, status=status, view=view,
             status_code=409 if from_preview == "1" else 404,
-            error="This case is no longer available to claim. Another analyst may have claimed it. Return to available cases and choose another record.",
+            error="This document is no longer available to claim. Another analyst may have claimed it. Return to available documents and choose another document.",
         )
     except ValueError as exc:
         return _case_preview_response(
             request, user, csrf, q=q, status=status, view=view, status_code=409,
-            error="This case is no longer available to claim. Another analyst may have claimed it. Return to available cases and choose another record.",
+            error="This document is no longer available to claim. Another analyst may have claimed it. Return to available documents and choose another document.",
         )
     if intent == "start":
         return RedirectResponse(_review_url(document_id, _review_queue_filters(user, q, status, view=view)), status_code=303)
@@ -1229,16 +1373,16 @@ def assign_case(
     _accessible_document(document_id, user)
     if not analyst_id.isascii() or not analyst_id.isdecimal() or len(analyst_id) > 19 or not 1 <= int(analyst_id) <= 2**63 - 1:
         return _render_review_page(request, document_id, user, csrf, queue_filters=filters,
-                                   assignment_error="Choose an active analyst before assigning this case.", status_code=400)
+                                   assignment_error="Choose an active analyst before assigning this document.", status_code=400)
     try:
         db.assign_document(document_id, int(analyst_id), user["id"], request.cookies.get("aegis_session"))
     except PermissionError:
         return _login_redirect()
     except LookupError as exc:
-        raise HTTPException(status_code=404, detail="Case or active analyst not found") from exc
+        raise HTTPException(status_code=404, detail="Document or active analyst not found") from exc
     except ValueError as exc:
         return _render_review_page(request, document_id, user, csrf, queue_filters=filters,
-                                   assignment_error="That account is no longer an active analyst. Choose another analyst and try again.", status_code=409)
+                                   assignment_error=str(exc), status_code=409)
     parameters = {**filters, "assigned": "1"}
     return RedirectResponse(_review_url(document_id, parameters), status_code=303)
 
@@ -1260,20 +1404,22 @@ def submit_assessment(
     _check_csrf(csrf_token, expected_csrf)
     document = _accessible_document(document_id, user)
     filters = _review_queue_filters(user, q, status, assignee, view)
-    if not _is_eligible(document.get("document_date")):
+    if not _is_eligible(document):
         raise HTTPException(status_code=404, detail="Document not found")
     existing_assessment = db.get_latest_assessment(document_id)
     form_state = {"assessment": assessment, "rationale": rationale, "redactions": [], "finding_ids": finding_ids}
     if existing_assessment:
         return _assessment_error_response(
             request, document_id, form_state,
-            {"form": "This case already has a submitted assessment. Review the recorded disposition below."},
+            {"form": "This document already has a submitted assessment. Review the recorded disposition below."},
             status_code=409,
             queue_filters=filters,
         )
     errors: dict[str, str] = {}
     if assessment not in ALLOWED_ASSESSMENTS:
         errors["assessment"] = "Choose one recommended disposition."
+    elif restriction := assessment_block_reason(document, assessment, datetime.now(UTC).date()):
+        errors["assessment"] = restriction
     minimum = 40 if assessment == "retain_classification" else 20
     if len(rationale.strip()) < minimum:
         errors["rationale"] = (
@@ -1302,7 +1448,7 @@ def submit_assessment(
     if assessment == "declassify_with_redactions" and not redactions and not finding_ids and "redactions" not in errors:
         errors["redactions"] = (
             "For declassification with redactions, select at least one evidence finding "
-            "or mark a passage in the record and give a reason for its redaction."
+            "or mark a passage in the document and give a reason for its redaction."
         )
     if errors:
         return _assessment_error_response(request, document_id, form_state, errors, queue_filters=filters)
@@ -1326,7 +1472,7 @@ def submit_assessment(
     except sqlite3.IntegrityError as exc:
         return _assessment_error_response(
             request, document_id, form_state,
-            {"form": "This case was already submitted. Review the recorded disposition below."},
+            {"form": "This document was already submitted. Review the recorded disposition below."},
             status_code=409,
             queue_filters=filters,
         )
@@ -1354,7 +1500,7 @@ def _parse_redactions(raw: str, body_length: int) -> list[dict[str, Any]]:
         start, end = item.get("start"), item.get("end")
         reason = item.get("reason")
         if isinstance(start, bool) or isinstance(end, bool) or not isinstance(start, int) or not isinstance(end, int) or start < 0 or end <= start or end > body_length:
-            raise HTTPException(status_code=400, detail="Redaction offsets are outside the document")
+            raise HTTPException(status_code=400, detail="Redaction offsets are outside the document text")
         if not isinstance(reason, str) or not 1 <= len(reason.strip()) <= 300 or "\x00" in reason:
             raise HTTPException(status_code=400, detail="Give each candidate redaction a reason of 1–300 characters.")
         if any(start < prior_end and end > prior_start for prior_start, prior_end in occupied):
@@ -1370,7 +1516,7 @@ def _validate_evidence_ids(document_id: str, finding_ids: list[str]) -> None:
     allowed = {str(item.get("finding_id", item.get("rule_id", item.get("id", index))))
                for index, item in enumerate(findings, start=1) if isinstance(item, dict)}
     if len(finding_ids) > 100 or len(set(finding_ids)) != len(finding_ids) or any(identifier not in allowed for identifier in finding_ids):
-        raise HTTPException(status_code=400, detail="Select evidence findings available for this record")
+        raise HTTPException(status_code=400, detail="Select evidence findings available for this document")
 
 
 @app.post("/documents/{document_id}/decision")
@@ -1390,7 +1536,7 @@ def submit_decision(
     if action not in ALLOWED_DECISIONS:
         raise HTTPException(status_code=400, detail="Unsupported decision")
     document = _accessible_document(document_id, user)
-    if not _is_eligible(document.get("document_date")):
+    if not _is_eligible(document):
         raise HTTPException(status_code=404, detail="Document not found")
     if not db.get_assessment(document_id, user["id"]):
         raise HTTPException(status_code=409, detail="Submit an independent assessment before a decision")
@@ -1455,27 +1601,12 @@ def supervisor_review(
     _check_csrf(csrf_token, expected_csrf)
     if user["role"] not in {"supervisor", "admin"}:
         raise HTTPException(status_code=403, detail="Supervisor role required")
-    if outcome not in {"concur", "return"}:
-        raise HTTPException(status_code=400, detail="Unsupported supervisor outcome")
-    try:
-        db.review_policy_decision(decision_id, user["id"], request.cookies.get("aegis_session"), outcome, rationale.strip())
-    except PermissionError:
-        return _login_redirect()
-    except LookupError as exc:
-        raise HTTPException(status_code=404, detail="Decision not found") from exc
-    except ValueError as exc:
-        raise HTTPException(status_code=409, detail=str(exc)) from exc
-    # Resolve the document from the queue rather than expose a second lookup helper.
-    for document in db.list_accessible_documents(user):
-        latest = db.get_latest_decision(document["id"])
-        if latest and latest["id"] == decision_id:
-            return RedirectResponse(f"/documents/{document['id']}", status_code=303)
-    return RedirectResponse("/", status_code=303)
+    raise HTTPException(status_code=403, detail="Agency declassification, exemption and public-release approvals are outside this initial-review prototype. A platform account role is not an agency delegation of authority.")
 
 
 def _require_upload_enabled() -> None:
     if not settings.local_demo:
-        raise HTTPException(status_code=403, detail="Uploads are disabled; use the bundled synthetic records")
+        raise HTTPException(status_code=403, detail="Uploads are disabled; use the bundled synthetic documents")
 
 
 @app.get("/upload", response_class=HTMLResponse, dependencies=[Depends(_require_upload_enabled)])
@@ -1554,11 +1685,11 @@ async def upload_document(
     try:
         parsed_date = datetime.strptime(document_date, "%Y-%m-%d").date()
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail="Document date must be YYYY-MM-DD") from exc
-    if not _is_eligible(parsed_date.isoformat()):
+        raise HTTPException(status_code=400, detail="Source date must be YYYY-MM-DD") from exc
+    if not _is_eligible({"document_date": parsed_date.isoformat(), "review_type": review_type}):
         raise HTTPException(
             status_code=400,
-            detail="Only records in the active 25-year automatic-declassification cohort may be ingested",
+            detail="A supported review track and valid non-future source date are required; 25 years is not a universal intake restriction",
         )
     handling_status = handling_status.upper().strip()
     if handling_status not in {"UNCLASSIFIED", "DECLASSIFIED", "SANITIZED-SYNTHETIC"}:
@@ -1574,7 +1705,7 @@ async def upload_document(
             detail="Classified markings may be simulated only on an attested synthetic/sanitized input",
         )
     review_type = review_type.upper().strip()
-    if review_type not in {"AUTOMATIC", "SYSTEMATIC", "MANDATORY_DECLASSIFICATION_REVIEW", "FOIA"}:
+    if normalize_review_type(review_type) not in {"AUTOMATIC", "SYSTEMATIC", "MANDATORY_DECLASSIFICATION_REVIEW", "FOIA", "SPECIALIST", "STATUS_VERIFICATION", "RELEASE"}:
         raise HTTPException(status_code=400, detail="Unsupported review type")
     permanent_historical_value = permanent_historical_value.lower().strip()
     prior_declassification_status = prior_declassification_status.upper().strip()
@@ -1693,7 +1824,7 @@ def _guidance_reader_response(request: Request, user: dict[str, Any], csrf: str 
     if source is None:
         raise HTTPException(status_code=404, detail="Guidance reader not found")
     if source["kind"] == "synthetic_aid":
-        view = guidance_data.get_desk_guide_view()
+        view = guidance_data.get_desk_guide_view(source_id)
         return TEMPLATES.TemplateResponse(
             request=request,
             name="desk_guide.html",
@@ -1748,6 +1879,25 @@ def guidance_file(request: Request, filename: str):
     return Response(content=view["content"], media_type="application/pdf")
 
 
+def _audit_activity_summary(event: dict[str, Any], accounts: dict[int, dict[str, Any]]) -> str:
+    details = event.get("details") if isinstance(event.get("details"), dict) else {}
+    if event["event_type"] == "CASE_ASSIGNED":
+        target_id = details.get("assigned_to")
+        target = accounts.get(target_id) if type(target_id) is int else None
+        return f"Assigned to {target['display_name']} ({target['username']})." if target else "Document assignment recorded."
+    if event["event_type"] == "USER_CREATED":
+        return f"Regular account created for {details.get('username', 'the recorded user')}."
+    if event["event_type"] == "USER_DEACTIVATED":
+        return f"Access revoked for {details.get('username', 'the recorded user')}; attribution and document history retained."
+    if event["event_type"] == "INITIAL_RECOMMENDATION_ROUTED":
+        return "Recommendation recorded; " + _workflow_status_label(details.get("route_status", "")).lower() + "."
+    if event["event_type"] == "ANALYST_INITIAL_RECOMMENDATION_SUBMITTED":
+        return "An analyst's initial recommendation was saved; this is not an official release decision."
+    if event["event_type"] == "DECISION_RECORD_EXPORTED":
+        return "The source and saved review evidence were exported as JSON, not as a sanitized release copy."
+    return ""
+
+
 @app.get("/audit", response_class=HTMLResponse)
 def audit_log(request: Request, q: str = "", page: str = "1"):
     user, csrf = _auth(request)
@@ -1757,11 +1907,17 @@ def audit_log(request: Request, q: str = "", page: str = "1"):
         raise HTTPException(status_code=403, detail="Supervisor or administrator role required")
     recent = db.list_audit_events(limit=500)
     verification = db.verify_audit_chain()
-    query = q.strip()
+    query = q.strip()[:200]
+    accounts = {account["id"]: account for account in db.list_users()}
+    actor_names = {account["username"]: account["display_name"] for account in accounts.values()}
     matching = []
     for event in recent:
+        event["activity_summary"] = _audit_activity_summary(event, accounts)
+        event["actor_display"] = actor_names.get(event["actor"], event["actor"])
+        event["activity_title"] = {"USER_DEACTIVATED": "Account access revoked", "CASE_ASSIGNED": "Document assigned", "CASE_CLAIMED": "Document claimed", "CASE_PREVIEWED": "Document previewed", "CASE_ACCESS_DENIED": "Document access denied", "DECISION_RECORD_EXPORTED": "Document exported", "DOCUMENT_INGESTED": "Document ingested", "BUNDLED_DEMO_DOCUMENT_REFRESHED": "Training document source refreshed"}.get(
+            event["event_type"], event["event_type"].replace("_", " ").title())
         text = " ".join(str(event.get(key, ""))
-                        for key in ("actor", "event_type", "object_type", "object_id", "details")).casefold()
+                        for key in ("actor", "actor_display", "event_type", "activity_title", "activity_summary", "object_type", "object_id", "details")).casefold()
         if not query or query.casefold() in text or query.casefold() in text.replace("_", " "):
             matching.append(event)
     page_count = max(1, (len(matching) + 49) // 50)
@@ -1771,8 +1927,15 @@ def audit_log(request: Request, q: str = "", page: str = "1"):
         page_number = 1
     if not 1 <= page_number <= page_count:
         page_number = 1
+    documents = {document["id"] for document in db.list_accessible_documents(user)}
+    for event in matching:
+        event["case_url"] = (f"/documents/{event['object_id']}"
+                             if event["object_type"] == "document" and event["object_id"] in documents
+                             and DOCUMENT_ID_PATTERN.fullmatch(event["object_id"]) else None)
+        target = accounts.get(int(event["object_id"])) if event["object_type"] == "user" and str(event["object_id"]).isascii() and str(event["object_id"]).isdecimal() and len(str(event["object_id"])) <= 19 else None
+        event["object_display"] = target["username"] if target else event["object_id"]
     def page_url(number: int) -> str:
-        return "/audit?" + urlencode({"q": query, "page": number})
+        return "/audit?" + urlencode({"q": query, "page": number}) + "#audit-events-title"
     return TEMPLATES.TemplateResponse(
         request=request,
         name="audit.html",
@@ -1791,56 +1954,43 @@ def audit_log(request: Request, q: str = "", page: str = "1"):
     )
 
 
-@app.get("/documents/{document_id}/export")
-def export_document(request: Request, document_id: str):
+def _record_export_response(request: Request, document_id: str, *, download: bool):
+    """Use the same current-session authorization and atomic receipt for both APIs."""
     user, _ = _auth(request)
     if not user:
-        return _login_redirect()
+        return _login_redirect() if download else JSONResponse({"detail": "Authentication required"}, status_code=401)
     if user["role"] != "admin":
-        raise HTTPException(status_code=403, detail="Administrator role required for record export")
-    record = db.export_record(document_id)
-    if not record:
+        raise HTTPException(status_code=403, detail="Administrator role required for document export")
+    if not DOCUMENT_ID_PATTERN.fullmatch(document_id):
         raise HTTPException(status_code=404, detail="Document not found")
-    if record.get("recommendation"):
-        try:
-            db.record_recommendation_view(document_id, user["id"], request.cookies.get("aegis_session"))
-        except PermissionError:
-            return _login_redirect()
-        except LookupError as exc:
-            raise HTTPException(status_code=404, detail="Document not found") from exc
-    db.append_audit(
-        actor=user["username"],
-        event_type="DECISION_RECORD_EXPORTED",
-        object_type="document",
-        object_id=document_id,
-        details={"format": "json", "record_sha256": record["export_sha256"]},
-    )
+    try:
+        record = db.export_record_for_session(document_id, user["id"], request.cookies.get("aegis_session"))
+    except PermissionError as exc:
+        current, _ = _auth(request)
+        if not current:
+            return _login_redirect() if download else JSONResponse({"detail": "Authentication required"}, status_code=401)
+        raise HTTPException(status_code=403, detail="Administrator role required for document export") from exc
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="Document not found") from exc
+    if record is None:
+        raise HTTPException(status_code=404, detail="Document not found")
+    if not download:
+        return record
     payload = json.dumps(record, indent=2, ensure_ascii=False) + "\n"
     return Response(
-        payload,
-        media_type="application/json",
+        payload, media_type="application/json",
         headers={"Content-Disposition": f'attachment; filename="{document_id}-decision-record.json"'},
     )
 
 
+@app.get("/documents/{document_id}/export")
+def export_document(request: Request, document_id: str):
+    return _record_export_response(request, document_id, download=True)
+
+
 @app.get("/api/documents/{document_id}")
 def document_api(request: Request, document_id: str):
-    user, _ = _auth(request)
-    if not user:
-        return JSONResponse({"detail": "Authentication required"}, status_code=401)
-    if user["role"] != "admin":
-        raise HTTPException(status_code=403, detail="Administrator role required for record export")
-    record = db.export_record(document_id)
-    if not record:
-        raise HTTPException(status_code=404, detail="Document not found")
-    if record.get("recommendation"):
-        try:
-            db.record_recommendation_view(document_id, user["id"], request.cookies.get("aegis_session"))
-        except PermissionError:
-            return JSONResponse({"detail": "Authentication required"}, status_code=401)
-        except LookupError as exc:
-            raise HTTPException(status_code=404, detail="Document not found") from exc
-    return record
+    return _record_export_response(request, document_id, download=False)
 
 
 app.include_router(
@@ -1857,3 +2007,6 @@ app.include_router(
         queue_url=_queue_url,
     )
 )
+
+app.include_router(make_demo_reset_router(auth=_auth, check_csrf=_check_csrf, context=_context,
+    templates=TEMPLATES, get_settings=lambda: settings, login_redirect=_login_redirect))

@@ -227,5 +227,8 @@ def test_answer_drafts_and_revise_links_never_grant_other_users_access(workspace
         async with browser() as client:
             await login(client, identity)
             assert QUESTION not in (await client.get("/answers")).text
-            assert (await client.get(f"/documents/SUPPORT-A/ask?from_answer={draft['id']}")).status_code == 404
+            response = await client.get(f"/documents/SUPPORT-A/ask?from_answer={draft['id']}")
+            # Administrators cannot use Ask at all; another analyst still gets
+            # the non-disclosing response for someone else's saved draft.
+            assert response.status_code == (403 if identity == "support-admin" else 404)
     asyncio.run(scenario())

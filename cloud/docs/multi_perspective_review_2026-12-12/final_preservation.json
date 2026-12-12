@@ -1,0 +1,168 @@
+{
+  "result": "passed",
+  "checked_at_utc": "2026-12-12T16:33:05.789217+00:00",
+  "backup_sha256": "82a290f522060a2302412ee7a5d47babbd3e13a4b6e91cc723c7760756c9ba21",
+  "schema_unchanged": true,
+  "tables": {
+    "assessments": {
+      "baseline_rows": 4,
+      "current_rows": 4,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "audit_events": {
+      "baseline_rows": 1056,
+      "current_rows": 1111,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "chat_threads": {
+      "baseline_rows": 7,
+      "current_rows": 9,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "chat_turns": {
+      "baseline_rows": 11,
+      "current_rows": 13,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "decisions": {
+      "baseline_rows": 4,
+      "current_rows": 4,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "documents": {
+      "baseline_rows": 300,
+      "current_rows": 300,
+      "original_rows_preserved": true,
+      "documented_test_changes": [
+        {
+          "document_id": "IC-TRN-20261212-001",
+          "columns": [
+            "assigned_to",
+            "updated_at"
+          ],
+          "basis": "Normal claim/reassignment among newly created QA accounts only."
+        },
+        {
+          "document_id": "IC-TRN-20261212-063",
+          "columns": [
+            "assigned_to",
+            "updated_at"
+          ],
+          "basis": "Existing analyst's normal concurrent claim, matching recorded CASE_CLAIMED event; preserved without administrative override."
+        }
+      ]
+    },
+    "generated_answers": {
+      "baseline_rows": 15,
+      "current_rows": 17,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "generation_attempts": {
+      "baseline_rows": 17,
+      "current_rows": 19,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "recommendation_tracking_baseline": {
+      "baseline_rows": 0,
+      "current_rows": 0,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "recommendation_views": {
+      "baseline_rows": 12,
+      "current_rows": 15,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "recommendations": {
+      "baseline_rows": 300,
+      "current_rows": 300,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "sessions": {
+      "baseline_rows": 0,
+      "current_rows": 1,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "sqlite_sequence": {
+      "baseline_rows": 9,
+      "current_rows": 9,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "supervisor_reviews": {
+      "baseline_rows": 0,
+      "current_rows": 0,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "users": {
+      "baseline_rows": 11,
+      "current_rows": 14,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "workspace_chat_threads": {
+      "baseline_rows": 2,
+      "current_rows": 3,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    },
+    "workspace_chat_turns": {
+      "baseline_rows": 8,
+      "current_rows": 9,
+      "original_rows_preserved": true,
+      "documented_test_changes": []
+    }
+  },
+  "original_accounts_and_password_hashes_unchanged": true,
+  "original_sessions_preserved": true,
+  "original_assessments_decisions_answers_chats_and_audit_rows_preserved": true,
+  "new_qa_accounts": 3,
+  "all_new_qa_accounts_revoked": true,
+  "model_process_and_image_unchanged": true,
+  "one_abandoned_operator_probe_session_removed": true,
+  "database_restored": false,
+  "audit_checkpoint": {
+    "matches": true,
+    "checkpoint_sequence": 1111,
+    "current_sequence": 1111,
+    "verified_through_sequence": 1111,
+    "later_events_not_independently_anchored": 0,
+    "chain_valid": true,
+    "scope": "Internal chain consistency plus an operator-designated external anchor; no claim of immutable storage or database-content integrity."
+  },
+  "shutdown_deadline_utc": "2026-12-13T16:59:00+00:00",
+  "services": {
+    "declassify-app-1": {
+      "running": true,
+      "health": "healthy"
+    },
+    "declassify-vllm-1": {
+      "running": true,
+      "health": "healthy"
+    },
+    "declassify-proxy-1": {
+      "running": true,
+      "health": "healthy"
+    }
+  },
+  "scope": "Exact baseline row comparison with recorded normal activity exceptions: document001 QA assignment, document063 existing-analyst claim, their update timestamps and repeat recommendation views. No human assignment was overwritten. New normal test records appended. Chain consistency and operator snapshot do not prove immutable storage.",
+  "_curation": {
+    "source_sha256": "26d6a703242fe6d72fbc3f00b0781572c234632aba16d3f659101d8279d2cfd0",
+    "omitted_fields": [
+      "comparison_basis",
+      "final_backup_directory"
+    ],
+    "reason": "Private filesystem/raw-log/screenshot pointers are excluded; factual result fields are unchanged."
+  }
+}

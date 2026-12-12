@@ -10,7 +10,9 @@ from urllib.parse import urlencode
 from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from . import db, guidance as guidance_data, inference
+from . import chat_sources, db, guidance as guidance_data, inference
+from .chat import make_chat_router
+from .declassification import work_admissible
 
 
 def _journal_model_setting(value: Any) -> str:
@@ -69,7 +71,8 @@ def make_answers_router(
             not document
             or not db.can_access_document(document, user)
             or document.get("source_type") not in {"synthetic", "bundled_text_pdf"}
-            or not is_eligible(document.get("document_date"))
+            or not is_eligible(document)
+            or not work_admissible(document)
         ):
             raise HTTPException(status_code=404, detail="Training document not found")
         return document
@@ -89,7 +92,8 @@ def make_answers_router(
         filters: dict[str, str] | None = None,
         form_errors: dict[str, str] | None = None,
     ):
-        configured = inference.is_configured(get_settings())
+        config = get_settings()
+        configured = inference.is_configured(config)
         filters = return_filters(request, user) if filters is None else filters
         passages = guidance_data.available_guidance_passages(document)
         return templates.TemplateResponse(
@@ -112,6 +116,8 @@ def make_answers_router(
                 form_errors=form_errors or {},
                 error=error,
                 model_available=configured,
+                guidance_enabled=config.enable_experimental_guidance is True,
+                factual_ask_url=ask_url(document["id"], filters),
                 max_excerpt_chars=inference.MAX_EXCERPT_CHARS,
                 max_question_chars=inference.MAX_QUESTION_CHARS,
             ),
@@ -123,6 +129,8 @@ def make_answers_router(
         user, csrf = auth(request)
         if not user:
             return login_redirect()
+        if user["role"] == "admin":
+            raise HTTPException(status_code=403, detail="Question answering is not available for administrator accounts.")
         document = source_document(document_id, user)
         previous_id = request.query_params.get("from_answer", "")
         if previous_id:
@@ -155,6 +163,8 @@ def make_answers_router(
         user, csrf = auth(request)
         if not user:
             return login_redirect()
+        if user["role"] == "admin":
+            raise HTTPException(status_code=403, detail="Question answering is not available for administrator accounts.")
         check_csrf(csrf_token, csrf)
         document = source_document(document_id, user)
         filters = return_filters(request, user, {"q": q, "status": status, "assignee": assignee, "view": view})
@@ -162,6 +172,13 @@ def make_answers_router(
             return ask_form(request, user, csrf, document, excerpt=excerpt, question=question,
                             error="Choose a question type before continuing.", status_code=400, filters=filters,
                             form_errors={"mode": "Choose a supported question type."})
+        if mode == "guidance" and get_settings().enable_experimental_guidance is not True:
+            return ask_form(
+                request, user, csrf, document, excerpt=excerpt, question=question,
+                mode=mode, guidance_id=guidance_id, status_code=400, filters=filters,
+                error="New guidance comparisons are currently disabled. Choose Find a fact in the document, or consult the guidance directly.",
+                form_errors={"mode": "Guidance comparison is disabled; choose a factual question to continue."},
+            )
         passage = None
         if mode == "guidance":
             passage = guidance_data.get_guidance_passage(guidance_id)
@@ -179,13 +196,18 @@ def make_answers_router(
             if normalized_excerpt in document["body"]:
                 excerpt = normalized_excerpt
         question = question.strip()
+        if not excerpt.strip() and question and mode == "factual":
+            try:
+                excerpt = chat_sources.prepare_source(document, question, [], conversation=False)["source"]["excerpt"]
+            except inference.InvalidModelInput:
+                pass
         errors = {}
         if not excerpt.strip():
-            errors["excerpt"] = "Select or copy an exact passage from the source record."
+            errors["excerpt"] = "Select or copy an exact passage from the document text."
         elif len(excerpt) > inference.MAX_EXCERPT_CHARS:
             errors["excerpt"] = "Choose a shorter source passage (at most 1,200 characters)."
         elif excerpt not in document["body"]:
-            errors["excerpt"] = "The excerpt does not match the record. Select the passage in the source and choose Use selected text."
+            errors["excerpt"] = "The excerpt does not match the document text. Select the passage in the source and choose Use selected text."
         if not question:
             errors["question"] = "Enter one focused question about this excerpt."
         elif len(question) > inference.MAX_QUESTION_CHARS:
@@ -206,7 +228,7 @@ def make_answers_router(
                 question=question,
                 mode=mode,
                 guidance_id=guidance_id,
-                error="Copy an exact excerpt of 1–1,200 characters from this record and ask a question of 1–200 characters.",
+                error="Copy an exact excerpt of 1–1,200 characters from this document and ask a question of 1–200 characters.",
                 status_code=400,
                 filters=filters, form_errors=errors,
             )
@@ -358,6 +380,7 @@ def make_answers_router(
             request=request,
             name="answer.html",
             context=context(request, user, csrf, answer=answer, queue_filters=filters,
+                            answer_read_only=not work_admissible(db.get_document(answer["document_id"]) or {}),
                             record_url=review_url(answer["document_id"], filters), queue_url=queue_url(filters),
                             ask_url=ask_url(answer["document_id"], filters),
                             revise_url=ask_url(answer["document_id"], filters, answer["id"]),
@@ -380,4 +403,5 @@ def make_answers_router(
         filters = return_filters(request, user, {"q": q, "status": status, "assignee": assignee, "view": view})
         return RedirectResponse(answer_url(answer_id, filters), status_code=303)
 
+    router.include_router(make_chat_router(auth=auth, check_csrf=check_csrf, get_settings=get_settings))
     return router

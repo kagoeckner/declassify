@@ -1,0 +1,16 @@
+[Unit]
+Description=Declassify optional private inference
+Requires=docker.service declassify-metadata-firewall.service
+After=docker.service declassify-metadata-firewall.service declassify-core.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /usr/local/lib/declassify/host_operations.py start-model --apply
+ExecStop=/usr/bin/python3 /usr/local/lib/declassify/host_operations.py stop-model --apply
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target

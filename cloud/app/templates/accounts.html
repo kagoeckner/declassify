@@ -5,49 +5,57 @@
   <div>
   <div class="eyebrow">Administrator</div>
   <h1>Manage accounts</h1>
-  <p>Create regular accounts and remove their access when needed. Deleted accounts cannot sign in or use an existing session.</p>
+  <p>Create regular accounts, find an analyst's assignments and revoke access when needed. Revoked accounts cannot sign in or use an existing session; their document history stays available.</p>
   </div>
   <div class="heading-actions"><a class="button primary" href="#create-account-title">Create a regular account</a><a class="button secondary" href="#account-roster-title">View account roster</a></div>
 </div>
+<p class="navigation-notice" id="account-authority-boundary">These are platform access roles. Creating an account, assigning a document or holding the administrator role does not grant agency declassification authority. Official decisions require the responsible agency's current delegation and approved guidance.</p>
 {% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
 {% if message %}<div class="alert" role="status">{{ message }}</div>{% endif %}
-{% if deleted_account %}<div class="alert" role="status"><strong>{{ deleted_account.username }} no longer has access.</strong> Ownership and history are retained. {{ deleted_account.assigned_count }} current-cohort cases remain assigned, including {{ deleted_account.pending_count }} awaiting a recommendation. <a href="{{ deleted_account.assignment_url }}">Review retained assignments and reassign cases</a>.</div>{% endif %}
+{% if created_account|default(none) %}<div class="navigation-notice" role="status"><strong>{{ created_account.username }} is ready to sign in.</strong> Share the password directly with the account holder. Their queue starts empty; they can claim available training documents, or you can <a href="/?assignee=unassigned#review-queue">assign a document</a>.</div>{% endif %}
+{% if deleted_account %}<div class="alert" role="status"><strong>{{ deleted_account.username }} no longer has access.</strong> Ownership and history are retained. {{ deleted_account.assigned_count }} accessible document{{ '' if deleted_account.assigned_count == 1 else 's' }} remain{{ 's' if deleted_account.assigned_count == 1 else '' }} assigned, including {{ deleted_account.pending_count }} awaiting a recommendation. <a href="{{ deleted_account.assignment_url }}">Review retained assignments and reassign documents</a>.</div>{% endif %}
 <div class="two-column-form accounts-layout">
   <section class="panel account-create-panel">
     <h2 id="create-account-title" tabindex="-1">Create a regular account</h2>
     <form method="post" action="/admin/users" class="stacked-form">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% for key, value in account_filters|default({})|items %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
       <label>Username<input name="username" autocomplete="off" value="{{ account_form.get('username', '') }}" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,63}" required><small>Letters, numbers, underscores, periods and hyphens; start with a letter or number.</small></label>
       <label>Display name<input name="display_name" autocomplete="off" value="{{ account_form.get('display_name', '') }}" maxlength="120"><small>Optional. Defaults to the username.</small></label>
       <label>Password<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="256" required><small>Use 12–256 characters. Share it directly with the account holder.</small></label>
       <button class="button primary" type="submit">Create account</button>
     </form>
-    <p class="muted">Regular users can claim unassigned training cases and review their assigned records. They cannot create or delete accounts. Deletion immediately revokes access and keeps case ownership and review history. Use the assignment links to review retained work and reassign cases from each record page. Counts cover openable records in the current review cohort. Deleted usernames remain reserved.</p>
+    <p class="muted">Regular users can claim unassigned training documents and review their assigned documents. They cannot manage accounts. Revoking access ends their sessions and keeps document ownership and review history. Use the assignment links to review retained work and reassign active documents from each document page. Assignment counts cover active-edition work; archived ownership is listed separately. Revoked usernames remain reserved.</p>
   </section>
   <section class="panel">
     <h2 id="account-roster-title" tabindex="-1">Accounts</h2>
+    <form class="filter-bar account-roster-filter" method="get" action="/admin/users#account-roster-title" role="search" aria-label="Find accounts">
+      <label class="search-field" for="account-query">Find an account<input id="account-query" type="search" name="q" maxlength="200" value="{{ account_query|default('') }}" placeholder="Username or display name"></label>
+      <label for="account-access">Account access<select id="account-access" name="access"><option value="">All accounts</option><option value="active"{% if account_access|default('') == 'active' %} selected{% endif %}>Active</option><option value="revoked"{% if account_access|default('') == 'revoked' %} selected{% endif %}>Access revoked</option></select></label>
+      <button class="button secondary" type="submit">Filter accounts</button>
+      {% if account_filters|default({}) %}<a class="button secondary" href="/admin/users#account-roster-title">Clear filters</a>{% endif %}
+    </form>
+    <p class="account-result-scope" role="status"><strong>{{ account_matching_count|default(accounts|length) }}</strong> matching accounts out of {{ account_total_count|default(accounts|length) }} total · {{ account_active_count|default(0) }} active{% if account_query|default('') %} · Search: “{{ account_query }}”{% endif %}{% if account_access|default('') %} · {{ 'Active' if account_access == 'active' else 'Access revoked' }}{% endif %}.</p>
     <p class="account-table-help" id="account-table-help">On a narrow screen, scroll the table sideways to see assignment links and account access controls.</p>
     <div class="table-wrap" role="region" aria-label="Account roster" aria-describedby="account-table-help" tabindex="0">
       <table>
-        <thead><tr><th>Username / name</th><th>Role</th><th>Status</th><th>Current-cohort assignments</th><th>Access</th></tr></thead>
+        <thead><tr><th>Username / name</th><th>Platform role</th><th>Status</th><th>Review assignments</th><th>Access</th></tr></thead>
         <tbody>
         {% for account in accounts %}
           <tr>
             <td><strong>{{ account.username }}</strong><small>{{ account.display_name }}</small></td>
             <td>{{ 'Regular user' if account.role == 'analyst' else account.role|title }}</td>
-            <td>{{ 'Active' if account.active else 'Deleted' }}</td>
-            <td><a href="{{ account.assignment_url }}">{{ account.assigned_count }} assigned · {{ account.pending_count }} pending</a></td>
+            <td>{{ 'Active' if account.active else 'Access revoked' }}</td>
+            <td><a href="{{ account.assignment_url }}">{{ account.assigned_count }} assigned · {{ account.pending_count }} pending</a>{% if account.archived_count|default(0) %}<small><a href="{{ account.archive_url }}">{{ account.archived_count }} archived source{{ '' if account.archived_count == 1 else 's' }} · read-only</a></small>{% endif %}</td>
             <td>
               {% if account.active and account.role == 'analyst' %}
-              <form method="post" action="/admin/users/{{ account.id }}/delete">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-                <button class="button secondary small" type="submit" aria-label="Delete account {{ account.username }}">Delete account</button>
-              </form>
+              <a class="button secondary small" href="{{ account.revoke_url }}" aria-label="Review access revocation for {{ account.username }}">Revoke access</a>
               {% elif account.role == 'admin' %}<span class="muted">Administrator</span>
               {% elif not account.active %}<span class="muted">Access revoked</span>
               {% else %}<span class="muted">Protected role</span>{% endif %}
             </td>
           </tr>
+        {% else %}<tr><td colspan="5" class="empty-state">No accounts match these filters. <a href="/admin/users#account-roster-title">Clear filters</a> to see the full roster.</td></tr>
         {% endfor %}
         </tbody>
       </table>

@@ -86,7 +86,7 @@ def test_claim_and_assignment_protect_case_content_and_all_analyst_routes(worksp
             await login(beta, "beta")
             await login(admin, "security-admin")
             queue = await alpha.get("/")
-            assert "Claim case" in queue.text and SOURCE not in queue.text
+            assert "Claim document" in queue.text and SOURCE not in queue.text
             assert (await alpha.get("/documents/SECURITY-A")).status_code == 404
             assert (await claim(alpha)).status_code == 303
             assert (await claim(beta)).status_code == 404

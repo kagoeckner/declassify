@@ -1,0 +1,908 @@
+{
+  "schema_version": "2.0",
+  "corpus_edition": "2026-12-10",
+  "review_as_of": "2026-12-10",
+  "documents": [
+    {
+      "filename": "trn_v20261210_001.pdf",
+      "record_id": "DOD-TRN-001",
+      "pages": 3,
+      "sha256": "2b31c086dd111111678f340346d2b93e3fb3a9293b6fdd012a5f6149df945b29",
+      "bytes": 61086,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_002.pdf",
+      "record_id": "DOD-TRN-002",
+      "pages": 3,
+      "sha256": "4cf50b5c557e36097b403fc1bfd33cee503a886dbcc7fb69017541c321a26e40",
+      "bytes": 61759,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_003.pdf",
+      "record_id": "DOD-TRN-003",
+      "pages": 3,
+      "sha256": "43fad0400d8bce63801c2d3934a83f674d753bf5620f46721b3095fa2945210e",
+      "bytes": 60425,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_004.pdf",
+      "record_id": "DOD-TRN-004",
+      "pages": 3,
+      "sha256": "69961a2871c635fcd84a1dadcfbb942ba15f335b785d9c9929385f348a170aa7",
+      "bytes": 61720,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_005.pdf",
+      "record_id": "DOD-TRN-005",
+      "pages": 3,
+      "sha256": "8c8a2134c63dd9ad7e76074687dbb98bfc8446859aa9123dead19f597ff29425",
+      "bytes": 61050,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_006.pdf",
+      "record_id": "DOD-TRN-006",
+      "pages": 3,
+      "sha256": "7e8991307c6028ca6624816ec01988969c0fed3918734cca099306a10931c313",
+      "bytes": 60638,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_007.pdf",
+      "record_id": "DOD-TRN-007",
+      "pages": 3,
+      "sha256": "0278f530f65d0523e0ea0732a82c3500654bc9872d5c2c2fce350f4376f492e0",
+      "bytes": 61004,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_008.pdf",
+      "record_id": "DOD-TRN-008",
+      "pages": 3,
+      "sha256": "d118cda4f5a580b11513f3f9462c5821c785a8640838d11967818969413ebe9f",
+      "bytes": 60708,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_009.pdf",
+      "record_id": "DOD-TRN-009",
+      "pages": 3,
+      "sha256": "8d3791cc8ffa05e0ced3a70d54477cf51a90d223fa036f4cd984a3e3d9c58580",
+      "bytes": 60493,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_010.pdf",
+      "record_id": "DOD-TRN-010",
+      "pages": 3,
+      "sha256": "c02b1d433ede74b4bf1e016a404d4c5edf0ef4890d6f53bff5ae18142667a47b",
+      "bytes": 62334,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_011.pdf",
+      "record_id": "DOD-TRN-011",
+      "pages": 3,
+      "sha256": "97d8b359c1552143f7736db69d341d4b8b6e878da176bb3c593ca5bea2c2d3b5",
+      "bytes": 60654,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_012.pdf",
+      "record_id": "DOD-TRN-012",
+      "pages": 3,
+      "sha256": "0c504ccbda5c27ed4eb203fd8349a631f2a5ddf064dc36670b83d21013fedef7",
+      "bytes": 61452,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_013.pdf",
+      "record_id": "DOD-TRN-013",
+      "pages": 3,
+      "sha256": "f8bb0fe2ded25946e8b93aba18700399d01ef80cda6476efc7bd3187e2a2a188",
+      "bytes": 60921,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_014.pdf",
+      "record_id": "DOD-TRN-014",
+      "pages": 3,
+      "sha256": "2a77ecbddc19605c75027f8557b1fb7d88e58a7dfc7f04f30126ccd5355022c3",
+      "bytes": 60863,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_015.pdf",
+      "record_id": "DOD-TRN-015",
+      "pages": 3,
+      "sha256": "e35efa2c8f15f2d0f83aa2b8cae57c3bb5857b76ace57c4b219b5ebd945b7961",
+      "bytes": 61444,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_016.pdf",
+      "record_id": "DOD-TRN-016",
+      "pages": 3,
+      "sha256": "bc878cc5369759f791607388263d2ac13f066410701fb8ced41d374406d8be23",
+      "bytes": 61085,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_017.pdf",
+      "record_id": "DOD-TRN-017",
+      "pages": 3,
+      "sha256": "4b9f351d9c38e29bb773f2209d819f52cae1e53ca864effed4811e6f5df63321",
+      "bytes": 61467,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_018.pdf",
+      "record_id": "DOD-TRN-018",
+      "pages": 3,
+      "sha256": "01145d38e53cbb0d5b4eb5bde79b66becd18f22ef6f2b795bd038e4af41dcfc7",
+      "bytes": 60751,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_019.pdf",
+      "record_id": "DOD-TRN-019",
+      "pages": 3,
+      "sha256": "68a5f34639b031aaa7d6c442e7648df7bb86681c1b1e551e0990c2765f39fb75",
+      "bytes": 61119,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_020.pdf",
+      "record_id": "DOD-TRN-020",
+      "pages": 3,
+      "sha256": "60272d1facd43e0b0b1463cf473e06b0222a82790336ef4a8a2fa6cb334bef19",
+      "bytes": 60863,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_021.pdf",
+      "record_id": "DOD-TRN-021",
+      "pages": 3,
+      "sha256": "6fe6f2583f2e0f244e9a1f01ab002eda533e9873f2fb49a74b3cd8d292c629f5",
+      "bytes": 61104,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_022.pdf",
+      "record_id": "DOD-TRN-022",
+      "pages": 3,
+      "sha256": "84867c914fd00dffab5efc8d1af7cea16969f7545d03795fb1db99a373e1c4ba",
+      "bytes": 61775,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_023.pdf",
+      "record_id": "DOD-TRN-023",
+      "pages": 3,
+      "sha256": "05c3d850cce8e552229e99387c83e99b5d46f8b64466ada9bacc74efab09f139",
+      "bytes": 60436,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_024.pdf",
+      "record_id": "DOD-TRN-024",
+      "pages": 3,
+      "sha256": "16f31b1933ccf71cf1037bd57190e5dd6e92ca7617f8b6b2fa9eec355134fb73",
+      "bytes": 61832,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_025.pdf",
+      "record_id": "DOD-TRN-025",
+      "pages": 3,
+      "sha256": "bf2bb79584a02c644c054562e649a417ad8e18483a301ed23aad5d29127bfd36",
+      "bytes": 61060,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_026.pdf",
+      "record_id": "DOD-TRN-026",
+      "pages": 3,
+      "sha256": "b4f9c153211c4ee826e6560fb86129bb41e7176f13428023e30f8fa1c7b66f01",
+      "bytes": 60717,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_027.pdf",
+      "record_id": "DOD-TRN-027",
+      "pages": 3,
+      "sha256": "f6b2229b5ed148015488b30245a9d26b92418a0f6ccceb4f7d38a5210365b583",
+      "bytes": 61975,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_028.pdf",
+      "record_id": "DOD-TRN-028",
+      "pages": 3,
+      "sha256": "331e4730fc08f67baec12beb5fde7ab886bc10afd8d65b4fc2ef2f2cdf8d3de2",
+      "bytes": 60672,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_029.pdf",
+      "record_id": "DOD-TRN-029",
+      "pages": 3,
+      "sha256": "e5a14c7fa0b27c4c8a3d355244708619d567197b51ecc4f63d0a85c36e22afa7",
+      "bytes": 60508,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_030.pdf",
+      "record_id": "DOD-TRN-030",
+      "pages": 3,
+      "sha256": "7eb709246b82df9611c9224f1c6059c4cad5a43c0daec2b7644cb833aef13240",
+      "bytes": 61553,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_031.pdf",
+      "record_id": "DOD-TRN-031",
+      "pages": 3,
+      "sha256": "9c6555cf3c14dc33f0e1f0302647e99a9f75c23279306e98817e46f0e1d9007a",
+      "bytes": 60698,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_032.pdf",
+      "record_id": "DOD-TRN-032",
+      "pages": 3,
+      "sha256": "5e222bca18ff75fe87a40b2ce23ca2669ba09e601edadbbdc57969d86b8998fa",
+      "bytes": 61475,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_033.pdf",
+      "record_id": "DOD-TRN-033",
+      "pages": 3,
+      "sha256": "db0dd5ea97fb5489943599975c809f1b6e0b6244da5f1955b72dabd2b178e885",
+      "bytes": 60903,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_034.pdf",
+      "record_id": "DOD-TRN-034",
+      "pages": 3,
+      "sha256": "e919d876d09ad0c00084fc59045eb50208145bd1a1516c95cbf0303335a7f8b6",
+      "bytes": 60745,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_035.pdf",
+      "record_id": "DOD-TRN-035",
+      "pages": 3,
+      "sha256": "43229eee19ee5c09b8a1ba26d06ff2d181296ca0867fa6e89f00f593e4f96307",
+      "bytes": 60267,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_036.pdf",
+      "record_id": "DOD-TRN-036",
+      "pages": 3,
+      "sha256": "1df9b1e1f7bd5c17aa6e46f8fe48a1232f5f87abbb014b846fa5ce84ed801813",
+      "bytes": 61403,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_037.pdf",
+      "record_id": "DOD-TRN-037",
+      "pages": 3,
+      "sha256": "8268a97be0728ff0fbb5e69b6bc8f7e28e2b2eb27dda308f0e2a658f6c5927bf",
+      "bytes": 61677,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_038.pdf",
+      "record_id": "DOD-TRN-038",
+      "pages": 3,
+      "sha256": "a7b937dc8df06bc5e6f0b257a24faa6813dae2786ced7ae1a449b7fc4eacc3b7",
+      "bytes": 60759,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_039.pdf",
+      "record_id": "DOD-TRN-039",
+      "pages": 3,
+      "sha256": "824fb147fb1a2778b57d5edb46051307abe27fb06ed63e465439faeb046c4222",
+      "bytes": 62114,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_040.pdf",
+      "record_id": "DOD-TRN-040",
+      "pages": 3,
+      "sha256": "cc1ad13652e79870aaef74408bdfa443dd64ea7dcf95560cad4f30ee5b5c68a5",
+      "bytes": 60738,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_041.pdf",
+      "record_id": "DOD-TRN-041",
+      "pages": 3,
+      "sha256": "a0817fa97d07f8e90093cd65b958744daceb7aa53f7fd161f5ef06faafbf2815",
+      "bytes": 61110,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_042.pdf",
+      "record_id": "DOD-TRN-042",
+      "pages": 3,
+      "sha256": "de69cd510e1a25711258fd19753914b75220fc56839a8a4a89bcdc7dea008aeb",
+      "bytes": 61774,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_043.pdf",
+      "record_id": "DOD-TRN-043",
+      "pages": 3,
+      "sha256": "59e2bc5156ba7e386c47d7688d59645fad30e50ca697d90ac08fbf13baab51e1",
+      "bytes": 60442,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_044.pdf",
+      "record_id": "DOD-TRN-044",
+      "pages": 3,
+      "sha256": "f3ecbff1b2101da736dce3d2b2b23567a74a25e07b670fa3e906e6e33fda8ca2",
+      "bytes": 61736,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_045.pdf",
+      "record_id": "DOD-TRN-045",
+      "pages": 3,
+      "sha256": "96d2e35f87d6da06f7a9d814b7c63a47831d92f9f9fe49dbd94576b7432fa11d",
+      "bytes": 61073,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_046.pdf",
+      "record_id": "DOD-TRN-046",
+      "pages": 3,
+      "sha256": "0469c53f81771a051445f5a1b16aacc08f1d507550cfbbfdf8ba5e374e5f531f",
+      "bytes": 60878,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_047.pdf",
+      "record_id": "DOD-TRN-047",
+      "pages": 3,
+      "sha256": "dcd6f7f3f27adb8188f1f886a01df725dcdc25f87073acdb2c2e8daee8096c18",
+      "bytes": 61236,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_048.pdf",
+      "record_id": "DOD-TRN-048",
+      "pages": 3,
+      "sha256": "4b6867874d4fac2989a0a4dc0ad016a4318652c0e917ba33ff5ec381b8ae7ac8",
+      "bytes": 61538,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_049.pdf",
+      "record_id": "DOD-TRN-049",
+      "pages": 3,
+      "sha256": "fecc6eead5fc5774065a6fadab3d9f5b7501e0f181b5a46a151bf0787a95f35f",
+      "bytes": 60513,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_050.pdf",
+      "record_id": "DOD-TRN-050",
+      "pages": 3,
+      "sha256": "7d303af8fee8b5af4a3700f0d1937d680b54dd7c05883296d13b0001b82def96",
+      "bytes": 61621,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_051.pdf",
+      "record_id": "DOD-TRN-051",
+      "pages": 3,
+      "sha256": "6889f94229a3f95652fadb8a3c53a7c81c7dda726d320d9a93ffbb5d7ea869ab",
+      "bytes": 61834,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_052.pdf",
+      "record_id": "DOD-TRN-052",
+      "pages": 3,
+      "sha256": "d7faa2019517d9154499dd2b8258c3373366309ac7ba3953eb70940dcf49f8eb",
+      "bytes": 61487,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_053.pdf",
+      "record_id": "DOD-TRN-053",
+      "pages": 3,
+      "sha256": "5e2979e66e800ffa2092a6d43bc9c8bfb74bb32fd7434c8c0e7fe47505362e2b",
+      "bytes": 61049,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_054.pdf",
+      "record_id": "DOD-TRN-054",
+      "pages": 3,
+      "sha256": "c8bf1016458bf7cc28b493e5748753ebc0c4e084b0f10c277d3de85314d23f5a",
+      "bytes": 60734,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_055.pdf",
+      "record_id": "DOD-TRN-055",
+      "pages": 3,
+      "sha256": "6e63265cfd39e9e0b991d97e1058d50c90bac55ef86e6821548d116ccfcc5d98",
+      "bytes": 60262,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_056.pdf",
+      "record_id": "DOD-TRN-056",
+      "pages": 3,
+      "sha256": "ef3097c81139691bd73a5d9da007e5dbe41b387679c3a865b9a93299fe677a03",
+      "bytes": 61233,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_057.pdf",
+      "record_id": "DOD-TRN-057",
+      "pages": 3,
+      "sha256": "075dc3ef55d2377da4db4e7486b4ab163720b4bfb82a67e07ba3685177d28f38",
+      "bytes": 61452,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_058.pdf",
+      "record_id": "DOD-TRN-058",
+      "pages": 3,
+      "sha256": "a1d8122571138b7cf141822411f50ea58fe0e7542725689e54c012ee6cf88abe",
+      "bytes": 60763,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_059.pdf",
+      "record_id": "DOD-TRN-059",
+      "pages": 3,
+      "sha256": "bd98fb385b5f26e744b4a8bf8bdc0034c7eece5784c35c185bf112d7079b2cb9",
+      "bytes": 61044,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_060.pdf",
+      "record_id": "DOD-TRN-060",
+      "pages": 3,
+      "sha256": "3280c54e5897acf6e4b50ccb0b2dfc9772accf62f7c701b3852a6ea729a31b2e",
+      "bytes": 60848,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_061.pdf",
+      "record_id": "DOD-TRN-061",
+      "pages": 3,
+      "sha256": "e78a6ebf3f511456ea14440bcf67fa4b8f9a9168e8ddc17caebec655b8a6afec",
+      "bytes": 61260,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_062.pdf",
+      "record_id": "DOD-TRN-062",
+      "pages": 3,
+      "sha256": "0dfdeb52dfb1857c59ae9f05f737197b5e67eae324a3081a0dce42d64f434c46",
+      "bytes": 61263,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_063.pdf",
+      "record_id": "DOD-TRN-063",
+      "pages": 3,
+      "sha256": "b41fe3f4453ad4f65ba88575254997a32abb8577b4dbd68c19285c09845004ec",
+      "bytes": 60777,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_064.pdf",
+      "record_id": "DOD-TRN-064",
+      "pages": 3,
+      "sha256": "923f08d599dd0de011d53280b106e7d13ada0e9440e7e183bb8d3cd392924376",
+      "bytes": 61931,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_065.pdf",
+      "record_id": "DOD-TRN-065",
+      "pages": 3,
+      "sha256": "09ee9dc3225efcc95df64ebd2c3cf1302497fb28c8855fe6d5ec0cfb994f662b",
+      "bytes": 61215,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_066.pdf",
+      "record_id": "DOD-TRN-066",
+      "pages": 3,
+      "sha256": "8cc2c31ef110b7925316f32a1f0db1fd7eca070c070871719335fdc8c7e41c7d",
+      "bytes": 60923,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_067.pdf",
+      "record_id": "DOD-TRN-067",
+      "pages": 3,
+      "sha256": "0be44a59506497b749d127cf87a05464c930138351d1552ca457cbd577cb0b9e",
+      "bytes": 61408,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_068.pdf",
+      "record_id": "DOD-TRN-068",
+      "pages": 3,
+      "sha256": "4c219ea62f02dd4e1f51a70de4d039f02ea5fd65975d45aacfd9709fe8c4404b",
+      "bytes": 60939,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_069.pdf",
+      "record_id": "DOD-TRN-069",
+      "pages": 3,
+      "sha256": "a505c2cae37dc5cd81ea4c1596580665e9c3d782abf149b2a06fa71872fc42d4",
+      "bytes": 60583,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_070.pdf",
+      "record_id": "DOD-TRN-070",
+      "pages": 3,
+      "sha256": "4821088b4bad17fbef697e2a85f032463656ae9a3f04d8449503717b7444276c",
+      "bytes": 61858,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_071.pdf",
+      "record_id": "DOD-TRN-071",
+      "pages": 3,
+      "sha256": "0f4fd3a974d74b0bb7412de948c0375ce1ab425a9a5d479fe724e713068dee69",
+      "bytes": 61116,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_072.pdf",
+      "record_id": "DOD-TRN-072",
+      "pages": 3,
+      "sha256": "c706b460807c66d6f55c92d67de41907a44218fcf18248cfc83e2621ad8ff2c9",
+      "bytes": 61713,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_073.pdf",
+      "record_id": "DOD-TRN-073",
+      "pages": 3,
+      "sha256": "0175af1be1e27e28581a73353515622b7a3c887a7a1e78438ea55080eff56aa8",
+      "bytes": 61314,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_074.pdf",
+      "record_id": "DOD-TRN-074",
+      "pages": 3,
+      "sha256": "233bd90abaaf38c5120cb81cf91b48c50dbdac03c58ab0388ad310204ba370ab",
+      "bytes": 61147,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_075.pdf",
+      "record_id": "DOD-TRN-075",
+      "pages": 3,
+      "sha256": "6079ce8c9b8a3e867d18164caf469e2a154e873e9fc0716eac4255faae36b7cf",
+      "bytes": 61708,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_076.pdf",
+      "record_id": "DOD-TRN-076",
+      "pages": 3,
+      "sha256": "2a45b75804e81c858c82a530866a29b6879aa34278911d0a0dc2357196105484",
+      "bytes": 61590,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_077.pdf",
+      "record_id": "DOD-TRN-077",
+      "pages": 3,
+      "sha256": "edfc712db3c33614406a06f8f365c19efebfba2b4deea7af6e1b4a6154c0738d",
+      "bytes": 61821,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_078.pdf",
+      "record_id": "DOD-TRN-078",
+      "pages": 3,
+      "sha256": "71ae4652d937800c8a2dd946bb48405f4d4bb835818fc66231166425e294203d",
+      "bytes": 61145,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_079.pdf",
+      "record_id": "DOD-TRN-079",
+      "pages": 3,
+      "sha256": "04a764076946e230017acbd69988f170d1d55a6b4830e7d112f69ffa57e011d3",
+      "bytes": 61346,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_080.pdf",
+      "record_id": "DOD-TRN-080",
+      "pages": 3,
+      "sha256": "3d5186968ad44f004c640b357302c42d2f713a6f7d8a5bd0b9cb5e74ef181676",
+      "bytes": 61163,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_081.pdf",
+      "record_id": "DOD-TRN-081",
+      "pages": 3,
+      "sha256": "6b42f93bf322d87cd5f9c8980f4185b47da812632f727acb81232a27dfea00d8",
+      "bytes": 61445,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_082.pdf",
+      "record_id": "DOD-TRN-082",
+      "pages": 3,
+      "sha256": "86b713760758ef55665f1b714d05a653add1a387190c41be28bb9a1b79a74fed",
+      "bytes": 61951,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_083.pdf",
+      "record_id": "DOD-TRN-083",
+      "pages": 3,
+      "sha256": "21ca21f5333043c754fad7ccbacd39608912f106a4ea66e64fd52a61879228b9",
+      "bytes": 60622,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_084.pdf",
+      "record_id": "DOD-TRN-084",
+      "pages": 3,
+      "sha256": "d3a8e57f56b347e112efe8415c0f5dc31819c3a11a335f0a6286cf55003c7f37",
+      "bytes": 61947,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_085.pdf",
+      "record_id": "DOD-TRN-085",
+      "pages": 3,
+      "sha256": "b5099a7a0d249bb7b08e7f09b0fdda458fc1fc98e42d50522cdc2762015f9111",
+      "bytes": 61130,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_086.pdf",
+      "record_id": "DOD-TRN-086",
+      "pages": 3,
+      "sha256": "27cb6411d1c5f07ee0bc2af7cb6563e486c0dd883d215d68c728908e27b54692",
+      "bytes": 61049,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_087.pdf",
+      "record_id": "DOD-TRN-087",
+      "pages": 3,
+      "sha256": "e13556fce2dcba7adb29b253922501f60e02a4a60345e9b605d9dbe6e9d7cdaa",
+      "bytes": 62064,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_088.pdf",
+      "record_id": "DOD-TRN-088",
+      "pages": 3,
+      "sha256": "af7f2aede7581a6385581d3a12b9e92f0fa10f2f7ece97f539745e8fb5b44b6a",
+      "bytes": 60968,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_089.pdf",
+      "record_id": "DOD-TRN-089",
+      "pages": 3,
+      "sha256": "041aa9017500cf010a60ab80d39e663dd25f2eda23ed3a103598dc92cb5679d5",
+      "bytes": 60642,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_090.pdf",
+      "record_id": "DOD-TRN-090",
+      "pages": 3,
+      "sha256": "eb4e8a6bcac69686ca75bbc20a96c9e664c340c4bf1bcaa7cb264bf26e2f5968",
+      "bytes": 61865,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_091.pdf",
+      "record_id": "DOD-TRN-091",
+      "pages": 3,
+      "sha256": "5e4646c720395fdfc14acad338f41d3306a762215396b50cf3f73a181da26d91",
+      "bytes": 61051,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_092.pdf",
+      "record_id": "DOD-TRN-092",
+      "pages": 3,
+      "sha256": "0d35e7e3141ecd801e4a663821adec77d4210d838d0561c2480602f60bcea54c",
+      "bytes": 61129,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_093.pdf",
+      "record_id": "DOD-TRN-093",
+      "pages": 3,
+      "sha256": "c728a33a5f44c07c7da0a3385f71254365c869931ff9e7527850645b2a2001f9",
+      "bytes": 60678,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_094.pdf",
+      "record_id": "DOD-TRN-094",
+      "pages": 3,
+      "sha256": "26e4a25737bbd287cab2023d1118eab29863f5b751061e20aaa921919e611f82",
+      "bytes": 61044,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_095.pdf",
+      "record_id": "DOD-TRN-095",
+      "pages": 3,
+      "sha256": "64760e3575138314541b7bbae2dcd6f95fbfb7a44d008007c0b69309141bd0b1",
+      "bytes": 60903,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_096.pdf",
+      "record_id": "DOD-TRN-096",
+      "pages": 3,
+      "sha256": "2ec1b9f5bee9eb54a7afa839d6f35e081a7b9c431ad414187233a21ae5d7cafe",
+      "bytes": 61972,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_097.pdf",
+      "record_id": "DOD-TRN-097",
+      "pages": 3,
+      "sha256": "679b3986c0c3a19d1214f310b2627ff2ffaa0fe9d34ba6eba62a7c0b91cd144a",
+      "bytes": 61495,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_098.pdf",
+      "record_id": "DOD-TRN-098",
+      "pages": 3,
+      "sha256": "06523235b4108564d9c2fe5d604498acd140877dffa4a7cb33c4c73ebb2ac621",
+      "bytes": 60248,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_099.pdf",
+      "record_id": "DOD-TRN-099",
+      "pages": 3,
+      "sha256": "f020bb3bbde666bbd6956447c34d628b39fedfc26563ddf89edaa4a255b64226",
+      "bytes": 62794,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    },
+    {
+      "filename": "trn_v20261210_100.pdf",
+      "record_id": "DOD-TRN-100",
+      "pages": 3,
+      "sha256": "6c488bcf94e1e3c1f897975a3ec71abdff0eec4c4d6061d00cee772415278f13",
+      "bytes": 60818,
+      "corpus_edition": "2026-12-10",
+      "actual_handling": "UNCLASSIFIED // WHOLLY SYNTHETIC TRAINING ONLY"
+    }
+  ],
+  "legacy_note": "Prior PDFs and frozen legacy indexes retained, not rewritten."
+}

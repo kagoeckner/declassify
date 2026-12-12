@@ -35,6 +35,7 @@ def workspace(tmp_path, monkeypatch):
         environment="cloud", demo_mode=False, secure_cookies=False,
         database_path=tmp_path / "guidance.db",
         vllm_base_url="http://127.0.0.1:8001/v1", vllm_api_key="test-only-model-key",
+        enable_experimental_guidance=True,
     )
     monkeypatch.setattr(db, "settings", config)
     monkeypatch.setattr(main, "settings", config)

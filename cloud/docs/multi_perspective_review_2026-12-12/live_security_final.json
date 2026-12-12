@@ -1,0 +1,164 @@
+{
+  "started_utc": "2026-12-12T16:29:15.821716+00:00",
+  "origin": "https://44.200.67.246",
+  "model_requests": 0,
+  "accounts_created": 0,
+  "assessments_submitted": 0,
+  "checks": [
+    {
+      "check": "trusted HTTPS and defensive headers",
+      "passed": true,
+      "http_status": 200
+    },
+    {
+      "check": "health before bounded probes",
+      "passed": true,
+      "http_status": 200
+    },
+    {
+      "check": "live global login admission",
+      "passed": true,
+      "request_count": 6,
+      "status_counts": {
+        "429": 4,
+        "401": 2
+      },
+      "observations": [
+        {
+          "status": 429,
+          "seconds": 0.0302,
+          "busy": true,
+          "retry_after": "2",
+          "generic_invalid": false,
+          "html": true
+        },
+        {
+          "status": 429,
+          "seconds": 0.0295,
+          "busy": true,
+          "retry_after": "2",
+          "generic_invalid": false,
+          "html": true
+        },
+        {
+          "status": 401,
+          "seconds": 0.2528,
+          "busy": false,
+          "retry_after": null,
+          "generic_invalid": true,
+          "html": true
+        },
+        {
+          "status": 429,
+          "seconds": 0.0295,
+          "busy": true,
+          "retry_after": "2",
+          "generic_invalid": false,
+          "html": true
+        },
+        {
+          "status": 429,
+          "seconds": 0.0282,
+          "busy": true,
+          "retry_after": "2",
+          "generic_invalid": false,
+          "html": true
+        },
+        {
+          "status": 401,
+          "seconds": 0.2434,
+          "busy": false,
+          "retry_after": null,
+          "generic_invalid": true,
+          "html": true
+        }
+      ],
+      "scope": "One bounded concurrency check; not a load, OOM or total RSS guarantee."
+    },
+    {
+      "check": "administrator login after admission probe",
+      "passed": true,
+      "http_status": 303
+    },
+    {
+      "check": "document-specific disabled choices 001",
+      "passed": true,
+      "document_id": "IC-TRN-20261212-001",
+      "total_choices": 5,
+      "disabled_choices": [],
+      "restriction_notice": false
+    },
+    {
+      "check": "document-specific disabled choices 061",
+      "passed": true,
+      "document_id": "IC-TRN-20261212-061",
+      "total_choices": 5,
+      "disabled_choices": [
+        "retain_classification"
+      ],
+      "restriction_notice": true
+    },
+    {
+      "check": "document-specific disabled choices 091",
+      "passed": true,
+      "document_id": "IC-TRN-20261212-091",
+      "total_choices": 5,
+      "disabled_choices": [
+        "declassify_without_redactions",
+        "declassify_with_redactions",
+        "retain_classification"
+      ],
+      "restriction_notice": true
+    },
+    {
+      "check": "guidance has professional copy and current neutral guide",
+      "passed": true,
+      "http_status": 200
+    },
+    {
+      "check": "operator session explicitly signed out",
+      "passed": true
+    },
+    {
+      "check": "signed-out saved chat denied",
+      "passed": true,
+      "http_status": 401
+    },
+    {
+      "check": "proxy rejects oversized declared body before payload",
+      "passed": true,
+      "http_status": 413,
+      "transmitted_body_bytes": 0
+    },
+    {
+      "check": "bounded health proxy rate check",
+      "passed": true,
+      "request_count": 18,
+      "status_counts": {
+        "200": 11,
+        "429": 7
+      },
+      "retry_and_security_headers": true
+    },
+    {
+      "check": "health limiter does not block login route",
+      "passed": true,
+      "http_status": 200
+    },
+    {
+      "check": "public HTTPS only among application ports",
+      "passed": true,
+      "tcp_connect_results": {
+        "80": false,
+        "443": true,
+        "8000": false,
+        "8001": false,
+        "8080": false,
+        "8443": false
+      },
+      "scope": "One external vantage point; SSH separately restricted by the AWS security group."
+    }
+  ],
+  "result": "passed",
+  "completed_utc": "2026-12-12T16:29:19.388040+00:00"
+}

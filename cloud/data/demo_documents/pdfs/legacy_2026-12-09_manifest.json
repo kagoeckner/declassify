@@ -1,0 +1,805 @@
+{
+  "schema_version": "1.0",
+  "documents": [
+    {
+      "filename": "dod_logistics_closeout_20010101_001.pdf",
+      "record_id": "DOD-SYN-2001-001",
+      "pages": 3,
+      "sha256": "ec85af426197ab858c21438ef873992dfac439f43331c49230e21ce43f8371dd",
+      "bytes": 75438,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_privacy_roster_20010105_002.pdf",
+      "record_id": "DOD-SYN-2001-002",
+      "pages": 3,
+      "sha256": "6fa296f7f279c832405a119715597c722f08ec9ebdac31482c8fabd210656b19",
+      "bytes": 74080,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_royal_family_coordination_20010108_003.pdf",
+      "record_id": "DOD-SYN-2001-003",
+      "pages": 3,
+      "sha256": "377131b10f88ef0cca32235f547c2fb1ecd7bd507d38aeed6007a678cd38058a",
+      "bytes": 76432,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_rd_control_gate_20010112_004.pdf",
+      "record_id": "DOD-SYN-2001-004",
+      "pages": 3,
+      "sha256": "9662ad3aae233c6e4503b800479f05355906274fa0aa69a02d0ab26c2f453f5d",
+      "bytes": 79092,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_joint_equity_review_20010116_005.pdf",
+      "record_id": "DOD-SYN-2001-005",
+      "pages": 3,
+      "sha256": "3b249efe2861528ce7f345c7c02687b0914bc509cf57a43041dd9165d408f097",
+      "bytes": 77189,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_cedar_ledger_20010119_006.pdf",
+      "record_id": "DOD-SYN-2001-006",
+      "pages": 3,
+      "sha256": "eb8d8a727c90777bd2238d003ea22e1481f95c7edabf556ec01ec7288bea0544",
+      "bytes": 75493,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_harbor_lantern_20010123_007.pdf",
+      "record_id": "DOD-SYN-2001-007",
+      "pages": 3,
+      "sha256": "0319d3d198573632da46c5e255c55a2231fa3c485f12fdd240a787d0708a0f63",
+      "bytes": 77390,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_silver_archive_20010127_008.pdf",
+      "record_id": "DOD-SYN-2001-008",
+      "pages": 3,
+      "sha256": "8ea4da816655b6d38e690b4236de90fff532c4edc181ab426faa890fe504b7ce",
+      "bytes": 77464,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_north_bridge_20010130_009.pdf",
+      "record_id": "DOD-SYN-2001-009",
+      "pages": 3,
+      "sha256": "8bf61d653ec599bd620df1761ef6560bd3b2810b1f8a66a120fb96b2aa4baa4e",
+      "bytes": 73894,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_cobalt_file_20010203_010.pdf",
+      "record_id": "DOD-SYN-2001-010",
+      "pages": 3,
+      "sha256": "8e1b22788bd3e4600782f5a4480e1ac6f16e3ef9ad1b84d64c7dc7d2a2f4067a",
+      "bytes": 74803,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_maple_desk_20010207_011.pdf",
+      "record_id": "DOD-SYN-2001-011",
+      "pages": 3,
+      "sha256": "5ff533fe69b1223db7dd5bce084901c769a3f9eb76ab0f9ae6f278b0f29e5166",
+      "bytes": 77729,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_quiet_harbor_20010210_012.pdf",
+      "record_id": "DOD-SYN-2001-012",
+      "pages": 3,
+      "sha256": "d0acaa23e2c44ad619d6dd73061f6a6fe2f8d13cd6889c3735455d351bb3d551",
+      "bytes": 77558,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_granite_shelf_20010214_013.pdf",
+      "record_id": "DOD-SYN-2001-013",
+      "pages": 3,
+      "sha256": "b3df7a4727a6bb769ae32761025c3876de6b70b55a0eb7aab0023fb1f4f1f541",
+      "bytes": 72655,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_amber_register_20010218_014.pdf",
+      "record_id": "DOD-SYN-2001-014",
+      "pages": 3,
+      "sha256": "759fbab75a6a9b02d2a434c393d59f5d6220a6b60938e9cefd0d6514a3409f1c",
+      "bytes": 75718,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_pine_annex_20010221_015.pdf",
+      "record_id": "DOD-SYN-2001-015",
+      "pages": 3,
+      "sha256": "9dc3066bfef7cea6cc15e1fc2520ac2e3ae3e30f65ec0ee45dff301897b925dd",
+      "bytes": 77148,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_clear_ledger_20010225_016.pdf",
+      "record_id": "DOD-SYN-2001-016",
+      "pages": 3,
+      "sha256": "14a6ef49a3fd9f6cfeb961e23ee4813aecc4d410f3e9b2c5682646dd8cd1c910",
+      "bytes": 76717,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_blue_cabinet_20010301_017.pdf",
+      "record_id": "DOD-SYN-2001-017",
+      "pages": 3,
+      "sha256": "6b7d53a3583fb5f247e3769b78cb9e091f7631eebab835f765e22eb4353f2638",
+      "bytes": 73289,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_civic_folder_20010305_018.pdf",
+      "record_id": "DOD-SYN-2001-018",
+      "pages": 3,
+      "sha256": "66ca09c1c0eec0c3dc886df428b9cd7af9683f03b7ede32adad153fa755a426a",
+      "bytes": 76060,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_west_index_20010308_019.pdf",
+      "record_id": "DOD-SYN-2001-019",
+      "pages": 3,
+      "sha256": "44bb34db9cc2b50fe12122182da01a5eb6646707bcb622de73963cc1b7a0a619",
+      "bytes": 77677,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_federal_quill_20010312_020.pdf",
+      "record_id": "DOD-SYN-2001-020",
+      "pages": 3,
+      "sha256": "a37029bc4bfb90468343166c8a324a2f09785635f16c30bad9778704aac2b2b8",
+      "bytes": 76424,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_stone_receipt_20010316_021.pdf",
+      "record_id": "DOD-SYN-2001-021",
+      "pages": 3,
+      "sha256": "4a28a7bffaad33c6ec3fe8371c6691ec5e94a9bb5031b73c0e241dbe6e37da33",
+      "bytes": 72107,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_open_shelf_20010319_022.pdf",
+      "record_id": "DOD-SYN-2001-022",
+      "pages": 3,
+      "sha256": "025b01ebeeb5028b8c8b8bd96a0a761c57d567901ad33849f76e67cdd92c4dd9",
+      "bytes": 74447,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_copper_binder_20010323_023.pdf",
+      "record_id": "DOD-SYN-2001-023",
+      "pages": 3,
+      "sha256": "a25589d1594ae38ab49f4bfdc4f48ab46479c87bdedf06bfd71e0b0d2430206d",
+      "bytes": 76618,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_union_ledger_20010327_024.pdf",
+      "record_id": "DOD-SYN-2001-024",
+      "pages": 3,
+      "sha256": "4d3d291e6a4524d32beae91c76f493f7530471cccc315cd24d53e7a99df2c7ae",
+      "bytes": 76197,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_capital_archive_20010330_025.pdf",
+      "record_id": "DOD-SYN-2001-025",
+      "pages": 3,
+      "sha256": "0435b424638dbb93f655ab7953a2fcbe9a05b40462d94fab1cf54f8e3421dc5c",
+      "bytes": 72940,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_watchtower_access_20010403_026.pdf",
+      "record_id": "DOD-SYN-2001-026",
+      "pages": 3,
+      "sha256": "3ad52c5b4f976c0b152cadd3da24fac4f2fbf169a04e22c2269a25d0bee4e6c6",
+      "bytes": 76419,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_night_signal_20010407_027.pdf",
+      "record_id": "DOD-SYN-2001-027",
+      "pages": 3,
+      "sha256": "3c9d332ee5da2bf26365d86e6d2b00c53cdf072c7da3c79162c72d4f8677212d",
+      "bytes": 75545,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_iron_veil_20010410_028.pdf",
+      "record_id": "DOD-SYN-2001-028",
+      "pages": 3,
+      "sha256": "19ba97e5d4dde95dd6a4f6d9f002049ce18c6ed46fa7072c2fedef5d6a5e9347",
+      "bytes": 76536,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_quiet_liaison_20010414_029.pdf",
+      "record_id": "DOD-SYN-2001-029",
+      "pages": 3,
+      "sha256": "15a57f46c5112785df28fa42b2813e297273527080ecd6d6485a65663950d4a2",
+      "bytes": 75624,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_sentinel_node_20010418_030.pdf",
+      "record_id": "DOD-SYN-2001-030",
+      "pages": 3,
+      "sha256": "4df9ed3a2a53bf830b2e22555dc686381098b9075c08eafbe7999dd32556ed20",
+      "bytes": 75751,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_crimson_atlas_20010421_031.pdf",
+      "record_id": "DOD-SYN-2001-031",
+      "pages": 3,
+      "sha256": "0ee698cebdbb14198accbcf55b7ffa3b0a4e2273e7d993aa42d7472eef3a9b53",
+      "bytes": 77078,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_granite_balance_20010425_032.pdf",
+      "record_id": "DOD-SYN-2001-032",
+      "pages": 3,
+      "sha256": "3a3edc5a5c6fd720b67a28a9a8e426a4ba022ec00610576438dd3c46ed1d1eba",
+      "bytes": 77691,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_polar_watch_20010429_033.pdf",
+      "record_id": "DOD-SYN-2001-033",
+      "pages": 3,
+      "sha256": "f4ddcd1badbd2d54230d3f4c04cb77578d7f4a73dc1e55757d56a071284bf386",
+      "bytes": 77147,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_ember_key_20010502_034.pdf",
+      "record_id": "DOD-SYN-2001-034",
+      "pages": 3,
+      "sha256": "f3597b47aff0572abdea7cc1a1019bfcee709173f9b68c14ae43b781fc9cd482",
+      "bytes": 77450,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_silent_meridian_20010506_035.pdf",
+      "record_id": "DOD-SYN-2001-035",
+      "pages": 3,
+      "sha256": "d7a68a0d4676617f500ea34cb4019b46e28466d15a64754ed8c169269e65629b",
+      "bytes": 76591,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_iron_ledger_20010510_036.pdf",
+      "record_id": "DOD-SYN-2001-036",
+      "pages": 3,
+      "sha256": "0e76f067a6fbd5a7d950657efc68bb63e92ef7042a01ef9046e514a701f579e0",
+      "bytes": 77414,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_northern_glass_20010513_037.pdf",
+      "record_id": "DOD-SYN-2001-037",
+      "pages": 3,
+      "sha256": "c76a89c2693f97e05a33c59b6b9a6decb27cfd2deda34cb9acb98352d3882d53",
+      "bytes": 76889,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_deep_current_20010517_038.pdf",
+      "record_id": "DOD-SYN-2001-038",
+      "pages": 3,
+      "sha256": "4adbedef4e792e07c1e473b1bcc30ac7e33f7dfb2e3282a4d1bcd43d2ae41aac",
+      "bytes": 77858,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_ashen_shield_20010521_039.pdf",
+      "record_id": "DOD-SYN-2001-039",
+      "pages": 3,
+      "sha256": "dad228dde84c727c17d49f496df40b3d67067f60f677af0f67e3b7884041f680",
+      "bytes": 77729,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_desert_ledger_20010524_040.pdf",
+      "record_id": "DOD-SYN-2001-040",
+      "pages": 3,
+      "sha256": "8f05e51711320294f4a75912f351f964fd651e10fd98b3028f77efa53dddaca2",
+      "bytes": 76630,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_bronze_horizon_20010528_041.pdf",
+      "record_id": "DOD-SYN-2001-041",
+      "pages": 3,
+      "sha256": "4492ec0266a7284c0352374646d29df696434a277b3c87c2c90aa28f120ea9ac",
+      "bytes": 78143,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_quiet_vector_20010601_042.pdf",
+      "record_id": "DOD-SYN-2001-042",
+      "pages": 3,
+      "sha256": "47fa354373650b27618435a1c0077873d19fde648704c272728d2708677ee208",
+      "bytes": 77843,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_resolute_crown_20010604_043.pdf",
+      "record_id": "DOD-SYN-2001-043",
+      "pages": 3,
+      "sha256": "1bdf99d43eaf7e30ac6e14d8f2806dcdcc8b44f2de2ddb19a2660d1c7e35b4b0",
+      "bytes": 77481,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_sapphire_net_20010608_044.pdf",
+      "record_id": "DOD-SYN-2001-044",
+      "pages": 3,
+      "sha256": "e05689fcb1523bf0b07859c594a1b2cddbedb89353cda796208b8ffe9f83eaa9",
+      "bytes": 78496,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_copper_spear_20010612_045.pdf",
+      "record_id": "DOD-SYN-2001-045",
+      "pages": 3,
+      "sha256": "27fe6e5fc906eedea5739b83ad3f87199c576325bd64f7e1ea8c6241c335105f",
+      "bytes": 76149,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_black_orchard_20010615_046.pdf",
+      "record_id": "DOD-SYN-2001-046",
+      "pages": 3,
+      "sha256": "612b5741029dc62c0005396771907fc579ce750ea498af3fe54781cce48505ae",
+      "bytes": 77801,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_winter_compass_20010619_047.pdf",
+      "record_id": "DOD-SYN-2001-047",
+      "pages": 3,
+      "sha256": "cdcbf078bc542d2d44ddb0dfdbc91761f04e29577908518ab87b00b276354425",
+      "bytes": 78573,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_gray_bastion_20010623_048.pdf",
+      "record_id": "DOD-SYN-2001-048",
+      "pages": 3,
+      "sha256": "3e8d1e28ec175c4c2fcd3ec8dd863927761a16d0ea445c397c74790a4a32f415",
+      "bytes": 77805,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_red_quarry_20010626_049.pdf",
+      "record_id": "DOD-SYN-2001-049",
+      "pages": 3,
+      "sha256": "27a5e35f92d05b10b9587fdec4ac474a389132d56eea6b6eca79a1c58df53a05",
+      "bytes": 77755,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_sentinel_reach_20010630_050.pdf",
+      "record_id": "DOD-SYN-2001-050",
+      "pages": 3,
+      "sha256": "1f1bd4a6d72cf3e7e311c9861e563b45c814b581bbc3f872f828b8a26dbf2d26",
+      "bytes": 76639,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_crimson_shore_20010704_051.pdf",
+      "record_id": "DOD-SYN-2001-051",
+      "pages": 3,
+      "sha256": "f0b1647d31e7fe9771f900ee49b3fe4305ff13b00b30a490d5c9bb6c1275750d",
+      "bytes": 76021,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_iron_passage_20010708_052.pdf",
+      "record_id": "DOD-SYN-2001-052",
+      "pages": 3,
+      "sha256": "4a66384b667a4b64cb786aafdfa73a296ef8d5649f03082b3962c8e4c48d2e14",
+      "bytes": 75991,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_copper_storm_20010711_053.pdf",
+      "record_id": "DOD-SYN-2001-053",
+      "pages": 3,
+      "sha256": "d12548c5a651c0c86b1c2b7703d01ed90c2594061c0a220dee6ab3ab99e5a7cf",
+      "bytes": 75488,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_silent_dune_20010715_054.pdf",
+      "record_id": "DOD-SYN-2001-054",
+      "pages": 3,
+      "sha256": "e755306024c6bb7b9f3f1d78a4e3855cf8cb3c32366697391a1dcae69153a228",
+      "bytes": 75335,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_azure_lance_20010719_055.pdf",
+      "record_id": "DOD-SYN-2001-055",
+      "pages": 3,
+      "sha256": "4a1570d2cb94b9576c1b1d26d23b40e50251506f6f54aa540f014bb34cb82c4a",
+      "bytes": 77866,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_timber_wolf_20010722_056.pdf",
+      "record_id": "DOD-SYN-2001-056",
+      "pages": 3,
+      "sha256": "ef72147e7070dcc6142f50db30405410c41a4a6b35895950420e49d860a4126a",
+      "bytes": 75990,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_ember_coast_20010726_057.pdf",
+      "record_id": "DOD-SYN-2001-057",
+      "pages": 3,
+      "sha256": "45c5167102241e8f8073df38d28262f90d3a9ee13166f4265ac5f5a710ba27f9",
+      "bytes": 75698,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_granite_echo_20010730_058.pdf",
+      "record_id": "DOD-SYN-2001-058",
+      "pages": 3,
+      "sha256": "f6892e7ffc0413cfbce8010c73b543d74afd70f6e2b2b117886a89456c391ec1",
+      "bytes": 76697,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_night_ferry_20010802_059.pdf",
+      "record_id": "DOD-SYN-2001-059",
+      "pages": 3,
+      "sha256": "9d8f9e1292416a8e56d8c7b4dd3ed4b4f4b5d8f301f19eec46507691f510c808",
+      "bytes": 76441,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_red_mesa_20010806_060.pdf",
+      "record_id": "DOD-SYN-2001-060",
+      "pages": 3,
+      "sha256": "1c047a1fef5fadce558e8f7f47480ea34f61d2b4f372cd98ea5103ba3bc09444",
+      "bytes": 76222,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_pale_thunder_20010810_061.pdf",
+      "record_id": "DOD-SYN-2001-061",
+      "pages": 3,
+      "sha256": "ea6b057a1a864958563a5492feef648197ac2fc92656af037d5a008e728a8355",
+      "bytes": 76569,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_silver_ford_20010813_062.pdf",
+      "record_id": "DOD-SYN-2001-062",
+      "pages": 3,
+      "sha256": "f8e51a8aedcb30d5e1c924e486fe94219dff580929b2f478422fded61f6cc31d",
+      "bytes": 76101,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_black_kestrel_20010817_063.pdf",
+      "record_id": "DOD-SYN-2001-063",
+      "pages": 3,
+      "sha256": "75fdc339637691f25a1b913b9ddc95ffd2eace55b0a043cbca36ce3a7a84e1dc",
+      "bytes": 77434,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_golden_rampart_20010821_064.pdf",
+      "record_id": "DOD-SYN-2001-064",
+      "pages": 3,
+      "sha256": "66693d6b8da906391ce45bbdde7226eb77359a3b1220284022c564e4275fb8fd",
+      "bytes": 75752,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_quiet_anvil_20010824_065.pdf",
+      "record_id": "DOD-SYN-2001-065",
+      "pages": 3,
+      "sha256": "d2d172608144d7a152a728b59f3ff43c89e12e4b8ab2d69a52c5122836c5145e",
+      "bytes": 76490,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_northern_forge_20010828_066.pdf",
+      "record_id": "DOD-SYN-2001-066",
+      "pages": 3,
+      "sha256": "e92569c8166e3e48c76c9d890b984bae71c53437da805badab1166120c2de04d",
+      "bytes": 76301,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_falcon_ledger_20010901_067.pdf",
+      "record_id": "DOD-SYN-2001-067",
+      "pages": 3,
+      "sha256": "e981b6347a4c6017a77d549c69874dfa31c3a844f941547f751cf1ce0e59d2fa",
+      "bytes": 76014,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_cedar_call_20010904_068.pdf",
+      "record_id": "DOD-SYN-2001-068",
+      "pages": 3,
+      "sha256": "35d78d9dbf1ec7b60fe0f6f5a3f05976e996d140a96f32d5efe8615d7ce52f4e",
+      "bytes": 75062,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_harbor_crown_20010908_069.pdf",
+      "record_id": "DOD-SYN-2001-069",
+      "pages": 3,
+      "sha256": "83b1b60506cb044de842940ed1af64031e5f72c87e81a84fda64f67cd75dea16",
+      "bytes": 76558,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_sky_bridge_20010912_070.pdf",
+      "record_id": "DOD-SYN-2001-070",
+      "pages": 3,
+      "sha256": "b3ebbb33480341d698b9bdbe30cd3ebe5763a2ecac2f634f27dbb02f1889bbf6",
+      "bytes": 76329,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_glass_sentinel_20010915_071.pdf",
+      "record_id": "DOD-SYN-2001-071",
+      "pages": 3,
+      "sha256": "4131fd70b434804fcc03c32dd4a1e2582f2709ddd39a880ce2ea4eca6d323b88",
+      "bytes": 75043,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_mercy_line_20010919_072.pdf",
+      "record_id": "DOD-SYN-2001-072",
+      "pages": 3,
+      "sha256": "b14fabb2c39198c3be898736de292f92f56d1437c8117a511d33dd5039535fb4",
+      "bytes": 73414,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_cipher_bastion_20010923_073.pdf",
+      "record_id": "DOD-SYN-2001-073",
+      "pages": 3,
+      "sha256": "ebd7ce90a6f83a1c2828aa64cc8116f529fab6f29cb408b38108818cef34f403",
+      "bytes": 76520,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_ordnance_clock_20010926_074.pdf",
+      "record_id": "DOD-SYN-2001-074",
+      "pages": 3,
+      "sha256": "5f41e5b7aad3512ab0fab0ecb1f24ac79987d95097c85b67bf3a6f7f4399dd6e",
+      "bytes": 75105,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_anchor_watch_20010930_075.pdf",
+      "record_id": "DOD-SYN-2001-075",
+      "pages": 3,
+      "sha256": "5bdb136dbeb6ddb1d22735fa9bf61caeb7c769a7dd6ead2f9de5ceb7051d9778",
+      "bytes": 75622,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_ivory_thread_20011004_076.pdf",
+      "record_id": "DOD-SYN-2001-076",
+      "pages": 3,
+      "sha256": "1d67edbfcea3a4b813e0cbe8d41266ec49bc4212dd31774781f49717852c9d95",
+      "bytes": 78776,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_cobalt_crown_20011007_077.pdf",
+      "record_id": "DOD-SYN-2001-077",
+      "pages": 3,
+      "sha256": "f83d3b189101052ad188d2893efb09e84348ff0ad6754212a1e2d144a0929856",
+      "bytes": 77408,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_winter_arc_20011011_078.pdf",
+      "record_id": "DOD-SYN-2001-078",
+      "pages": 3,
+      "sha256": "e8f551b8f6395963b7db806d541d1f5fd46c63cc9420f2bff76740e33456d594",
+      "bytes": 77720,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_high_lantern_20011015_079.pdf",
+      "record_id": "DOD-SYN-2001-079",
+      "pages": 3,
+      "sha256": "23570519526d49278fe9474551f35afe8ea48dd45ebadbf406a7af5a6ce21ace",
+      "bytes": 77689,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_amber_mask_20011018_080.pdf",
+      "record_id": "DOD-SYN-2001-080",
+      "pages": 3,
+      "sha256": "8306361446799a927ddd5ddea02963ccb2cdc77f93cd1af750322bc732d16d5c",
+      "bytes": 77461,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_obsidian_crown_20011022_081.pdf",
+      "record_id": "DOD-SYN-2001-081",
+      "pages": 3,
+      "sha256": "faa145e37121dab40d70e261306acffb7e9b43f2323fe681919488f503ad924d",
+      "bytes": 77777,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_silver_static_20011026_082.pdf",
+      "record_id": "DOD-SYN-2001-082",
+      "pages": 3,
+      "sha256": "0d42e7c8da9c535d4b13a8b2af73041150b7932217d3337e881f9160158e089c",
+      "bytes": 78374,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_river_shade_20011029_083.pdf",
+      "record_id": "DOD-SYN-2001-083",
+      "pages": 3,
+      "sha256": "7a8e0403e020dc85d159549efc7ea636a8ea97bd451c200c160eb48720ebd650",
+      "bytes": 77389,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_granite_reserve_20011102_084.pdf",
+      "record_id": "DOD-SYN-2001-084",
+      "pages": 3,
+      "sha256": "8f18b065070c2d3fe1b4834089003da0354c0a56f7aacdc2f563b243de2b9ec7",
+      "bytes": 77300,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_motor_ledger_20011106_085.pdf",
+      "record_id": "DOD-SYN-2001-085",
+      "pages": 3,
+      "sha256": "59054da80d31d6e7c17f8ecc24e557b23adff1ec5f8ed0b1c1d0cbe0f3f628c5",
+      "bytes": 77211,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_ocean_lift_20011110_086.pdf",
+      "record_id": "DOD-SYN-2001-086",
+      "pages": 3,
+      "sha256": "7a0e72b98eb8503d87a9c36037dc36090890944df1770bb4f3b0c7dc2e9cd1f7",
+      "bytes": 76416,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_spare_key_20011113_087.pdf",
+      "record_id": "DOD-SYN-2001-087",
+      "pages": 3,
+      "sha256": "47c5f21d51a9a2d8636990dcf52c333974c3788c2cdf8f125ca4cb97bb2d8d6f",
+      "bytes": 76321,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_fuel_vein_20011117_088.pdf",
+      "record_id": "DOD-SYN-2001-088",
+      "pages": 3,
+      "sha256": "fc3b81d0110fad6e6712408a87f74abd3b1e75a19180ccbad426c03936ce7ed1",
+      "bytes": 77784,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_field_table_20011121_089.pdf",
+      "record_id": "DOD-SYN-2001-089",
+      "pages": 3,
+      "sha256": "1ae2f44537ab68a8e417ab997c7c41bfa34ca1d6cf3ca5796ef0d87d26af7e62",
+      "bytes": 74662,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_runway_stock_20011124_090.pdf",
+      "record_id": "DOD-SYN-2001-090",
+      "pages": 3,
+      "sha256": "6cc40aa6e3acf697d1786752378e645ff00e19c35ddffc98fd6771c0cc46a4ef",
+      "bytes": 77810,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_roster_pine_20011128_091.pdf",
+      "record_id": "DOD-SYN-2001-091",
+      "pages": 3,
+      "sha256": "305f289ebdfea9e09537778a5eb0d4cf88b674abdd3260a1006a5ff72e9cbffd",
+      "bytes": 71570,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_clinic_ledger_20011202_092.pdf",
+      "record_id": "DOD-SYN-2001-092",
+      "pages": 3,
+      "sha256": "44b251ba3bd2afdc3029fa53fde58c7544fb33290740ffeae7274d264133646d",
+      "bytes": 71511,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_family_contact_20011205_093.pdf",
+      "record_id": "DOD-SYN-2001-093",
+      "pages": 3,
+      "sha256": "d3f5c70876f671ac255014b3d1144d7b0984fd08c515b2c8dc61455b6e04c4dc",
+      "bytes": 71865,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_clearance_roster_20011209_094.pdf",
+      "record_id": "DOD-SYN-2001-094",
+      "pages": 3,
+      "sha256": "090b3674e97b0aafe03d3af3aac5d85d65e3c1aa6cebf212458ea8170ebb9e84",
+      "bytes": 71459,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_recovery_list_20011213_095.pdf",
+      "record_id": "DOD-SYN-2001-095",
+      "pages": 3,
+      "sha256": "a7776d4f2892733d5907cbbaef0469fdc04c5c035e61d3fe36695ac6c7ae567c",
+      "bytes": 72691,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_office_birch_20011216_096.pdf",
+      "record_id": "DOD-SYN-2001-096",
+      "pages": 3,
+      "sha256": "6c910c27e6066b3c3d77e8c2777e7e404b784d0f08877226b00698968ad4c8d1",
+      "bytes": 73847,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_chair_count_20011220_097.pdf",
+      "record_id": "DOD-SYN-2001-097",
+      "pages": 3,
+      "sha256": "c8ce92697409ba6d7a05f558b2fe89d96163be4dbdf87cef0ea4b16bf1163832",
+      "bytes": 73452,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_mail_route_20011224_098.pdf",
+      "record_id": "DOD-SYN-2001-098",
+      "pages": 3,
+      "sha256": "140d63c96f2a75f9d91ca1509becfa1c8cb77874dd4da5868eda085316af5486",
+      "bytes": 74119,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_minutes_oak_20011227_099.pdf",
+      "record_id": "DOD-SYN-2001-099",
+      "pages": 3,
+      "sha256": "33ff120d56628a9b740d22265661668c96700f13cef1701318c7fba0ac9934df",
+      "bytes": 73262,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    },
+    {
+      "filename": "dod_parking_slate_20011231_100.pdf",
+      "record_id": "DOD-SYN-2001-100",
+      "pages": 3,
+      "sha256": "d255412d53a52e06afcaff5c2abc76ae2ba1722e6ad63b01a29241e5d94a6088",
+      "bytes": 73939,
+      "actual_handling": "SYNTHETIC DEMONSTRATION DOCUMENT"
+    }
+  ]
+}

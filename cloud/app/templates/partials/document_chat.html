@@ -1,0 +1,26 @@
+<aside class="document-chat-panel" id="document-chat-panel" aria-labelledby="document-chat-title" aria-describedby="document-chat-context" data-chat-url="{{ '/api/documents/' ~ chat_document.id ~ '/chat' if chat_document else '/api/chat' }}" data-scope="{{ chat_scope }}" data-document-id="{{ chat_document.id if chat_document else '' }}" data-owner-id="{{ user.id }}" data-document-hash="{{ chat_document.content_sha256 if chat_document else '' }}" hidden>
+  <div class="document-chat-header">
+    <div><h2 id="document-chat-title" tabindex="-1">Declassify assistant</h2><p id="document-chat-context">{{ 'This document · guidance · workflow' if chat_document else 'Guidance · workflow' }}</p></div>
+    <div class="document-chat-header-actions"><button class="button secondary small" id="document-chat-new" type="button" disabled>New chat</button><button class="button secondary small" id="close-document-chat" type="button" aria-label="Close chat">Close</button></div>
+  </div>
+  <div class="document-chat-controls">
+    <p class="document-chat-advice" id="document-chat-advice">Live assistant replies can be wrong. Check the sources.{% if chat_document %} The saved initial recommendation is available under Show suggestions.{% endif %}</p>
+    <details class="document-chat-conversations"><summary>History &amp; about</summary>
+    <div class="document-chat-thread-tools"><label for="document-chat-threads"><span class="sr-only">Conversation</span><select id="document-chat-threads" disabled aria-label="Conversation"><option value="">New conversation</option></select></label></div>
+    <details class="document-chat-history-help"><summary>About this assistant</summary><p>Private Qwen can help read the material and explain the workflow. Replies may be wrong; use the sources shown to check them. Only selected passages and limited recent conversation fit the model. Direct guidance and site-help replies are labeled separately; they do not use Qwen.</p><p>{% if chat_document %}Chat is recorded with this document. Put decision reasoning in Analyst rationale.{% else %}This workspace chat is recorded with your account, separately from document conversations.{% endif %} <a href="/answers">Earlier saved notes</a> remain available.</p>{% if chat_document %}<p>Current document: {{ chat_document.title }}</p>{% else %}<p>Open a document to include its text. This chat uses guidance and workflow references.</p>{% endif %}</details>
+  </details></div>
+  <div class="document-chat-messages" id="document-chat-messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions text" tabindex="0"><p class="document-chat-empty">What would you like to talk through?</p></div>
+  <div class="document-chat-feedback">
+    <p id="document-chat-status" role="status" aria-live="polite">Ask a question, then keep the conversation going.</p>
+    <p class="document-chat-recording">{% if chat_document %}Chat is recorded with this document; put decision reasoning in Analyst rationale.{% else %}This workspace chat is recorded with your account, separately from document conversations.{% endif %}</p>
+    <div class="document-chat-error" id="document-chat-error" role="alert" hidden></div>
+    <div class="document-chat-recovery"><button class="button secondary small" id="document-chat-retry" type="button" hidden>Check conversation</button><a id="document-chat-sign-in" href="/login" target="_blank" rel="noopener" hidden>Sign in again in a new tab ↗</a></div>
+  </div>
+  <form class="document-chat-composer" id="document-chat-form">
+    <label class="sr-only" for="document-chat-question">Message the assistant</label>
+    <textarea id="document-chat-question" name="question" rows="2" maxlength="2000" aria-describedby="document-chat-question-help document-chat-question-error" placeholder="Message Declassify…" required disabled></textarea>
+    <p class="form-field-error" id="document-chat-question-error" hidden></p>
+    <div class="document-chat-compose-actions"><small id="document-chat-question-help"><span id="document-chat-question-count">0 / 1,000</span> · Enter sends · Shift+Enter adds a line</small><button class="button primary small" id="document-chat-send" type="submit" disabled>Send</button></div>
+    <noscript><p>Enable JavaScript to use chat. Your review and guidance remain available.</p></noscript>
+  </form>
+</aside>

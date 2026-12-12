@@ -73,7 +73,11 @@ class PolicyEngineTests(unittest.TestCase):
         for finding in result.findings:
             self.assertGreater(len(finding.sources), 0, finding.rule_id)
             for source in finding.sources:
-                self.assertTrue(source.uri.startswith("/guidance/files/"), finding.rule_id)
+                public_state_sources = {
+                    "https://www.archives.gov/files/isoo/notices/isoo-notice-2026-03-department-of-state-referral-waiver-508.pdf",
+                    "https://www.archives.gov/files/isoo/notices/department-of-state-2026-declassification-referral-waiver-508.pdf",
+                }
+                self.assertTrue(source.uri.startswith("/guidance/files/") or source.uri in public_state_sources, finding.rule_id)
                 self.assertTrue(source.page, finding.rule_id)
                 self.assertTrue(source.section, finding.rule_id)
 
@@ -91,7 +95,7 @@ class PolicyEngineTests(unittest.TestCase):
         self.assertEqual(result.recommendation, "REVIEW_FOR_DECLASSIFICATION")
         self.assertIsInstance(result.to_dict(), dict)
         value = result.to_dict()
-        self.assertEqual(value["engine_version"], "public-demo-policy/2026.12.06")
+        self.assertEqual(value["engine_version"], "public-demo-policy/2026.12.11")
         self.assertTrue(value["rationale"])
         self.assertIn("citation", value["findings"][0])
         json.dumps(value)
@@ -107,6 +111,34 @@ class PolicyEngineTests(unittest.TestCase):
         self.assertEqual(result.recommendation, "REVIEW_FOR_DECLASSIFICATION")
         self.assertEqual(result.state_referral_status, "NOT_APPLICABLE_NO_STATE_EQUITY")
         self.assertFalse(result.referrals)
+
+    def test_new_edition_signal_requires_exact_historical_source_evidence(self):
+        text="A fictional liaison official described a royal family discussion."
+        quote="royal family discussion"
+        start=text.index(quote)
+        packet={"evidence_schema_version":1,"source_page_ranges":[
+            {"page":1,"start":0,"end":len(text),"source_role":"historical_source"}],
+            "evidence_items":[{"field":"content_signals","value":"royal_family_discussion",
+                "quote":quote,"start":start,"end":start+len(quote),"source_page":1,"source_role":"historical_source"}]}
+        value=base_document(text=text,state_equity=True,content_signals=["royal_family_discussion"],review_packet=packet)
+        valid=self.evaluate(value)
+        self.assertEqual(valid.recommendation,"REFER")
+        self.assertEqual(valid.content_signal_evidence[0]["quote"],quote)
+        packet["evidence_items"][0]["quote"]="invented source quotation"
+        invalid=self.evaluate(value)
+        self.assertEqual(invalid.recommendation,"HUMAN_REVIEW_REQUIRED")
+        self.assertFalse(invalid.content_signal_evidence)
+        self.assertTrue(any("does not match" in item for item in invalid.unresolved_questions))
+
+    def test_review_packet_prose_cannot_substantiate_a_historical_content_signal(self):
+        text="A simulated reviewer wrote royal family discussion as an intake tag."
+        quote="royal family discussion";start=text.index(quote)
+        value=base_document(text=text,state_equity=True,content_signals=["royal_family_discussion"],
+            review_packet={"requires_content_signal_evidence":True,"content_signal_evidence":[
+                {"signal":"royal_family_discussion","quote":quote,"start":start,"end":start+len(quote),"source_page":3,"source_role":"review_packet"}]})
+        result=self.evaluate(value)
+        self.assertEqual(result.recommendation,"HUMAN_REVIEW_REQUIRED")
+        self.assertFalse(result.content_signal_evidence)
 
     def test_2006_confidential_state_equity_uses_explicit_waiver_example(self):
         document = base_document(
@@ -374,8 +406,8 @@ class PolicyEngineTests(unittest.TestCase):
         before = self.engine.evaluate(document, as_of="2026-12-30")
         on_date = self.engine.evaluate(document, as_of="2026-12-31")
         self.assertEqual(before.automatic_declassification_date, "2026-12-31")
-        self.assertEqual(before.age_screen_status, "NOT_YET_DUE")
-        self.assertEqual(before.recommendation, "NOT_YET_ELIGIBLE")
+        self.assertEqual(before.age_screen_status, "ACTIVE_AUTOMATIC_REVIEW_COHORT")
+        self.assertEqual(before.recommendation, "REVIEW_FOR_DECLASSIFICATION")
         self.assertEqual(on_date.age_screen_status, "DUE_FOR_AUTOMATIC_SCREEN")
         self.assertEqual(on_date.recommendation, "REVIEW_FOR_DECLASSIFICATION")
 

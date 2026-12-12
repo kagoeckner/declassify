@@ -1,0 +1,5 @@
+{
+  "release_dir": "/srv/declassify/releases/REPLACE_WITH_REVIEWED_RELEASE",
+  "env_file": "/srv/declassify/deployment.env",
+  "minimum_certificate_seconds": 86400
+}

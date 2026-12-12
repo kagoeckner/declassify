@@ -3,7 +3,7 @@
 
 This is an operator acceptance check, not a model double or an application test.
 It creates uniquely named regular accounts and an answer on the selected training
-case, then tombstones those accounts after the restart checks. It does not create
+document, then tombstones those accounts after the restart checks. It does not create
 the administrator, start/restart services, change AWS resources or download models.
 
 Credentials JSON: {"username": "...", "password": "..."}, owned mode 0400/0600.
@@ -34,9 +34,9 @@ from urllib.parse import urlsplit
 import requests
 
 
-DOCUMENT_ID = "DOD-SYN-2001-014"
-EXCERPT = "remaining quantities are recorded as back orders pending depot release."
-QUESTION = "How are remaining quantities recorded?"
+DOCUMENT_ID = "IC-TRN-20261212-001"
+EXCERPT = "six transport sorties"
+QUESTION = "How many transport sorties are stated?"
 CSRF = re.compile(r'name="csrf_token"\s+value="([^"]+)"')
 ANSWER_LOCATION = re.compile(r"/answers/([1-9][0-9]*)\Z")
 
@@ -126,8 +126,13 @@ def account_rows(page: requests.Response) -> dict[str, int | None]:
         name = re.search(r"<td>\s*<strong>(.*?)</strong>", row, re.S)
         if name is None:
             continue
-        delete = re.search(r'action="/admin/users/([1-9][0-9]*)/delete"', row)
-        result[html.unescape(name.group(1))] = int(delete.group(1)) if delete else None
+        revoke = re.search(r'href="/admin/users/([1-9][0-9]*)/revoke(?:\?[^"<>]*)?"', row)
+        if revoke:
+            cells = re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)
+            require(len(cells) >= 3, "active_regular_account_columns_missing")
+            role, status = (html.unescape(re.sub(r"<[^>]*>", "", cell)).strip() for cell in cells[1:3])
+            require(role == "Regular user" and status == "Active", "revocable_account_role_or_status_mismatch")
+        result[html.unescape(name.group(1))] = int(revoke.group(1)) if revoke else None
     return result
 
 
@@ -147,7 +152,7 @@ def answer_snapshot(page: requests.Response) -> dict[str, Any]:
         "model": html.unescape(model.group(1)),  # type: ignore[union-attr]
         "model_revision": html.unescape(revision.group(1)),  # type: ignore[union-attr]
         "displayed_full_response_seconds_rounded": float(timing.group(1)),  # type: ignore[union-attr]
-        "contains_expected_fact": "back orders" in answer.casefold(),
+        "contains_expected_fact": bool(re.search(r"\b(?:six|6)\b", answer, re.I)),
         "quality_check_scope": "Substring check only; analyst source review remains required",
     }
 
@@ -191,10 +196,22 @@ def create_regular(admin: LiveSession, account: dict[str, str]) -> int:
     accounts_page = admin.get("/admin/users")
     require(account["username"] not in account_rows(accounts_page), "acceptance_username_already_exists")
     created = admin.post("/admin/users", {**account, "display_name": "Deployment acceptance user", "csrf_token": csrf(accounts_page)})
-    expect_redirect(created, "/admin/users?completed=created", "admin_create_user_failed")
+    require(created.status_code == 303, "admin_create_user_failed")
     created_id = account_rows(admin.get("/admin/users")).get(account["username"])
     require(isinstance(created_id, int), "created_regular_account_not_active")
+    expect_redirect(created, f"/admin/users?completed=created&account={created_id}#account-roster-title", "admin_create_user_failed")
     return created_id  # type: ignore[return-value]
+
+
+def revoke_regular(admin: LiveSession, account_id: int, username: str) -> None:
+    """Follow the current confirmation workflow and verify the target identity."""
+    require(account_rows(admin.get("/admin/users")).get(username) == account_id, "revocation_target_not_active_regular")
+    confirmation = admin.get(f"/admin/users/{account_id}/revoke")
+    require(confirmation.status_code == 200, "account_revocation_review_unavailable")
+    require(f"<h1>Revoke access for {username}?</h1>" in html.unescape(confirmation.text), "account_revocation_identity_mismatch")
+    require(f'action="/admin/users/{account_id}/delete"' in confirmation.text, "account_revocation_form_target_mismatch")
+    expect_redirect(admin.post(f"/admin/users/{account_id}/delete", {"csrf_token": csrf(confirmation)}),
+                    f"/admin/users?completed=deleted&account={account_id}#account-roster-title", "admin_delete_regular_failed")
 
 
 def before_restart(args: argparse.Namespace, admin_account: dict[str, str], report: dict[str, Any]) -> None:
@@ -225,7 +242,9 @@ def before_restart(args: argparse.Namespace, admin_account: dict[str, str], repo
         step(report, "admin_created_regular_account", regular_user_id=state["regular_id"])
         user.login(state["regular"])
         queue = user.get("/")
-        expect_redirect(user.post(f"/documents/{DOCUMENT_ID}/claim", {"csrf_token": csrf(queue)}), f"/documents/{DOCUMENT_ID}", "regular_case_claim_failed")
+        expect_redirect(user.post(f"/documents/{DOCUMENT_ID}/claim", {
+            "csrf_token": csrf(queue), "intent": "start", "view": "available",
+        }), f"/documents/{DOCUMENT_ID}?view=available", "regular_case_claim_failed")
         step(report, "separate_regular_login_and_case_claim")
         ask = user.get(f"/documents/{DOCUMENT_ID}/ask")
         require(EXCERPT in html.unescape(ask.text), "selected_excerpt_not_in_served_record")
@@ -305,8 +324,7 @@ def after_restart(args: argparse.Namespace, admin_account: dict[str, str], repor
             step(report, "second_regular_user_cannot_read_save_or_list_owned_answer", denied_status=404)
         # The regular session remains open through the administrator deletion.
         require(user.get(answer_url).status_code == 200, "regular_session_not_open_before_deletion")
-        admin_page = admin.get("/admin/users")
-        expect_redirect(admin.post(f"/admin/users/{state['regular_id']}/delete", {"csrf_token": csrf(admin_page)}), "/admin/users?completed=deleted", "admin_delete_regular_failed")
+        revoke_regular(admin, state["regular_id"], state["regular"]["username"])
         expect_redirect(user.get(answer_url), "/login", "deleted_open_session_retained_answer_access")
         expect_redirect(user.get("/answers"), "/login", "deleted_open_session_retained_list_access")
         fresh.login(state["regular"], expected=401)
@@ -314,8 +332,7 @@ def after_restart(args: argparse.Namespace, admin_account: dict[str, str], repor
         require(state["regular"]["username"] in deleted_rows and deleted_rows[state["regular"]["username"]] is None, "deleted_account_not_tombstoned")
         step(report, "admin_deletion_revokes_open_session_and_fresh_credentials")
         if state.get("cross_owner"):
-            admin_page = admin.get("/admin/users")
-            expect_redirect(admin.post(f"/admin/users/{state['other_id']}/delete", {"csrf_token": csrf(admin_page)}), "/admin/users?completed=deleted", "cleanup_other_regular_failed")
+            revoke_regular(admin, state["other_id"], state["other"]["username"])
             expect_redirect(other.get("/answers"), "/login", "deleted_other_session_not_revoked")
             step(report, "supplemental_regular_account_tombstoned")
         health = admin.get("/healthz")

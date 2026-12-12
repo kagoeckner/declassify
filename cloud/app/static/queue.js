@@ -14,7 +14,7 @@
   const body = table?.tBodies[0];
   const buttons = [...(table?.querySelectorAll("[data-sort]") || [])];
   if (!body || !buttons.length) return;
-  let activeKey = "date";
+  let activeKey = "deadline";
   let direction = "asc";
   const markingRanks = { UNCLASSIFIED: 0, CUI: 1, CONFIDENTIAL: 2, SECRET: 3, "TOP SECRET": 4, "TS/SCI": 5 };
 
@@ -28,7 +28,12 @@
         undefined,
         { numeric: true, sensitivity: "base" },
       );
-      return direction === "asc" ? comparison : -comparison;
+      const tie = activeKey === "deadline" && comparison === 0
+        ? (left.dataset.date || "9999-12-31").localeCompare(right.dataset.date || "9999-12-31")
+          || ((left.dataset.id || "") === (right.dataset.id || "") ? 0
+            : (left.dataset.id || "") < (right.dataset.id || "") ? -1 : 1)
+        : 0;
+      return direction === "asc" ? comparison || tie : -(comparison || tie);
     });
     rows.forEach(row => body.appendChild(row));
     buttons.forEach(button => {

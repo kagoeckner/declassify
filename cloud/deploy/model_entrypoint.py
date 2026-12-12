@@ -22,8 +22,9 @@ def main() -> int:
         if (
             manifest.get("model") != verifier["MODEL"] or manifest.get("model_revision") != verifier["MODEL_REVISION"]
             or manifest.get("image_digest") != verifier["MODEL_IMAGE"]
-            or manifest.get("dtype") != "float32" or manifest.get("max_model_len") != 1024
+            or manifest.get("dtype") != "float32" or manifest.get("max_model_len") != 4096
             or manifest.get("max_num_seqs") != 1 or manifest.get("kv_cache_gib") != 0.25
+            or manifest.get("max_num_batched_tokens") != 1024 or manifest.get("enable_chunked_prefill") is not True
             or importlib.metadata.version("vllm") != "0.34.0+cpu"
         ):
             raise ValueError("Cached model/image/runtime pins differ")
@@ -53,8 +54,9 @@ def main() -> int:
         os.environ.pop("VLLM_CPU_KVCACHE_SPACE", None)
         os.environ["VLLM_API_KEY"] = key
         sys.argv = ["vllm.entrypoints.openai.api_server", "--model", "/model", "--served-model-name", verifier["MODEL"],
-                    "--dtype", "float32", "--max-model-len", "1024", "--max-num-seqs", "1",
+                    "--dtype", "float32", "--max-model-len", "4096", "--max-num-seqs", "1",
                     "--max-num-batched-tokens", "1024", "--kv-cache-memory-bytes", "268435456",
+                    "--enable-chunked-prefill",
                     "--enforce-eager", "--host", "0.0.0.0", "--port", "8000",
                     request_log_flag, "--disable-uvicorn-access-log"]
         runpy.run_module("vllm.entrypoints.openai.api_server", run_name="__main__")

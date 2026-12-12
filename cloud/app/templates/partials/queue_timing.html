@@ -1,0 +1,7 @@
+{% macro queue_timing(document) -%}
+{% set timing = document.case_timeline|default({}) %}
+{% set target = document.processing_target|default(none) %}
+<strong>{{ timing.process_label|default('Verify intake', true) }}</strong>
+{% if target %}<small class="queue-work-target">Internal work target: {{ target }}</small>{% endif %}
+{% if not target or timing.due_date|default(none) != target %}<small>{{ timing.due_label|default('Processing target', true) }}: {{ timing.due_date|default('not recorded', true) }}</small>{% endif %}
+{%- endmacro %}

@@ -19,10 +19,10 @@ from app.settings import Settings
 
 
 ORIGINAL_ROOT = guidance.GUIDANCE_ROOT
-SYNTHETIC_ID = "DOD-SYNTHETIC-ANALYST-GUIDE-1.0"
+SYNTHETIC_ID = guidance._SYNTHETIC_ID
 DESK_URL = "/guidance/read/" + SYNTHETIC_ID
 MANIFEST = json.loads((ORIGINAL_ROOT / "guidance_manifest.json").read_text())
-PUBLICATIONS = [item for item in MANIFEST["sources"] if item["id"] != SYNTHETIC_ID]
+PUBLICATIONS = [item for item in MANIFEST["sources"] if not item.get("synthetic")]
 SOURCE_ID = "DODM-5200.01-V1-CH3"
 PASSWORD = "synthetic-reference-reader-test-password"
 
@@ -83,7 +83,10 @@ def assert_app_reader(response):
     assert sum(tag == "html" for tag, _ in page.elements) == 1
     assert any(tag == "header" and "site-header" in attrs.get("class", "") for tag, attrs in page.elements)
     assert any(tag == "footer" and "site-footer" in attrs.get("class", "") for tag, attrs in page.elements)
-    assert any(tag == "link" and attrs.get("href", "").endswith("/static/app.css") for tag, attrs in page.elements)
+    stylesheets = [urlsplit(attrs.get("href", "")) for tag, attrs in page.elements
+                   if tag == "link" and attrs.get("rel") == "stylesheet"]
+    assert any(url.path == "/static/app.css" and url.netloc in {"", "testserver"}
+               and url.scheme in {"", "http"} for url in stylesheets)
     assert response.headers["x-frame-options"] == "DENY"
     policy = response.headers["content-security-policy"]
     assert "frame-ancestors 'none'" in policy and "object-src 'none'" in policy and "frame-src 'self'" in policy

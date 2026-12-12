@@ -6,7 +6,6 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from html.parser import HTMLParser
 from types import SimpleNamespace
-from urllib.parse import parse_qs, urlsplit
 
 import httpx
 import pytest
@@ -60,6 +59,8 @@ def workspace(tmp_path, monkeypatch):
         identifier = f"REVIEW-UX-{index}"
         db.insert_document({"id": identifier, "title": "Synthetic saved recommendation " + str(index),
                             "body": SOURCE, "document_date": f"{datetime.now(UTC).year - 25}-01-01",
+                            "classification": "SECRET", "original_classification": "SECRET",
+                            "permanent_historical_value": True, "equity_review_complete": True,
                             "source_type": "synthetic", "synthetic": True})
         db.save_recommendation(identifier, evaluate_document(db.get_document(identifier)).to_dict())
         db.assign_document(identifier, analyst["id"], admin["id"], admin_token)
@@ -67,6 +68,8 @@ def workspace(tmp_path, monkeypatch):
         db.submit_policy_assessment(identifier, analyst["id"], analyst_token, assessment,
                                     RATIONALE, action, redactions, [])
     db.insert_document({"id": "REVIEW-UX-PENDING", "title": "Synthetic pending recommendation", "body": SOURCE,
+                        "classification": "SECRET", "original_classification": "SECRET",
+                        "permanent_historical_value": True, "equity_review_complete": True,
                         "document_date": f"{datetime.now(UTC).year - 25}-01-02", "source_type": "synthetic", "synthetic": True})
     db.save_recommendation("REVIEW-UX-PENDING", evaluate_document(db.get_document("REVIEW-UX-PENDING")).to_dict())
     db.assign_document("REVIEW-UX-PENDING", analyst["id"], admin["id"], admin_token)
@@ -112,16 +115,21 @@ def test_saved_recommendation_uses_the_chosen_label_and_real_receiving_authority
     asyncio.run(scenario())
 
 
-def test_pending_work_keeps_optional_question_in_a_new_tab_with_the_same_worklist_context(workspace):
+def test_pending_work_keeps_optional_chat_in_flow_with_the_same_worklist_context(workspace):
     async def scenario():
         async with browser() as client:
             response = await client.get("/documents/REVIEW-UX-PENDING?q=synthetic&status=new&view=pending")
             assert response.status_code == 200
             page = Page(response.text)
             question = page.attrs("review-ask-link")
-            assert question["target"] == "_blank" and "noopener" in question["rel"]
-            assert "new tab" in question["aria-label"]
-            assert parse_qs(urlsplit(question["href"]).query) == {"q": ["synthetic"], "status": ["new"], "view": ["pending"]}
+            assert any(tag == "button" and attrs.get("id") == "review-ask-link" for tag, attrs in page.elements)
+            assert question["aria-expanded"] == "false" and question["aria-controls"] == "document-chat-panel"
+            assert "href" not in question and "target" not in question
+            panel = page.attrs("document-chat-panel")
+            assert "hidden" in panel and panel["data-chat-url"] == "/api/documents/REVIEW-UX-PENDING/chat"
+            assert "aria-modal" not in panel and "inert" not in panel
+            fields = {attrs.get("name"): attrs.get("value") for tag, attrs in page.elements if tag == "input"}
+            assert {name: fields.get(name) for name in ("q", "status", "view")} == {"q": "synthetic", "status": "new", "view": "pending"}
             assert response.text.index('id="review-guide-link"') < response.text.index('id="reveal-recommendation"')
             assert response.text.index('id="assessment-form"') < response.text.index('id="review-reference"')
             assert 'id="assessment-session-message"' in response.text
@@ -129,13 +137,14 @@ def test_pending_work_keeps_optional_question_in_a_new_tab_with_the_same_worklis
     asyncio.run(scenario())
 
 
-def test_explicit_legacy_reveal_still_renders_advice_and_records_presentation_once(workspace):
+def test_explicit_fallback_reveal_renders_reference_panel_and_records_presentation_once(workspace):
     async def scenario():
         async with browser() as client:
             path = "/documents/REVIEW-UX-PENDING?show_recommendation=1"
             response = await client.get(path)
             assert response.status_code == 200
-            assert 'class="legacy-suggestions"' in response.text
+            assert 'class="suggestions-panel" id="suggestions-panel"' in response.text
+            assert 'class="legacy-suggestions"' not in response.text
             assert "Guidance and recorded evidence" in response.text
             assert db.recommendation_was_presented("REVIEW-UX-PENDING", workspace.analyst["id"])
             presented = [event for event in db.list_audit_events(object_id="REVIEW-UX-PENDING")

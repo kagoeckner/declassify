@@ -1,0 +1,66 @@
+{% set timeline = case_timeline|default({}) %}
+{% set packet = document.review_packet if document.review_packet is mapping else {} %}
+{% set exemption = packet.get('exemption', {}) if packet.get('exemption') is mapping else {} %}
+{% set file_block = packet.get('file_block', {}) if packet.get('file_block') is mapping else {} %}
+{% set delay = packet.get('delay', {}) if packet.get('delay') is mapping else {} %}
+{% set instruction = packet.get('original_classification_instruction', {}) if packet.get('original_classification_instruction') is mapping else {} %}
+{% set request_clock = packet.get('request_clock', {}) if packet.get('request_clock') is mapping else {} %}
+{% set show_process_explanation = timeline.status|default('') in ['STATUTORY_SPECIALIST', 'SPECIALIST_COORDINATION', 'STATUS_VERIFICATION_REQUIRED', 'ORIGINAL_INSTRUCTION_AUTHORITY_CHECK', 'AUTOMATIC_SCOPE_UNVERIFIED', 'SEPARATE_RELEASE_REVIEW'] %}
+<section class="panel case-timeline" id="case-timeline" tabindex="-1" aria-labelledby="case-timeline-title">
+  <div class="case-timeline-heading">
+    <div><div class="eyebrow">Verify the document before recommending an action</div><h2 id="case-timeline-title">Review process and timing</h2></div>
+    {% if timeline.statutory_controls|default([]) %}<span class="tag">{{ timeline.statutory_controls|join(' / ') }} · statutory channel</span>{% endif %}
+  </div>
+  <dl class="case-timeline-grid">
+    <div><dt>Review process</dt><dd id="case-process-label">{{ timeline.process_label|default('Intake verification required', true) }}</dd></div>
+    <div><dt>{{ timeline.due_label|default('Processing target', true) }}</dt><dd id="case-processing-target">{{ timeline.due_date|default('Not recorded — verify with the processing office', true) }}</dd></div>
+    <div><dt>Document received for this review</dt><dd>{{ packet.get('received', packet.get('received_date'))|default('Not supplied', true) }}</dd></div>
+  </dl>
+  {% if packet.get('target_date') and packet.target_date != timeline.due_date|default(none) %}<p class="case-timeline-basis" id="case-internal-target"><strong>Recorded internal processing target:</strong> {{ packet.target_date }}. This workload target is separate from the milestone above.</p>{% endif %}
+  {% if show_process_explanation %}<p class="case-timeline-explanation">{{ timeline.explanation }}</p>{% endif %}
+  {% if timeline.warnings|default([]) %}<div class="warning-block compact" id="case-timeline-warnings"><strong>Checks for the receiving authority</strong><ul>{% for warning in timeline.warnings %}<li>{{ warning }}</li>{% endfor %}</ul></div>{% endif %}
+  <details class="case-intake-details" id="case-intake-details">
+    <summary>Timing explanation, intake and authority details</summary>
+    {% if not show_process_explanation %}<p class="case-timeline-explanation">{{ timeline.explanation|default('Confirm the review track, source provenance and applicable authority. A source date alone does not establish declassification or release authority.', true) }}</p>{% endif %}
+    <div class="guide-section-links case-timing-links"><a href="{{ analyst_guide_url }}#timelines" target="_blank" rel="noopener">Check review timelines ↗</a><a href="{{ analyst_guide_url }}#authorities" target="_blank" rel="noopener">Check the public authorities and agency delegation ↗</a></div>
+    {% if timeline.target_basis|default('') %}<p class="case-timeline-basis"><strong>Recorded target basis:</strong> {{ timeline.target_basis }}</p>{% endif %}
+    <dl class="case-intake-grid">
+      <div><dt>Review / request reference</dt><dd>{{ packet.get('case_reference', packet.get('request_id', document.id)) }}</dd></div>
+      <div><dt>Originating / processing office</dt><dd>{{ packet.get('originating_office', packet.get('review_office', packet.get('processing_office', document.reviewing_agency)))|default('Not supplied', true) }}</dd></div>
+      <div><dt>Source series</dt><dd>{{ packet.get('records_series', packet.get('record_series', packet.get('series')))|default('Not supplied', true) }}</dd></div>
+      <div><dt>Records schedule / retention basis</dt><dd>{{ packet.get('permanent_status_evidence', packet.get('records_schedule', packet.get('schedule_authority', packet.get('schedule'))))|default('Not supplied — verify permanent value', true) }}</dd></div>
+      <div><dt>Permanent historical value</dt><dd>{% if document.permanent_historical_value == true %}Recorded as permanent; verify the schedule{% elif document.permanent_historical_value == false %}Recorded as nonpermanent; do not apply the ordinary automatic rule{% else %}Unresolved{% endif %}</dd></div>
+      <div><dt>Custody / source location</dt><dd>{{ packet.get('current_custodian', packet.get('custody', packet.get('custodian', packet.get('record_location'))))|default('Not supplied', true) }}</dd></div>
+      <div><dt>Original simulated marking</dt><dd>{{ document.original_classification|default('Not supplied', true) }}</dd></div>
+      <div><dt>Current simulated marking</dt><dd>{{ document.classification|default('Unresolved', true) }}</dd></div>
+      <div><dt>Recorded original classification instruction</dt><dd>{{ instruction.get('text', packet.get('original_declassification_instruction', packet.get('declassification_instruction', packet.get('declassify_on'))))|default('Not supplied — check the source text', true) }}{% if instruction.get('source_date') %}<small>Source instruction dated {{ instruction.source_date }}</small>{% endif %}{% if instruction.get('origin_order') %}<small>{{ instruction.origin_order }}</small>{% endif %}</dd></div>
+      {% if timeline.original_instruction_date|default('') %}<div><dt>Source instruction's stated date</dt><dd>{{ timeline.original_instruction_date }}<small>Separate from this request's processing target</small></dd></div>{% endif %}
+      {% if timeline.original_instruction_event|default('') %}<div><dt>Source instruction's stated event</dt><dd>{{ timeline.original_instruction_event }}</dd></div>{% endif %}
+      {% if timeline.original_instruction_status|default('') %}<div><dt>Source instruction status to verify</dt><dd>{{ timeline.original_instruction_status|replace('_', ' ')|lower }}</dd></div>{% endif %}
+      {% if packet.get('source_completeness') %}<div class="wide"><dt>Completeness / attachments</dt><dd>{{ packet.source_completeness }}</dd></div>{% endif %}
+      {% if packet.get('intake_reason') %}<div class="wide"><dt>Intake issue</dt><dd>{{ packet.intake_reason }}</dd></div>{% endif %}
+    </dl>
+    {% if request_clock %}<h3>Request-office clock</h3><dl class="case-intake-grid"><div><dt>Acknowledged</dt><dd>{{ request_clock.get('acknowledged')|default('Not recorded', true) }}</dd></div><div><dt>Verified proper receipt / perfection</dt><dd>{{ request_clock.get('perfected_receipt_date')|default('Not verified in this packet', true) }}</dd></div><div><dt>Recorded legal determination deadline</dt><dd>{{ request_clock.get('deadline')|default('Not established — verify the office clock', true) }}</dd></div><div><dt>Clock status</dt><dd>{{ request_clock.get('status')|default('Unresolved', true) }}</dd></div></dl>{% if request_clock.get('legal_timeframe') %}<p class="case-timeline-note">{{ request_clock.legal_timeframe }}</p>{% endif %}{% endif %}
+    {% if timeline.age_references_applicable|default(true) %}
+    <h3>Age reference points</h3>
+    <p class="case-timeline-note">These dates identify points to verify. They do not create an exemption, extend classification or authorize release. Request-based and statutory-control reviews follow their own process.</p>
+    <dl class="case-intake-grid age-reference-grid">
+      <div><dt>Ordinary 25-year reference</dt><dd>{{ timeline.basic_25_date|default('Not calculable', true) }}</dd></div>
+      <div><dt>Recorded effective 25-year reference</dt><dd>{{ timeline.effective_25_date|default('Not established', true) }}</dd></div>
+      <div><dt>50-year reference</dt><dd>{{ timeline.fifty_year_date|default('Not calculable', true) }}</dd></div>
+      <div><dt>75-year reference</dt><dd>{{ timeline.seventy_five_year_date|default('Not calculable', true) }}</dd></div>
+    </dl>
+    {% endif %}
+    <h3>Recorded exemption or postponement basis</h3>
+    <p id="case-authority-verification">{% if timeline.training_stipulation|default(false) %}<strong>Fictional training stipulation only.</strong> No real agency or ISCAP approval has been verified here.{% elif timeline.authority_verified|default(false) %}The packet records an authority-verification assertion. Confirm the underlying agency approval and scope before relying on it.{% else %}No applicable exemption approval is verified by this prototype. A code, current-harm statement or pending review does not itself continue classification.{% endif %}</p>
+    {% if exemption %}<dl class="case-intake-grid">
+      <div><dt>Recorded category</dt><dd>{{ exemption.get('category', exemption.get('code'))|default('Not supplied', true) }}</dd></div>
+      <div><dt>Recorded reference</dt><dd>{{ exemption.get('approval_reference', exemption.get('guide_id'))|default('Not supplied', true) }}</dd></div>
+      <div><dt>Recorded approval / guide date</dt><dd>{{ exemption.get('approved_on', exemption.get('guide_date'))|default('Not supplied', true) }}</dd></div>
+      <div><dt>Recorded next date</dt><dd>{{ exemption.get('next_review_date', exemption.get('approved_until'))|default('Not supplied', true) }}</dd></div>
+    </dl>{% endif %}
+    {% if file_block %}<p><strong>Recorded file block:</strong> {{ file_block.get('id', file_block.get('title', file_block.get('reference', 'Boundary verification required'))) }} · latest source date {{ file_block.get('latest_record_date', file_block.get('end_date'))|default('not supplied', true) }}. {% if file_block.get('integral') %}An integral block is asserted; verify that the records qualify and that the boundary is valid.{% else %}This is a location reference, not an asserted integral-block postponement.{% endif %} A folder date alone is insufficient.</p>{% endif %}
+    {% if delay %}<p><strong>Recorded postponement / referral:</strong> {{ delay.get('type', delay.get('basis', 'Details require verification')) }} · {{ delay.get('status', 'status unresolved') }}. The responsible office must verify the conditions and applicable dates.</p>{% endif %}
+    <p class="case-timeline-note">The analyst's recommendation and candidate annotations are not an official exemption, declassification stamp, FOIA determination or public-release decision. Consult the Analyst Guide and the current authority for this specific track.</p>
+  </details>
+</section>

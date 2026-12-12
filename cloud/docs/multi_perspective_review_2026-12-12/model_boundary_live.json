@@ -1,0 +1,48 @@
+{
+  "checked_at_utc": "2026-12-12T16:15:11.325276+00:00",
+  "actual_host_scope": {
+    "configured_image": "vllm/vllm-openai-cpu@sha256:b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4",
+    "user": "10002:10002",
+    "read_only_rootfs": true,
+    "published_ports": [],
+    "networks": [
+      {
+        "name": "declassify_inference",
+        "internal": true
+      }
+    ],
+    "model_mount_readonly": true,
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "reviewed_entrypoint": true,
+    "empty_command": true,
+    "no_new_privileges": true,
+    "cap_drop_all": true
+  },
+  "model_fingerprint": {
+    "id": "540cefcdff77c10194ebc49dc7dc07a4175d2f7ccc112943ecc763b34370e05e",
+    "image": "sha256:b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4",
+    "Pid": 2863,
+    "StartedAt": "2026-12-12T14:16:25.561317535Z"
+  },
+  "model_process_unchanged": true,
+  "guard": {
+    "passed": true,
+    "status": "known_advisories_conditionally_contained",
+    "review_id": "model-advisory-containment-2026-12-12",
+    "installed_distributions": 196,
+    "reviewed_source_files": 89,
+    "matching_advisory_records": 37,
+    "chat_serialization": "explicit JSONResponse using standard-library JSON",
+    "private_directory_and_readonly_mount_checks_passed": true,
+    "host_scope_basis": "validated operator-supplied Docker and weight-manifest observations",
+    "known_vulnerable_packages_remain_installed": true,
+    "model_called": false,
+    "runtime_mutations": false,
+    "scope": "Configured nonstreaming chat only; not all endpoints, an OS/image scan or absence of vulnerabilities."
+  },
+  "model_calls": 0,
+  "container_or_image_changes": false,
+  "verifier_sha256": "0270ba2a767d8ce9deacdd0de1941761557dfa4ba0628b4cce53844108e58ea2",
+  "review_manifest_sha256": "e7b9e96b60db53589265c0343757d031b1d02424955469696105db160ce7a62d"
+}

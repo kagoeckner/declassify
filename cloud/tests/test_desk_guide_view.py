@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import shutil
+from urllib.parse import urlsplit
 
 import httpx
 import pytest
@@ -17,13 +18,17 @@ from app import db, guidance, main
 from app.settings import Settings
 
 
-FILENAME = "dod_synthetic_declassification_analyst_desk_guide.html"
-SOURCE_ID = "DOD-SYNTHETIC-ANALYST-GUIDE-1.0"
-SOURCE_SHA256 = "e82f895fa4cabb446cd29c58a6127a737bd6ab5c47061692bd6f9f7160baf8db"
+FILENAME = "ic_synthetic_declassification_analyst_desk_guide_2026-12-12.html"
+SOURCE_ID = "IC-SYNTHETIC-ANALYST-GUIDE-1.1"
+PRIOR_FILENAME = "dod_synthetic_declassification_analyst_desk_guide.html"
+PRIOR_SOURCE_ID = "DOD-SYNTHETIC-ANALYST-GUIDE-1.0"
+PRIOR_SOURCE_SHA256 = "db3c9e352e632b17806afbfc5f4476458a6842f8c7dace35aace9b15e1d765d6"
+LEGACY_SOURCE_SHA256 = "e82f895fa4cabb446cd29c58a6127a737bd6ab5c47061692bd6f9f7160baf8db"
+SOURCE_SHA256 = next(source["sha256"] for source in json.loads((guidance.GUIDANCE_ROOT / "guidance_manifest.json").read_text())["sources"] if source["id"] == SOURCE_ID)
 ORIGINAL_ROOT = guidance.GUIDANCE_ROOT
 GUIDE_PATH = "/guidance/files/" + FILENAME
 PASSWORD = "synthetic-desk-guide-test-password"
-ANCHORS = {"workflow", "decisions", "equities", "content", "redaction", "quality"}
+ANCHORS = {"workflow", "decisions", "equities", "content", "redaction", "quality", "timelines", "authorities"}
 
 
 class Page(HTMLParser):
@@ -101,6 +106,9 @@ def matching_source_hash(root: Path):
 def test_guide_view_uses_verified_source_content_and_leaves_frozen_bytes_unchanged(workspace):
     original = (ORIGINAL_ROOT / "source" / FILENAME).read_bytes()
     assert hashlib.sha256(original).hexdigest() == SOURCE_SHA256
+    legacy = (ORIGINAL_ROOT / "source" / "archive" / "dod_synthetic_declassification_analyst_desk_guide_2026-08-09.html").read_bytes()
+    assert hashlib.sha256(legacy).hexdigest() == LEGACY_SOURCE_SHA256
+    assert hashlib.sha256(original).hexdigest() != LEGACY_SOURCE_SHA256
     before = (workspace / "source" / FILENAME).read_bytes()
     view = guidance.get_desk_guide_view()
     assert view is not None and view["source"]["id"] == SOURCE_ID
@@ -131,8 +139,10 @@ def test_authenticated_guide_has_the_app_shell_and_all_original_sections(workspa
                        for tag, attrs in page.elements)
             assert any(tag == "nav" and attrs.get("aria-label") == "Primary navigation"
                        for tag, attrs in page.elements)
-            assert any(tag == "link" and attrs.get("href", "").endswith("/static/app.css")
-                       for tag, attrs in page.elements)
+            stylesheets = [urlsplit(attrs.get("href", "")) for tag, attrs in page.elements
+                           if tag == "link" and attrs.get("rel") == "stylesheet"]
+            assert any(url.path == "/static/app.css" and url.netloc in {"", "testserver"}
+                       and url.scheme in {"", "http"} for url in stylesheets)
             assert not any(tag == "style" for tag, _ in page.elements)
             ids = [attrs["id"] for _, attrs in page.elements if "id" in attrs]
             assert ANCHORS <= set(ids)
@@ -143,13 +153,49 @@ def test_authenticated_guide_has_the_app_shell_and_all_original_sections(workspa
             for label in ("Declassify without redactions", "Declassify with redactions",
                           "Retain classification", "Specialist review", "Insufficient information"):
                 assert label in text
-            assert page.count("table") == 2
+            assert page.count("table") == 3
             assert "desk-analyst" in text
             assert "synthetic" in text.casefold() and "not official" in text.casefold()
             raw = (workspace / "source" / FILENAME).read_text()
             original_main = raw.split("<main>", 1)[1].split("</main>", 1)[0]
             assert Page(original_main).normalized_text() in text
     asyncio.run(scenario())
+
+
+def test_current_and_prior_guide_urls_preserve_their_distinct_verified_editions(workspace):
+    prior = (ORIGINAL_ROOT / "source" / PRIOR_FILENAME).read_bytes()
+    assert hashlib.sha256(prior).hexdigest() == PRIOR_SOURCE_SHA256
+    current_view = guidance.get_desk_guide_view()
+    old_view = guidance.get_desk_guide_view(PRIOR_SOURCE_ID)
+    assert current_view["source"]["id"] == SOURCE_ID
+    assert old_view["source"]["id"] == PRIOR_SOURCE_ID
+    assert "originating-agency or component guidance" in current_view["content"]
+    assert "authenticated DoD Component guide" in old_view["content"]
+    assert current_view["source"]["source_url"] is old_view["source"]["source_url"] is None
+    assert "Prior training revision" in old_view["source"]["version_label"]
+
+    async def scenario():
+        async with browser() as client:
+            for path in (GUIDE_PATH, "/guidance/files/" + PRIOR_FILENAME,
+                         "/guidance/read/" + SOURCE_ID, "/guidance/read/" + PRIOR_SOURCE_ID):
+                response = await client.get(path)
+                assert response.status_code == 303 and response.headers["location"] == "/login"
+            await login(client)
+            for path in (GUIDE_PATH, "/guidance/read/" + SOURCE_ID):
+                response = await client.get(path)
+                assert response.status_code == 200
+                assert "originating-agency or component guidance" in response.text
+                assert "authenticated DoD Component guide" not in response.text
+            for path in ("/guidance/files/" + PRIOR_FILENAME, "/guidance/read/" + PRIOR_SOURCE_ID):
+                response = await client.get(path)
+                assert response.status_code == 200
+                assert "authenticated DoD Component guide" in response.text
+                assert "originating-agency or component guidance" not in response.text
+            for path in ("/guidance/read/UNLISTED-TRAINING-GUIDE", "/guidance/files/unlisted-guide.html"):
+                assert (await client.get(path)).status_code == 404
+    asyncio.run(scenario())
+    assert (ORIGINAL_ROOT / "source" / PRIOR_FILENAME).read_bytes() == prior
+    assert (workspace / "source" / PRIOR_FILENAME).read_bytes() == prior
 
 
 def test_guide_requires_login_and_unknown_files_remain_unavailable(workspace):

@@ -1,0 +1,34 @@
+{
+  "checked_at_utc": "2026-12-12T16:37:51.700814+00:00",
+  "commit": "31d5d8524fa16a66b479507ccb5fd8c9e44a3008",
+  "normal_tls_verification": true,
+  "files": {
+    "index.html": {
+      "status": 200,
+      "sha256": "d236e0c944b584b2a3c2984bcc0b767631bfd992f1b0001edb445092329bd97a",
+      "matches_expected": true
+    },
+    "assets/app.js": {
+      "status": 200,
+      "sha256": "6e7bcb97374fdde54e466f2d94cac974d1d2c5a295960ac78b42402ac0b05e19",
+      "matches_expected": true,
+      "bytes": 8488
+    },
+    "data/public_references.json": {
+      "status": 200,
+      "sha256": "fb5e68f42fc7f248dfbc91e9cf900b725521d10adf3e46deb52e978a0d6bea18",
+      "matches_expected": true,
+      "bytes": 5890
+    }
+  },
+  "status": "served_hashes_match",
+  "script_url": "https://kagoeckner.github.io/declassify/assets/app.js?v=20261212-code1",
+  "references": {
+    "count": 7,
+    "keys": [
+      "guidance_library",
+      "scope"
+    ],
+    "has_cases": false
+  }
+}

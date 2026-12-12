@@ -1,0 +1,17 @@
+[Unit]
+Description=Declassify core analyst workspace, independent of optional inference
+Requires=docker.service declassify-metadata-firewall.service
+After=docker.service declassify-metadata-firewall.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /usr/local/lib/declassify/host_operations.py start-core --apply
+ExecStop=/usr/bin/python3 /usr/local/lib/declassify/host_operations.py stop-core --apply
+User=root
+Group=root
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

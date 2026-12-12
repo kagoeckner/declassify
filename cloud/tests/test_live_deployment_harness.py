@@ -6,7 +6,9 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+from types import SimpleNamespace
 
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 import pytest
 import requests
 
@@ -23,6 +25,24 @@ def response(body: str, status: int = 200) -> requests.Response:
     result._content = body.encode()
     result.encoding = "utf-8"
     return result
+
+
+def render_current_template(name, **values):
+    templates = Environment(loader=FileSystemLoader(SCRIPT.parents[1] / "app/templates"), autoescape=select_autoescape())
+    return response(templates.get_template(name).render(
+        user={"username": "fixture-admin", "display_name": "Fixture Admin", "role": "admin"},
+        csrf_token="fixture-csrf", request=SimpleNamespace(url=SimpleNamespace(path="/admin/users")),
+        url_for=lambda *args, **kwargs: "/static" + kwargs.get("path", ""),
+        account_form={}, account_filters={}, **values,
+    ))
+
+
+def account(username, identifier, *, role="analyst", active=True):
+    return {"username": username, "id": identifier, "display_name": username,
+            "role": role, "active": active, "assigned_count": 1, "pending_count": 1,
+            "archived_count": 0, "assignment_url": f"/?assignee={identifier}",
+            "archive_url": f"/?assignee={identifier}&view=history",
+            "revoke_url": f"/admin/users/{identifier}/revoke?q=example&amp;access=active"}
 
 
 @pytest.mark.parametrize("value", ["http://example.org", "https://user:secret@example.org", "https://example.org/path", "https://example.org/?key=secret", "https://example.org/#fragment"])
@@ -59,18 +79,76 @@ def test_exclusive_state_refuses_overwrite_and_atomic_advance_keeps_permissions(
 
 
 def test_account_parser_distinguishes_active_deleted_and_absent_accounts():
-    page = response('''<table><tr><th>Username</th></tr>
-    <tr><td><strong>deleted-user</strong><small>Deleted</small></td><td>Access revoked</td></tr>
-    <tr><td><strong>active-user</strong><small>Name</small></td><td>
-    <form action="/admin/users/42/delete"><input name="csrf_token" value="secret"></form></td></tr>
-    </table>''')
-    assert live.account_rows(page) == {"deleted-user": None, "active-user": 42}
+    page = render_current_template("accounts.html", accounts=[
+        account("deleted-user", 40, active=False), account("fixture-admin", 1, role="admin"),
+        account("active-user", 42), account("supervisor", 2, role="supervisor"),
+    ])
+    assert live.account_rows(page) == {"deleted-user": None, "fixture-admin": None,
+                                      "active-user": 42, "supervisor": None}
     assert "forbidden" not in live.account_rows(page)
+
+
+@pytest.mark.parametrize("replacement", ["<td>Admin</td>", "<td>Supervisor</td>"])
+def test_account_parser_does_not_treat_protected_role_as_regular(replacement):
+    page = render_current_template("accounts.html", accounts=[account("active-user", 42)])
+    page._content = page.text.replace("<td>Regular user</td>", replacement).encode()
+    with pytest.raises(live.CheckFailure, match="role_or_status_mismatch"):
+        live.account_rows(page)
+
+
+def test_create_regular_checks_current_redirect_and_new_identity():
+    class Admin:
+        created = False
+
+        def get(self, path):
+            assert path == "/admin/users"
+            return render_current_template("accounts.html", accounts=[account("created-user", 42)] if self.created else [])
+
+        def post(self, path, data):
+            assert path == "/admin/users" and data["csrf_token"] == "fixture-csrf"
+            assert data["username"] == "created-user"
+            self.created = True
+            result = response("", 303)
+            result.headers["Location"] = "/admin/users?completed=created&account=42#account-roster-title"
+            return result
+
+    assert live.create_regular(Admin(), {"username": "created-user", "password": "fixture-only-password"}) == 42
+
+
+@pytest.mark.parametrize("wrong_identity", [False, True])
+def test_revocation_follows_current_confirmation_and_checks_target(wrong_identity):
+    class Admin:
+        paths = []
+        posted = False
+
+        def get(self, path):
+            self.paths.append(path)
+            if path == "/admin/users":
+                return render_current_template("accounts.html", accounts=[account("active-user", 42)])
+            assert path == "/admin/users/42/revoke"
+            target = account("wrong-user" if wrong_identity else "active-user", 42)
+            return render_current_template("account_revoke.html", target_account=target, account_return_url="/admin/users#account-roster-title")
+
+        def post(self, path, data):
+            assert path == "/admin/users/42/delete" and data == {"csrf_token": "fixture-csrf"}
+            self.posted = True
+            result = response("", 303)
+            result.headers["Location"] = "/admin/users?completed=deleted&account=42#account-roster-title"
+            return result
+
+    admin = Admin()
+    if wrong_identity:
+        with pytest.raises(live.CheckFailure, match="identity_mismatch"):
+            live.revoke_regular(admin, 42, "active-user")
+        assert not admin.posted
+    else:
+        live.revoke_regular(admin, 42, "active-user")
+        assert admin.posted and admin.paths[-1] == "/admin/users/42/revoke"
 
 
 def test_snapshot_captures_only_answer_source_and_public_model_metadata():
     page = response(f'''<input name="csrf_token" value="private-csrf">
-    <pre class="rationale-text">Remaining quantities are back orders.</pre>
+    <pre class="rationale-text">The excerpt states six transport sorties.</pre>
     <pre class="rationale-text">{live.EXCERPT}</pre>
     <p>Model: Qwen/Qwen2.5-0.5B-Instruct</p><p>Model revision: pinned</p>
     <p>Response time: 4.23 seconds, excluding model startup.</p>''')

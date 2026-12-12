@@ -31,9 +31,11 @@ _SOURCE_FILES = {
     "DODM-5200.01-V3-CH3": "dodm_5200_01_volume_3_change_3.pdf",
     "DODM-5200.45": "dodm_5200_45.pdf",
     "DODM-5230.30-CH3": "dodm_5230_30_change_3.pdf",
+    "IC-SYNTHETIC-ANALYST-GUIDE-1.1": "ic_synthetic_declassification_analyst_desk_guide_2026-12-12.html",
     "DOD-SYNTHETIC-ANALYST-GUIDE-1.0": "dod_synthetic_declassification_analyst_desk_guide.html",
 }
-_SYNTHETIC_ID = "DOD-SYNTHETIC-ANALYST-GUIDE-1.0"
+_SYNTHETIC_ID = "IC-SYNTHETIC-ANALYST-GUIDE-1.1"
+_SYNTHETIC_IDS = frozenset({_SYNTHETIC_ID, "DOD-SYNTHETIC-ANALYST-GUIDE-1.0"})
 DESK_GUIDE_FILENAME = _SOURCE_FILES[_SYNTHETIC_ID]
 DESK_GUIDE_URL = f"/guidance/files/{DESK_GUIDE_FILENAME}"
 _SOURCE_URLS = {
@@ -43,7 +45,21 @@ _SOURCE_URLS = {
     "DODM-5200.01-V3-CH3": "https://www.dodcui.mil/Portals/109/Documents/Policy%20Docs/DoDM%205200.01%2C%20Vol%203%20DoD%20INFOSEC%20Progam%20--%20Prot%20of%20Class%20Info.pdf",
     "DODM-5200.45": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/520045m.PDF",
     "DODM-5230.30-CH3": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/523030m.pdf",
-    _SYNTHETIC_ID: None,
+    **{source_id: None for source_id in _SYNTHETIC_IDS},
+}
+# These publisher links are references, not downloaded/verified local editions.
+# Neither a catalogue edit nor saved finding can introduce another host or URI.
+_PUBLIC_REFERENCE_SOURCES = {
+    "https://www.archives.gov/files/isoo/notices/isoo-notice-2026-03-department-of-state-referral-waiver-508.pdf": {
+        "id": "ISOO-2026-03-STATE-WAIVER",
+        "title": "ISOO Notice 2026-03: Department of State referral waiver",
+        "version_label": "Notice issued July 9, 2026",
+    },
+    "https://www.archives.gov/files/isoo/notices/department-of-state-2026-declassification-referral-waiver-508.pdf": {
+        "id": "STATE-2026-06-08-REFERRAL-WAIVER",
+        "title": "Department of State declassification referral waiver",
+        "version_label": "Waiver dated June 8, 2026",
+    },
 }
 _PASSAGE_SOURCES = {
     **{name: _SYNTHETIC_ID for name in (
@@ -131,7 +147,7 @@ def get_guidance_catalog() -> list[dict[str, Any]]:
     for source_id, filename in _SOURCE_FILES.items():
         source = catalogue.get(source_id, {})
         original = manifest.get(source_id, {})
-        synthetic = source_id == _SYNTHETIC_ID
+        synthetic = source_id in _SYNTHETIC_IDS
         expected_reader = None if synthetic else f"{Path(filename).stem}_demonstration_reader.html"
         warnings: list[str] = []
         expected_hash = source.get("sha256", "")
@@ -161,6 +177,7 @@ def get_guidance_catalog() -> list[dict[str, Any]]:
             "id": source_id,
             "title": source.get("title", source_id),
             "kind": "synthetic_aid" if synthetic else "official_publication",
+            "current_training_guide": source_id == _SYNTHETIC_ID,
             "filename": filename,
             "reader_filename": expected_reader,
             "source_url": source_url, "url": source_url,
@@ -176,7 +193,7 @@ def get_guidance_catalog() -> list[dict[str, Any]]:
             "verification_scope": "Local bytes compared with the recorded SHA-256; no publisher or approval check was performed.",
             "approval_status": "Unknown",
             "authority_notice": "Synthetic training aid; not official guidance or declassification authority." if synthetic else "Public reference copy; current applicability and operational approval are unknown.",
-            "reader_notice": "Synthetic demonstration reader; the embedded PDF is the unchanged local publication." if not synthetic else "Synthetic demonstration aid; not an official DoD publication.",
+            "reader_notice": "Synthetic demonstration reader; the embedded PDF is the unchanged local publication." if not synthetic else "Synthetic demonstration aid; not official agency guidance.",
             "reader_verified": reader_verified,
             "pdf_url": f"/guidance/files/{filename}" if not synthetic else None,
             "reader_url": f"/guidance/files/{expected_reader or filename}" if reader_verified else None,
@@ -190,7 +207,7 @@ def source_id_for_file(filename: str) -> str | None:
     """Resolve only fixed source filenames and their historical reader aliases."""
     for source_id, original in _SOURCE_FILES.items():
         if filename == original or (
-            source_id != _SYNTHETIC_ID
+            source_id not in _SYNTHETIC_IDS
             and filename == f"{Path(original).stem}_demonstration_reader.html"
         ):
             return source_id
@@ -199,7 +216,7 @@ def source_id_for_file(filename: str) -> str | None:
 
 def get_reference_reader(source_id: str) -> dict[str, Any] | None:
     """Wrap verified original PDF bytes without trusting archived reader markup."""
-    if source_id not in _SOURCE_FILES or source_id == _SYNTHETIC_ID:
+    if source_id not in _SOURCE_FILES or source_id in _SYNTHETIC_IDS:
         return None
     source = next(item for item in get_guidance_catalog() if item["id"] == source_id)
     if not source["local_verified"]:
@@ -216,17 +233,20 @@ def get_reference_reader(source_id: str) -> dict[str, Any] | None:
     return {"source": source, "content": local[0], "pdf_page_count": page_count}
 
 
-def get_desk_guide_view() -> dict[str, Any] | None:
+def get_desk_guide_view(source_id: str | None = None) -> dict[str, Any] | None:
     """Present the fixed, verified training guide inside the application layout.
 
     Only this allowlisted source supplies HTML. Uploaded records, model output
     and browser parameters never become trusted markup. Its original bytes and
     citation hashes remain unchanged by the presentation wrapper.
     """
-    source = next((item for item in get_guidance_catalog() if item["id"] == _SYNTHETIC_ID), None)
+    source_id = _SYNTHETIC_ID if source_id is None else source_id
+    if source_id not in _SYNTHETIC_IDS:
+        return None
+    source = next((item for item in get_guidance_catalog() if item["id"] == source_id), None)
     if not source or not source["local_verified"]:
         return None
-    local = _local_file(DESK_GUIDE_FILENAME)
+    local = _local_file(_SOURCE_FILES[source_id])
     if local is None or local[1] != source["source_sha256"]:
         return None
     try:
@@ -340,6 +360,28 @@ def _citation(passage: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _public_reference(reference: dict[str, Any]) -> dict[str, Any] | None:
+    """Identify an exact allowlisted publisher URI without asserting its bytes."""
+    uri = reference.get("uri")
+    source = _PUBLIC_REFERENCE_SOURCES.get(uri) if isinstance(uri, str) else None
+    if source is None:
+        return None
+    raw_page = reference.get("page")
+    page = int(raw_page) if type(raw_page) is int or isinstance(raw_page, str) and raw_page in {"1", "2"} else None
+    page = page if page in {1, 2} else None
+    url = f"{uri}#page={page}" if page else uri
+    return {
+        "source_id": source["id"], "title": source["title"], "source_title": source["title"],
+        "version_label": source["version_label"], "kind": "official_public_reference",
+        "public_reference": True, "external_url": url, "url": url,
+        "section": str(reference.get("section", "")), "page": page,
+        "pdf_page": page, "pdf_page_number": page, "document_page": str(page) if page else None,
+        "local_verified": False, "page_verified": False, "quote": None,
+        "authority_notice": "Public reference; verify current applicability, equity and agency approval. No local copy or approval is verified.",
+        "warnings": [] if page else ["The recorded pinpoint is not a supported page; consult the complete public reference."],
+    }
+
+
 def get_finding_evidence(result: dict[str, Any], document: dict[str, Any]) -> list[dict[str, Any]]:
     """Attach checked local source pinpoints without rewriting historical findings."""
     sources = {source["id"]: source for source in get_guidance_catalog()}
@@ -358,9 +400,14 @@ def get_finding_evidence(result: dict[str, Any], document: dict[str, Any]) -> li
         citations = [_citation(passages[passage_id]) for passage_id in selected_ids if passage_id in passages]
         warnings = []
         warning_codes = []
+        references = [item for item in finding.get("sources", []) if isinstance(item, dict)]
+        if any(known_uris.get(item.get("uri")) in _SYNTHETIC_IDS - {_SYNTHETIC_ID} for item in references):
+            warnings.append("Current training context is shown separately from the linked prior guide edition. The stored finding and its historical source have not been rewritten.")
+        public_references = [citation for item in references if (citation := _public_reference(item)) is not None]
         if finding_id.startswith("STATE-"):
-            warning_codes.append("unsupported_scenario_rule")
-            warnings.append("Scenario rule not substantiated by the cited source: the synthetic passage explains routing workflow, but does not establish this rule's specific referral or waiver criteria, including date thresholds.")
+            if not public_references:
+                warning_codes.append("unsupported_scenario_rule")
+                warnings.append("Scenario rule not substantiated by the cited source: the synthetic passage explains routing workflow, but does not establish this rule's specific referral or waiver criteria, including date thresholds.")
             for citation in citations:
                 citation["support_scope"] = "Workflow context only"
                 citation["context_quote"] = citation["quote"]
@@ -368,8 +415,11 @@ def get_finding_evidence(result: dict[str, Any], document: dict[str, Any]) -> li
         for passage_id in selected_ids:
             if passage_id not in passages:
                 warnings.append("A supporting passage could not be verified against its recorded local source copy.")
-        for reference in finding.get("sources", []):
-            if not isinstance(reference, dict):
+        for reference in references:
+            public_reference = _public_reference(reference)
+            if public_reference is not None:
+                if not any(citation["source_id"] == public_reference["source_id"] and citation.get("page") == public_reference["page"] for citation in citations):
+                    citations.append(public_reference)
                 continue
             source_id = known_uris.get(reference.get("uri"))
             if source_id is None:
@@ -380,7 +430,7 @@ def get_finding_evidence(result: dict[str, Any], document: dict[str, Any]) -> li
             if finding_id.startswith("ATOMIC-RD-FRD-") and (reference.get("page") != "52" or "12.e" not in str(reference.get("section", ""))):
                 warnings.append("Citation correction: this stored finding referenced RD/FRD at pages 49–50, section 10. The bundled edition places the exclusion in Enclosure 5, paragraph 12.e, page 52; the stored finding has not been rewritten.")
             if not any(citation["source_id"] == source_id for citation in citations):
-                citations.append({
+                historical_citation = {
                     "source_id": source_id, "title": source["title"], "kind": source["kind"],
                     "section": str(reference.get("section", "")), "page": reference.get("page"),
                     "document_page": reference.get("page"), "pdf_page": None,
@@ -389,7 +439,10 @@ def get_finding_evidence(result: dict[str, Any], document: dict[str, Any]) -> li
                     "source_sha256": source["sha256"], "version_label": source["version_label"],
                     "local_verified": source["local_verified"], "page_verified": False,
                     "quote": None, "warnings": ["Source copy identified; this particular pinpoint has not been independently verified."],
-                })
+                }
+                if finding_id.startswith("STATE-") and source["kind"] == "synthetic_aid":
+                    historical_citation["support_scope"] = "Workflow context only"
+                citations.append(historical_citation)
         results.append({
             "id": finding_id, "title": str(finding.get("title", finding_id)),
             "explanation": str(finding.get("explanation", finding.get("rationale", ""))),

@@ -31,14 +31,20 @@ def workspace(tmp_path):
                            supervisor=supervisor, tokens=tokens)
 
 
-def add(case, name, *, date=None, status="new", owner=None):
+def add(case, name, *, date=None, status="new", owner=None, legacy_assignment=False):
     db.insert_document({"id": name, "title": f"Synthetic {name}",
                         "body": "PRIVATE SYNTHETIC CONTENT",
                         "document_date": date or f"{YEAR}-01-01",
                         "status": status}, path=case.path)
     if owner is not None:
-        db.assign_document(name, owner["id"], case.admin["id"],
-                           case.tokens[case.admin["id"]], path=case.path)
+        if legacy_assignment:
+            # Reproduce malformed/future assignments from an earlier version;
+            # the current assignment API must reject creating such assignments.
+            with db.connection(case.path) as conn:
+                conn.execute("UPDATE documents SET assigned_to=? WHERE id=?", (owner["id"], name))
+        else:
+            db.assign_document(name, owner["id"], case.admin["id"],
+                               case.tokens[case.admin["id"]], path=case.path)
 
 
 def advance(case, user=None, *, excluding=None):
@@ -104,8 +110,7 @@ def test_duplicate_requests_reuse_newly_assigned_case(workspace):
 
 def test_ineligible_or_previously_reviewed_cases_are_never_selected(workspace):
     case = workspace
-    add(case, "OLD", date=f"{YEAR - 1}-01-01")
-    add(case, "FUTURE", date=f"{YEAR + 1}-01-01")
+    add(case, "FUTURE", date=f"{datetime.now(UTC).year + 1}-01-01")
     add(case, "BAD-DATE", date=f"{YEAR}-02-30")
     add(case, "QUARANTINED", status="restored_unverified")
     add(case, "REVIEWED", status="awaiting_reviewer")
@@ -124,7 +129,7 @@ def test_ineligible_or_previously_reviewed_cases_are_never_selected(workspace):
 
     assert advance(case) == "VALID"
     assert [event["object_id"] for event in claims(case)] == ["VALID"]
-    for name in ["OLD", "FUTURE", "BAD-DATE", "QUARANTINED", "REVIEWED",
+    for name in ["FUTURE", "BAD-DATE", "QUARANTINED", "REVIEWED",
                  "HAS-ASSESSMENT", "HAS-DECISION"]:
         assert db.get_document(name, case.path)["assigned_to"] is None
 
@@ -142,7 +147,7 @@ def test_another_analysts_case_is_never_selected_or_reassigned(workspace):
 def test_full_timestamp_is_not_selected_when_review_route_requires_a_date(workspace, already_assigned):
     case = workspace
     add(case, "TIMESTAMP", date=f"{YEAR}-01-01T12:30:00",
-        owner=case.alice if already_assigned else None)
+        owner=case.alice if already_assigned else None, legacy_assignment=already_assigned)
     add(case, "OPENABLE", date=f"{YEAR}-02-01")
     assert advance(case) == "OPENABLE"
     assert db.get_document("TIMESTAMP", case.path)["assigned_to"] == (case.alice["id"] if already_assigned else None)
@@ -174,12 +179,12 @@ def test_exhausted_queue_returns_none_without_writing(workspace):
     assert claims(case) == []
 
 
-@pytest.mark.parametrize("current", ["PRIVATE", "OLD", "TIMESTAMP", "MISSING"])
+@pytest.mark.parametrize("current", ["PRIVATE", "FUTURE", "TIMESTAMP", "MISSING"])
 def test_invalid_current_case_cannot_be_used_to_claim_another(workspace, current):
     case = workspace
     add(case, "PRIVATE", owner=case.bob)
-    add(case, "OLD", date=f"{YEAR - 1}-01-01", owner=case.alice)
-    add(case, "TIMESTAMP", date=f"{YEAR}-01-01T12:30:00", owner=case.alice)
+    add(case, "FUTURE", date=f"{datetime.now(UTC).year + 1}-01-01", owner=case.alice, legacy_assignment=True)
+    add(case, "TIMESTAMP", date=f"{YEAR}-01-01T12:30:00", owner=case.alice, legacy_assignment=True)
     add(case, "AVAILABLE")
     before = db.verify_audit_chain(case.path)
     with pytest.raises(LookupError):

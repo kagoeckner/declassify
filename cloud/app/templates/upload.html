@@ -1,16 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Ingest record · declassify{% endblock %}
+{% block title %}Ingest document · declassify{% endblock %}
 {% block content %}
-<div class="page-heading"><div class="eyebrow">Controlled ingestion</div><h1>Add a training record</h1><p>The original upload is processed in memory and discarded; only extracted text and its SHA-256 digest are retained.</p></div>
+<div class="page-heading"><div class="eyebrow">Controlled ingestion</div><h1>Add a training document</h1><p>The original upload is processed in memory and discarded; only extracted text and its SHA-256 digest are retained.</p></div>
 <div class="two-column-form">
   <section class="panel">
     <div class="warning-block prominent"><strong>Hard boundary:</strong> Do not upload CNSI, CUI, operational records, personal data, or any information that is not approved for this unaccredited demonstration environment.</div>
     <form method="post" action="/upload" enctype="multipart/form-data" class="stacked-form">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <label>Record file <input type="file" name="file" accept=".txt,.pdf,text/plain,application/pdf" required><small>UTF-8 text or text-based PDF, up to {{ max_mb }} MB. OCR is not included.</small></label>
+      <label>Document source file <input type="file" name="file" accept=".txt,.pdf,text/plain,application/pdf" required><small>UTF-8 text or text-based PDF, up to {{ max_mb }} MB. OCR is not included.</small></label>
       <label>Title <input name="title" minlength="3" maxlength="200" required></label>
       <div class="form-grid">
-        <label>Record date <input type="date" name="document_date" required></label>
+        <label>Source date <input type="date" name="document_date" required></label>
         <label>Input handling status <select name="handling_status"><option selected>SANITIZED-SYNTHETIC</option><option>UNCLASSIFIED</option><option>DECLASSIFIED</option></select><small>This controls what may enter the demo.</small></label>
         <label>Simulated current marking <select name="classification"><option>UNCLASSIFIED</option><option>SBU</option><option selected>CONFIDENTIAL</option><option>SECRET</option><option>TOP SECRET</option><option>TS/SCI</option><option>DECLASSIFIED</option></select></label>
         <label>Original marking <select name="original_classification"><option>UNCLASSIFIED</option><option>SBU</option><option selected>CONFIDENTIAL</option><option>SECRET</option><option>TOP SECRET</option><option>TS/SCI</option><option>DECLASSIFIED</option></select></label>
@@ -27,7 +27,7 @@
         <div class="checkbox-grid">
           <label><input type="checkbox" name="state_equity" value="true" checked> State equity is present</label>
           <label><input type="checkbox" name="equity_review_complete" value="true"> Equity inventory is complete</label>
-          <label><input type="checkbox" name="other_agency_record" value="true"> Other-agency record</label>
+          <label><input type="checkbox" name="other_agency_record" value="true"> Other-agency source material</label>
           <label><input type="checkbox" name="referral_required" value="true"> Listed equities require referral</label>
           <label><input type="checkbox" name="release_review_completed" value="true"> Separate release review completed</label>
         </div>

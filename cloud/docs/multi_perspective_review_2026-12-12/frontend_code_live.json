@@ -1,0 +1,155 @@
+{
+  "checked_at_utc": "2026-12-12T16:38:49.862253+00:00",
+  "scope": "Fresh-browser verification of the actual served code-only publication",
+  "commit": "31d5d8524fa16a66b479507ccb5fd8c9e44a3008",
+  "normal_tls_verification": true,
+  "checks": [
+    {
+      "route": "queue",
+      "width": 1366,
+      "passed": true,
+      "recording_controls_or_links": 0
+    },
+    {
+      "route": "case/DOD-SYN-2001-014",
+      "width": 1366,
+      "passed": true,
+      "recording_controls_or_links": 0
+    },
+    {
+      "route": "guidance",
+      "width": 1366,
+      "passed": true,
+      "recording_controls_or_links": 0
+    },
+    {
+      "route": "ethics-paper",
+      "width": 1366,
+      "passed": true,
+      "recording_controls_or_links": 0
+    },
+    {
+      "route": "technical-presentation",
+      "width": 1366,
+      "passed": true,
+      "recording_controls_or_links": 0
+    },
+    {
+      "route": "cloud-overview",
+      "width": 1366,
+      "passed": true,
+      "recording_controls_or_links": 0
+    },
+    {
+      "width": 1366,
+      "lazy_reference_only": true,
+      "legacy_case_downloads": 0
+    },
+    {
+      "width": 1366,
+      "try_demo_url": "https://44.200.67.246/login",
+      "trusted_tls_login_fields_visible": true,
+      "credentials_entered": false
+    },
+    {
+      "route": "queue",
+      "width": 390,
+      "passed": true,
+      "recording_controls_or_links": 0
+    },
+    {
+      "route": "case/DOD-SYN-2001-014",
+      "width": 390,
+      "passed": true,
+      "recording_controls_or_links": 0
+    },
+    {
+      "route": "guidance",
+      "width": 390,
+      "passed": true,
+      "recording_controls_or_links": 0
+    },
+    {
+      "route": "ethics-paper",
+      "width": 390,
+      "passed": true,
+      "recording_controls_or_links": 0
+    },
+    {
+      "route": "technical-presentation",
+      "width": 390,
+      "passed": true,
+      "recording_controls_or_links": 0
+    },
+    {
+      "route": "cloud-overview",
+      "width": 390,
+      "passed": true,
+      "recording_controls_or_links": 0
+    },
+    {
+      "width": 390,
+      "lazy_reference_only": true,
+      "legacy_case_downloads": 0
+    },
+    {
+      "width": 390,
+      "try_demo_url": "https://44.200.67.246/login",
+      "trusted_tls_login_fields_visible": true,
+      "credentials_entered": false
+    },
+    {
+      "live_public_reference_GET_delayed_in_browser": true,
+      "newer_project_route_preserved": true
+    }
+  ],
+  "page_errors": [],
+  "blocked_requests": [],
+  "account_logins": 0,
+  "model_requests": 0,
+  "remote_writes": 0,
+  "status": "passed",
+  "browser_closed": true,
+  "served_hash_evidence": {
+    "checked_at_utc": "2026-12-12T16:37:51.700814+00:00",
+    "commit": "31d5d8524fa16a66b479507ccb5fd8c9e44a3008",
+    "normal_tls_verification": true,
+    "files": {
+      "index.html": {
+        "status": 200,
+        "sha256": "d236e0c944b584b2a3c2984bcc0b767631bfd992f1b0001edb445092329bd97a",
+        "matches_expected": true
+      },
+      "assets/app.js": {
+        "status": 200,
+        "sha256": "6e7bcb97374fdde54e466f2d94cac974d1d2c5a295960ac78b42402ac0b05e19",
+        "matches_expected": true,
+        "bytes": 8488
+      },
+      "data/public_references.json": {
+        "status": 200,
+        "sha256": "fb5e68f42fc7f248dfbc91e9cf900b725521d10adf3e46deb52e978a0d6bea18",
+        "matches_expected": true,
+        "bytes": 5890
+      }
+    },
+    "status": "served_hashes_match",
+    "script_url": "https://kagoeckner.github.io/declassify/assets/app.js?v=20261212-code1",
+    "references": {
+      "count": 7,
+      "keys": [
+        "guidance_library",
+        "scope"
+      ],
+      "has_cases": false
+    }
+  },
+  "completed_at_utc": "2026-12-12T16:38:52.261505+00:00",
+  "_curation": {
+    "source_sha256": "d670c87b21b5c9d3bbb3de945f1e34e8f65511a1d4760144564a9ab1e7b3dc21",
+    "omitted_fields": [
+      "screenshots"
+    ],
+    "reason": "Private filesystem/raw-log/screenshot pointers are excluded; factual result fields are unchanged."
+  }
+}

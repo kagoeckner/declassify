@@ -1,0 +1,9 @@
+[Unit]
+Description=Check Declassify certificate identity, key, trust and expiry margin
+After=docker.service declassify-metadata-firewall.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/declassify/host_operations.py check --apply
+User=root
+Group=root

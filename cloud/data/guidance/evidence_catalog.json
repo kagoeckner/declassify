@@ -1,5 +1,5 @@
 {
-  "catalog_version": "2026.12.06",
+  "catalog_version": "2026.12.12",
   "notice": "Local immutable source copies and exact short quotations. Local integrity checks do not establish current legal applicability, reviewer authority, or approval. Synthetic material is not official guidance.",
   "sources": [
     {
@@ -99,35 +99,50 @@
       "version_label": "Change 3, February 8, 2022"
     },
     {
-      "id": "DOD-SYNTHETIC-ANALYST-GUIDE-1.0",
-      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
-      "filename": "dod_synthetic_declassification_analyst_desk_guide.html",
-      "effective_date": "2026-08-09",
-      "role": "Concrete analyst workflow, decision, routing, redaction, and quality-control training",
+      "id": "IC-SYNTHETIC-ANALYST-GUIDE-1.1",
+      "title": "Historical Declassification Analyst Desk Guide — Synthetic Training Aid",
+      "filename": "ic_synthetic_declassification_analyst_desk_guide_2026-12-12.html",
+      "effective_date": "2026-12-12",
+      "role": "Current fictional IC-record exercise workflow; originating-agency scope, public references and no operational approval",
       "local": true,
       "synthetic": true,
-      "sha256": "e82f895fa4cabb446cd29c58a6127a737bd6ab5c47061692bd6f9f7160baf8db",
-      "bytes": 10510,
+      "sha256": "09ac5782093a71eebe00156697d49af564d59c6d44c68416b6f2714c733c1db9",
+      "bytes": 25923,
       "media_type": "text/html",
       "source_url": null,
       "kind": "synthetic_aid",
-      "version_label": "Synthetic demonstration aid 1.0, August 9, 2026"
+      "version_label": "Training revision, December 12, 2026"
+    },
+    {
+      "id": "DOD-SYNTHETIC-ANALYST-GUIDE-1.0",
+      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
+      "filename": "dod_synthetic_declassification_analyst_desk_guide.html",
+      "effective_date": "2026-12-10",
+      "role": "Synthetic initial-review workflow, legal-track and deadline training; no operational approval",
+      "local": true,
+      "synthetic": true,
+      "sha256": "db3c9e352e632b17806afbfc5f4476458a6842f8c7dace35aace9b15e1d765d6",
+      "bytes": 25395,
+      "media_type": "text/html",
+      "source_url": null,
+      "kind": "synthetic_aid",
+      "version_label": "Prior training revision, December 10, 2026 — retained for historical citations"
     }
   ],
   "passages": [
     {
       "id": "syn-release",
-      "source_id": "DOD-SYNTHETIC-ANALYST-GUIDE-1.0",
+      "source_id": "IC-SYNTHETIC-ANALYST-GUIDE-1.1",
       "title": "Declassify without redactions",
       "section": "Section 2: Analyst recommendation options",
       "pdf_page": null,
       "document_page": null,
       "anchor": "decisions",
-      "text": "No reviewed element matches a current continued-classification instruction and no passage-level access restriction has been identified."
+      "text": "No reviewed element matches an applicable continued-classification instruction."
     },
     {
       "id": "syn-redaction",
-      "source_id": "DOD-SYNTHETIC-ANALYST-GUIDE-1.0",
+      "source_id": "IC-SYNTHETIC-ANALYST-GUIDE-1.1",
       "title": "Minimum necessary candidate redactions",
       "section": "Section 5: Minimum-necessary candidate redactions",
       "pdf_page": null,
@@ -137,27 +152,27 @@
     },
     {
       "id": "syn-retention",
-      "source_id": "DOD-SYNTHETIC-ANALYST-GUIDE-1.0",
+      "source_id": "IC-SYNTHETIC-ANALYST-GUIDE-1.1",
       "title": "Continued-classification evidence",
       "section": "Section 2: Analyst recommendation options",
       "pdf_page": null,
       "document_page": null,
       "anchor": "decisions",
-      "text": "A current guide entry and specific present-day national-security harm support continued classification of the document."
+      "text": "Specific information still meets classification standards and its duration is lawfully supported."
     },
     {
       "id": "syn-specialist",
-      "source_id": "DOD-SYNTHETIC-ANALYST-GUIDE-1.0",
+      "source_id": "IC-SYNTHETIC-ANALYST-GUIDE-1.1",
       "title": "Specialist authority boundary",
       "section": "Section 2: Analyst recommendation options",
       "pdf_page": null,
       "document_page": null,
       "anchor": "decisions",
-      "text": "The record contains RD/FRD, SCI, SAP, COMSEC/cryptologic, foreign disclosure, nuclear, or another control outside the analyst’s delegated authority."
+      "text": "An unresolved source, annex, equity or authority question requires a designated originating-office reviewer, or a control falls outside the analyst's assigned scope."
     },
     {
       "id": "syn-missing-info",
-      "source_id": "DOD-SYNTHETIC-ANALYST-GUIDE-1.0",
+      "source_id": "IC-SYNTHETIC-ANALYST-GUIDE-1.1",
       "title": "Missing or contradictory context",
       "section": "Section 2: Analyst recommendation options",
       "pdf_page": null,
@@ -167,33 +182,33 @@
     },
     {
       "id": "syn-authority",
-      "source_id": "DOD-SYNTHETIC-ANALYST-GUIDE-1.0",
+      "source_id": "IC-SYNTHETIC-ANALYST-GUIDE-1.1",
       "title": "Controlling guidance must be identified",
       "section": "Section 1: Initial-review workflow",
       "pdf_page": null,
       "document_page": null,
       "anchor": "workflow",
-      "text": "Apply the current authenticated DoD Component guide for the subject. Treat this synthetic desk guide and software output as demonstration aids only."
+      "text": "Apply the current authenticated originating-agency or component guidance for the subject. Treat this synthetic desk guide and software output as demonstration aids only."
     },
     {
       "id": "syn-equities",
-      "source_id": "DOD-SYNTHETIC-ANALYST-GUIDE-1.0",
+      "source_id": "IC-SYNTHETIC-ANALYST-GUIDE-1.1",
       "title": "Preserve every tagged external equity",
       "section": "Section 3: External equities and special controls",
       "pdf_page": null,
       "document_page": null,
       "anchor": "equities",
-      "text": "Multiple agencies: route to all tagged holders. One agency’s response does not resolve another agency’s equity."
+      "text": "One agency's response does not resolve another agency's equity."
     },
     {
       "id": "syn-redaction-limit",
-      "source_id": "DOD-SYNTHETIC-ANALYST-GUIDE-1.0",
+      "source_id": "IC-SYNTHETIC-ANALYST-GUIDE-1.1",
       "title": "Annotations do not sanitize a PDF",
       "section": "Section 5: Minimum-necessary candidate redactions",
       "pdf_page": null,
       "document_page": null,
       "anchor": "redaction",
-      "text": "Treat the prototype’s black bars as annotations only. They do not sanitize the source file or remove hidden PDF text."
+      "text": "Treat the prototype's black bars as annotations only. They do not sanitize the source file or remove hidden PDF text."
     },
     {
       "id": "official-age",

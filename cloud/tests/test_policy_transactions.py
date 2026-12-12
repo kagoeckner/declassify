@@ -25,7 +25,8 @@ def policy_case(tmp_path):
         conn.execute("UPDATE users SET role = 'supervisor' WHERE id = ?", (supervisor["id"],))
     tokens = {user["id"]: db.create_session(user["id"], path)[0] for user in (admin, analyst, other, supervisor)}
     db.insert_document({"id": "CASE", "body": "Synthetic text for span validation.",
-                        "document_date": f"{datetime.now(UTC).year - 25}-01-01", "classification": "SECRET"}, path=path)
+                        "document_date": f"{datetime.now(UTC).year - 25}-01-01", "classification": "SECRET",
+                        "permanent_historical_value": True}, path=path)
     db.save_recommendation("CASE", {"findings": [{"finding_id": "F-1"}, {"rule_id": "F-2"}, {"id": "F-3"}, {"title": "Fourth finding"}]}, path=path)
     db.assign_document("CASE", analyst["id"], admin["id"], tokens[admin["id"]], path=path)
     return SimpleNamespace(path=path, admin=admin, analyst=analyst, other=other, supervisor=supervisor, tokens=tokens)

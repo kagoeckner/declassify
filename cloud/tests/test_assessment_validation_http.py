@@ -92,6 +92,7 @@ def workspace(tmp_path, monkeypatch):
         db.insert_document({
             "id": document_id, "title": f"Training {document_id}", "body": source,
             "document_date": f"{datetime.now(UTC).year - 25}-01-01",
+            "classification": "SECRET", "permanent_historical_value": True,
             "source_type": "synthetic", "synthetic": True,
         })
         result = evaluate_document(db.get_document(document_id)).to_dict()

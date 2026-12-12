@@ -1,27 +1,29 @@
 {% extends "base.html" %}
-{% block title %}Audit verification · declassify{% endblock %}
+{% block title %}Account and document activity · declassify{% endblock %}
 {% block content %}
 <div class="page-heading split-heading">
-  <div><div class="eyebrow">Accountability layer</div><h1>Tamper-evident audit ledger</h1><p>Each event commits to the complete prior event hash, producing a locally verifiable chain.</p></div>
+  <div><div class="eyebrow">Administrator · audit activity</div><h1>Review account and document activity</h1><p>Find who changed access, assigned a document or recorded a recommendation. Search recent events and open a document to follow up.</p></div>
   <div class="integrity {{ 'valid' if verification.valid else 'invalid' }}"><span>{{ '✓' if verification.valid else '!' }}</span><div><strong>{{ 'Whole chain verified' if verification.valid else 'Integrity failure' }}</strong><small>{{ verification.events }} events · head {{ verification.head[:12] if verification.head else 'unavailable' }}…</small></div></div>
 </div>
 
 <section class="panel audit-verification-note" aria-labelledby="audit-verification-title">
-  <h2 id="audit-verification-title">Whole-chain verification</h2>
-  <p>The verification above checks all {{ audit_total_count|default(verification.events) }} events retained here, independently of the search and pages below. Local verification does not establish completeness without a separately protected checkpoint.</p>
+  <h2 id="audit-verification-title">Recorded history check</h2>
+  <p>The verification above checks all {{ audit_total_count|default(verification.events) }} events retained here, independently of the search and pages below.</p>
+  <details class="audit-integrity-details"><summary>How the integrity check works and what it proves</summary><p>Each event commits to the complete prior event hash, producing a locally verifiable chain. Local verification does not establish completeness without a separately protected checkpoint.</p></details>
 </section>
 
 <section class="panel" aria-labelledby="audit-events-title">
-  <div class="panel-header"><div><div class="eyebrow">Recent-event browser</div><h2 id="audit-events-title">Search the latest 500 events</h2></div></div>
-  <form method="get" action="/audit" class="filter-bar audit-filter" role="search">
-    <label class="search-field" for="audit-query">Find an audit event<input id="audit-query" type="search" name="q" value="{{ audit_query|default('') }}" placeholder="Event, actor, case ID or details"></label>
+  <div class="panel-header"><div><div class="eyebrow">Recent activity</div><h2 id="audit-events-title" tabindex="-1">Search the latest 500 events</h2></div></div>
+  <form method="get" action="/audit#audit-events-title" class="filter-bar audit-filter" role="search">
+    <label class="search-field" for="audit-query">Find an audit event<input id="audit-query" type="search" name="q" maxlength="200" value="{{ audit_query|default('') }}" placeholder="Event, account username, document ID or details"></label>
     <button class="button secondary" type="submit">Search events</button>
     {% if audit_query|default('') %}<a class="button secondary" href="/audit">Clear search</a>{% endif %}
   </form>
   <p class="audit-scope" id="audit-scope">{{ audit_filtered_count|default(events|length) }} matching events within the latest {{ audit_recent_count|default(events|length) }} retained events (up to 500). Showing {{ events|length }} on this page. {{ audit_total_count|default(verification.events) }} events exist in the full local chain.</p>
-  <div class="table-wrap"><table class="audit-table" aria-describedby="audit-scope"><thead><tr><th>Seq.</th><th>Time / actor</th><th>Event</th><th>Object</th><th>Previous → event hash</th></tr></thead><tbody>
-  {% for event in events %}<tr><td>{{ event.sequence }}</td><td>{{ event.timestamp }}<small>{{ event.actor }}</small></td><td><strong>{{ event.event_type|replace('_',' ')|title }}</strong><small>{{ event.details }}</small></td><td>{{ event.object_type }}<small>{{ event.object_id }}</small></td><td><code>{{ event.previous_hash[:12] }}… → {{ event.event_hash[:12] }}…</code></td></tr>
-  {% else %}<tr><td colspan="5" class="empty-state audit-empty-state">{% if audit_query|default('') %}No events match this search within the latest 500 events. <a href="/audit">Clear search</a> to browse recent events.{% else %}No audit events are available in this recent-event window.{% endif %}</td></tr>{% endfor %}
+  <p class="audit-table-help" id="audit-table-help">On a narrow screen, scroll the results sideways. Open a document link to follow up, or expand an event's details to inspect the recorded evidence and hashes.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Audit activity results" aria-describedby="audit-scope audit-table-help"><table class="audit-table" aria-describedby="audit-scope"><thead><tr><th>Time / account</th><th>Activity</th><th>Document / account</th><th>Recorded evidence</th></tr></thead><tbody>
+  {% for event in events %}<tr><td><time datetime="{{ event.timestamp }}">{{ event.timestamp|utc_timestamp }}</time><strong>{{ event.actor_display|default(event.actor) }}</strong>{% if event.actor_display|default(event.actor) != event.actor %}<small>{{ event.actor }}</small>{% endif %}</td><td><strong>{{ event.activity_title|default(event.event_type|replace('_',' ')|title) }}</strong>{% if event.activity_summary|default('') %}<p class="audit-activity-summary">{{ event.activity_summary }}</p>{% endif %}</td><td>{% if event.case_url|default(none) %}<a href="{{ event.case_url }}">{{ event.object_display|default(event.object_id) }}</a><small>Open document</small>{% else %}<strong>{{ event.object_display|default(event.object_id) }}</strong><small>{{ event.object_type|replace('_', ' ')|title }}</small>{% endif %}</td><td><details class="audit-event-details"><summary>Event {{ event.sequence }} details</summary><p><strong>Stored event:</strong> <code>{{ event.event_type }}</code></p><dl><dt>Previous hash</dt><dd><code>{{ event.previous_hash }}</code></dd><dt>Event hash</dt><dd><code>{{ event.event_hash }}</code></dd></dl><pre>{{ event.details|tojson(indent=2) }}</pre></details></td></tr>
+  {% else %}<tr><td colspan="4" class="empty-state audit-empty-state">{% if audit_query|default('') %}No events match this search within the latest 500 events. <a href="/audit">Clear search</a> to browse recent events.{% else %}No audit events are available in this recent-event window.{% endif %}</td></tr>{% endfor %}
   </tbody></table></div>
   <nav class="audit-pagination" id="audit-pagination" aria-label="Audit event pages">
     {% if audit_previous_url|default('') %}<a class="button secondary small" href="{{ audit_previous_url }}" rel="prev">← Previous page</a>{% else %}<span class="pagination-disabled" aria-disabled="true">← Previous page</span>{% endif %}

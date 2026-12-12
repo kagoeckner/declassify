@@ -94,6 +94,8 @@ def workspace(tmp_path, monkeypatch):
         conn.execute("UPDATE users SET role='supervisor' WHERE id=?", (supervisor["id"],))
     db.insert_document({"id": "SAVED-A", "title": "Synthetic candidate annotation record", "body": SOURCE,
                         "document_date": f"{datetime.now(UTC).year - 25}-01-01",
+                        "classification": "SECRET", "original_classification": "SECRET",
+                        "permanent_historical_value": True, "equity_review_complete": True,
                         "source_type": "synthetic", "synthetic": True})
     db.save_recommendation("SAVED-A", evaluate_document(db.get_document("SAVED-A")).to_dict())
     db.assign_document("SAVED-A", analyst["id"], admin["id"], db.create_session(admin["id"])[0])

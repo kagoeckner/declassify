@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "test_execution": "Direct final pytest command, separate from non-test checker",
+  "regression_summary": "1344 passed, 1 skipped, 1 warning, 12 subtests passed in 325.36s",
+  "non_test_checks_passed": [
+    "syntax",
+    "dependency_locks",
+    "installed_versions",
+    "deployment_configuration",
+    "bundled_manifests",
+    "secret_patterns",
+    "installed_compatibility",
+    "current_corpus_acceptance",
+    "python_advisories"
+  ],
+  "raw_nontest_checker_exit": 2,
+  "raw_nontest_scope": "Tests intentionally skipped here; linked direct full-suite log supplies them. Image/OS certification excluded.",
+  "earlier_interrupted_checker": "V4 exited143 before report; retained as incomplete, not a pass.",
+  "model_dependency_scope": "Known matches retained; actual source-bound runtime guard passed separately, model image not advisory-free.",
+  "_curation": {
+    "source_sha256": "2a64d1f1def05e099405ceba32a0e78c7ab6c36aca92dd91da911cda597ed3c9",
+    "omitted_fields": [
+      "test_log",
+      "non_test_log"
+    ],
+    "reason": "Private filesystem/raw-log/screenshot pointers are excluded; factual result fields are unchanged."
+  }
+}

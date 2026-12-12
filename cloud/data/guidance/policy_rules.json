@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "version": "2026.12.06",
-  "profile_version": "2026.12.06",
+  "version": "2026.12.11",
+  "profile_version": "2026.12.11",
   "profile": {
     "id": "PUBLIC-DEMO-DECLASS-SCREEN-2026-07",
-    "version": "2026.12.06",
+    "version": "2026.12.11",
     "name": "Public-source declassification decision-support profile",
-    "effective_date": "2026-07-09",
+    "effective_date": "2026-12-11",
     "is_authorized_declassification_guide": false,
     "handling_notice": "UNCLASSIFIED // SYNTHETIC TRAINING DATA ONLY",
     "purpose": "Deterministic triage and referral screening for a demonstration system using public authorities. It is not an ISCAP-approved agency declassification guide and cannot authorize declassification, continued classification, withholding, or public release.",
@@ -14,7 +14,7 @@
       "authorized and trained agency declassification reviewer",
       "originating or equity-holding agency reviewer when a referral is required",
       "separate access/release reviewer",
-      "Department of Energy reviewer for RD or FRD"
+      "Authorized DOE reviewer for RD/TFNI, joint DOE/DoD process for FRD, and applicable special-control authorities"
     ]
   },
   "constants": {
@@ -25,7 +25,10 @@
       "AUTOMATIC",
       "SYSTEMATIC",
       "MANDATORY_DECLASSIFICATION_REVIEW",
-      "FOIA"
+      "FOIA",
+      "SPECIALIST",
+      "STATUS_VERIFICATION",
+      "RELEASE"
     ],
     "classified_levels": [
       "CONFIDENTIAL",
@@ -41,7 +44,9 @@
       "RD",
       "RESTRICTED DATA",
       "FRD",
-      "FORMERLY RESTRICTED DATA"
+      "FORMERLY RESTRICTED DATA",
+      "TFNI",
+      "TRANSCLASSIFIED FOREIGN NUCLEAR INFORMATION"
     ]
   },
   "sources": {
@@ -52,7 +57,7 @@
       "section": "Enclosure 5, section 12: Automatic Declassification"
     },
     "declassification_guide_limits": {
-      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
+      "title": "DoD Historical Declassification Analyst Desk Guide \u2014 Synthetic Demonstration Aid",
       "uri": "/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html",
       "page": "HTML",
       "section": "Sections 1, 2, and 6: workflow, analyst options, and quality control"
@@ -70,7 +75,7 @@
       "section": "Enclosure 5, paragraph 12.e: Exclusion of RD and FRD"
     },
     "other_agency_referral": {
-      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
+      "title": "DoD Historical Declassification Analyst Desk Guide \u2014 Synthetic Demonstration Aid",
       "uri": "/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html",
       "page": "HTML",
       "section": "Section 3: External equities and special controls"
@@ -94,28 +99,28 @@
       "id": "AUTO-OTHER-EQUITY",
       "priority": 300,
       "kind": "referral_gate",
-      "description": "Other-agency information that may fall under an approved exemption is routed to the equity-holding agency before automatic declassification.",
+      "description": "Other-agency tags identify potential coordination only. Verify the actual information/equity, current ISOO 2026-04 agency and age-band eligibility, applicable approved guide/waiver and lawful referral timing. Tags do not establish approval, an executed referral or an automatic-declassification postponement.",
       "source": "other_agency_referral"
     },
     {
       "id": "ATOMIC-RD-FRD-EXCLUDE",
       "priority": 100,
       "kind": "specialist_gate",
-      "description": "RD and FRD are excluded from automatic declassification until the Department of Energy properly removes the designation.",
+      "description": "RD, FRD and TFNI are excluded from ordinary automatic declassification. Removal or declassification requires the applicable statutory authority, including the joint DOE/DoD process for FRD.",
       "source": "rd_frd_exclusion"
     },
     {
       "id": "ATOMIC-RD-FRD-REFER",
       "priority": 101,
       "kind": "specialist_referral",
-      "description": "Marked or potentially unmarked RD or FRD is routed to the Department of Energy through the applicable authorized channel.",
+      "description": "Marked or potentially unmarked nuclear information must enter the authorized DOE or joint DOE/DoD specialist process; a passage blackout cannot clear the designation.",
       "source": "rd_frd_referral"
     },
     {
       "id": "GUIDE-AUTHORIZED-REVIEWER",
       "priority": 400,
       "kind": "human_authority_gate",
-      "description": "This record cites a guide exemption. Check whether releasing the identified information today could still harm national security. If it could, recommend retaining classification and explain the specific harm.",
+      "description": "A cited guide code is not an approved exemption by itself. Verify specific information, applicable current authority, approval, age band and next date/event; identify current harm without inventing a classification extension.",
       "source": "declassification_guide_limits"
     },
     {

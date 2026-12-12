@@ -1,0 +1,14 @@
+[Unit]
+Description=Prepare reviewed Declassify container metadata-denial rules
+Before=docker.service declassify-core.service declassify-model.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /usr/local/lib/declassify/host_operations.py metadata-prepare --apply
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target

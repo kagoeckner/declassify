@@ -1,18 +1,49 @@
-    {% set suggested_disposition = disposition_scores|max(attribute='score') %}
+    {% set ai = ai_review|default({}) %}
     <section class="panel decision-summary">
-      <div class="eyebrow">Rule-based suggested disposition</div>
-      <div class="recommendation-title"><h2>{{ suggested_disposition.label }}</h2><span class="tag">Advisory</span></div>
-      <p>{{ suggested_disposition.rationale }}</p>
-      <div class="logic-path detailed-reasoning"><strong>Why the system suggests this</strong>
+      <div class="eyebrow">AI suggested disposition</div>
+      {% if ai.status|default('') == 'available' %}
+      <div class="recommendation-title"><h2>{{ ai.label }}</h2><span class="tag">For analyst review</span></div>
+      <p>{{ ai.rationale }}</p>
+      <p class="muted">Saved initial recommendation for this document. Analyst verification and authorized review are required.</p>
+      <section class="review-checks" aria-label="Evidence supporting the AI suggestion">
+        <h3>Passages considered</h3>
+        {% for evidence in ai.record_evidence %}
+        <blockquote class="supporting-quote">{{ evidence.quote }}</blockquote>
+        {% if evidence.source_page %}<small>{{ 'Training review packet' if evidence.source_role|default('') == 'review_packet' else 'Historical source' }} · page {{ evidence.source_page }}</small>{% endif %}
+        {% endfor %}
+      </section>
+      {% if ai.redaction_candidates %}
+      <section class="review-checks" aria-label="AI candidate passages for redaction review">
+        <h3>Candidate passages for review</h3>
+        {% for candidate in ai.redaction_candidates %}<blockquote class="supporting-quote">{{ candidate.quote }}</blockquote><p>{{ candidate.reason }}</p>{% endfor %}
+        <p class="muted">These passages have not been blacked out or approved for withholding.</p>
+      </section>
+      {% endif %}
+      <section class="review-checks" aria-label="AI review follow-up">
+        <h3>Required follow-up</h3>
+        <ul>{% for check in ai.required_checks %}<li>{{ check }}</li>{% endfor %}</ul>
+      </section>
+      {% if ai.authority_references %}
+      <details><summary>Public authorities used in the AI review</summary>
+        {% for citation in ai.authority_references %}<p><a href="{{ citation.url }}" target="_blank" rel="noopener noreferrer">{{ citation.title }}</a> · {{ citation.section }}</p><p>{{ citation.application }}</p>{% endfor %}
+      </details>
+      {% endif %}
+      <details><summary>About this AI suggestion</summary><p>This saved AI review is separate from live chat. It covers the source passages and review metadata recorded for this document.</p><p>Reviewed {{ ai.reviewed_at_utc|utc_timestamp }}. Verify the recommendation against the complete record and applicable guidance.</p></details>
+      {% else %}
+      <div class="recommendation-title"><h2>No verified AI suggestion available</h2><span class="tag">Review required</span></div>
+      <p>This document does not have a saved AI review that matches its current source and review metadata.</p>
+      {% for warning in ai.validation_warnings|default([]) %}<p class="muted">{{ warning|replace('ChatGPT', 'AI') }}</p>{% endfor %}
+      {% endif %}
+      <div class="logic-path detailed-reasoning"><strong>Separate process and authority checks</strong>
         <article class="reasoning-step"><span>1</span><div><h3>{{ security_review.headline }}</h3><p>{{ security_review.explanation }}</p></div></article>
-        {% if security_review.concerns %}<article class="reasoning-step"><span>2</span><div><h3>Potentially sensitive subjects found</h3><ul>{% for concern in security_review.concerns %}<li><strong>{{ concern.label }}:</strong> {{ concern.impact }}</li>{% endfor %}</ul></div></article>{% endif %}
+        {% if security_review.concerns %}<article class="reasoning-step"><span>2</span><div><h3>Subjects to examine</h3><ul>{% for concern in security_review.concerns %}<li><strong>{{ concern.label }}:</strong> {{ concern.impact }}</li>{% endfor %}</ul></div></article>{% endif %}
         <article class="reasoning-step"><span>{{ 3 if security_review.concerns else 2 }}</span><div><h3>What the analyst should verify</h3><p>{{ security_review.action }}</p><small>Use the cited guidance when recording the final rationale.</small></div></article>
       </div>
       <section class="review-checks" aria-label="What still needs checking">
-        <h3>What still needs checking</h3>
+        <h3>Deterministic process checks</h3>
         <ul>
           {% for check in review_checks|default([]) %}<li>{{ check.text }}</li>
-          {% else %}<li>Confirm that the record metadata and applicable guidance support your rationale before submitting.</li>{% endfor %}
+          {% else %}<li>Confirm that the document metadata and applicable guidance support your rationale before submitting.</li>{% endfor %}
         </ul>
         <p class="muted">Rule matches identify points to review. They do not measure certainty or authorize release.</p>
       </section>
@@ -36,15 +67,20 @@
             {% if citation.quote %}<blockquote class="supporting-quote">{{ citation.quote }}</blockquote>{% endif %}
             {% if citation.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] %}<small>Synthetic training aid</small>{% endif %}
             <div class="source-actions">
+              {% if citation.public_reference|default(false) %}
+              <a href="{{ citation.external_url }}" target="_blank" rel="noopener noreferrer">Open official public reference ↗</a>
+              {% else %}
               {% set citation_reader = citation.app_reader_url|default(citation.reader_url, true) %}
               {% if citation_reader %}<a href="{{ citation_reader|reader_page_url(citation.pdf_page|default(none)) }}" target="_blank" rel="noopener">{{ 'Analyst Guide' if citation.kind in ['synthetic_aid', 'synthetic_training_aid', 'synthetic'] else 'Read publication' }}{% if citation.pdf_page %} · PDF page {{ citation.pdf_page }}{% endif %}</a>{% endif %}
               {% if citation.pdf_url %}<a href="{{ citation.pdf_url }}" download>Download original PDF</a>{% endif %}
+              {% endif %}
             </div>
+            {% if citation.public_reference|default(false) %}<small>{{ citation.authority_notice }}</small>{% endif %}
             {% for warning in citation.warnings|default([]) %}<small>{{ warning }}</small>{% endfor %}
           </div>
           {% else %}<p class="muted">A source link is unavailable for this finding. Check the policy guidance before relying on it.</p>{% endfor %}
           {% for warning in finding.warnings %}<small>{{ warning }}</small>{% endfor %}
         </article>
-        {% else %}<p class="muted">No linked findings are available for this record. Consult the guidance library and record any unresolved questions.</p>{% endfor %}
+        {% else %}<p class="muted">No linked findings are available for this document. Consult the guidance library and record any unresolved questions.</p>{% endfor %}
       </section>
     </section>

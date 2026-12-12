@@ -2,11 +2,11 @@
   "schema_version": "1.0.0",
   "authorization": {
     "id": "DOD-SYNTHETIC-EQUITY-ROUTING-1.0",
-    "name": "DoD Synthetic External-Equity Routing Training Profile",
-    "waiver_date": "2026-08-09",
-    "published_by_isoo": null,
-    "version": "2026.07.09",
-    "decision_scope": "Whether another department or agency should refer identified Department of State equity for review. This waiver is not authority for the software to declassify or release a record.",
+    "name": "Public State referral-waiver screening profile (training implementation)",
+    "waiver_date": "2026-06-08",
+    "published_by_isoo": "2026-07-09",
+    "version": "2026.12.10",
+    "decision_scope": "Conservative screening of State-equity referrals under the June 8, 2026 public waiver and ISOO Notice 2026-03; it does not delegate declassification or release authority.",
     "exception_precedence": [
       "A record already declassified in full by proper authority does not need a new State referral.",
       "A content category identifying an external equity routes the case automatically after the analyst records a substantive recommendation.",
@@ -19,28 +19,28 @@
   },
   "sources": {
     "attachment_page_1": {
-      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
-      "uri": "/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html",
-      "page": "HTML",
-      "section": "Section 3: External equities and special controls"
+      "title": "Department of State Declassification Referral Waiver, June 8, 2026",
+      "uri": "https://www.archives.gov/files/isoo/notices/department-of-state-2026-declassification-referral-waiver-508.pdf",
+      "page": "1",
+      "section": "REFER categories and scope"
     },
     "attachment_page_2": {
-      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
-      "uri": "/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html",
-      "page": "HTML",
-      "section": "Sections 2 and 3: analyst recommendations and automatic routing"
+      "title": "Department of State Declassification Referral Waiver, June 8, 2026",
+      "uri": "https://www.archives.gov/files/isoo/notices/department-of-state-2026-declassification-referral-waiver-508.pdf",
+      "page": "2",
+      "section": "Exceptions, DO NOT REFER examples and due diligence"
     },
     "isoo_notice_page_1": {
-      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
-      "uri": "/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html",
-      "page": "HTML",
-      "section": "Authority boundary and section 1"
+      "title": "ISOO Notice 2026-03: Department of State Declassification Referral Waiver",
+      "uri": "https://www.archives.gov/files/isoo/notices/isoo-notice-2026-03-department-of-state-referral-waiver-508.pdf",
+      "page": "1",
+      "section": "Purpose and guidance; waiver does not itself release a record"
     },
     "isoo_notice_page_2": {
-      "title": "DoD Historical Declassification Analyst Desk Guide — Synthetic Demonstration Aid",
-      "uri": "/guidance/files/dod_synthetic_declassification_analyst_desk_guide.html",
-      "page": "HTML",
-      "section": "Section 6: Quality-control checklist"
+      "title": "ISOO Notice 2026-03: Department of State Declassification Referral Waiver",
+      "uri": "https://www.archives.gov/files/isoo/notices/isoo-notice-2026-03-department-of-state-referral-waiver-508.pdf",
+      "page": "2",
+      "section": "Purpose and guidance; waiver does not itself release a record"
     }
   },
   "state": {

@@ -241,7 +241,7 @@ def test_two_previews_do_not_reserve_and_losing_claim_never_redisplays_source(wo
     asyncio.run(scenario())
 
 
-@pytest.mark.parametrize("state", ["assigned_other", "not_new", "assessment_history", "decision_history", "timestamp", "invalid_day", "old_cohort", "missing"])
+@pytest.mark.parametrize("state", ["assigned_other", "not_new", "assessment_history", "decision_history", "timestamp", "invalid_day", "future_date", "missing"])
 def test_preview_requires_current_unassigned_new_strict_date_without_history(workspace, state):
     year = datetime.now(UTC).year - 25
     with db.connection() as conn:
@@ -255,8 +255,8 @@ def test_preview_requires_current_unassigned_new_strict_date_without_history(wor
         elif state == "decision_history":
             conn.execute("INSERT INTO decisions (document_id,user_id,action,rationale,disposition,created_at) VALUES (?,?,?,?,?,?)",
                          ("PREVIEW-TARGET", workspace.alpha["id"], "human_review", "Synthetic prior decision.", "final_candidate", db.utc_now()))
-        elif state in {"timestamp", "invalid_day", "old_cohort"}:
-            value = f"{year}-01-02T12:00:00" if state == "timestamp" else f"{year}-02-30" if state == "invalid_day" else f"{year - 1}-01-02"
+        elif state in {"timestamp", "invalid_day", "future_date"}:
+            value = f"{year}-01-02T12:00:00" if state == "timestamp" else f"{year}-02-30" if state == "invalid_day" else f"{datetime.now(UTC).year + 1}-01-02"
             conn.execute("UPDATE documents SET document_date=? WHERE id='PREVIEW-TARGET'", (value,))
     async def scenario():
         async with browser() as client:

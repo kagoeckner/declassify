@@ -81,7 +81,8 @@
       },
       "logging": {
         "driver": "local"
-      }
+      },
+      "restart": "on-failure"
     },
     "app": {
       "image": "${DECLASSIFY_APP_IMAGE:?Set verified immutable local app image ID}",
@@ -106,7 +107,9 @@
         "AEGIS_VLLM_MODEL": "Qwen/Qwen2.5-0.5B-Instruct",
         "AEGIS_VLLM_MODEL_REVISION": "7ae557604adf67be50417f59c2c2f167def9a775",
         "AEGIS_VLLM_TIMEOUT_SECONDS": "120",
-        "PYTHONDONTWRITEBYTECODE": "1"
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "AEGIS_ENABLE_EXPERIMENTAL_GUIDANCE": "${AEGIS_ENABLE_EXPERIMENTAL_GUIDANCE:-false}",
+        "AEGIS_ENABLE_DEMO_RESET": "${AEGIS_ENABLE_DEMO_RESET:-false}"
       },
       "volumes": [
         {
@@ -136,11 +139,6 @@
         },
         "inference": {}
       },
-      "depends_on": {
-        "vllm": {
-          "condition": "service_healthy"
-        }
-      },
       "healthcheck": {
         "test": [
           "CMD",
@@ -154,7 +152,8 @@
       },
       "logging": {
         "driver": "local"
-      }
+      },
+      "restart": "on-failure"
     },
     "vllm": {
       "image": "vllm/vllm-openai-cpu@sha256:b14c3a46a4b08852b32528643e070d57f3731cccb0fa33ef86d4f3b3f8ac36c4",
@@ -273,7 +272,8 @@
           "max-size": "5m",
           "max-file": "2"
         }
-      }
+      },
+      "restart": "on-failure"
     }
   },
   "networks": {

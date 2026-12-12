@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodic certificate/configuration check; no certificate issuance
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=6h
+Unit=declassify-certificate-check.service
+
+[Install]
+WantedBy=timers.target

@@ -5,6 +5,8 @@ from html.parser import HTMLParser
 from types import SimpleNamespace
 from urllib.parse import parse_qs, urlsplit
 import asyncio
+import json
+import re
 
 import httpx
 import pytest
@@ -248,3 +250,56 @@ def test_expired_workspace_can_reauthenticate_without_weakening_submit_csrf(work
                                           ("broken", "Time unavailable")])
 def test_readable_timestamp_labels_have_an_explicit_accurate_timezone(raw, expected):
     assert main._utc_timestamp(raw) == expected
+
+
+def test_case_navigation_distinguishes_pending_work_from_assigned_history(workspace):
+    with db.connection() as conn:
+        row = conn.execute("SELECT metadata_json FROM documents WHERE id='JOURNEY-2'").fetchone()
+        metadata = {**json.loads(row[0]), "archived_training_edition": True, "corpus_active": False}
+        conn.execute("UPDATE documents SET metadata_json=?, status='archived_training' WHERE id='JOURNEY-2'",
+                     (db.canonical_json(metadata),))
+    async def scenario():
+        async with browser() as client:
+            for filters in ({}, {"view": "history", "q": "No matching title"}):
+                response = await client.get("/documents/JOURNEY-1", params=filters)
+                assert response.status_code == 200
+                context = workspace.contexts[-1]
+                assert context["assigned_case_count"] == 3
+                assert context["pending_case_count"] == 1 and context["history_case_count"] == 2
+                assert "1 document awaiting your recommendation" in response.text
+                assert "2 in Document history" in response.text
+                assert "SOURCE-MARKER-JOURNEY-5" not in response.text
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("username", ["journey-analyst", "journey-admin"])
+def test_archived_case_has_active_work_recovery_without_dead_question_instructions(workspace, username):
+    with db.connection() as conn:
+        row = conn.execute("SELECT metadata_json FROM documents WHERE id='JOURNEY-2'").fetchone()
+        metadata = {**json.loads(row[0]), "archived_training_edition": True, "corpus_active": False}
+        conn.execute("UPDATE documents SET metadata_json=?, status='archived_training' WHERE id='JOURNEY-2'",
+                     (db.canonical_json(metadata),))
+    before = db.get_document("JOURNEY-2")
+    async def scenario():
+        async with browser(username) as client:
+            audit = db.verify_audit_chain()
+            response = await client.get("/documents/JOURNEY-2")
+            assert response.status_code == 200 and "SOURCE-MARKER-JOURNEY-2" in response.text
+            support = re.search(r'<p class="case-support-help">(.*?)</p>', response.text, re.S).group(1)
+            assert "Ask about this record" not in support
+            assert "active document inventory" in support
+            if username == "journey-admin":
+                assert 'id="review-ask-link"' not in response.text
+                assert 'id="document-chat-panel"' not in response.text
+                assert '/static/chat.js' not in response.text
+            else:
+                assert any(tag == "a" and attrs.get("href") == "/?view=available#unassigned-cases"
+                           for tag, attrs in Page(response.text).elements)
+                assert 'id="review-ask-link"' in response.text
+                chat = next(attrs for _, attrs in Page(response.text).elements if attrs.get("id") == "document-chat-panel")
+                assert chat["data-chat-url"] == "/api/chat" and chat["data-scope"] == "workspace"
+                assert chat["data-document-id"] == ""  # Archived source is never silently supplied to workspace help.
+            assert 'id="assessment-form"' not in response.text
+            assert db.verify_audit_chain() == audit
+    asyncio.run(scenario())
+    assert db.get_document("JOURNEY-2") == before
