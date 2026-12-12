@@ -1,6 +1,6 @@
 # Dated validation and integration scope
 
-This is curated documentation of the December 12, 2026 source/deployment checks. It is not a new execution of tests or a claim that the later repository integration has been published. Raw logs, credentials, databases, screenshots and recording material remain outside this source tree; selected structured receipts retain their original facts and explicit curation metadata where local pointers were removed.
+This is curated documentation of the December 12, 2026 source/deployment checks, not a new execution of tests. Use [START_HERE](../../../START_HERE.md) for the current course review order and deliverable status. Raw logs, credentials, databases, screenshots and recording material remain outside this source tree; selected structured receipts retain their original facts and explicit curation metadata where local pointers were removed.
 
 ## Deployment and preservation
 
@@ -28,7 +28,7 @@ The complete model Python review queried196 installed distributions and 202 vers
 
 The code-only public-site commit is `31d5d8524fa16a66b479507ccb5fd8c9e44a3008`. [Served hashes](frontend_code_served_hashes.json) match its three files; [17 fresh-browser checks](frontend_code_live.json) passed desktop/mobile routing, seven-reference lazy loading, a delayed-reference race and trusted AWS-login navigation. No login or model request occurred during that frontend check. [Publication metadata](frontend_code_publication.json) contains no recording payload.
 
-The canonical cloud source is under `cloud/` in the existing declassify project, preserving 39 genuine cloud commits and earlier project history. The repository-root integration checkpoint is separate from these earlier receipts; the public repository requires no private instructor invitation. Brightspace submission is not claimed. Video work/publication was canceled by the user; existing materials remain local and no video is included or submitted here. The written assignment's video requirement remains a separate unfulfilled deliverable, not silently marked complete.
+The canonical cloud source is under `cloud/` in the existing declassify project, preserving 39 genuine cloud commits and earlier project history. The [repository history notes](../../../HISTORY.md) identify its integration separately from these earlier receipts. The public repository can be reviewed independently of the parent education workspace. Brightspace submission is not claimed. A narration script and recording plan are now prepared locally; recording/assembly and an accessible finished video remain outstanding. No private video or planning payload is included here.
 
 ## Separate relocation check
 

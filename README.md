@@ -10,6 +10,9 @@ Finding a fact is only part of a review. The reviewer must check its context,
 distinguish advice from evidence and preserve the reasoning behind a recommendation.
 The application supports those steps while leaving the decision with the analyst.
 
+**For course review, begin with [START_HERE.md](START_HERE.md).** It gives the
+reading order for the requirements, implementation, evidence and course materials.
+
 [Project website and demonstration entry](https://kagoeckner.github.io/declassify/)
 · [Application guide](cloud/README.md)
 · [Complete repository contents](REPOSITORY_CONTENTS.md)
@@ -67,7 +70,8 @@ flowchart LR
 ```
 
 GitHub Pages serves the static project website. One AWS EC2 host runs the
-application, private model service and persistent SQLite file. Only the HTTPS proxy exposes an application
+application, private model service and persistent SQLite file. Only the HTTPS
+proxy exposes an application
 endpoint to the public network; FastAPI and vLLM have no published host ports.
 SQLite is an application-owned file on private persistent storage.
 

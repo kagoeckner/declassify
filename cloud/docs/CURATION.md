@@ -1,6 +1,6 @@
 # Source snapshot and evidence curation
 
-This `cloud/` tree is a curated copy of the current cloud application for integration into the existing declassify project. Original source, standalone Git history, local runtime/private state and all user-retained materials remain unchanged outside this tree. The separate repository operation preserves the existing 39 cloud commits and earlier project history; this curation does not create or claim its remote merge identity.
+This `cloud/` tree is the curated cloud application in the canonical declassify project. Original source, standalone Git history, local runtime/private state and all user-retained materials remain unchanged outside this tree. The repository integration preserves the existing 39 cloud commits and earlier project history; [the root history notes](../../HISTORY.md) identify its actual merge and source checkpoints.
 
 ## Included
 
@@ -13,7 +13,7 @@ This `cloud/` tree is a curated copy of the current cloud application for integr
 
 ## Excluded and retained locally
 
-Git metadata, virtual environments, caches, credentials, environment secrets, databases/WAL/SHM files, operator/session/account state, runtime logs, model weights, redundant archives and unselected historical review journals are not part of this source package. No video, audio, subtitle, recording frame, screenshot or raw recording/report payload is included. The user canceled video work/publication; no video is submitted or approval request pending. Original local deliverables were not deleted.
+Git metadata, virtual environments, caches, credentials, environment secrets, databases/WAL/SHM files, operator/session/account state, runtime logs, model weights, redundant archives and unselected historical review journals are not part of this source package. No video, audio, subtitle, recording frame, screenshot or raw recording/report payload is included. The narration script and recording plan remain local; a finished accessible video remains outstanding. Original local deliverables were not deleted.
 
 The original complete course assignment/recordings remain in the education workspace. The requirement map paraphrases the written final without republishing that material. Old preparation and interrupted/failed logs are not relabeled as successful results or silently replaced.
 
@@ -23,11 +23,11 @@ The original complete course assignment/recordings remain in the education works
 
 `model_advisory_triage.json` retains all 37 matched advisory records, categories, ranges, aliases, bases and public URLs, but removes redundant raw upstream payload pointers and the local fixture-log pointer. Its own curation metadata identifies the original source checksum. Vulnerable packages remain installed; no advisory-free image claim is made.
 
-Curated prose replaces obsolete recording/local-only links and old deferred-history wording. It describes the new `cloud/` layout, actual code-only public checkpoint 31d5d8524fa16a66b479507ccb5fd8c9e44a3008 and unknown later integration hash honestly. Source code, tests, source PDFs, dependency locks, deployment and application configuration are not functionally edited.
+Curated prose replaces obsolete recording/local-only links and old deferred-history wording. The original public-site receipts retain their dated checkpoint 31d5d8524fa16a66b479507ccb5fd8c9e44a3008; root Git history records the subsequent integration and publication work. Review indexes and current deliverable-status updates do not alter those receipts. Source code, tests, source PDFs, dependency locks, deployment and application configuration are not functionally edited.
 
 ## Verification
 
-The coordinator's full relocated suite passed 1,344 tests and 12 subtests, with one skip and one warning, in 349.00 seconds; see [the integration result](integration_validation_2026-12-12.json). Raw logs remain local. Local file links are checked without network requests. Active PDF/review and runtime/test/data hashes are compared with the untouched original; the private integration manifest lists every retained file and every source exclusion. These checks do not prove public repository/instructor access, new deployment acceptance, general model quality or completion of the canceled video deliverable.
+The full relocated suite passed 1,344 tests and 12 subtests, with one skip and one warning, in 349.00 seconds; see [the integration result](integration_validation_2026-12-12.json). Raw logs remain local. Local file links are checked without network requests. Active PDF/review and runtime/test/data hashes are compared with the untouched original; the private integration manifest lists every retained file and every source exclusion. These checks do not establish new deployment acceptance, general model quality or completion of the video deliverable.
 
 Original pre-integration raw-log SHA-256 values (files not included):
 

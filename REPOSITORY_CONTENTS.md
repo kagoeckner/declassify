@@ -4,6 +4,11 @@ This repository contains the complete source package for the cloud iteration of
 declassify, together with the earlier public website and both courses' materials.
 Run application commands from `cloud/`; the repository root is the static website.
 
+For an ordered course review, use [`START_HERE.md`](START_HERE.md). This file is
+the complete path inventory. The [source map](cloud/docs/source_map.md) connects
+the main application concepts to code/tests, and the
+[evidence index](cloud/docs/README.md) groups current results and earlier trials.
+
 | Included component | Location |
 | --- | --- |
 | Application routes, database/schema logic, access controls, model adapter, templates and static files | [`cloud/app/`](cloud/app/) |

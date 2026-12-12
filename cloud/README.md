@@ -1,5 +1,9 @@
 # declassify — cloud application
 
+For course review, begin with [START_HERE](../START_HERE.md), the
+[source map](docs/source_map.md) and the [evidence index](docs/README.md).
+This guide contains the application setup and operating instructions.
+
 A records reviewer needs to extract a fact, check its context and record a supported recommendation without losing the source or their reasoning. This student prototype brings those steps into one signed-in workspace using fictional historical records. It supports a concrete review task; it is not an operational intelligence-community system.
 
 Open example `IC-TRN-20261212-001` and ask: **How many transport sorties are reserved for the initial movement, and how many for follow-on support?** The source states **six initial sorties and four follow-on sorties**. The regular user checks the private model's draft against the displayed passage and uses the checked fact in their own rationale. Conversation work is recorded automatically and can be retrieved after another sign-in and an application restart. The model does not make the analyst's decision.
@@ -36,7 +40,7 @@ The active edition has 100 examples: **86 simulated SECRET and 14 simulated TOP 
 | [Customer boundaries](docs/multi_perspective_review_2026-12-12/customer_evaluation_boundaries.md) | What this prototype and limited model observations establish |
 | [Evidence curation](docs/CURATION.md) | Included/excluded material, metadata omissions and original-artifact provenance |
 
-These are dated checks of the identified source/deployment. The coordinator separately verified the curated relocation with 1,344 tests and 12 subtests passed; [the integration result](docs/integration_validation_2026-12-12.json) records its own log checksum. The repository is public, so no private instructor invitation is needed. The coordinator records the published integration/fresh-clone checkpoint separately; Brightspace submission is not asserted. The dated service was `https://44.200.67.246/login`; a stop/start can change its address and certificate. Its recorded stop deadline was December 13, 2026 at 11:59 a.m. Eastern. A timer is not proof that shutdown has happened.
+These are dated checks of the identified source/deployment. The curated relocation separately passed 1,344 tests and 12 subtests; [the integration result](docs/integration_validation_2026-12-12.json) records its own log checksum. The public repository and history are available independently of the parent education workspace; [packaging checks](../docs/repository_package_2026-12-12.json) describe its source/dependency/configuration completeness. Brightspace submission is not asserted. The dated service was `https://44.200.67.246/login`; a stop/start can change its address and certificate. Its scheduled stop was December 13, 2026 at 11:59 a.m. Eastern. A timer is not proof that shutdown has happened.
 
 ## Architecture and request path
 
