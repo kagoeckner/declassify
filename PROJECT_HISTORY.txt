@@ -1,8 +1,8 @@
 DECLASSIFY — PROJECT COMMIT AND PUSH HISTORY
 ============================================================
-Snapshot: 2026-12-12T13:22:13.380883-05:00 (America/New_York)
-Canonical captured HEAD: 6a57478476ebc56c4fa7013afdd7b86f72efac5e
-100 unique relevant commits; 53 in the canonical repository; 17 evidenced push records.
+Snapshot: 2026-12-12T13:38:20.732044-05:00 (America/New_York)
+Canonical captured HEAD: 370ef082dc008b0212a9245ebdeabf8cd3268f6f
+103 unique relevant commits; 55 in the canonical repository; 20 evidenced push records.
 
 READING THIS LOG
 ------------------------------------------------------------
@@ -18,8 +18,8 @@ including the commit that records this log, appear in Git and the next refresh.
 
 SOURCE COVERAGE
 ------------------------------------------------------------
-declassify: 53 selected; 53 shared with canonical; 0 outside that repository main.
-education: 44 selected; 0 shared with canonical; 9 outside that repository main.
+declassify: 55 selected; 55 shared with canonical; 0 outside that repository main.
+education: 45 selected; 0 shared with canonical; 9 outside that repository main.
 document_release_tool: 2 selected; 0 shared with canonical; 0 outside that repository main.
 The canonical history includes all 39 ref-reachable original cloud-application commits; shared SHAs are counted once.
 Additional original cloud records retained only by reflogs: 1; no publication is inferred.
@@ -435,6 +435,24 @@ Repository: declassify
   - Added chronological genuine-commit and evidenced-push history with root/landing-page links, reproducible
     publication sources, and binary Git metadata for PDF, Word, and PowerPoint artifacts.
 
+2026-12-12T13:23:21-05:00  a826d2faaf088c8c8e16d8184360977b0722f32e
+Change: Record cloud publication commit and confirmed push in project history
+Repository: declassify
+  - Extended the chronological history with the actual cloud-material publication commit and its verified
+    successful push window.
+  - Refreshed deduplicated commit metadata, push evidence, source coverage, and the explicit snapshot cutoff
+    while leaving the later ledger-maintenance commit outside that snapshot.
+
+2026-12-12T13:37:28-05:00  370ef082dc008b0212a9245ebdeabf8cd3268f6f
+Change: Complete repository packaging and protect local private files
+Repository: declassify
+  - Added the complete application/dependency/deployment/evidence index and a sanitized audit of
+    source-package completeness, retained history, and publication exclusions.
+  - Documented fresh-host preparation of pinned Python/proxy images and separately pinned optional
+    Playwright/Chromium tooling without changing the deployed runtime.
+  - Expanded ignore rules for private environments, credentials, database sidecars/backups, browser state,
+    and recordings; corrected the current corpus authority-catalogue, completion, and tooling links.
+
 2. ADDITIONAL EDUCATION, EARLIER BETA AND LOCAL TIMELINE
 ============================================================
 2025-05-29T15:38:11-04:00  4371eaddaa8d3b4cca547c8523e023c6c3181e87
@@ -792,6 +810,14 @@ Repository: education
   - Preserved the project overview, cloud instructions, and history entry points in the education
     final-project folder.
 
+2026-12-12T13:24:37-05:00  110c00270a8b5a46bc9b196bb1e40933964930a9
+Change: Link published cloud course materials and refresh project handoff
+Repository: education
+  - Linked the published cloud paper, presentation, and genuine commit/push log from the education
+    final-project overview, with distinct AI504 ethics and CSC510 cloud course descriptions.
+  - Advanced the canonical declassify submodule from the integration checkpoint to a826d2fa and recorded the
+    publication checks, current application-source location, and next-session handoff.
+
 3. PUSH EVIDENCE
 ============================================================
 GitHub PushEvent timestamps are server event times. Update-by-push reflogs
@@ -984,6 +1010,42 @@ Observed operation window: 2026-12-12T13:20:11.038504-05:00 to 2026-12-12T13:20:
     files, plus the sixteen-slide editable PowerPoint/PDF presentation and publication QA records.
   - Added chronological genuine-commit and evidenced-push history with root/landing-page links, reproducible
     publication sources, and binary Git metadata for PDF, Word, and PowerPoint artifacts.
+
+2026-12-12T13:23:26-05:00  declassify refs/heads/main
+Head: a826d2faaf088c8c8e16d8184360977b0722f32e
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Extended the chronological history with the actual cloud-material publication commit and its verified
+    successful push window.
+  - Refreshed deduplicated commit metadata, push evidence, source coverage, and the explicit snapshot cutoff
+    while leaving the later ledger-maintenance commit outside that snapshot.
+
+2026-12-12T13:24:42-05:00  education refs/heads/main
+Head: 110c00270a8b5a46bc9b196bb1e40933964930a9
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Linked the published cloud paper, presentation, and genuine commit/push log from the education final-
+    project overview, with distinct AI504 ethics and CSC510 cloud course descriptions.
+  - Advanced the canonical declassify submodule from the integration checkpoint to a826d2fa and recorded the
+    publication checks, current application-source location, and next-session handoff.
+
+2026-12-12T13:37:32.757126-05:00  declassify refs/heads/main
+Head: 370ef082dc008b0212a9245ebdeabf8cd3268f6f
+Time basis: operator-recorded successful push completion; exact server event instant unavailable
+Evidence: local_update_by_push_reflog, verified_successful_push_receipt.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: verified successful push before/head interval; only project-scoped commits are identified here.
+Observed operation window: 2026-12-12T13:37:31.214479-05:00 to 2026-12-12T13:37:32.757126-05:00.
+  - Added the complete application/dependency/deployment/evidence index and a sanitized audit of source-
+    package completeness, retained history, and publication exclusions.
+  - Documented fresh-host preparation of pinned Python/proxy images and separately pinned optional
+    Playwright/Chromium tooling without changing the deployed runtime.
+  - Expanded ignore rules for private environments, credentials, database sidecars/backups, browser state,
+    and recordings; corrected the current corpus authority-catalogue, completion, and tooling links.
 
 4. COVERAGE AND MAINTENANCE LIMITS
 ============================================================

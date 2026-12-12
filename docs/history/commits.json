@@ -1,5 +1,5 @@
 {
-  "snapshot_at_utc": "2026-12-12T18:22:13.380883+00:00",
+  "snapshot_at_utc": "2026-12-12T18:38:20.732044+00:00",
   "commits": [
     {
       "sha": "4371eaddaa8d3b4cca547c8523e023c6c3181e87",
@@ -38528,6 +38528,177 @@
       "summary_basis": "curated against the actual first-parent diff",
       "nonpublic_path_count_omitted": 0,
       "commit_url": "https://github.com/kagoeckner/declassify/commit/6a57478476ebc56c4fa7013afdd7b86f72efac5e",
+      "diff_basis": "first-parent tree comparison"
+    },
+    {
+      "sha": "a826d2faaf088c8c8e16d8184360977b0722f32e",
+      "committed_at_original": "2026-12-12T13:23:21-05:00",
+      "committed_at_new_york": "2026-12-12T13:23:21-05:00",
+      "subject": "Record cloud publication commit and confirmed push in project history",
+      "display_subject": "Record cloud publication commit and confirmed push in project history",
+      "parents": [
+        "6a57478476ebc56c4fa7013afdd7b86f72efac5e"
+      ],
+      "repositories_seen_in": [
+        "declassify"
+      ],
+      "primary_repository": "declassify",
+      "reflog_only_in": [],
+      "only_retained_by_reflogs": false,
+      "canonical_main_reachable": true,
+      "canonical_origin_main_tracking_reachable": true,
+      "repository_main_reachable": true,
+      "repository_origin_main_tracking_reachable": true,
+      "summary_bullets": [
+        "Extended the chronological history with the actual cloud-material publication commit and its verified successful push window.",
+        "Refreshed deduplicated commit metadata, push evidence, source coverage, and the explicit snapshot cutoff while leaving the later ledger-maintenance commit outside that snapshot."
+      ],
+      "changed_files": [
+        {
+          "path": "PROJECT_HISTORY.txt",
+          "added_lines": 31,
+          "deleted_lines": 6
+        },
+        {
+          "path": "docs/history/commits.json",
+          "added_lines": 222,
+          "deleted_lines": 1
+        },
+        {
+          "path": "docs/history/provenance.json",
+          "added_lines": 18,
+          "deleted_lines": 9
+        },
+        {
+          "path": "docs/history/pushes.json",
+          "added_lines": 38,
+          "deleted_lines": 1
+        }
+      ],
+      "summary_basis": "curated against the actual first-parent diff",
+      "nonpublic_path_count_omitted": 0,
+      "commit_url": "https://github.com/kagoeckner/declassify/commit/a826d2faaf088c8c8e16d8184360977b0722f32e",
+      "diff_basis": "first-parent tree comparison"
+    },
+    {
+      "sha": "110c00270a8b5a46bc9b196bb1e40933964930a9",
+      "committed_at_original": "2026-12-12T13:24:37-05:00",
+      "committed_at_new_york": "2026-12-12T13:24:37-05:00",
+      "subject": "Link published cloud course materials and refresh project handoff",
+      "display_subject": "Link published cloud course materials and refresh project handoff",
+      "parents": [
+        "8da22c5244a349b908355df3d15577e587513478"
+      ],
+      "repositories_seen_in": [
+        "education"
+      ],
+      "primary_repository": "education",
+      "reflog_only_in": [],
+      "only_retained_by_reflogs": false,
+      "canonical_main_reachable": false,
+      "canonical_origin_main_tracking_reachable": false,
+      "repository_main_reachable": true,
+      "repository_origin_main_tracking_reachable": true,
+      "summary_bullets": [
+        "Linked the published cloud paper, presentation, and genuine commit/push log from the education final-project overview, with distinct AI504 ethics and CSC510 cloud course descriptions.",
+        "Advanced the canonical declassify submodule from the integration checkpoint to a826d2fa and recorded the publication checks, current application-source location, and next-session handoff."
+      ],
+      "changed_files": [
+        {
+          "path": "ms_ai_cua/cloud_computing_510/final_project/DEVELOPMENT_NOTES.txt",
+          "added_lines": 39,
+          "deleted_lines": 0
+        },
+        {
+          "path": "ms_ai_cua/cloud_computing_510/final_project/README.md",
+          "added_lines": 7,
+          "deleted_lines": 3
+        },
+        {
+          "path": "ms_ai_cua/cloud_computing_510/final_project/declassify",
+          "added_lines": 1,
+          "deleted_lines": 1
+        },
+        {
+          "path": "ms_ai_cua/cloud_computing_510/final_project/session_1/NEXT_SESSION.txt",
+          "added_lines": 39,
+          "deleted_lines": 0
+        }
+      ],
+      "summary_basis": "curated against the actual first-parent diff",
+      "nonpublic_path_count_omitted": 0,
+      "commit_url": "https://github.com/kagoeckner/education/commit/110c00270a8b5a46bc9b196bb1e40933964930a9",
+      "diff_basis": "first-parent tree comparison"
+    },
+    {
+      "sha": "370ef082dc008b0212a9245ebdeabf8cd3268f6f",
+      "committed_at_original": "2026-12-12T13:37:28-05:00",
+      "committed_at_new_york": "2026-12-12T13:37:28-05:00",
+      "subject": "Complete repository packaging and protect local private files",
+      "display_subject": "Complete repository packaging and protect local private files",
+      "parents": [
+        "a826d2faaf088c8c8e16d8184360977b0722f32e"
+      ],
+      "repositories_seen_in": [
+        "declassify"
+      ],
+      "primary_repository": "declassify",
+      "reflog_only_in": [],
+      "only_retained_by_reflogs": false,
+      "canonical_main_reachable": true,
+      "canonical_origin_main_tracking_reachable": true,
+      "repository_main_reachable": true,
+      "repository_origin_main_tracking_reachable": true,
+      "summary_bullets": [
+        "Added the complete application/dependency/deployment/evidence index and a sanitized audit of source-package completeness, retained history, and publication exclusions.",
+        "Documented fresh-host preparation of pinned Python/proxy images and separately pinned optional Playwright/Chromium tooling without changing the deployed runtime.",
+        "Expanded ignore rules for private environments, credentials, database sidecars/backups, browser state, and recordings; corrected the current corpus authority-catalogue, completion, and tooling links."
+      ],
+      "changed_files": [
+        {
+          "path": ".gitignore",
+          "added_lines": 30,
+          "deleted_lines": 0
+        },
+        {
+          "path": "README.md",
+          "added_lines": 14,
+          "deleted_lines": 2
+        },
+        {
+          "path": "REPOSITORY_CONTENTS.md",
+          "added_lines": 57,
+          "deleted_lines": 0
+        },
+        {
+          "path": "cloud/README.md",
+          "added_lines": 32,
+          "deleted_lines": 2
+        },
+        {
+          "path": "cloud/data/demo_documents/pdfs/README.md",
+          "added_lines": 8,
+          "deleted_lines": 6
+        },
+        {
+          "path": "cloud/docs/deployment_runbook.txt",
+          "added_lines": 18,
+          "deleted_lines": 0
+        },
+        {
+          "path": "cloud/requirements-browser.txt",
+          "added_lines": 5,
+          "deleted_lines": 0
+        },
+        {
+          "path": "docs/repository_package_2026-12-12.json",
+          "added_lines": 74,
+          "deleted_lines": 0
+        }
+      ],
+      "summary_basis": "curated against the actual first-parent diff",
+      "nonpublic_path_count_omitted": 0,
+      "commit_url": "https://github.com/kagoeckner/declassify/commit/370ef082dc008b0212a9245ebdeabf8cd3268f6f",
       "diff_basis": "first-parent tree comparison"
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "snapshot_at_utc": "2026-12-12T18:22:13.380883+00:00",
+  "snapshot_at_utc": "2026-12-12T18:38:20.732044+00:00",
   "pushes": [
     {
       "repository": "document_release_tool",
@@ -580,6 +580,97 @@
         "Separated the landing page into AI504 ethics and CSC510 cloud iterations, added cloud-material routes and a forthcoming video page, and removed the earlier repeated notice.",
         "Published the eight-page IEEE-style cloud paper with four vector figures, editable Word and source files, plus the sixteen-slide editable PowerPoint/PDF presentation and publication QA records.",
         "Added chronological genuine-commit and evidenced-push history with root/landing-page links, reproducible publication sources, and binary Git metadata for PDF, Word, and PowerPoint artifacts."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "declassify",
+      "ref": "refs/heads/main",
+      "head": "a826d2faaf088c8c8e16d8184360977b0722f32e",
+      "before": "6a57478476ebc56c4fa7013afdd7b86f72efac5e",
+      "related_project_commit_ids": [
+        "a826d2faaf088c8c8e16d8184360977b0722f32e"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-12T13:23:26-05:00",
+          "source_repository": "declassify",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        }
+      ],
+      "display_time_new_york": "2026-12-12T13:23:26-05:00",
+      "display_time_basis": "local remote-tracking update after a successful push; not a server clock",
+      "server_event_time_known": false,
+      "commit_association_basis": "observed local tracking/base interval; prior remote head and complete transmitted range not independently established",
+      "summary_bullets": [
+        "Extended the chronological history with the actual cloud-material publication commit and its verified successful push window.",
+        "Refreshed deduplicated commit metadata, push evidence, source coverage, and the explicit snapshot cutoff while leaving the later ledger-maintenance commit outside that snapshot."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "education",
+      "ref": "refs/heads/main",
+      "head": "110c00270a8b5a46bc9b196bb1e40933964930a9",
+      "before": "8da22c5244a349b908355df3d15577e587513478",
+      "related_project_commit_ids": [
+        "110c00270a8b5a46bc9b196bb1e40933964930a9"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-12T13:24:42-05:00",
+          "source_repository": "education",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        }
+      ],
+      "display_time_new_york": "2026-12-12T13:24:42-05:00",
+      "display_time_basis": "local remote-tracking update after a successful push; not a server clock",
+      "server_event_time_known": false,
+      "commit_association_basis": "observed local tracking/base interval; prior remote head and complete transmitted range not independently established",
+      "summary_bullets": [
+        "Linked the published cloud paper, presentation, and genuine commit/push log from the education final-project overview, with distinct AI504 ethics and CSC510 cloud course descriptions.",
+        "Advanced the canonical declassify submodule from the integration checkpoint to a826d2fa and recorded the publication checks, current application-source location, and next-session handoff."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "declassify",
+      "ref": "refs/heads/main",
+      "head": "370ef082dc008b0212a9245ebdeabf8cd3268f6f",
+      "before": "a826d2faaf088c8c8e16d8184360977b0722f32e",
+      "related_project_commit_ids": [
+        "370ef082dc008b0212a9245ebdeabf8cd3268f6f"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-12T13:37:32-05:00",
+          "source_repository": "declassify",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        },
+        {
+          "kind": "verified_successful_push_receipt",
+          "recorded_at": "2026-12-12T18:37:32.757126+00:00",
+          "source_label": "repository source/dependency packaging publication D",
+          "push_started_at_utc": "2026-12-12T18:37:31.214479+00:00",
+          "push_finished_at_utc": "2026-12-12T18:37:32.757126+00:00",
+          "remote_head_verified": true,
+          "time_basis": "operator-recorded successful push completion; exact server event instant unavailable"
+        }
+      ],
+      "display_time_new_york": "2026-12-12T13:37:32.757126-05:00",
+      "display_time_basis": "operator-recorded successful push completion; exact server event instant unavailable",
+      "server_event_time_known": false,
+      "commit_association_basis": "verified successful push before/head interval; only project-scoped commits are identified here",
+      "summary_bullets": [
+        "Added the complete application/dependency/deployment/evidence index and a sanitized audit of source-package completeness, retained history, and publication exclusions.",
+        "Documented fresh-host preparation of pinned Python/proxy images and separately pinned optional Playwright/Chromium tooling without changing the deployed runtime.",
+        "Expanded ignore rules for private environments, credentials, database sidecars/backups, browser state, and recordings; corrected the current corpus authority-catalogue, completion, and tooling links."
       ],
       "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
     }

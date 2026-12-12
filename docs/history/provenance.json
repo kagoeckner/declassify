@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "snapshot_at_utc": "2026-12-12T18:22:13.380883+00:00",
+  "snapshot_at_utc": "2026-12-12T18:38:20.732044+00:00",
   "display_timezone": "America/New_York",
-  "unique_commits": 100,
-  "canonical_commits": 53,
-  "additional_commits": 47,
-  "verified_push_records": 17,
+  "unique_commits": 103,
+  "canonical_commits": 55,
+  "additional_commits": 48,
+  "verified_push_records": 20,
   "sources": [
     {
       "repository_id": "declassify",
       "role": "canonical project",
       "repository_url": "https://github.com/kagoeckner/declassify",
-      "head": "6a57478476ebc56c4fa7013afdd7b86f72efac5e",
-      "selected_commits": 53,
-      "ref_reachable_selected": 53,
+      "head": "370ef082dc008b0212a9245ebdeabf8cd3268f6f",
+      "selected_commits": 55,
+      "ref_reachable_selected": 55,
       "reflog_only_selected": 0,
-      "shared_with_canonical": 53,
+      "shared_with_canonical": 55,
       "additional_to_canonical": 0,
-      "main_reachable_selected": 53,
+      "main_reachable_selected": 55,
       "local_only_selected": 0,
       "branch_names": [
         "main"
@@ -27,13 +27,13 @@
       "repository_id": "education",
       "role": "project-scoped education history",
       "repository_url": "https://github.com/kagoeckner/education",
-      "head": "8da22c5244a349b908355df3d15577e587513478",
-      "selected_commits": 44,
-      "ref_reachable_selected": 44,
+      "head": "110c00270a8b5a46bc9b196bb1e40933964930a9",
+      "selected_commits": 45,
+      "ref_reachable_selected": 45,
       "reflog_only_selected": 0,
       "shared_with_canonical": 0,
-      "additional_to_canonical": 44,
-      "main_reachable_selected": 35,
+      "additional_to_canonical": 45,
+      "main_reachable_selected": 36,
       "local_only_selected": 9,
       "branch_names": [
         "backup/pre-large-file-cleanup-2026-08-14",
@@ -276,6 +276,15 @@
       "before": "6fde8c5caf72f5527926473d549cb5e3bc8ea28b",
       "push_started_at_utc": "2026-12-12T18:20:11.038504+00:00",
       "push_finished_at_utc": "2026-12-12T18:20:12.975392+00:00",
+      "remote_head_verified": true
+    },
+    {
+      "source_label": "repository source/dependency packaging publication D",
+      "repository": "declassify",
+      "head": "370ef082dc008b0212a9245ebdeabf8cd3268f6f",
+      "before": "a826d2faaf088c8c8e16d8184360977b0722f32e",
+      "push_started_at_utc": "2026-12-12T18:37:31.214479+00:00",
+      "push_finished_at_utc": "2026-12-12T18:37:32.757126+00:00",
       "remote_head_verified": true
     }
   ]
