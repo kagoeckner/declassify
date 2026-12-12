@@ -232,19 +232,24 @@ function renderProjectHome() {
   activeNav("project");
   app.innerHTML = `
     <header class="project-hero">
-      <p class="eyebrow">AI 504 Ethics in Artificial Intelligence · Final project</p>
+      <p class="eyebrow">Cloud Computing 510 prototype · Built on the AI 504 ethics project</p>
       <h1>Accountable AI for declassification review</h1>
-      <p>declassify is a course demonstration of a human-led records-review workspace. It helps analysts examine synthetic records and prepare disposition recommendations; it does not declassify records or authorize public release.</p>
-      <p>Try the demo opens the AWS sign-in page. Use your assigned analyst or administrator account; the workspace is available during scheduled demonstration windows.</p>
+      <p>declassify helps an analyst examine example records, check supporting references and prepare a reasoned disposition recommendation. The AWS prototype provides account controls, private AI assistance and persistent review history.</p>
+      <p>Try the demo opens the current Cloud Computing 510 workspace. Use your assigned analyst or administrator account during a scheduled demonstration window. The paper and presentation below describe the earlier AI 504 ethics project.</p>
       <div class="project-actions" aria-label="Final project materials">
         <a class="button primary" href="https://44.200.67.246/login" rel="noreferrer">Try the demo</a>
-        <a class="button secondary" href="#/technical-presentation">View the final presentation</a>
-        <a class="button secondary" href="#/ethics-paper">Read the final ethics paper</a>
+        <a class="button secondary" href="#/technical-presentation">View the ethics presentation</a>
+        <a class="button secondary" href="#/ethics-paper">Read the ethics paper</a>
       </div>
     </header>
     <aside class="project-boundary" aria-label="Demonstration boundary">
-      <strong>Course-demonstration boundary.</strong> DoD is the case study. All demonstration records and added guidance are synthetic and intended only for this course project. AI advice is not a declassification determination, and declassification is not the same as authorization for public release.
+      <strong>Example material only.</strong> The live workspace uses fictional records with simulated S or TS markings. Its desk guide is a training aid; supporting public policy publications are identified separately. Software roles do not establish clearance or agency authority. Recommendations require authorized review, and declassification does not authorize public release.
     </aside>`;
+}
+
+function renderArchivedExercise() {
+  activeNav("project");
+  app.innerHTML = `<section class="panel empty-state"><p class="eyebrow">Earlier browser exercise</p><h1>Continue in the cloud workspace</h1><p>The earlier browser-only review exercise is archived. Current example documents, account controls and saved work are in the AWS workspace.</p><a class="button primary" href="https://44.200.67.246/login" rel="noreferrer">Open the current workspace</a><p><a href="#/project">Return to the project overview</a></p></section>`;
 }
 
 function renderQueue() {
@@ -655,10 +660,20 @@ async function renderCase(id) {
   });
 }
 
-function renderGuidance() {
+async function renderGuidance() {
   activeNav("guidance");
+  if (!dataset) {
+    try {
+      const response = await fetch(DATA_URL, { cache: "no-store" });
+      if (!response.ok) throw new Error("Reference set unavailable");
+      dataset = await response.json();
+    } catch (_) {
+      app.innerHTML = `<section class="panel empty-state"><h1>References are temporarily unavailable</h1><p>Try again later or use the guidance catalogue in the signed-in cloud workspace.</p><a class="button primary" href="https://44.200.67.246/guidance" rel="noreferrer">Open workspace guidance</a></section>`;
+      return;
+    }
+  }
   const library = dataset.guidance_library || [];
-  app.innerHTML = `<section class="source-grid guidance-library">${library.map((source) => `<article class="panel source-card"><p class="eyebrow">${source.synthetic ? "Synthetic demonstration aid" : "DoD publication"}</p><h2><a href="${escapeHtml(safeSourceUrl(source.uri))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a></h2><p>${escapeHtml(source.role)}</p><dl><dt>Effective</dt><dd>${escapeHtml(source.effective_date || "See publication")}</dd></dl></article>`).join("")}</section>`;
+  app.innerHTML = `<header class="page-heading"><p class="eyebrow">Earlier ethics project</p><h1>Public reference set</h1><p>The current workspace has its own versioned guidance catalogue. Public publications and the fictional training aid below have different roles; verify applicability before using a reference.</p></header><section class="source-grid guidance-library">${library.map((source) => `<article class="panel source-card"><p class="eyebrow">${source.synthetic ? "Synthetic demonstration aid" : "DoD publication"}</p><h2><a href="${escapeHtml(safeSourceUrl(source.uri))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a></h2><p>${escapeHtml(source.role)}</p><dl><dt>Effective</dt><dd>${escapeHtml(source.effective_date || "See publication")}</dd></dl></article>`).join("")}</section>`;
 }
 
 function renderProjectMaterial(key) {
@@ -680,9 +695,8 @@ async function route() {
   const routeValue = location.hash.slice(2) || "project";
   const [section, encodedId] = routeValue.split("/");
   if (section === "project") renderProjectHome();
-  else if (section === "queue") renderQueue();
-  else if (section === "case" && encodedId) await renderCase(decodeURIComponent(encodedId));
-  else if (section === "guidance") renderGuidance();
+  else if (section === "queue" || section === "case") renderArchivedExercise();
+  else if (section === "guidance") await renderGuidance();
   else if (section === "ethics-paper") renderProjectMaterial("ethics-paper");
   else if (section === "technical-presentation") renderProjectMaterial("technical-presentation");
   else renderNotFound();
@@ -691,20 +705,6 @@ async function route() {
 
 async function start() {
   try {
-    const response = await fetch(DATA_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    dataset = await response.json();
-    document.addEventListener("keydown", (event) => {
-      if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const target = event.target;
-      if (target instanceof HTMLElement && (target.matches("input, textarea, select, button, a") || target.isContentEditable)) return;
-      const match = location.hash.match(/^#\/case\/(.+)$/);
-      if (!match) return;
-      const neighbor = adjacentCase(decodeURIComponent(match[1]), event.key === "ArrowLeft" ? -1 : 1);
-      if (!neighbor) return;
-      event.preventDefault();
-      location.hash = `#/case/${encodeURIComponent(neighbor.id)}`;
-    });
     window.addEventListener("hashchange", route);
     if (!location.hash) location.replace("#/project");
     await route();
