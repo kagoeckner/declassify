@@ -1,5 +1,5 @@
 {
-  "snapshot_at_utc": "2026-12-12T19:23:39.695642+00:00",
+  "snapshot_at_utc": "2026-12-12T19:25:08.787077+00:00",
   "commits": [
     {
       "sha": "4371eaddaa8d3b4cca547c8523e023c6c3181e87",
@@ -39091,6 +39091,56 @@
       "summary_basis": "curated against the actual first-parent diff",
       "nonpublic_path_count_omitted": 0,
       "commit_url": "https://github.com/kagoeckner/education/commit/e9de569d5910b7109876ab5d95a6ffe84fd05834",
+      "diff_basis": "first-parent tree comparison"
+    },
+    {
+      "sha": "43ff5c607f8da4bcbe5062ec217d8b2f8323dc9e",
+      "committed_at_original": "2026-12-12T14:24:34-05:00",
+      "committed_at_new_york": "2026-12-12T14:24:34-05:00",
+      "subject": "Record completed professor review publication and education link",
+      "display_subject": "Record completed professor review publication and education link",
+      "parents": [
+        "9edd9420194408509f6d17c675eb1b2ffb4f7cdd"
+      ],
+      "repositories_seen_in": [
+        "declassify"
+      ],
+      "primary_repository": "declassify",
+      "reflog_only_in": [],
+      "only_retained_by_reflogs": false,
+      "canonical_main_reachable": true,
+      "canonical_origin_main_tracking_reachable": true,
+      "repository_main_reachable": true,
+      "repository_origin_main_tracking_reachable": true,
+      "summary_bullets": [
+        "Added the organization-history maintenance commit and the education review/handoff update to the chronological project log, with concrete change summaries.",
+        "Recorded both verified successful pushes, refreshed deduplicated source/provenance metadata, and preserved the explicit dated cutoff without inventing subsequent maintenance records."
+      ],
+      "changed_files": [
+        {
+          "path": "PROJECT_HISTORY.txt",
+          "added_lines": 47,
+          "deleted_lines": 5
+        },
+        {
+          "path": "docs/history/commits.json",
+          "added_lines": 101,
+          "deleted_lines": 1
+        },
+        {
+          "path": "docs/history/provenance.json",
+          "added_lines": 33,
+          "deleted_lines": 15
+        },
+        {
+          "path": "docs/history/pushes.json",
+          "added_lines": 75,
+          "deleted_lines": 1
+        }
+      ],
+      "summary_basis": "curated against the actual first-parent diff",
+      "nonpublic_path_count_omitted": 0,
+      "commit_url": "https://github.com/kagoeckner/declassify/commit/43ff5c607f8da4bcbe5062ec217d8b2f8323dc9e",
       "diff_basis": "first-parent tree comparison"
     }
   ]

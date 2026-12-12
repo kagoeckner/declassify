@@ -1,5 +1,5 @@
 {
-  "snapshot_at_utc": "2026-12-12T19:23:39.695642+00:00",
+  "snapshot_at_utc": "2026-12-12T19:25:08.787077+00:00",
   "pushes": [
     {
       "repository": "document_release_tool",
@@ -894,6 +894,43 @@
       "summary_bullets": [
         "Linked START_HERE, the implementation/test map, and grouped application/deployment evidence from the education final-project overview.",
         "Advanced the canonical declassify submodule to 9edd9420 and recorded the organized review path, documentation checks, and local narration/recording-plan handoff with the finished video still outstanding."
+      ],
+      "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
+    },
+    {
+      "repository": "declassify",
+      "ref": "refs/heads/main",
+      "head": "43ff5c607f8da4bcbe5062ec217d8b2f8323dc9e",
+      "before": "9edd9420194408509f6d17c675eb1b2ffb4f7cdd",
+      "related_project_commit_ids": [
+        "43ff5c607f8da4bcbe5062ec217d8b2f8323dc9e"
+      ],
+      "evidence": [
+        {
+          "kind": "local_update_by_push_reflog",
+          "recorded_at": "2026-12-12T14:24:39-05:00",
+          "source_repository": "declassify",
+          "time_basis": "local remote-tracking update after a successful push; not a server clock",
+          "range_basis": "previous local tracking-ref value, not independently established as the remote pre-push head"
+        },
+        {
+          "kind": "verified_successful_push_receipt",
+          "recorded_at": "2026-12-12T19:24:39.145299+00:00",
+          "source_label": "requested history commit publication L",
+          "push_started_at_utc": "2026-12-12T19:24:37.495756+00:00",
+          "push_finished_at_utc": "2026-12-12T19:24:39.145299+00:00",
+          "remote_head_verified": true,
+          "ref_basis": "explicit receipt ref",
+          "time_basis": "operator-recorded successful push completion; exact server event instant unavailable"
+        }
+      ],
+      "display_time_new_york": "2026-12-12T14:24:39.145299-05:00",
+      "display_time_basis": "operator-recorded successful push completion; exact server event instant unavailable",
+      "server_event_time_known": false,
+      "commit_association_basis": "verified successful push before/head interval; only project-scoped commits are identified here",
+      "summary_bullets": [
+        "Added the organization-history maintenance commit and the education review/handoff update to the chronological project log, with concrete change summaries.",
+        "Recorded both verified successful pushes, refreshed deduplicated source/provenance metadata, and preserved the explicit dated cutoff without inventing subsequent maintenance records."
       ],
       "summary_basis": "all functional bullets for the one identified project commit; not a claim that only one commit was transmitted"
     }

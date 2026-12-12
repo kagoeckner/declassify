@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "snapshot_at_utc": "2026-12-12T19:23:39.695642+00:00",
+  "snapshot_at_utc": "2026-12-12T19:25:08.787077+00:00",
   "display_timezone": "America/New_York",
-  "unique_commits": 110,
-  "canonical_commits": 59,
+  "unique_commits": 111,
+  "canonical_commits": 60,
   "additional_commits": 51,
-  "verified_push_records": 27,
+  "verified_push_records": 28,
   "sources": [
     {
       "repository_id": "declassify",
       "role": "canonical project",
       "repository_url": "https://github.com/kagoeckner/declassify",
-      "head": "9edd9420194408509f6d17c675eb1b2ffb4f7cdd",
-      "selected_commits": 59,
-      "ref_reachable_selected": 59,
+      "head": "43ff5c607f8da4bcbe5062ec217d8b2f8323dc9e",
+      "selected_commits": 60,
+      "ref_reachable_selected": 60,
       "reflog_only_selected": 0,
-      "shared_with_canonical": 59,
+      "shared_with_canonical": 60,
       "additional_to_canonical": 0,
-      "main_reachable_selected": 59,
+      "main_reachable_selected": 60,
       "local_only_selected": 0,
       "branch_names": [
         "main"
@@ -312,6 +312,15 @@
       "before": "3e0ddad1e528101c97490f46cc3302fd81e2fe4a",
       "push_started_at_utc": "2026-12-12T19:20:24.744610+00:00",
       "push_finished_at_utc": "2026-12-12T19:20:26.197579+00:00",
+      "remote_head_verified": true
+    },
+    {
+      "source_label": "requested history commit publication L",
+      "repository": "declassify",
+      "head": "43ff5c607f8da4bcbe5062ec217d8b2f8323dc9e",
+      "before": "9edd9420194408509f6d17c675eb1b2ffb4f7cdd",
+      "push_started_at_utc": "2026-12-12T19:24:37.495756+00:00",
+      "push_finished_at_utc": "2026-12-12T19:24:39.145299+00:00",
       "remote_head_verified": true
     }
   ]
