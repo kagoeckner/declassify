@@ -1,8 +1,8 @@
 DECLASSIFY — PROJECT COMMIT AND PUSH HISTORY
 ============================================================
-Snapshot: 2026-12-12T13:38:20.732044-05:00 (America/New_York)
-Canonical captured HEAD: 370ef082dc008b0212a9245ebdeabf8cd3268f6f
-103 unique relevant commits; 55 in the canonical repository; 20 evidenced push records.
+Snapshot: 2026-12-12T14:12:29.362269-05:00 (America/New_York)
+Canonical captured HEAD: 19bb7452793ed43d0ed10ebe53e46d70a3e56f0c
+108 unique relevant commits; 58 in the canonical repository; 25 evidenced push records.
 
 READING THIS LOG
 ------------------------------------------------------------
@@ -18,8 +18,8 @@ including the commit that records this log, appear in Git and the next refresh.
 
 SOURCE COVERAGE
 ------------------------------------------------------------
-declassify: 55 selected; 55 shared with canonical; 0 outside that repository main.
-education: 45 selected; 0 shared with canonical; 9 outside that repository main.
+declassify: 58 selected; 58 shared with canonical; 0 outside that repository main.
+education: 47 selected; 0 shared with canonical; 9 outside that repository main.
 document_release_tool: 2 selected; 0 shared with canonical; 0 outside that repository main.
 The canonical history includes all 39 ref-reachable original cloud-application commits; shared SHAs are counted once.
 Additional original cloud records retained only by reflogs: 1; no publication is inferred.
@@ -453,6 +453,36 @@ Repository: declassify
   - Expanded ignore rules for private environments, credentials, database sidecars/backups, browser state,
     and recordings; corrected the current corpus authority-catalogue, completion, and tooling links.
 
+2026-12-12T13:39:52-05:00  15ef86fc591109f0ca05b528a824abdb2d590476
+Change: Refresh project history after repository packaging checks
+Repository: declassify
+  - Refreshed the chronological history through the actual repository-packaging publication, adding the
+    intervening ledger and education-link commits with observed push evidence.
+  - Updated deduplicated metadata, source coverage, functional summaries, and the verified packaging-push
+    window while keeping the later maintenance commit outside that snapshot.
+
+2026-12-12T13:48:58-05:00  c40632b0ba04504566c94585b9ce4998697fde5d
+Change: Compose project README with setup deployment and evidence guide
+Repository: declassify
+  - Recomposed the project README around the two course iterations, fictional-record workflow, concrete
+    factual example, and single-host cloud architecture.
+  - Added fresh-checkout setup, prompted administrator bootstrap, account/restart/revocation walkthrough,
+    pinned deployment/model preparation, and shutdown instructions.
+  - Grouped dependency/test commands, dated results and operating limits, publication downloads, repository
+    layout, and private-file boundaries into a coherent review guide.
+
+2026-12-12T14:10:42-05:00  19bb7452793ed43d0ed10ebe53e46d70a3e56f0c
+Change: Organize professor review with source evidence and materials guides
+Repository: declassify
+  - Added a prominent START_HERE review path plus repository, cloud-evidence, December12-results, and
+    implementation/test indexes so a professor can find requirements, code, reproduction steps, materials,
+    and genuine history.
+  - Grouped current evidence and earlier trials by their dated scope, linked source features to focused
+    tests, and clarified that navigation changes do not rerun deployment or validation.
+  - Updated the requirements, curation, and customer/domain notes to the current deliverable status:
+    narration and recording plan prepared locally, with recording, assembly, accessible final video, and
+    course-platform submission still outstanding.
+
 2. ADDITIONAL EDUCATION, EARLIER BETA AND LOCAL TIMELINE
 ============================================================
 2025-05-29T15:38:11-04:00  4371eaddaa8d3b4cca547c8523e023c6c3181e87
@@ -818,6 +848,21 @@ Repository: education
   - Advanced the canonical declassify submodule from the integration checkpoint to a826d2fa and recorded the
     publication checks, current application-source location, and next-session handoff.
 
+2026-12-12T13:41:42-05:00  1e5035a7706acb982d1ebc81cdae3d5cddac3f99
+Change: Track complete source package and private file safeguards
+Repository: education
+  - Linked the complete source-package/evidence index and private-file safeguards from the education
+    final-project overview.
+  - Advanced the canonical declassify submodule to 15ef86fc and recorded the packaging review, preserved
+    local materials, and next-session handoff.
+
+2026-12-12T13:49:37-05:00  3e0ddad1e528101c97490f46cc3302fd81e2fe4a
+Change: Link composed declassify README and record documentation checkpoint
+Repository: education
+  - Advanced the education workspace submodule to the composed project README at c40632b0.
+  - Recorded the documentation checkpoint and its setup, deployment, workflow, evidence, and private-file
+    guidance in the development notes and next-session handoff.
+
 3. PUSH EVIDENCE
 ============================================================
 GitHub PushEvent timestamps are server event times. Update-by-push reflogs
@@ -1046,6 +1091,67 @@ Observed operation window: 2026-12-12T13:37:31.214479-05:00 to 2026-12-12T13:37:
     Playwright/Chromium tooling without changing the deployed runtime.
   - Expanded ignore rules for private environments, credentials, database sidecars/backups, browser state,
     and recordings; corrected the current corpus authority-catalogue, completion, and tooling links.
+
+2026-12-12T13:39:56-05:00  declassify refs/heads/main
+Head: 15ef86fc591109f0ca05b528a824abdb2d590476
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Refreshed the chronological history through the actual repository-packaging publication, adding the
+    intervening ledger and education-link commits with observed push evidence.
+  - Updated deduplicated metadata, source coverage, functional summaries, and the verified packaging-push
+    window while keeping the later maintenance commit outside that snapshot.
+
+2026-12-12T13:41:47-05:00  education refs/heads/main
+Head: 1e5035a7706acb982d1ebc81cdae3d5cddac3f99
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Linked the complete source-package/evidence index and private-file safeguards from the education final-
+    project overview.
+  - Advanced the canonical declassify submodule to 15ef86fc and recorded the packaging review, preserved
+    local materials, and next-session handoff.
+
+2026-12-12T13:49:03-05:00  declassify refs/heads/main
+Head: c40632b0ba04504566c94585b9ce4998697fde5d
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Recomposed the project README around the two course iterations, fictional-record workflow, concrete
+    factual example, and single-host cloud architecture.
+  - Added fresh-checkout setup, prompted administrator bootstrap, account/restart/revocation walkthrough,
+    pinned deployment/model preparation, and shutdown instructions.
+  - Grouped dependency/test commands, dated results and operating limits, publication downloads, repository
+    layout, and private-file boundaries into a coherent review guide.
+
+2026-12-12T13:49:41-05:00  education refs/heads/main
+Head: 3e0ddad1e528101c97490f46cc3302fd81e2fe4a
+Time basis: local remote-tracking update after a successful push; not a server clock
+Evidence: local_update_by_push_reflog.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: observed local tracking/base interval; prior remote head and complete transmitted range not independently established.
+  - Advanced the education workspace submodule to the composed project README at c40632b0.
+  - Recorded the documentation checkpoint and its setup, deployment, workflow, evidence, and private-file
+    guidance in the development notes and next-session handoff.
+
+2026-12-12T14:11:32.390578-05:00  declassify refs/heads/main
+Head: 19bb7452793ed43d0ed10ebe53e46d70a3e56f0c
+Time basis: operator-recorded successful push completion; exact server event instant unavailable
+Evidence: local_update_by_push_reflog, verified_successful_push_receipt.
+Identified project commits: 1; this is not a total transmitted-commit count.
+Range basis: verified successful push before/head interval; only project-scoped commits are identified here.
+Observed operation window: 2026-12-12T14:11:30.726173-05:00 to 2026-12-12T14:11:32.390578-05:00.
+  - Added a prominent START_HERE review path plus repository, cloud-evidence, December12-results, and
+    implementation/test indexes so a professor can find requirements, code, reproduction steps, materials,
+    and genuine history.
+  - Grouped current evidence and earlier trials by their dated scope, linked source features to focused
+    tests, and clarified that navigation changes do not rerun deployment or validation.
+  - Updated the requirements, curation, and customer/domain notes to the current deliverable status:
+    narration and recording plan prepared locally, with recording, assembly, accessible final video, and
+    course-platform submission still outstanding.
 
 4. COVERAGE AND MAINTENANCE LIMITS
 ============================================================

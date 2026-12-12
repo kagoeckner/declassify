@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "snapshot_at_utc": "2026-12-12T18:38:20.732044+00:00",
+  "snapshot_at_utc": "2026-12-12T19:12:29.362269+00:00",
   "display_timezone": "America/New_York",
-  "unique_commits": 103,
-  "canonical_commits": 55,
-  "additional_commits": 48,
-  "verified_push_records": 20,
+  "unique_commits": 108,
+  "canonical_commits": 58,
+  "additional_commits": 50,
+  "verified_push_records": 25,
   "sources": [
     {
       "repository_id": "declassify",
       "role": "canonical project",
       "repository_url": "https://github.com/kagoeckner/declassify",
-      "head": "370ef082dc008b0212a9245ebdeabf8cd3268f6f",
-      "selected_commits": 55,
-      "ref_reachable_selected": 55,
+      "head": "19bb7452793ed43d0ed10ebe53e46d70a3e56f0c",
+      "selected_commits": 58,
+      "ref_reachable_selected": 58,
       "reflog_only_selected": 0,
-      "shared_with_canonical": 55,
+      "shared_with_canonical": 58,
       "additional_to_canonical": 0,
-      "main_reachable_selected": 55,
+      "main_reachable_selected": 58,
       "local_only_selected": 0,
       "branch_names": [
         "main"
@@ -27,13 +27,13 @@
       "repository_id": "education",
       "role": "project-scoped education history",
       "repository_url": "https://github.com/kagoeckner/education",
-      "head": "110c00270a8b5a46bc9b196bb1e40933964930a9",
-      "selected_commits": 45,
-      "ref_reachable_selected": 45,
+      "head": "3e0ddad1e528101c97490f46cc3302fd81e2fe4a",
+      "selected_commits": 47,
+      "ref_reachable_selected": 47,
       "reflog_only_selected": 0,
       "shared_with_canonical": 0,
-      "additional_to_canonical": 45,
-      "main_reachable_selected": 36,
+      "additional_to_canonical": 47,
+      "main_reachable_selected": 38,
       "local_only_selected": 9,
       "branch_names": [
         "backup/pre-large-file-cleanup-2026-08-14",
@@ -285,6 +285,15 @@
       "before": "a826d2faaf088c8c8e16d8184360977b0722f32e",
       "push_started_at_utc": "2026-12-12T18:37:31.214479+00:00",
       "push_finished_at_utc": "2026-12-12T18:37:32.757126+00:00",
+      "remote_head_verified": true
+    },
+    {
+      "source_label": "professor review-path organization publication I",
+      "repository": "declassify",
+      "head": "19bb7452793ed43d0ed10ebe53e46d70a3e56f0c",
+      "before": "c40632b0ba04504566c94585b9ce4998697fde5d",
+      "push_started_at_utc": "2026-12-12T19:11:30.726173+00:00",
+      "push_finished_at_utc": "2026-12-12T19:11:32.390578+00:00",
       "remote_head_verified": true
     }
   ]
